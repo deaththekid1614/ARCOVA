@@ -1,0 +1,12 @@
+STUDENT :
+
+student1@arcova.edu
+ArcovaPass123!
+
+TEACHER :
+
+teacher1@arcova.edu
+ArcovaPass123!
+
+teacher2@arcova.edu
+ArcovaPass123!
