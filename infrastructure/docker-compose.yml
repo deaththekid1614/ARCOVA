@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: arcova-postgres
+    environment:
+      POSTGRES_USER: arcova
+      POSTGRES_PASSWORD: arcova
+      POSTGRES_DB: arcova
+    ports:
+      - "5432:5432"
+    volumes:
+      - arcova_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arcova -d arcova"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: arcova-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - arcova_redisdata:/data
+
+volumes:
+  arcova_pgdata:
+  arcova_redisdata:
