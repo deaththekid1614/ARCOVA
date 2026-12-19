@@ -4,11 +4,11 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import auth, student, teacher
+from app.routers import auth, media, student, teacher
 
 app = FastAPI(
     title="ARCOVA API",
-    version="0.1.0",
+    version="0.2.0",
     description="Shared backend API for ARCOVA student, teacher, and internal portals.",
 )
 
@@ -30,6 +30,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(student.router)
 app.include_router(teacher.router)
+app.include_router(media.router)
 
 
 @app.get("/health", tags=["health"])

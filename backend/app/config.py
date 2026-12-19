@@ -24,6 +24,13 @@ class Settings(BaseSettings):
     VISUAL_ENGINE: str = "placeholder_2d"
     VIDEO_ENGINE: str = "placeholder"
 
+    # Stage 2 — local media + gamification defaults
+    MEDIA_DIR: str = "media"
+    MEDIA_BASE_URL: str = "http://127.0.0.1:8000/media"
+    DAILY_XP_GOAL: int = 50
+    XP_LESSON_COMPLETE: int = 10
+    XP_ASSESSMENT_BASE: int = 15
+
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),
         env_file_encoding="utf-8",

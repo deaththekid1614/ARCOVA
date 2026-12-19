@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any
 
 from sqlalchemy import (
     JSON,
     Boolean,
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -174,13 +175,45 @@ class Lesson(Base):
     audio_asset_key: Mapped[str | None] = mapped_column(String(512), nullable=True)
     video_asset_key: Mapped[str | None] = mapped_column(String(512), nullable=True)
     subtitle_asset_key: Mapped[str | None] = mapped_column(String(512), nullable=True)
+
+    # Stage 2 learning-experience fields
+    learning_objective: Mapped[str | None] = mapped_column(Text, nullable=True)
+    worked_example: Mapped[str | None] = mapped_column(Text, nullable=True)
+    recap_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    xp_reward: Mapped[int] = mapped_column(Integer, default=10, server_default="10", nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     course: Mapped[Course] = relationship(back_populates="lessons")
     module: Mapped[Module] = relationship(back_populates="lessons")
+    scenes: Mapped[list[LessonScene]] = relationship(
+        back_populates="lesson", cascade="all, delete-orphan", order_by="LessonScene.sequence_index"
+    )
     assessments: Mapped[list[Assessment]] = relationship(
         back_populates="lesson", cascade="all, delete-orphan"
     )
+
+
+class LessonScene(Base):
+    __tablename__ = "lesson_scenes"
+    __table_args__ = (UniqueConstraint("lesson_id", "scene_id", name="uq_lesson_scene_id"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    lesson_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("lessons.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    scene_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    sequence_index: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    narration_text: Mapped[str] = mapped_column(Text, nullable=False)
+    target_duration_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    duration_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    voice_asset_key: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    visual_asset_key: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    subtitle_asset_key: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    word_timings_key: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    source_refs_json: Mapped[list[Any] | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+    lesson: Mapped[Lesson] = relationship(back_populates="scenes")
 
 
 class TeacherAssignment(Base):
@@ -259,6 +292,11 @@ class Question(Base):
     options_json: Mapped[list[Any] | None] = mapped_column(JSON, nullable=True)
     correct_answer: Mapped[str] = mapped_column(Text, nullable=False)
     points: Mapped[float] = mapped_column(Float, default=1.0, nullable=False)
+
+    # Stage 2 learning-support fields
+    hint: Mapped[str | None] = mapped_column(Text, nullable=True)
+    explanation: Mapped[str | None] = mapped_column(Text, nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     assessment: Mapped[Assessment] = relationship(back_populates="questions")
@@ -350,3 +388,74 @@ class LearningEvent(Base):
     event_type: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     payload_json: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+
+# ---------------------------------------------------------------------------
+# Stage 2: Gamification / rewards
+# ---------------------------------------------------------------------------
+
+
+class XpLedger(Base):
+    __tablename__ = "xp_ledger"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    student_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    institution_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("institutions.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    course_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("courses.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    lesson_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("lessons.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    assessment_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("assessments.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    rule_code: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    points: Mapped[int] = mapped_column(Integer, nullable=False)
+    idempotency_key: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
+    payload_json: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+
+class Badge(Base):
+    __tablename__ = "badges"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    code: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    icon: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+
+class StudentBadge(Base):
+    __tablename__ = "student_badges"
+    __table_args__ = (UniqueConstraint("student_id", "badge_id", name="uq_student_badge"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    student_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    badge_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("badges.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    awarded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+
+class Streak(Base):
+    __tablename__ = "streaks"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    student_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False, index=True
+    )
+    current_streak: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    longest_streak: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    last_activity_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False
+    )
