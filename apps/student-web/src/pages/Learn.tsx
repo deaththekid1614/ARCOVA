@@ -15,19 +15,28 @@ import {
   submitStudentAssessment,
   UserMe,
 } from "../api";
+import AlbyMentor from "../components/AlbyMentor";
+import LessonPlayer from "../components/LessonPlayer";
 
 interface LearnProps {
   user: UserMe;
+  initialLessonId?: string | null;
+  onClearInitialLesson?: () => void;
 }
 
 type TabKey = "courses" | "results";
 
-export default function Learn({ user }: LearnProps) {
+export default function Learn({
+  user,
+  initialLessonId,
+  onClearInitialLesson,
+}: LearnProps) {
   const [tab, setTab] = useState<TabKey>("courses");
   const [courses, setCourses] = useState<CourseSummary[]>([]);
   const [results, setResults] = useState<StudentResultItem[]>([]);
   const [loadingCourses, setLoadingCourses] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [xpNotice, setXpNotice] = useState<string | null>(null);
 
   const [selectedCourse, setSelectedCourse] = useState<CourseDetail | null>(null);
   const [selectedLesson, setSelectedLesson] = useState<LessonDetail | null>(null);
@@ -64,8 +73,18 @@ export default function Learn({ user }: LearnProps) {
     loadResults();
   }, []);
 
+  // If Home asked to open a specific lesson, open it once courses load
+  useEffect(() => {
+    if (initialLessonId) {
+      openLesson(initialLessonId);
+      if (onClearInitialLesson) onClearInitialLesson();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialLessonId]);
+
   async function openCourse(courseId: string) {
     setError(null);
+    setXpNotice(null);
     setSelectedLesson(null);
     setSelectedAssessment(null);
     setSubmitResult(null);
@@ -79,6 +98,7 @@ export default function Learn({ user }: LearnProps) {
 
   async function openLesson(lessonId: string) {
     setError(null);
+    setXpNotice(null);
     setSelectedAssessment(null);
     setSubmitResult(null);
     try {
@@ -89,6 +109,15 @@ export default function Learn({ user }: LearnProps) {
         setSelectedAssessment(assessment);
         setAssessmentAnswers({});
       }
+      // also load parent course structure for back navigation context if not loaded
+      if (!selectedCourse || selectedCourse.id !== detail.course_id) {
+        try {
+          const courseDetail = await fetchStudentCourse(detail.course_id);
+          setSelectedCourse(courseDetail);
+        } catch {
+          // lesson still works even if course detail fails
+        }
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to open lesson");
     }
@@ -97,9 +126,13 @@ export default function Learn({ user }: LearnProps) {
   async function handleCompleteLesson() {
     if (!selectedLesson) return;
     setError(null);
+    setXpNotice(null);
     setBusyAction(true);
     try {
-      await completeStudentLesson(selectedLesson.id);
+      const res = await completeStudentLesson(selectedLesson.id);
+      if (res.xp_awarded > 0) {
+        setXpNotice(`+${res.xp_awarded} XP earned! Total XP: ${res.total_xp}`);
+      }
       const updatedLesson = await fetchStudentLesson(selectedLesson.id);
       setSelectedLesson(updatedLesson);
       if (selectedCourse) {
@@ -117,6 +150,7 @@ export default function Learn({ user }: LearnProps) {
   async function handleSubmitAssessment() {
     if (!selectedAssessment) return;
     setError(null);
+    setXpNotice(null);
     setBusyAction(true);
     try {
       const answers = selectedAssessment.questions.map((q) => ({
@@ -129,6 +163,9 @@ export default function Learn({ user }: LearnProps) {
       }
       const res = await submitStudentAssessment(selectedAssessment.id, { answers });
       setSubmitResult(res);
+      if (res.xp_awarded > 0) {
+        setXpNotice(`+${res.xp_awarded} XP earned! Total XP: ${res.total_xp}`);
+      }
       await loadResults();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to submit assessment");
@@ -142,52 +179,52 @@ export default function Learn({ user }: LearnProps) {
     setSelectedLesson(null);
     setSelectedAssessment(null);
     setSubmitResult(null);
+    setXpNotice(null);
   }
 
   return (
     <div>
-      <div className="alby-box">
-        <div className="alby-avatar" aria-hidden="true">
-          🦉
-        </div>
-        <div>
-          <strong>ALBY (2D Retro Mode)</strong>
-          <p style={{ margin: "4px 0 0", color: "var(--muted)", fontSize: 14 }}>
-            Welcome, {user.full_name}. Pick a published course below and continue learning.
-          </p>
-        </div>
-      </div>
+      {!selectedLesson && (
+        <AlbyMentor
+          message={`Welcome, ${user.full_name}. Choose a published course or jump into a lesson to continue learning.`}
+        />
+      )}
 
       {error && <div className="error-box">{error}</div>}
+      {xpNotice && <div className="ok-box">{xpNotice}</div>}
 
-      <div className="tabs">
-        <button
-          className={`tab-btn ${tab === "courses" ? "tab-btn-active" : ""}`}
-          onClick={() => {
-            setTab("courses");
-            backToCourses();
-          }}
-        >
-          Learn
-        </button>
-        <button
-          className={`tab-btn ${tab === "results" ? "tab-btn-active" : ""}`}
-          onClick={() => {
-            setTab("results");
-            loadResults();
-          }}
-        >
-          Results
-        </button>
-      </div>
+      {!selectedLesson && (
+        <div className="tabs">
+          <button
+            className={`tab-btn ${tab === "courses" ? "tab-btn-active" : ""}`}
+            onClick={() => {
+              setTab("courses");
+              backToCourses();
+            }}
+          >
+            Learn
+          </button>
+          <button
+            className={`tab-btn ${tab === "results" ? "tab-btn-active" : ""}`}
+            onClick={() => {
+              setTab("results");
+              loadResults();
+            }}
+          >
+            Results
+          </button>
+        </div>
+      )}
 
-      {tab === "courses" && !selectedCourse && (
+      {tab === "courses" && !selectedLesson && !selectedCourse && (
         <div>
           <h2 className="section-title">Your Courses</h2>
           {loadingCourses ? (
             <p>Loading courses...</p>
           ) : courses.length === 0 ? (
-            <p style={{ color: "var(--muted)" }}>No published courses are assigned to you yet.</p>
+            <p style={{ color: "var(--muted)" }}>
+              No published courses are assigned to you yet.
+            </p>
           ) : (
             <div className="card-grid">
               {courses.map((course) => (
@@ -206,7 +243,10 @@ export default function Learn({ user }: LearnProps) {
                     </span>
                     <span>{course.progress_percent}%</span>
                   </div>
-                  <button className="btn btn-primary btn-small" onClick={() => openCourse(course.id)}>
+                  <button
+                    className="btn btn-primary btn-small"
+                    onClick={() => openCourse(course.id)}
+                  >
                     Open course
                   </button>
                 </div>
@@ -216,13 +256,19 @@ export default function Learn({ user }: LearnProps) {
         </div>
       )}
 
-      {tab === "courses" && selectedCourse && (
+      {tab === "courses" && selectedCourse && !selectedLesson && (
         <div>
-          <button className="btn btn-secondary btn-small" onClick={backToCourses} style={{ marginBottom: 14 }}>
+          <button
+            className="btn btn-secondary btn-small"
+            onClick={backToCourses}
+            style={{ marginBottom: 14 }}
+          >
             ← Back to courses
           </button>
           <h2 className="section-title">{selectedCourse.title}</h2>
-          <p style={{ color: "var(--muted)", marginTop: 0 }}>{selectedCourse.description}</p>
+          <p style={{ color: "var(--muted)", marginTop: 0 }}>
+            {selectedCourse.description}
+          </p>
 
           <div className="lesson-grid">
             {selectedCourse.modules.map((mod) => (
@@ -232,14 +278,16 @@ export default function Learn({ user }: LearnProps) {
                   {mod.lessons.map((lesson) => (
                     <div
                       key={lesson.id}
-                      className={`lesson-item ${lesson.is_completed ? "lesson-item-done" : ""}`}
+                      className={`lesson-item ${
+                        lesson.is_completed ? "lesson-item-done" : ""
+                      }`}
                     >
                       <div>
                         <strong>
                           {lesson.sequence_index}. {lesson.title}
                         </strong>
                         <div style={{ fontSize: 13, color: "var(--muted)" }}>
-                          {lesson.is_completed ? "Completed" : "Not completed"}
+                          {lesson.is_completed ? "Completed ✓" : "Not completed"}
                         </div>
                       </div>
                       <button
@@ -257,43 +305,26 @@ export default function Learn({ user }: LearnProps) {
         </div>
       )}
 
-      {tab === "courses" && selectedLesson && (
-        <div style={{ marginTop: 22 }}>
+      {selectedLesson && (
+        <div style={{ marginTop: 10 }}>
           <button
             className="btn btn-secondary btn-small"
             onClick={() => {
               setSelectedLesson(null);
               setSelectedAssessment(null);
               setSubmitResult(null);
+              setXpNotice(null);
             }}
             style={{ marginBottom: 14 }}
           >
             ← Back to course lessons
           </button>
 
-          <div className="card">
-            <h2 className="section-title" style={{ marginBottom: 6 }}>
-              {selectedLesson.title}
-            </h2>
-            <p style={{ color: "var(--muted)", marginTop: 0 }}>{selectedLesson.summary}</p>
-
-            <div className="player-placeholder">
-              <h4>LESSON MEDIA PLACEHOLDER (2D RETRO / AUDIO STAGE)</h4>
-              <p style={{ color: "var(--muted)", margin: "6px 0 0", fontSize: 14 }}>
-                {selectedLesson.audio_asset_key
-                  ? `Audio key: ${selectedLesson.audio_asset_key}`
-                  : "Audio asset will plug in via Stage 4 audio pipeline."}
-              </p>
-            </div>
-
-            <button
-              className="btn btn-primary"
-              disabled={busyAction || selectedLesson.is_completed}
-              onClick={handleCompleteLesson}
-            >
-              {selectedLesson.is_completed ? "Lesson completed ✓" : "Mark lesson complete"}
-            </button>
-          </div>
+          <LessonPlayer
+            lesson={selectedLesson}
+            onCompleteLesson={handleCompleteLesson}
+            completing={busyAction}
+          />
 
           {selectedAssessment && (
             <div className="assessment-box">
@@ -312,10 +343,14 @@ export default function Learn({ user }: LearnProps) {
                     type="text"
                     value={assessmentAnswers[q.id] ?? ""}
                     onChange={(e) =>
-                      setAssessmentAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))
+                      setAssessmentAnswers((prev) => ({
+                        ...prev,
+                        [q.id]: e.target.value,
+                      }))
                     }
                     placeholder="Type your answer..."
                   />
+                  {q.hint && <div className="question-hint">Hint: {q.hint}</div>}
                 </div>
               ))}
 
@@ -340,9 +375,16 @@ export default function Learn({ user }: LearnProps) {
                           r.is_correct ? "result-correct" : "result-wrong"
                         }`}
                       >
-                        <span>
-                          Answer: "{r.response_text}" {r.is_correct ? "✓" : "✗"}
-                        </span>
+                        <div>
+                          <div>
+                            Answer: "{r.response_text}" {r.is_correct ? "✓" : "✗"}
+                          </div>
+                          {r.explanation && (
+                            <div className="result-explanation">
+                              {r.explanation}
+                            </div>
+                          )}
+                        </div>
                         <span>
                           +{r.points_earned} pts (expected: "{r.correct_answer}")
                         </span>
@@ -356,7 +398,7 @@ export default function Learn({ user }: LearnProps) {
         </div>
       )}
 
-      {tab === "results" && (
+      {tab === "results" && !selectedLesson && (
         <div>
           <h2 className="section-title">Your Assessment Results</h2>
           {results.length === 0 ? (

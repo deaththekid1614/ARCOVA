@@ -69,6 +69,20 @@ export interface CourseDetail {
   progress_percent: number;
 }
 
+export interface ScenePublic {
+  id: string;
+  scene_id: string;
+  sequence_index: number;
+  narration_text: string;
+  target_duration_ms: number | null;
+  duration_ms: number | null;
+  audio_url: string | null;
+  video_url: string | null;
+  subtitle_url: string | null;
+  word_timings_url: string | null;
+  source_refs: unknown[] | null;
+}
+
 export interface LessonDetail {
   id: string;
   course_id: string;
@@ -80,6 +94,16 @@ export interface LessonDetail {
   audio_asset_key: string | null;
   video_asset_key: string | null;
   subtitle_asset_key: string | null;
+
+  learning_objective: string | null;
+  worked_example: string | null;
+  recap_text: string | null;
+  xp_reward: number;
+  audio_url: string | null;
+  video_url: string | null;
+  subtitle_url: string | null;
+  scenes: ScenePublic[];
+
   is_completed: boolean;
   progress_percent: number;
   completed_at: string | null;
@@ -92,6 +116,8 @@ export interface LessonCompleteResponse {
   status: string;
   progress_percent: number;
   completed_at: string | null;
+  xp_awarded: number;
+  total_xp: number;
 }
 
 export interface QuestionPublic {
@@ -101,6 +127,7 @@ export interface QuestionPublic {
   question_type: string;
   options_json: string[] | null;
   points: number;
+  hint: string | null;
 }
 
 export interface AssessmentDetail {
@@ -127,6 +154,7 @@ export interface AnswerResult {
   is_correct: boolean;
   points_earned: number;
   correct_answer: string;
+  explanation: string | null;
 }
 
 export interface AssessmentSubmitResponse {
@@ -136,6 +164,8 @@ export interface AssessmentSubmitResponse {
   max_score: number;
   submitted_at: string;
   results: AnswerResult[];
+  xp_awarded: number;
+  total_xp: number;
 }
 
 export interface StudentResultItem {
@@ -147,6 +177,106 @@ export interface StudentResultItem {
   score: number;
   max_score: number;
   submitted_at: string;
+}
+
+// Stage 2: Home / Practice / Rewards / Profile
+
+export interface HomeCourseProgressItem {
+  course_id: string;
+  course_title: string;
+  total_lessons: number;
+  completed_lessons: number;
+  progress_percent: number;
+  next_lesson_id: string | null;
+  next_lesson_title: string | null;
+}
+
+export interface StudentHomeResponse {
+  student_name: string;
+  daily_xp_goal: number;
+  xp_earned_today: number;
+  total_xp: number;
+  current_streak: number;
+  continue_course_id: string | null;
+  continue_course_title: string | null;
+  continue_lesson_id: string | null;
+  continue_lesson_title: string | null;
+  courses: HomeCourseProgressItem[];
+}
+
+export interface PracticeItem {
+  assessment_id: string;
+  assessment_title: string;
+  course_id: string;
+  course_title: string;
+  lesson_id: string | null;
+  lesson_title: string | null;
+  question_count: number;
+  max_score: number;
+  attempts_count: number;
+  best_score: number | null;
+  latest_score: number | null;
+}
+
+export interface PracticeResponse {
+  items: PracticeItem[];
+}
+
+export interface XpLedgerItem {
+  id: string;
+  rule_code: string;
+  points: number;
+  course_id: string | null;
+  lesson_id: string | null;
+  assessment_id: string | null;
+  payload_json: Record<string, unknown> | null;
+  created_at: string;
+}
+
+export interface StudentBadgeItem {
+  badge_id: string;
+  code: string;
+  title: string;
+  description: string | null;
+  icon: string | null;
+  awarded_at: string;
+}
+
+export interface RewardsResponse {
+  total_xp: number;
+  daily_xp_goal: number;
+  xp_earned_today: number;
+  rank_title: string;
+  rank_level: number;
+  next_rank_title: string | null;
+  next_rank_xp: number | null;
+  xp_to_next_rank: number | null;
+  current_streak: number;
+  longest_streak: number;
+  alby_stage: string;
+  badges: StudentBadgeItem[];
+  recent_xp: XpLedgerItem[];
+}
+
+export interface ProfileInstitutionItem {
+  institution_id: string;
+  institution_name: string;
+  institution_code: string;
+  role_label: string | null;
+}
+
+export interface StudentProfileResponse {
+  id: string;
+  email: string;
+  full_name: string;
+  institution_identifier: string | null;
+  member_since: string;
+  roles: string[];
+  institutions: ProfileInstitutionItem[];
+  total_xp: number;
+  lessons_completed: number;
+  assessments_taken: number;
+  recent_results: StudentResultItem[];
 }
 
 export function getStoredToken(): string | null {
@@ -251,4 +381,20 @@ export async function submitStudentAssessment(
 
 export async function fetchStudentResults(): Promise<StudentResultItem[]> {
   return request<StudentResultItem[]>("/student/results");
+}
+
+export async function fetchStudentHome(): Promise<StudentHomeResponse> {
+  return request<StudentHomeResponse>("/student/home");
+}
+
+export async function fetchStudentPractice(): Promise<PracticeResponse> {
+  return request<PracticeResponse>("/student/practice");
+}
+
+export async function fetchStudentRewards(): Promise<RewardsResponse> {
+  return request<RewardsResponse>("/student/rewards");
+}
+
+export async function fetchStudentProfile(): Promise<StudentProfileResponse> {
+  return request<StudentProfileResponse>("/student/profile");
 }
