@@ -17,13 +17,13 @@ from fastapi import (
 )
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
 from app.auth.security import require_roles
 from app.config import settings
 from app.db.session import get_db
 from app.models import (
     Assessment,
-    AuditLog,
     Course,
     DocumentExtraction,
     Enrollment,
@@ -44,6 +44,7 @@ from app.models import (
     UserRole,
     utcnow,
 )
+from app.routers.media import build_signed_media_url
 from app.schemas.developer import (
     AccessRemovalResponse,
     AssignedTeacherItem,
@@ -70,6 +71,7 @@ from app.schemas.developer import (
     GenerationJobDetail,
     GenerationJobEventItem,
     GenerationJobSummary,
+    ProcessStuckResponse,
     PublishActionResponse,
     RegenerateSceneAudioResponse,
     ReviewDecisionRequest,
@@ -83,6 +85,7 @@ from app.services.assembly import AssemblyError, assemble_lesson_media
 from app.services.audio_qa import run_audio_qa_for_scenes
 from app.services.audit import list_audit_logs, record_audit
 from app.services.generation_pipeline import (
+    ACTIVE_JOB_STATUSES,
     GenerationPipelineError,
     create_generation_job,
     regenerate_scene_audio_in_session,
@@ -122,11 +125,7 @@ def _user_has_role(db: Session, user: User, role_name: str) -> bool:
     return db.scalars(stmt).first() is not None
 
 
-def _find_user_by_email_and_role(
-    db: Session,
-    email: str,
-    role_name: str,
-) -> User:
+def _find_user_by_email_and_role(db: Session, email: str, role_name: str) -> User:
     normalized = email.strip().lower()
     user = db.scalars(select(User).where(User.email == normalized)).first()
     if user is None or not user.is_active:
@@ -202,7 +201,6 @@ def _get_job_or_404(db: Session, job_id: uuid.UUID) -> GenerationJob:
 
 
 def _to_schema_audio_qa(items: list) -> list[AudioQaItem]:
-    """Convert service/dataclass/dict audio QA items into schema AudioQaItem safely."""
     result: list[AudioQaItem] = []
     for item in items or []:
         if isinstance(item, AudioQaItem):
@@ -274,6 +272,17 @@ def _scene_audio_qa(scene: LessonScene) -> list[AudioQaItem]:
     return _to_schema_audio_qa(report.items)
 
 
+def _scene_audio_url(scene: LessonScene) -> str | None:
+    if not scene.voice_asset_key:
+        return None
+    media_root = get_media_root()
+    if scene.voice_asset_key.endswith(".wav"):
+        mp3_key = scene.voice_asset_key[:-4] + ".mp3"
+        if (media_root / mp3_key).is_file():
+            return build_signed_media_url(mp3_key)
+    return build_signed_media_url(scene.voice_asset_key)
+
+
 def _serialize_scene(scene: LessonScene) -> DeveloperSceneItem:
     provider, model, cache_key = _read_scene_audio_meta(scene)
     qa_items = _scene_audio_qa(scene)
@@ -292,6 +301,7 @@ def _serialize_scene(scene: LessonScene) -> DeveloperSceneItem:
         audio_provider=provider,
         audio_model=model,
         audio_cache_key=cache_key,
+        audio_url=_scene_audio_url(scene),
         audio_qa=qa_items,
     )
 
@@ -360,9 +370,7 @@ def _serialize_lesson(db: Session, lesson: Lesson) -> DeveloperLessonItem:
     )
 
 
-def _latest_review_for_course(
-    db: Session, course_id: uuid.UUID
-) -> PublicationReview | None:
+def _latest_review_for_course(db: Session, course_id: uuid.UUID) -> PublicationReview | None:
     return db.scalars(
         select(PublicationReview)
         .where(PublicationReview.course_id == course_id)
@@ -370,9 +378,7 @@ def _latest_review_for_course(
     ).first()
 
 
-def _latest_job_for_course(
-    db: Session, course_id: uuid.UUID
-) -> GenerationJob | None:
+def _latest_job_for_course(db: Session, course_id: uuid.UUID) -> GenerationJob | None:
     return db.scalars(
         select(GenerationJob)
         .where(GenerationJob.course_id == course_id)
@@ -380,9 +386,7 @@ def _latest_job_for_course(
     ).first()
 
 
-def _serialize_course_preview(
-    db: Session, course: Course
-) -> DeveloperCoursePreviewResponse:
+def _serialize_course_preview(db: Session, course: Course) -> DeveloperCoursePreviewResponse:
     modules = list(
         db.scalars(
             select(Module)
@@ -426,9 +430,7 @@ def _serialize_course_preview(
     )
 
 
-def _reassemble_lesson_media(
-    db: Session, lesson_id: uuid.UUID
-) -> dict[str, Any] | None:
+def _reassemble_lesson_media(db: Session, lesson_id: uuid.UUID) -> dict[str, Any] | None:
     lesson = db.get(Lesson, lesson_id)
     if lesson is None:
         return None
@@ -530,12 +532,8 @@ async def upload_source_module(
         module_title=module_title.strip(),
         subject=subject.strip() if subject else None,
         language=language.strip() or "en",
-        target_student_level=target_student_level.strip()
-        if target_student_level
-        else None,
-        teacher_contact_email=teacher_contact_email.strip()
-        if teacher_contact_email
-        else None,
+        target_student_level=target_student_level.strip() if target_student_level else None,
+        teacher_contact_email=teacher_contact_email.strip() if teacher_contact_email else None,
         copyright_confirmed=True,
         status="uploaded",
         metadata_json={"original_content_type": file.content_type},
@@ -544,10 +542,13 @@ async def upload_source_module(
     )
     db.add(source)
     db.flush()
+    source_id = source.id
 
     job: GenerationJob | None = None
+    job_id_val: uuid.UUID | None = None
     if start_job:
         job = create_generation_job(db, source_document=source, actor_id=current_user.id)
+        job_id_val = job.id
 
     record_audit(
         db,
@@ -565,19 +566,34 @@ async def upload_source_module(
         },
     )
     db.commit()
-    db.refresh(source)
-    if job is not None:
-        db.refresh(job)
-        _dispatch_job(background_tasks, job.id, current_user.id)
+
+    message = "Source uploaded. Start a generation job when ready."
+    if job is not None and job_id_val is not None:
+        if settings.USE_CELERY_WORKER:
+            _dispatch_job(background_tasks, job_id_val, current_user.id)
+            message = "Source uploaded and generation job queued via Celery."
+        elif settings.SYNC_GENERATION:
+            await run_in_threadpool(run_generation_job, job_id_val, current_user.id)
+            db.expire_all()
+            job = db.get(GenerationJob, job_id_val)
+            source = db.get(SourceDocument, source_id)
+            if job is not None:
+                db.refresh(job)
+                message = f"Source uploaded and processed. Job status: {job.status}."
+            if source is not None:
+                db.refresh(source)
+        else:
+            _dispatch_job(background_tasks, job_id_val, current_user.id)
+            message = "Source uploaded and generation job started."
+            db.refresh(source)
+            db.refresh(job)
+    else:
+        db.refresh(source)
 
     return UploadModuleResponse(
         source_document=_source_summary(source),
-        job_id=job.id if job else None,
-        message=(
-            "Source uploaded and generation job started."
-            if job
-            else "Source uploaded. Start a generation job when ready."
-        ),
+        job_id=job_id_val,
+        message=message,
     )
 
 
@@ -587,9 +603,7 @@ def list_source_documents(
     db: Session = Depends(get_db),
 ) -> list[SourceDocumentSummary]:
     sources = list(
-        db.scalars(
-            select(SourceDocument).order_by(SourceDocument.created_at.desc())
-        ).all()
+        db.scalars(select(SourceDocument).order_by(SourceDocument.created_at.desc())).all()
     )
     return [_source_summary(s) for s in sources]
 
@@ -654,15 +668,41 @@ def get_source_document_detail(
 # ---------------------------------------------------------------------------
 
 
+@router.post("/jobs/process-stuck", response_model=ProcessStuckResponse)
+async def process_stuck_jobs_endpoint(
+    current_user: User = Depends(require_roles(*DEV_ROLES)),
+    db: Session = Depends(get_db),
+) -> ProcessStuckResponse:
+    stuck = list(
+        db.scalars(
+            select(GenerationJob)
+            .where(GenerationJob.status.in_(list(ACTIVE_JOB_STATUSES)))
+            .order_by(GenerationJob.created_at.asc())
+        ).all()
+    )
+    job_ids = [j.id for j in stuck]
+    for jid in job_ids:
+        await run_in_threadpool(run_generation_job, jid, current_user.id)
+    db.expire_all()
+    updated_summaries = []
+    for jid in job_ids:
+        j = db.get(GenerationJob, jid)
+        if j is not None:
+            updated_summaries.append(f"{str(jid)[:8]}:{j.status}")
+    return ProcessStuckResponse(
+        processed=len(job_ids),
+        job_ids=job_ids,
+        message=f"Processed {len(job_ids)} job(s). " + ", ".join(updated_summaries[:5]),
+    )
+
+
 @router.get("/jobs", response_model=list[GenerationJobSummary])
 def list_generation_jobs(
     current_user: User = Depends(require_roles(*DEV_ROLES)),
     db: Session = Depends(get_db),
 ) -> list[GenerationJobSummary]:
     jobs = list(
-        db.scalars(
-            select(GenerationJob).order_by(GenerationJob.created_at.desc())
-        ).all()
+        db.scalars(select(GenerationJob).order_by(GenerationJob.created_at.desc())).all()
     )
     return [_job_summary(j) for j in jobs]
 
@@ -738,18 +778,26 @@ def get_generation_job(
 
 
 @router.post("/jobs/{job_id}/start", response_model=StartJobResponse)
-def start_generation_job(
+async def start_generation_job(
     job_id: uuid.UUID,
     background_tasks: BackgroundTasks,
     current_user: User = Depends(require_roles(*DEV_ROLES)),
     db: Session = Depends(get_db),
 ) -> StartJobResponse:
     job = _get_job_or_404(db, job_id)
-    if job.status not in {"received", "uploaded"}:
+    if job.status in {"failed", "needs_regeneration", "rejected"}:
+        retry_generation_job(db, job, actor_id=current_user.id)
+        db.refresh(job)
+    elif job.status not in {"received", "uploaded"}:
+        if job.status == "awaiting_review" and job.course_id:
+            return StartJobResponse(
+                job=_job_summary(job), message="Job is already awaiting review."
+            )
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail=f"Job cannot be started from status '{job.status}'",
         )
+
     record_audit(
         db,
         action="generation_job_start",
@@ -758,12 +806,28 @@ def start_generation_job(
         actor_id=current_user.id,
     )
     db.commit()
+
+    if settings.USE_CELERY_WORKER:
+        _dispatch_job(background_tasks, job.id, current_user.id)
+        return StartJobResponse(job=_job_summary(job), message="Generation job queued via Celery.")
+
+    if settings.SYNC_GENERATION:
+        await run_in_threadpool(run_generation_job, job.id, current_user.id)
+        db.expire_all()
+        job = db.get(GenerationJob, job_id)
+        if job is not None:
+            db.refresh(job)
+            return StartJobResponse(
+                job=_job_summary(job),
+                message=f"Job finished with status: {job.status}.",
+            )
+
     _dispatch_job(background_tasks, job.id, current_user.id)
     return StartJobResponse(job=_job_summary(job), message="Generation job dispatched.")
 
 
 @router.post("/jobs/{job_id}/retry", response_model=StartJobResponse)
-def retry_job_endpoint(
+async def retry_job_endpoint(
     job_id: uuid.UUID,
     background_tasks: BackgroundTasks,
     current_user: User = Depends(require_roles(*DEV_ROLES)),
@@ -776,6 +840,21 @@ def retry_job_endpoint(
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, detail=str(exc)
         ) from exc
+
+    if settings.USE_CELERY_WORKER:
+        _dispatch_job(background_tasks, job.id, current_user.id)
+        return StartJobResponse(job=_job_summary(job), message="Retry queued via Celery.")
+
+    if settings.SYNC_GENERATION:
+        await run_in_threadpool(run_generation_job, job.id, current_user.id)
+        db.expire_all()
+        job = db.get(GenerationJob, job_id)
+        if job is not None:
+            db.refresh(job)
+            return StartJobResponse(
+                job=_job_summary(job),
+                message=f"Retry finished with status: {job.status}.",
+            )
 
     _dispatch_job(background_tasks, job.id, current_user.id)
     return StartJobResponse(job=_job_summary(job), message="Retry dispatched.")
@@ -791,22 +870,14 @@ def list_developer_courses(
     current_user: User = Depends(require_roles(*DEV_ROLES)),
     db: Session = Depends(get_db),
 ) -> list[DeveloperCourseListItem]:
-    courses = list(
-        db.scalars(select(Course).order_by(Course.created_at.desc())).all()
-    )
+    courses = list(db.scalars(select(Course).order_by(Course.created_at.desc())).all())
     items: list[DeveloperCourseListItem] = []
     for c in courses:
         module_count = int(
-            db.scalar(
-                select(func.count(Module.id)).where(Module.course_id == c.id)
-            )
-            or 0
+            db.scalar(select(func.count(Module.id)).where(Module.course_id == c.id)) or 0
         )
         lesson_count = int(
-            db.scalar(
-                select(func.count(Lesson.id)).where(Lesson.course_id == c.id)
-            )
-            or 0
+            db.scalar(select(func.count(Lesson.id)).where(Lesson.course_id == c.id)) or 0
         )
         assigned_teachers_count = int(
             db.scalar(
@@ -879,7 +950,6 @@ def update_lesson(
     updates = payload.model_dump(exclude_unset=True)
     for field, value in updates.items():
         setattr(lesson, field, value)
-    lesson.updated_at = utcnow() if hasattr(lesson, "updated_at") else None
     record_audit(
         db,
         action="lesson_edited",
@@ -1025,10 +1095,7 @@ def update_question(
 # ---------------------------------------------------------------------------
 
 
-@router.post(
-    "/courses/{course_id}/review",
-    response_model=ReviewDecisionResponse,
-)
+@router.post("/courses/{course_id}/review", response_model=ReviewDecisionResponse)
 def review_course(
     course_id: uuid.UUID,
     payload: ReviewDecisionRequest,
@@ -1112,10 +1179,7 @@ def review_course(
     )
 
 
-@router.post(
-    "/courses/{course_id}/publish",
-    response_model=PublishActionResponse,
-)
+@router.post("/courses/{course_id}/publish", response_model=PublishActionResponse)
 def publish_course(
     course_id: uuid.UUID,
     current_user: User = Depends(require_roles(*DEV_ROLES)),
@@ -1174,10 +1238,7 @@ def publish_course(
     )
 
 
-@router.post(
-    "/courses/{course_id}/unpublish",
-    response_model=PublishActionResponse,
-)
+@router.post("/courses/{course_id}/unpublish", response_model=PublishActionResponse)
 def unpublish_course(
     course_id: uuid.UUID,
     current_user: User = Depends(require_roles(*DEV_ROLES)),
@@ -1202,10 +1263,7 @@ def unpublish_course(
     )
 
 
-@router.post(
-    "/courses/{course_id}/archive",
-    response_model=PublishActionResponse,
-)
+@router.post("/courses/{course_id}/archive", response_model=PublishActionResponse)
 def archive_course(
     course_id: uuid.UUID,
     current_user: User = Depends(require_roles(*DEV_ROLES)),
@@ -1234,10 +1292,7 @@ def archive_course(
 # ---------------------------------------------------------------------------
 
 
-@router.post(
-    "/courses/{course_id}/assign-teacher",
-    response_model=AssignTeacherResponse,
-)
+@router.post("/courses/{course_id}/assign-teacher", response_model=AssignTeacherResponse)
 def assign_teacher_to_course(
     course_id: uuid.UUID,
     payload: AssignTeacherRequest,
@@ -1246,7 +1301,6 @@ def assign_teacher_to_course(
 ) -> AssignTeacherResponse:
     course = _get_course_or_404(db, course_id)
     teacher = _find_user_by_email_and_role(db, payload.teacher_email, "teacher")
-
     institution_id = payload.institution_id or course.institution_id
 
     existing = db.scalars(
@@ -1322,16 +1376,10 @@ def unassign_teacher_from_course(
         metadata={"assignment_id": str(assignment_id), "teacher_id": teacher_id},
     )
     db.commit()
-    return AccessRemovalResponse(
-        removed=True,
-        message="Teacher removed from course.",
-    )
+    return AccessRemovalResponse(removed=True, message="Teacher removed from course.")
 
 
-@router.post(
-    "/courses/{course_id}/enroll-student",
-    response_model=EnrollStudentResponse,
-)
+@router.post("/courses/{course_id}/enroll-student", response_model=EnrollStudentResponse)
 def enroll_student_in_course(
     course_id: uuid.UUID,
     payload: EnrollStudentRequest,
@@ -1431,10 +1479,7 @@ def unenroll_student_from_course(
     )
 
 
-@router.get(
-    "/courses/{course_id}/access",
-    response_model=DeveloperCourseAccessResponse,
-)
+@router.get("/courses/{course_id}/access", response_model=DeveloperCourseAccessResponse)
 def get_course_access(
     course_id: uuid.UUID,
     current_user: User = Depends(require_roles(*DEV_ROLES)),

@@ -1,0 +1,216 @@
+{
+  "scene_id": "scene_010",
+  "sequence_index": 10,
+  "lesson_key": "gen_be396a5d_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "1b947833641d9784acb21e0d5c3f39f4",
+  "duration_ms": 15384,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Diagram",
+      "start_ms": 0,
+      "end_ms": 468
+    },
+    {
+      "word": "/",
+      "start_ms": 468,
+      "end_ms": 535
+    },
+    {
+      "word": "Flowchart",
+      "start_ms": 535,
+      "end_ms": 1137
+    },
+    {
+      "word": "+----------+",
+      "start_ms": 1137,
+      "end_ms": 1940
+    },
+    {
+      "word": "|",
+      "start_ms": 1940,
+      "end_ms": 2007
+    },
+    {
+      "word": "BIG",
+      "start_ms": 2007,
+      "end_ms": 2207
+    },
+    {
+      "word": "DATA",
+      "start_ms": 2207,
+      "end_ms": 2475
+    },
+    {
+      "word": "|",
+      "start_ms": 2475,
+      "end_ms": 2542
+    },
+    {
+      "word": "+----+-----+",
+      "start_ms": 2542,
+      "end_ms": 3344
+    },
+    {
+      "word": "|",
+      "start_ms": 3344,
+      "end_ms": 3411
+    },
+    {
+      "word": "+----------+----------+----------+----------+",
+      "start_ms": 3411,
+      "end_ms": 6421
+    },
+    {
+      "word": "|",
+      "start_ms": 6421,
+      "end_ms": 6488
+    },
+    {
+      "word": "|",
+      "start_ms": 6488,
+      "end_ms": 6555
+    },
+    {
+      "word": "|",
+      "start_ms": 6555,
+      "end_ms": 6622
+    },
+    {
+      "word": "|",
+      "start_ms": 6622,
+      "end_ms": 6689
+    },
+    {
+      "word": "|",
+      "start_ms": 6689,
+      "end_ms": 6756
+    },
+    {
+      "word": "+--------+",
+      "start_ms": 6756,
+      "end_ms": 7424
+    },
+    {
+      "word": "+--------+",
+      "start_ms": 7424,
+      "end_ms": 8093
+    },
+    {
+      "word": "+--------+",
+      "start_ms": 8093,
+      "end_ms": 8762
+    },
+    {
+      "word": "+--------+",
+      "start_ms": 8762,
+      "end_ms": 9431
+    },
+    {
+      "word": "+--------+",
+      "start_ms": 9431,
+      "end_ms": 10100
+    },
+    {
+      "word": "|",
+      "start_ms": 10100,
+      "end_ms": 10167
+    },
+    {
+      "word": "VOLUME",
+      "start_ms": 10167,
+      "end_ms": 10568
+    },
+    {
+      "word": "|",
+      "start_ms": 10568,
+      "end_ms": 10635
+    },
+    {
+      "word": "|VELOCITY|",
+      "start_ms": 10635,
+      "end_ms": 11304
+    },
+    {
+      "word": "|VARIETY",
+      "start_ms": 11304,
+      "end_ms": 11839
+    },
+    {
+      "word": "|",
+      "start_ms": 11839,
+      "end_ms": 11906
+    },
+    {
+      "word": "|VERACITY|",
+      "start_ms": 11906,
+      "end_ms": 12575
+    },
+    {
+      "word": "|",
+      "start_ms": 12575,
+      "end_ms": 12642
+    },
+    {
+      "word": "VALUE",
+      "start_ms": 12642,
+      "end_ms": 12976
+    },
+    {
+      "word": "|",
+      "start_ms": 12976,
+      "end_ms": 13043
+    },
+    {
+      "word": "|",
+      "start_ms": 13043,
+      "end_ms": 13110
+    },
+    {
+      "word": "(size)",
+      "start_ms": 13110,
+      "end_ms": 13511
+    },
+    {
+      "word": "|",
+      "start_ms": 13511,
+      "end_ms": 13578
+    },
+    {
+      "word": "|",
+      "start_ms": 13578,
+      "end_ms": 13645
+    },
+    {
+      "word": "(speed)|",
+      "start_ms": 13645,
+      "end_ms": 14180
+    },
+    {
+      "word": "|",
+      "start_ms": 14180,
+      "end_ms": 14247
+    },
+    {
+      "word": "(types)|",
+      "start_ms": 14247,
+      "end_ms": 14782
+    },
+    {
+      "word": "|",
+      "start_ms": 14782,
+      "end_ms": 14849
+    },
+    {
+      "word": "(trust)|",
+      "start_ms": 14849,
+      "end_ms": 15384
+    }
+  ]
+}

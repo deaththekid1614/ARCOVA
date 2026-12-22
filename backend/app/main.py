@@ -1,14 +1,18 @@
 from __future__ import annotations
 
+import threading
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.db.session import SessionLocal
 from app.routers import auth, developer, media, student, teacher
+from app.services.generation_pipeline import ensure_main_institution, resume_stuck_jobs
 
 app = FastAPI(
     title="ARCOVA API",
-    version="0.3.0",
+    version="0.5.0",
     description="Shared backend API for ARCOVA student, teacher, and internal portals.",
 )
 
@@ -34,6 +38,26 @@ app.include_router(student.router)
 app.include_router(teacher.router)
 app.include_router(media.router)
 app.include_router(developer.router)
+
+
+def _startup_bootstrap() -> None:
+    db = SessionLocal()
+    try:
+        ensure_main_institution(db)
+        db.commit()
+    except Exception:
+        db.rollback()
+    finally:
+        db.close()
+    try:
+        resume_stuck_jobs()
+    except Exception:
+        pass
+
+
+@app.on_event("startup")
+def _on_startup() -> None:
+    threading.Thread(target=_startup_bootstrap, daemon=True).start()
 
 
 @app.get("/health", tags=["health"])

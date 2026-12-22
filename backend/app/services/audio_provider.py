@@ -58,25 +58,37 @@ def _split_words(text: str) -> list[str]:
 
 def _estimate_local_duration_ms(text: str, speed: float) -> int:
     words = len(_split_words(text))
-    # ~2.6 words/sec base pace
+    # ~2.6 words/sec base pace; allow up to 180s per scene (no 15s truncation)
     base_ms = int((words / 2.6) * 1000)
     adjusted = int(base_ms / max(0.5, min(2.0, speed)))
-    return max(1200, min(15000, adjusted))
+    return max(1200, min(180000, adjusted))
 
 
 def _proportional_word_timings(words: list[str], duration_ms: int) -> list[WordTiming]:
-    total_chars = sum(max(1, len(w)) for w in words)
-    cursor = 0
+    """Distribute word timings strictly within [0, duration_ms], monotonic."""
+    if not words or duration_ms <= 0:
+        return []
+
+    weights = [max(1, len(w)) for w in words]
+    total_weight = sum(weights)
     timings: list[WordTiming] = []
-    for idx, word in enumerate(words):
-        share = max(1, len(word)) / total_chars
-        span = max(80, int(duration_ms * share))
-        start = cursor
-        end = duration_ms if idx == len(words) - 1 else min(duration_ms, cursor + span)
+    prev_end = 0
+    cum_weight = 0
+    n = len(words)
+
+    for idx, (word, weight) in enumerate(zip(words, weights)):
+        cum_weight += weight
+        if idx == n - 1:
+            end = duration_ms
+        else:
+            raw_end = int(round(duration_ms * cum_weight / total_weight))
+            end = max(prev_end + 10, min(duration_ms - 10, raw_end))
+        start = prev_end
         if end <= start:
-            end = min(duration_ms, start + 40)
+            end = min(duration_ms, start + 10)
         timings.append(WordTiming(word=word, start_ms=start, end_ms=end))
-        cursor = end
+        prev_end = end
+
     return timings
 
 
@@ -91,7 +103,6 @@ def _write_sine_wav(path: Path, duration_sec: float, sample_rate: int, channels:
         wf.setframerate(sample_rate)
         frames = bytearray()
         for i in range(n_samples):
-            # soft two-tone hum so it is audible but gentle
             val = amplitude * math.sin(2 * math.pi * freq * i / sample_rate)
             val += int(amplitude * 0.35 * math.sin(2 * math.pi * (freq * 1.5) * i / sample_rate))
             clamped = max(-32767, min(32767, int(val)))
@@ -169,8 +180,6 @@ class HostedTtsAudioProvider(AudioProvider):
             raise AudioProviderError(
                 f"AI_VOICE_PROVIDER='{provider_id}' requires AI_VOICE_API_KEY, but none is configured."
             )
-        # Hosted call wiring is intentionally isolated here; until provider SDK/key is wired,
-        # fail loudly instead of silently faking output.
         raise AudioProviderError(
             "Hosted TTS adapter is configured but not implemented yet. "
             "Keep AI_VOICE_PROVIDER=local_synth for Stage 4 local pipeline."

@@ -113,6 +113,12 @@ class StartJobResponse(BaseModel):
     message: str
 
 
+class ProcessStuckResponse(BaseModel):
+    processed: int
+    job_ids: list[uuid.UUID] = Field(default_factory=list)
+    message: str
+
+
 class DeveloperSceneItem(BaseModel):
     id: uuid.UUID
     scene_id: str
@@ -128,6 +134,7 @@ class DeveloperSceneItem(BaseModel):
     audio_provider: str | None = None
     audio_model: str | None = None
     audio_cache_key: str | None = None
+    audio_url: str | None = None
     audio_qa: list[AudioQaItem] = Field(default_factory=list)
 
 

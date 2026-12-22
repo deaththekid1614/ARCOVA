@@ -1,0 +1,201 @@
+{
+  "scene_id": "scene_003",
+  "sequence_index": 3,
+  "lesson_key": "gen_be396a5d_04",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "f37867094477b967e96adb7fa209920c",
+  "duration_ms": 14230,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Final",
+      "start_ms": 0,
+      "end_ms": 424
+    },
+    {
+      "word": "Revision",
+      "start_ms": 424,
+      "end_ms": 1101
+    },
+    {
+      "word": "Big",
+      "start_ms": 1101,
+      "end_ms": 1355
+    },
+    {
+      "word": "Data",
+      "start_ms": 1355,
+      "end_ms": 1694
+    },
+    {
+      "word": "=",
+      "start_ms": 1694,
+      "end_ms": 1779
+    },
+    {
+      "word": "huge",
+      "start_ms": 1779,
+      "end_ms": 2118
+    },
+    {
+      "word": "+",
+      "start_ms": 2118,
+      "end_ms": 2202
+    },
+    {
+      "word": "fast",
+      "start_ms": 2202,
+      "end_ms": 2541
+    },
+    {
+      "word": "+",
+      "start_ms": 2541,
+      "end_ms": 2626
+    },
+    {
+      "word": "varied",
+      "start_ms": 2626,
+      "end_ms": 3134
+    },
+    {
+      "word": "data.",
+      "start_ms": 3134,
+      "end_ms": 3558
+    },
+    {
+      "word": "5",
+      "start_ms": 3558,
+      "end_ms": 3642
+    },
+    {
+      "word": "Vs:",
+      "start_ms": 3642,
+      "end_ms": 3896
+    },
+    {
+      "word": "Volume,",
+      "start_ms": 3896,
+      "end_ms": 4489
+    },
+    {
+      "word": "Velocity,",
+      "start_ms": 4489,
+      "end_ms": 5252
+    },
+    {
+      "word": "Variety,",
+      "start_ms": 5252,
+      "end_ms": 5929
+    },
+    {
+      "word": "Veracity,",
+      "start_ms": 5929,
+      "end_ms": 6691
+    },
+    {
+      "word": "Value.",
+      "start_ms": 6691,
+      "end_ms": 7200
+    },
+    {
+      "word": "Needs",
+      "start_ms": 7200,
+      "end_ms": 7623
+    },
+    {
+      "word": "clusters",
+      "start_ms": 7623,
+      "end_ms": 8301
+    },
+    {
+      "word": "(Hadoop/Spark),",
+      "start_ms": 8301,
+      "end_ms": 9571
+    },
+    {
+      "word": "not",
+      "start_ms": 9571,
+      "end_ms": 9825
+    },
+    {
+      "word": "one",
+      "start_ms": 9825,
+      "end_ms": 10080
+    },
+    {
+      "word": "machine.",
+      "start_ms": 10080,
+      "end_ms": 10757
+    },
+    {
+      "word": "Big",
+      "start_ms": 10757,
+      "end_ms": 11011
+    },
+    {
+      "word": "Data",
+      "start_ms": 11011,
+      "end_ms": 11350
+    },
+    {
+      "word": "&",
+      "start_ms": 11350,
+      "end_ms": 11435
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 11435,
+      "end_ms": 12197
+    },
+    {
+      "word": "",
+      "start_ms": 12197,
+      "end_ms": 12282
+    },
+    {
+      "word": "Section",
+      "start_ms": 12282,
+      "end_ms": 12875
+    },
+    {
+      "word": "B",
+      "start_ms": 12875,
+      "end_ms": 12959
+    },
+    {
+      "word": "notes",
+      "start_ms": 12959,
+      "end_ms": 13383
+    },
+    {
+      "word": "-",
+      "start_ms": 13383,
+      "end_ms": 13468
+    },
+    {
+      "word": "page",
+      "start_ms": 13468,
+      "end_ms": 13806
+    },
+    {
+      "word": "4",
+      "start_ms": 13806,
+      "end_ms": 13891
+    },
+    {
+      "word": "of",
+      "start_ms": 13891,
+      "end_ms": 14061
+    },
+    {
+      "word": "38",
+      "start_ms": 14061,
+      "end_ms": 14230
+    }
+  ]
+}

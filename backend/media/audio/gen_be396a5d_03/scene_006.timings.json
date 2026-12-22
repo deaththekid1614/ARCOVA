@@ -1,0 +1,191 @@
+{
+  "scene_id": "scene_006",
+  "sequence_index": 6,
+  "lesson_key": "gen_be396a5d_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "16d0a2c2ce09ee715108201b56df7eaa",
+  "duration_ms": 13461,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Main",
+      "start_ms": 0,
+      "end_ms": 296
+    },
+    {
+      "word": "Answer",
+      "start_ms": 296,
+      "end_ms": 740
+    },
+    {
+      "word": "–",
+      "start_ms": 740,
+      "end_ms": 814
+    },
+    {
+      "word": "9",
+      "start_ms": 814,
+      "end_ms": 888
+    },
+    {
+      "word": "Marks",
+      "start_ms": 888,
+      "end_ms": 1257
+    },
+    {
+      "word": "Write",
+      "start_ms": 1257,
+      "end_ms": 1627
+    },
+    {
+      "word": "this",
+      "start_ms": 1627,
+      "end_ms": 1923
+    },
+    {
+      "word": "in",
+      "start_ms": 1923,
+      "end_ms": 2071
+    },
+    {
+      "word": "the",
+      "start_ms": 2071,
+      "end_ms": 2293
+    },
+    {
+      "word": "exam",
+      "start_ms": 2293,
+      "end_ms": 2589
+    },
+    {
+      "word": "(97",
+      "start_ms": 2589,
+      "end_ms": 2811
+    },
+    {
+      "word": "words)",
+      "start_ms": 2811,
+      "end_ms": 3254
+    },
+    {
+      "word": "Deﬁnition",
+      "start_ms": 3254,
+      "end_ms": 3920
+    },
+    {
+      "word": "Big",
+      "start_ms": 3920,
+      "end_ms": 4142
+    },
+    {
+      "word": "Data",
+      "start_ms": 4142,
+      "end_ms": 4438
+    },
+    {
+      "word": "is",
+      "start_ms": 4438,
+      "end_ms": 4586
+    },
+    {
+      "word": "extremely",
+      "start_ms": 4586,
+      "end_ms": 5251
+    },
+    {
+      "word": "large,",
+      "start_ms": 5251,
+      "end_ms": 5695
+    },
+    {
+      "word": "fast-growing",
+      "start_ms": 5695,
+      "end_ms": 6583
+    },
+    {
+      "word": "and",
+      "start_ms": 6583,
+      "end_ms": 6804
+    },
+    {
+      "word": "varied",
+      "start_ms": 6804,
+      "end_ms": 7248
+    },
+    {
+      "word": "data",
+      "start_ms": 7248,
+      "end_ms": 7544
+    },
+    {
+      "word": "that",
+      "start_ms": 7544,
+      "end_ms": 7840
+    },
+    {
+      "word": "traditional",
+      "start_ms": 7840,
+      "end_ms": 8654
+    },
+    {
+      "word": "databases",
+      "start_ms": 8654,
+      "end_ms": 9319
+    },
+    {
+      "word": "cannot",
+      "start_ms": 9319,
+      "end_ms": 9763
+    },
+    {
+      "word": "store",
+      "start_ms": 9763,
+      "end_ms": 10133
+    },
+    {
+      "word": "or",
+      "start_ms": 10133,
+      "end_ms": 10281
+    },
+    {
+      "word": "process",
+      "start_ms": 10281,
+      "end_ms": 10798
+    },
+    {
+      "word": "eﬃciently.",
+      "start_ms": 10798,
+      "end_ms": 11538
+    },
+    {
+      "word": "Main",
+      "start_ms": 11538,
+      "end_ms": 11834
+    },
+    {
+      "word": "Characteristics",
+      "start_ms": 11834,
+      "end_ms": 12943
+    },
+    {
+      "word": "(5",
+      "start_ms": 12943,
+      "end_ms": 13091
+    },
+    {
+      "word": "Vs)",
+      "start_ms": 13091,
+      "end_ms": 13313
+    },
+    {
+      "word": "1.",
+      "start_ms": 13313,
+      "end_ms": 13461
+    }
+  ]
+}

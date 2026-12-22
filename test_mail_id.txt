@@ -21,3 +21,19 @@ appy this is backend to genrate code :
 
 python -c "import pyotp; print(pyotp.TOTP('JBSWY3DPEHPK3PXP').now())"
 
+
+start code :
+
+cd E:\IDE\ARCOVA\backend
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+
+
+cd E:\IDE\ARCOVA\apps\student-web
+npm run dev
+
+cd E:\IDE\ARCOVA\apps\teacher-web
+npm run dev
+
+cd E:\IDE\ARCOVA\apps\developer-web
+ npm run dev

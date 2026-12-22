@@ -69,6 +69,7 @@ def _build_vtt_from_word_timings(
         if len(chunk) >= max_words_per_cue:
             start = int(chunk[0].get("start_ms", 0))
             end = int(chunk[-1].get("end_ms", start + 300))
+            end = min(duration_ms, max(end, start + 50))
             text = " ".join(str(w.get("word", "")).strip() for w in chunk if str(w.get("word", "")).strip())
             if text:
                 cues.append(f"{idx}\n{_fmt_vtt_ts(start)} --> {_fmt_vtt_ts(end)}\n{text}\n")
@@ -78,7 +79,7 @@ def _build_vtt_from_word_timings(
     if chunk:
         start = int(chunk[0].get("start_ms", 0))
         end = int(chunk[-1].get("end_ms", duration_ms))
-        end = max(end, min(duration_ms, start + 300))
+        end = min(duration_ms, max(end, start + 50))
         text = " ".join(str(w.get("word", "")).strip() for w in chunk if str(w.get("word", "")).strip())
         if text:
             cues.append(f"{idx}\n{_fmt_vtt_ts(start)} --> {_fmt_vtt_ts(end)}\n{text}\n")
@@ -118,6 +119,49 @@ def _read_json(path: Path) -> dict | None:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return None
+
+
+def _normalize_word_timings(
+    words_payload: list[dict],
+    duration_ms: int,
+) -> list[dict]:
+    """Guarantee monotonic word timings that fit strictly inside [0, duration_ms]."""
+    if not words_payload or duration_ms <= 0:
+        return []
+
+    max_end = max(int(w.get("end_ms", 0)) for w in words_payload)
+    scale = 1.0
+    if max_end > duration_ms and max_end > 0:
+        scale = duration_ms / max_end
+
+    normalized: list[dict] = []
+    prev_end = 0
+    n = len(words_payload)
+
+    for idx, w in enumerate(words_payload):
+        raw_start = int(w.get("start_ms", 0))
+        raw_end = int(w.get("end_ms", raw_start + 40))
+        start = int(round(raw_start * scale)) if scale != 1.0 else raw_start
+        end = int(round(raw_end * scale)) if scale != 1.0 else raw_end
+
+        start = max(prev_end, min(duration_ms - 1, start))
+        if idx == n - 1:
+            end = duration_ms
+        else:
+            end = max(start + 10, min(duration_ms, end))
+        if end <= start:
+            end = min(duration_ms, start + 10)
+
+        normalized.append(
+            {
+                "word": str(w.get("word", "")),
+                "start_ms": start,
+                "end_ms": end,
+            }
+        )
+        prev_end = end
+
+    return normalized
 
 
 def synthesize_scene_voice(
@@ -170,7 +214,6 @@ def synthesize_scene_voice(
     timings_path = media_root / timings_key
     vtt_path = media_root / subtitle_key
 
-    # Cache hit check: valid metadata + master wav + timings + subtitles must exist
     if settings.AUDIO_CACHE_ENABLED and not force_regenerate:
         existing_meta = _read_json(timings_path)
         if (
@@ -184,31 +227,33 @@ def synthesize_scene_voice(
             word_timings = existing_meta.get("words") or []
             duration_ms = int(existing_meta.get("duration_ms") or 0)
             if duration_ms > 0 and word_timings:
-                playback_exists = mp3_path.is_file() and mp3_path.stat().st_size > 0
-                if not playback_exists:
-                    _transcode_to_playback_mp3(
-                        wav_path, mp3_path, settings.AUDIO_PLAYBACK_BITRATE
-                    )
+                # Ensure cached timings are valid (backward compatibility with older cached files)
+                max_end = max(int(w.get("end_ms", 0)) for w in word_timings)
+                if max_end <= duration_ms:
                     playback_exists = mp3_path.is_file() and mp3_path.stat().st_size > 0
-                return VoiceSceneResult(
-                    scene_id=scene_id,
-                    sequence_index=sequence_index,
-                    lesson_key=lesson_key,
-                    provider=str(existing_meta.get("provider") or chosen_provider.name),
-                    model=str(existing_meta.get("model") or chosen_provider.model),
-                    cache_key=cache_key,
-                    cached=True,
-                    duration_ms=duration_ms,
-                    voice_asset_key=voice_key,
-                    playback_asset_key=playback_key if playback_exists else None,
-                    subtitle_asset_key=subtitle_key,
-                    word_timings_key=timings_key,
-                    words_count=len(word_timings),
-                    estimated_cost_usd=existing_meta.get("estimated_cost_usd"),
-                    qa_flags=[],
-                )
+                    if not playback_exists:
+                        _transcode_to_playback_mp3(
+                            wav_path, mp3_path, settings.AUDIO_PLAYBACK_BITRATE
+                        )
+                        playback_exists = mp3_path.is_file() and mp3_path.stat().st_size > 0
+                    return VoiceSceneResult(
+                        scene_id=scene_id,
+                        sequence_index=sequence_index,
+                        lesson_key=lesson_key,
+                        provider=str(existing_meta.get("provider") or chosen_provider.name),
+                        model=str(existing_meta.get("model") or chosen_provider.model),
+                        cache_key=cache_key,
+                        cached=True,
+                        duration_ms=duration_ms,
+                        voice_asset_key=voice_key,
+                        playback_asset_key=playback_key if playback_exists else None,
+                        subtitle_asset_key=subtitle_key,
+                        word_timings_key=timings_key,
+                        words_count=len(word_timings),
+                        estimated_cost_usd=existing_meta.get("estimated_cost_usd"),
+                        qa_flags=[],
+                    )
 
-    # Cache miss -> synthesize via provider
     wav_path.parent.mkdir(parents=True, exist_ok=True)
     try:
         synth: VoiceSynthesisResult = chosen_provider.synthesize_scene(
@@ -232,16 +277,7 @@ def synthesize_scene_voice(
         for wt in synth.word_timings
     ]
 
-    # Normalize word timing bounds monotonically inside duration_ms
-    normalized_words: list[dict] = []
-    last_end = 0
-    for idx, wt in enumerate(words_payload):
-        start = max(last_end, min(duration_ms - 40, int(wt["start_ms"])))
-        end = max(start + 40, min(duration_ms, int(wt["end_ms"])))
-        if idx == len(words_payload) - 1:
-            end = max(end, duration_ms)
-        normalized_words.append({"word": wt["word"], "start_ms": start, "end_ms": end})
-        last_end = end
+    normalized_words = _normalize_word_timings(words_payload, duration_ms)
 
     timings_data = {
         "scene_id": scene_id,
@@ -264,7 +300,6 @@ def synthesize_scene_voice(
     vtt_path.parent.mkdir(parents=True, exist_ok=True)
     vtt_path.write_text(vtt_content, encoding="utf-8")
 
-    # Playback mp3 variant (best-effort; WAV master always kept)
     playback_ok = _transcode_to_playback_mp3(
         wav_path, mp3_path, settings.AUDIO_PLAYBACK_BITRATE
     )

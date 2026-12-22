@@ -10,6 +10,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.models import (
     Assessment,
     Course,
@@ -82,9 +83,18 @@ class BuildDraftResult:
     telemetry: dict[str, Any] = field(default_factory=dict)
 
 
-# ---------------------------------------------------------------------------
-# State machine helpers
-# ---------------------------------------------------------------------------
+def ensure_main_institution(db: Session) -> Institution:
+    inst = db.scalars(
+        select(Institution).where(Institution.code == settings.MAIN_INSTITUTION_CODE)
+    ).first()
+    if inst is None:
+        inst = Institution(
+            name=settings.MAIN_INSTITUTION_NAME,
+            code=settings.MAIN_INSTITUTION_CODE,
+        )
+        db.add(inst)
+        db.flush()
+    return inst
 
 
 def transition_job_status(
@@ -154,11 +164,6 @@ def create_generation_job(
     return job
 
 
-# ---------------------------------------------------------------------------
-# Visual placeholder helper
-# ---------------------------------------------------------------------------
-
-
 def _write_placeholder_mp4(path: Path, duration_sec: float) -> bool:
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
@@ -181,11 +186,6 @@ def _write_placeholder_mp4(path: Path, duration_sec: float) -> bool:
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     return proc.returncode == 0 and path.is_file() and path.stat().st_size > 0
-
-
-# ---------------------------------------------------------------------------
-# Quality checks
-# ---------------------------------------------------------------------------
 
 
 def run_quality_checks(
@@ -318,9 +318,7 @@ def run_quality_checks(
     assessment_issues: list[str] = []
     for lesson in lessons:
         assessments = list(
-            db.scalars(
-                select(Assessment).where(Assessment.lesson_id == lesson.id)
-            ).all()
+            db.scalars(select(Assessment).where(Assessment.lesson_id == lesson.id)).all()
         )
         if not assessments:
             assessment_issues.append(f"{lesson.title}: no assessment")
@@ -341,11 +339,6 @@ def run_quality_checks(
         )
     )
     return checks
-
-
-# ---------------------------------------------------------------------------
-# Draft course generation
-# ---------------------------------------------------------------------------
 
 
 def _clear_draft_course(db: Session, course: Course) -> None:
@@ -372,11 +365,9 @@ def _clear_draft_course(db: Session, course: Course) -> None:
 def _resolve_institution(db: Session, source: SourceDocument) -> Institution:
     if source.institution_id:
         inst = db.get(Institution, source.institution_id)
-        if inst:
+        if inst is not None:
             return inst
-    inst = db.scalars(select(Institution).order_by(Institution.created_at.asc())).first()
-    if inst is None:
-        raise GenerationPipelineError("No institution exists to attach generated course.")
+    inst = ensure_main_institution(db)
     source.institution_id = inst.id
     return inst
 
@@ -411,6 +402,7 @@ def _build_draft_course(
         _clear_draft_course(db, course)
         course.title = source.module_title
         course.description = f"Regenerated from source document '{source.original_filename}'."
+        course.institution_id = institution.id
         course.updated_at = utcnow()
 
     plan = plan_lessons_from_extraction(
@@ -540,7 +532,6 @@ def _build_draft_course(
         lesson.target_duration_ms = lesson_total_ms
         db.flush()
 
-        # Per-lesson audio QA (normalize loudness, verify timings/subtitles, playback mp3)
         qa_report = run_audio_qa_for_scenes(
             lesson_key=lesson_key,
             scenes=qa_scene_dicts,
@@ -549,7 +540,6 @@ def _build_draft_course(
         )
         all_audio_qa.extend(qa_report.items)
 
-        # Deterministic assembly per lesson
         try:
             assembly_result: AssemblyResult = assemble_lesson_media(
                 lesson_key=lesson_key,
@@ -560,13 +550,9 @@ def _build_draft_course(
                 assembly_warnings.append(f"{lesson_key}: {w}")
         except AssemblyError as exc:
             assembly_all_passed = False
-            assembly_by_lesson[lesson_key] = {
-                "error": str(exc),
-                "policy": "failed",
-            }
+            assembly_by_lesson[lesson_key] = {"error": str(exc), "policy": "failed"}
             assembly_warnings.append(f"{lesson_key}: {exc}")
 
-        # Assessment + grounded questions
         if planned.assessment is not None:
             assessment = Assessment(
                 course_id=course.id,
@@ -576,7 +562,6 @@ def _build_draft_course(
             )
             db.add(assessment)
             db.flush()
-
             for q in planned.assessment.questions:
                 db.add(
                     Question(
@@ -598,7 +583,7 @@ def _build_draft_course(
         assembly_all_passed = False
 
     telemetry = {
-        "provider": "configured_voice_provider",
+        "provider": settings.AI_VOICE_PROVIDER,
         "lesson_count": len(plan.lessons),
         "scene_count": scene_count,
         "total_audio_ms": total_audio_ms,
@@ -621,11 +606,6 @@ def _build_draft_course(
     )
 
 
-# ---------------------------------------------------------------------------
-# Main pipeline execution
-# ---------------------------------------------------------------------------
-
-
 def run_generation_job_in_session(
     db: Session,
     job: GenerationJob,
@@ -645,6 +625,7 @@ def run_generation_job_in_session(
 
     job.attempt_count = (job.attempt_count or 0) + 1
     job.started_at = utcnow()
+    job.error_message = None
     attempt = GenerationAttempt(
         job_id=job.id,
         attempt_number=job.attempt_count,
@@ -752,7 +733,7 @@ def run_generation_job_in_session(
         ]
         meta["audio_qa"] = [item.to_dict() for item in build_result.audio_qa_items]
         meta["assembly"] = {
-            "policy": "extend_visual_never_truncate_narration",
+            "policy": settings.ASSEMBLY_SYNC_POLICY,
             "all_passed": build_result.assembly_all_passed,
             "lessons": build_result.assembly_by_lesson,
             "warnings": build_result.assembly_warnings,
@@ -777,6 +758,7 @@ def run_generation_job_in_session(
                 payload={"failed_checks": [c.code for c in failed_checks]},
             )
             db.commit()
+            db.refresh(job)
             return job
 
         attempt.status = "completed"
@@ -799,7 +781,7 @@ def run_generation_job_in_session(
         db.refresh(job)
         return job
 
-    except (GenerationPipelineError, DocumentExtractionError, SourceStorageError, Exception) as exc:
+    except Exception as exc:
         attempt.status = "failed"
         attempt.error_message = str(exc)
         attempt.finished_at = utcnow()
@@ -817,7 +799,6 @@ def run_generation_job_in_session(
 
 
 def run_generation_job(job_id: uuid.UUID, actor_id: uuid.UUID | None = None) -> None:
-    """Background-task entrypoint: opens a fresh DB session and runs the job."""
     from app.db.session import SessionLocal
 
     db = SessionLocal()
@@ -826,6 +807,30 @@ def run_generation_job(job_id: uuid.UUID, actor_id: uuid.UUID | None = None) -> 
         if job is None:
             return
         run_generation_job_in_session(db, job, actor_id=actor_id)
+    finally:
+        db.close()
+
+
+def resume_stuck_jobs() -> int:
+    from app.db.session import SessionLocal
+
+    db = SessionLocal()
+    count = 0
+    try:
+        stuck = list(
+            db.scalars(
+                select(GenerationJob)
+                .where(GenerationJob.status.in_(list(ACTIVE_JOB_STATUSES)))
+                .order_by(GenerationJob.created_at.asc())
+            ).all()
+        )
+        for job in stuck:
+            try:
+                run_generation_job_in_session(db, job, actor_id=job.created_by_id)
+                count += 1
+            except Exception:
+                continue
+        return count
     finally:
         db.close()
 
@@ -859,7 +864,6 @@ def regenerate_scene_audio_in_session(
     *,
     narration_text: str | None = None,
 ) -> tuple[LessonScene, list[AudioQaItem]]:
-    """Regenerate audio + timings + subtitles + QA for a single LessonScene."""
     scene = db.get(LessonScene, scene_row_id)
     if scene is None:
         raise GenerationPipelineError("Lesson scene not found")
@@ -905,11 +909,8 @@ def regenerate_scene_audio_in_session(
     if visual_ok:
         scene.visual_asset_key = visual_key
 
-    # Recompute lesson totals
     all_scenes = list(
-        db.scalars(
-            select(LessonScene).where(LessonScene.lesson_id == lesson.id)
-        ).all()
+        db.scalars(select(LessonScene).where(LessonScene.lesson_id == lesson.id)).all()
     )
     total_ms = sum(int(s.duration_ms or s.target_duration_ms or 0) for s in all_scenes)
     lesson.target_duration_ms = total_ms

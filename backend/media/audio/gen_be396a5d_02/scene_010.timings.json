@@ -1,0 +1,91 @@
+{
+  "scene_id": "scene_010",
+  "sequence_index": 10,
+  "lesson_key": "gen_be396a5d_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "f76df5f04978df9c29342abbb3346d3f",
+  "duration_ms": 5769,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Module",
+      "start_ms": 0,
+      "end_ms": 721
+    },
+    {
+      "word": "4",
+      "start_ms": 721,
+      "end_ms": 841
+    },
+    {
+      "word": "Big",
+      "start_ms": 841,
+      "end_ms": 1202
+    },
+    {
+      "word": "Data",
+      "start_ms": 1202,
+      "end_ms": 1683
+    },
+    {
+      "word": "&",
+      "start_ms": 1683,
+      "end_ms": 1803
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 1803,
+      "end_ms": 2884
+    },
+    {
+      "word": "",
+      "start_ms": 2884,
+      "end_ms": 3005
+    },
+    {
+      "word": "Section",
+      "start_ms": 3005,
+      "end_ms": 3846
+    },
+    {
+      "word": "B",
+      "start_ms": 3846,
+      "end_ms": 3966
+    },
+    {
+      "word": "notes",
+      "start_ms": 3966,
+      "end_ms": 4567
+    },
+    {
+      "word": "-",
+      "start_ms": 4567,
+      "end_ms": 4687
+    },
+    {
+      "word": "page",
+      "start_ms": 4687,
+      "end_ms": 5168
+    },
+    {
+      "word": "2",
+      "start_ms": 5168,
+      "end_ms": 5288
+    },
+    {
+      "word": "of",
+      "start_ms": 5288,
+      "end_ms": 5529
+    },
+    {
+      "word": "38",
+      "start_ms": 5529,
+      "end_ms": 5769
+    }
+  ]
+}

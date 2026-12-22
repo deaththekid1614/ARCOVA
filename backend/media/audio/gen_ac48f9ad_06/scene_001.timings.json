@@ -1,0 +1,331 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_ac48f9ad_06",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "75a2b8877fb3484eacac42f232de8e52",
+  "duration_ms": 15000,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Real-Life",
+      "start_ms": 0,
+      "end_ms": 347
+    },
+    {
+      "word": "Example",
+      "start_ms": 347,
+      "end_ms": 617
+    },
+    {
+      "word": "Online",
+      "start_ms": 617,
+      "end_ms": 848
+    },
+    {
+      "word": "shopping",
+      "start_ms": 848,
+      "end_ms": 1157
+    },
+    {
+      "word": "site:",
+      "start_ms": 1157,
+      "end_ms": 1350
+    },
+    {
+      "word": "millions",
+      "start_ms": 1350,
+      "end_ms": 1659
+    },
+    {
+      "word": "of",
+      "start_ms": 1659,
+      "end_ms": 1739
+    },
+    {
+      "word": "orders",
+      "start_ms": 1739,
+      "end_ms": 1970
+    },
+    {
+      "word": "(Volume),",
+      "start_ms": 1970,
+      "end_ms": 2317
+    },
+    {
+      "word": "live",
+      "start_ms": 2317,
+      "end_ms": 2471
+    },
+    {
+      "word": "clicks",
+      "start_ms": 2471,
+      "end_ms": 2702
+    },
+    {
+      "word": "and",
+      "start_ms": 2702,
+      "end_ms": 2817
+    },
+    {
+      "word": "payments",
+      "start_ms": 2817,
+      "end_ms": 3126
+    },
+    {
+      "word": "(Velocity),",
+      "start_ms": 3126,
+      "end_ms": 3551
+    },
+    {
+      "word": "plus",
+      "start_ms": 3551,
+      "end_ms": 3705
+    },
+    {
+      "word": "product",
+      "start_ms": 3705,
+      "end_ms": 3975
+    },
+    {
+      "word": "photos,",
+      "start_ms": 3975,
+      "end_ms": 4245
+    },
+    {
+      "word": "reviews",
+      "start_ms": 4245,
+      "end_ms": 4515
+    },
+    {
+      "word": "and",
+      "start_ms": 4515,
+      "end_ms": 4630
+    },
+    {
+      "word": "logs",
+      "start_ms": 4630,
+      "end_ms": 4784
+    },
+    {
+      "word": "(Variety).",
+      "start_ms": 4784,
+      "end_ms": 5170
+    },
+    {
+      "word": "Important",
+      "start_ms": 5170,
+      "end_ms": 5517
+    },
+    {
+      "word": "Exam",
+      "start_ms": 5517,
+      "end_ms": 5671
+    },
+    {
+      "word": "Keywords",
+      "start_ms": 5671,
+      "end_ms": 5980
+    },
+    {
+      "word": "volume",
+      "start_ms": 5980,
+      "end_ms": 6211
+    },
+    {
+      "word": "velocity",
+      "start_ms": 6211,
+      "end_ms": 6520
+    },
+    {
+      "word": "variety",
+      "start_ms": 6520,
+      "end_ms": 6790
+    },
+    {
+      "word": "horizontal",
+      "start_ms": 6790,
+      "end_ms": 7176
+    },
+    {
+      "word": "scaling",
+      "start_ms": 7176,
+      "end_ms": 7446
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 7446,
+      "end_ms": 7600
+    },
+    {
+      "word": "Spark",
+      "start_ms": 7600,
+      "end_ms": 7793
+    },
+    {
+      "word": "Streaming",
+      "start_ms": 7793,
+      "end_ms": 8140
+    },
+    {
+      "word": "real-time",
+      "start_ms": 8140,
+      "end_ms": 8487
+    },
+    {
+      "word": "NoSQL",
+      "start_ms": 8487,
+      "end_ms": 8680
+    },
+    {
+      "word": "data",
+      "start_ms": 8680,
+      "end_ms": 8834
+    },
+    {
+      "word": "lake",
+      "start_ms": 8834,
+      "end_ms": 8988
+    },
+    {
+      "word": "structured",
+      "start_ms": 8988,
+      "end_ms": 9374
+    },
+    {
+      "word": "/",
+      "start_ms": 9374,
+      "end_ms": 9454
+    },
+    {
+      "word": "unstructured",
+      "start_ms": 9454,
+      "end_ms": 9917
+    },
+    {
+      "word": "Quick",
+      "start_ms": 9917,
+      "end_ms": 10110
+    },
+    {
+      "word": "Memory",
+      "start_ms": 10110,
+      "end_ms": 10341
+    },
+    {
+      "word": "Trick",
+      "start_ms": 10341,
+      "end_ms": 10534
+    },
+    {
+      "word": "'Big,",
+      "start_ms": 10534,
+      "end_ms": 10727
+    },
+    {
+      "word": "Brisk,",
+      "start_ms": 10727,
+      "end_ms": 10958
+    },
+    {
+      "word": "Broad':",
+      "start_ms": 10958,
+      "end_ms": 11228
+    },
+    {
+      "word": "Volume",
+      "start_ms": 11228,
+      "end_ms": 11459
+    },
+    {
+      "word": "=",
+      "start_ms": 11459,
+      "end_ms": 11539
+    },
+    {
+      "word": "Big,",
+      "start_ms": 11539,
+      "end_ms": 11693
+    },
+    {
+      "word": "Velocity",
+      "start_ms": 11693,
+      "end_ms": 12002
+    },
+    {
+      "word": "=",
+      "start_ms": 12002,
+      "end_ms": 12082
+    },
+    {
+      "word": "Brisk",
+      "start_ms": 12082,
+      "end_ms": 12275
+    },
+    {
+      "word": "(fast),",
+      "start_ms": 12275,
+      "end_ms": 12545
+    },
+    {
+      "word": "Variety",
+      "start_ms": 12545,
+      "end_ms": 12815
+    },
+    {
+      "word": "=",
+      "start_ms": 12815,
+      "end_ms": 12895
+    },
+    {
+      "word": "Broad",
+      "start_ms": 12895,
+      "end_ms": 13088
+    },
+    {
+      "word": "(many",
+      "start_ms": 13088,
+      "end_ms": 13281
+    },
+    {
+      "word": "types).",
+      "start_ms": 13281,
+      "end_ms": 13551
+    },
+    {
+      "word": "Final",
+      "start_ms": 13551,
+      "end_ms": 13744
+    },
+    {
+      "word": "Revision",
+      "start_ms": 13744,
+      "end_ms": 14053
+    },
+    {
+      "word": "Volume",
+      "start_ms": 14053,
+      "end_ms": 14284
+    },
+    {
+      "word": "scalable",
+      "start_ms": 14284,
+      "end_ms": 14593
+    },
+    {
+      "word": "storage",
+      "start_ms": 14593,
+      "end_ms": 14863
+    },
+    {
+      "word": "(HDFS).",
+      "start_ms": 14863,
+      "end_ms": 15000
+    }
+  ]
+}

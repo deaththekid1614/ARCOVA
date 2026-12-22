@@ -1,0 +1,151 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_b58d8700_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "7e7dacfcfdb424c3d5d46e1242a33b4e",
+  "duration_ms": 10384,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Contents",
+      "start_ms": 0,
+      "end_ms": 602
+    },
+    {
+      "word": "B1",
+      "start_ms": 602,
+      "end_ms": 752
+    },
+    {
+      "word": "Describe",
+      "start_ms": 752,
+      "end_ms": 1354
+    },
+    {
+      "word": "Big",
+      "start_ms": 1354,
+      "end_ms": 1580
+    },
+    {
+      "word": "Data",
+      "start_ms": 1580,
+      "end_ms": 1881
+    },
+    {
+      "word": "and",
+      "start_ms": 1881,
+      "end_ms": 2107
+    },
+    {
+      "word": "identify",
+      "start_ms": 2107,
+      "end_ms": 2709
+    },
+    {
+      "word": "its",
+      "start_ms": 2709,
+      "end_ms": 2935
+    },
+    {
+      "word": "main",
+      "start_ms": 2935,
+      "end_ms": 3236
+    },
+    {
+      "word": "characteristics.",
+      "start_ms": 3236,
+      "end_ms": 4440
+    },
+    {
+      "word": "Module",
+      "start_ms": 4440,
+      "end_ms": 4891
+    },
+    {
+      "word": "2",
+      "start_ms": 4891,
+      "end_ms": 4966
+    },
+    {
+      "word": "B2",
+      "start_ms": 4966,
+      "end_ms": 5117
+    },
+    {
+      "word": "Analyze",
+      "start_ms": 5117,
+      "end_ms": 5643
+    },
+    {
+      "word": "the",
+      "start_ms": 5643,
+      "end_ms": 5869
+    },
+    {
+      "word": "importance",
+      "start_ms": 5869,
+      "end_ms": 6622
+    },
+    {
+      "word": "of",
+      "start_ms": 6622,
+      "end_ms": 6772
+    },
+    {
+      "word": "volume,",
+      "start_ms": 6772,
+      "end_ms": 7299
+    },
+    {
+      "word": "velocity,",
+      "start_ms": 7299,
+      "end_ms": 7976
+    },
+    {
+      "word": "and",
+      "start_ms": 7976,
+      "end_ms": 8202
+    },
+    {
+      "word": "variety",
+      "start_ms": 8202,
+      "end_ms": 8729
+    },
+    {
+      "word": "in",
+      "start_ms": 8729,
+      "end_ms": 8879
+    },
+    {
+      "word": "the",
+      "start_ms": 8879,
+      "end_ms": 9105
+    },
+    {
+      "word": "context",
+      "start_ms": 9105,
+      "end_ms": 9632
+    },
+    {
+      "word": "of",
+      "start_ms": 9632,
+      "end_ms": 9782
+    },
+    {
+      "word": "Big",
+      "start_ms": 9782,
+      "end_ms": 10008
+    },
+    {
+      "word": "Data.",
+      "start_ms": 10008,
+      "end_ms": 10384
+    }
+  ]
+}

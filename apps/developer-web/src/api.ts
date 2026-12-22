@@ -123,6 +123,12 @@ export interface StartJobResponse {
   message: string;
 }
 
+export interface ProcessStuckResponse {
+  processed: number;
+  job_ids: string[];
+  message: string;
+}
+
 export interface DeveloperSceneItem {
   id: string;
   scene_id: string;
@@ -138,6 +144,7 @@ export interface DeveloperSceneItem {
   audio_provider: string | null;
   audio_model: string | null;
   audio_cache_key: string | null;
+  audio_url: string | null;
   audio_qa: AudioQaItem[];
 }
 
@@ -407,6 +414,12 @@ export async function getSourceDetail(sourceId: string): Promise<{
   return request(`/developer/sources/${sourceId}`);
 }
 
+export async function processStuckJobs(): Promise<ProcessStuckResponse> {
+  return request<ProcessStuckResponse>("/developer/jobs/process-stuck", {
+    method: "POST",
+  });
+}
+
 export async function listJobs(): Promise<GenerationJobSummary[]> {
   return request<GenerationJobSummary[]>("/developer/jobs");
 }
@@ -516,13 +529,10 @@ export async function assignTeacher(
   courseId: string,
   teacherEmail: string
 ): Promise<AssignTeacherResponse> {
-  return request<AssignTeacherResponse>(
-    `/developer/courses/${courseId}/assign-teacher`,
-    {
-      method: "POST",
-      body: JSON.stringify({ teacher_email: teacherEmail }),
-    }
-  );
+  return request<AssignTeacherResponse>(`/developer/courses/${courseId}/assign-teacher`, {
+    method: "POST",
+    body: JSON.stringify({ teacher_email: teacherEmail }),
+  });
 }
 
 export async function unassignTeacher(
@@ -539,13 +549,10 @@ export async function enrollStudent(
   courseId: string,
   studentEmail: string
 ): Promise<EnrollStudentResponse> {
-  return request<EnrollStudentResponse>(
-    `/developer/courses/${courseId}/enroll-student`,
-    {
-      method: "POST",
-      body: JSON.stringify({ student_email: studentEmail }),
-    }
-  );
+  return request<EnrollStudentResponse>(`/developer/courses/${courseId}/enroll-student`, {
+    method: "POST",
+    body: JSON.stringify({ student_email: studentEmail }),
+  });
 }
 
 export async function unenrollStudent(

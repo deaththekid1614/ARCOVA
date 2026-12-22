@@ -1,0 +1,331 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_a3ad6179_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "d23892ae249e087726ac88e184f0765a",
+  "duration_ms": 15000,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Big",
+      "start_ms": 0,
+      "end_ms": 157
+    },
+    {
+      "word": "Data",
+      "start_ms": 157,
+      "end_ms": 367
+    },
+    {
+      "word": "and",
+      "start_ms": 367,
+      "end_ms": 524
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 524,
+      "end_ms": 997
+    },
+    {
+      "word": "Section",
+      "start_ms": 997,
+      "end_ms": 1365
+    },
+    {
+      "word": "B",
+      "start_ms": 1365,
+      "end_ms": 1445
+    },
+    {
+      "word": "–",
+      "start_ms": 1445,
+      "end_ms": 1525
+    },
+    {
+      "word": "9",
+      "start_ms": 1525,
+      "end_ms": 1605
+    },
+    {
+      "word": "Mark",
+      "start_ms": 1605,
+      "end_ms": 1815
+    },
+    {
+      "word": "Questions",
+      "start_ms": 1815,
+      "end_ms": 2288
+    },
+    {
+      "word": "Beginner-friendly,",
+      "start_ms": 2288,
+      "end_ms": 3235
+    },
+    {
+      "word": "exam-oriented",
+      "start_ms": 3235,
+      "end_ms": 3919
+    },
+    {
+      "word": "notes",
+      "start_ms": 3919,
+      "end_ms": 4182
+    },
+    {
+      "word": "for",
+      "start_ms": 4182,
+      "end_ms": 4339
+    },
+    {
+      "word": "all",
+      "start_ms": 4339,
+      "end_ms": 4496
+    },
+    {
+      "word": "18",
+      "start_ms": 4496,
+      "end_ms": 4601
+    },
+    {
+      "word": "questions",
+      "start_ms": 4601,
+      "end_ms": 5074
+    },
+    {
+      "word": "(Module",
+      "start_ms": 5074,
+      "end_ms": 5442
+    },
+    {
+      "word": "2:",
+      "start_ms": 5442,
+      "end_ms": 5547
+    },
+    {
+      "word": "B1–B6",
+      "start_ms": 5547,
+      "end_ms": 5810
+    },
+    {
+      "word": "|",
+      "start_ms": 5810,
+      "end_ms": 5890
+    },
+    {
+      "word": "Module",
+      "start_ms": 5890,
+      "end_ms": 6205
+    },
+    {
+      "word": "3:",
+      "start_ms": 6205,
+      "end_ms": 6310
+    },
+    {
+      "word": "B7–B12",
+      "start_ms": 6310,
+      "end_ms": 6625
+    },
+    {
+      "word": "|",
+      "start_ms": 6625,
+      "end_ms": 6705
+    },
+    {
+      "word": "Module",
+      "start_ms": 6705,
+      "end_ms": 7020
+    },
+    {
+      "word": "4:",
+      "start_ms": 7020,
+      "end_ms": 7125
+    },
+    {
+      "word": "B13–B18)",
+      "start_ms": 7125,
+      "end_ms": 7546
+    },
+    {
+      "word": "How",
+      "start_ms": 7546,
+      "end_ms": 7703
+    },
+    {
+      "word": "to",
+      "start_ms": 7703,
+      "end_ms": 7808
+    },
+    {
+      "word": "use",
+      "start_ms": 7808,
+      "end_ms": 7965
+    },
+    {
+      "word": "these",
+      "start_ms": 7965,
+      "end_ms": 8228
+    },
+    {
+      "word": "notes",
+      "start_ms": 8228,
+      "end_ms": 8491
+    },
+    {
+      "word": "1.",
+      "start_ms": 8491,
+      "end_ms": 8596
+    },
+    {
+      "word": "Read",
+      "start_ms": 8596,
+      "end_ms": 8806
+    },
+    {
+      "word": "Explanation",
+      "start_ms": 8806,
+      "end_ms": 9384
+    },
+    {
+      "word": "from",
+      "start_ms": 9384,
+      "end_ms": 9594
+    },
+    {
+      "word": "Zero",
+      "start_ms": 9594,
+      "end_ms": 9804
+    },
+    {
+      "word": "ﬁrst,",
+      "start_ms": 9804,
+      "end_ms": 10067
+    },
+    {
+      "word": "so",
+      "start_ms": 10067,
+      "end_ms": 10172
+    },
+    {
+      "word": "you",
+      "start_ms": 10172,
+      "end_ms": 10329
+    },
+    {
+      "word": "understand",
+      "start_ms": 10329,
+      "end_ms": 10855
+    },
+    {
+      "word": "the",
+      "start_ms": 10855,
+      "end_ms": 11012
+    },
+    {
+      "word": "topic.",
+      "start_ms": 11012,
+      "end_ms": 11327
+    },
+    {
+      "word": "2.",
+      "start_ms": 11327,
+      "end_ms": 11432
+    },
+    {
+      "word": "Learn",
+      "start_ms": 11432,
+      "end_ms": 11695
+    },
+    {
+      "word": "the",
+      "start_ms": 11695,
+      "end_ms": 11852
+    },
+    {
+      "word": "Main",
+      "start_ms": 11852,
+      "end_ms": 12062
+    },
+    {
+      "word": "Answer",
+      "start_ms": 12062,
+      "end_ms": 12377
+    },
+    {
+      "word": "(kept",
+      "start_ms": 12377,
+      "end_ms": 12640
+    },
+    {
+      "word": "to",
+      "start_ms": 12640,
+      "end_ms": 12745
+    },
+    {
+      "word": "170",
+      "start_ms": 12745,
+      "end_ms": 12902
+    },
+    {
+      "word": "words",
+      "start_ms": 12902,
+      "end_ms": 13165
+    },
+    {
+      "word": "or",
+      "start_ms": 13165,
+      "end_ms": 13270
+    },
+    {
+      "word": "fewer).",
+      "start_ms": 13270,
+      "end_ms": 13638
+    },
+    {
+      "word": "This",
+      "start_ms": 13638,
+      "end_ms": 13848
+    },
+    {
+      "word": "is",
+      "start_ms": 13848,
+      "end_ms": 13953
+    },
+    {
+      "word": "what",
+      "start_ms": 13953,
+      "end_ms": 14163
+    },
+    {
+      "word": "you",
+      "start_ms": 14163,
+      "end_ms": 14320
+    },
+    {
+      "word": "write",
+      "start_ms": 14320,
+      "end_ms": 14583
+    },
+    {
+      "word": "in",
+      "start_ms": 14583,
+      "end_ms": 14688
+    },
+    {
+      "word": "the",
+      "start_ms": 14688,
+      "end_ms": 14845
+    },
+    {
+      "word": "exam.",
+      "start_ms": 14845,
+      "end_ms": 15000
+    }
+  ]
+}

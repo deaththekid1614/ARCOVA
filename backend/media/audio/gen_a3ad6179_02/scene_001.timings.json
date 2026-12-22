@@ -1,0 +1,771 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_a3ad6179_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "d9cd21a145972043f2295bf9ce7d30d0",
+  "duration_ms": 15000,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Contents",
+      "start_ms": 0,
+      "end_ms": 143
+    },
+    {
+      "word": "B1",
+      "start_ms": 143,
+      "end_ms": 223
+    },
+    {
+      "word": "Describe",
+      "start_ms": 223,
+      "end_ms": 366
+    },
+    {
+      "word": "Big",
+      "start_ms": 366,
+      "end_ms": 446
+    },
+    {
+      "word": "Data",
+      "start_ms": 446,
+      "end_ms": 526
+    },
+    {
+      "word": "and",
+      "start_ms": 526,
+      "end_ms": 606
+    },
+    {
+      "word": "identify",
+      "start_ms": 606,
+      "end_ms": 749
+    },
+    {
+      "word": "its",
+      "start_ms": 749,
+      "end_ms": 829
+    },
+    {
+      "word": "main",
+      "start_ms": 829,
+      "end_ms": 909
+    },
+    {
+      "word": "characteristics.",
+      "start_ms": 909,
+      "end_ms": 1196
+    },
+    {
+      "word": "Module",
+      "start_ms": 1196,
+      "end_ms": 1303
+    },
+    {
+      "word": "2",
+      "start_ms": 1303,
+      "end_ms": 1383
+    },
+    {
+      "word": "B2",
+      "start_ms": 1383,
+      "end_ms": 1463
+    },
+    {
+      "word": "Analyze",
+      "start_ms": 1463,
+      "end_ms": 1588
+    },
+    {
+      "word": "the",
+      "start_ms": 1588,
+      "end_ms": 1668
+    },
+    {
+      "word": "importance",
+      "start_ms": 1668,
+      "end_ms": 1847
+    },
+    {
+      "word": "of",
+      "start_ms": 1847,
+      "end_ms": 1927
+    },
+    {
+      "word": "volume,",
+      "start_ms": 1927,
+      "end_ms": 2052
+    },
+    {
+      "word": "velocity,",
+      "start_ms": 2052,
+      "end_ms": 2213
+    },
+    {
+      "word": "and",
+      "start_ms": 2213,
+      "end_ms": 2293
+    },
+    {
+      "word": "variety",
+      "start_ms": 2293,
+      "end_ms": 2418
+    },
+    {
+      "word": "in",
+      "start_ms": 2418,
+      "end_ms": 2498
+    },
+    {
+      "word": "the",
+      "start_ms": 2498,
+      "end_ms": 2578
+    },
+    {
+      "word": "context",
+      "start_ms": 2578,
+      "end_ms": 2703
+    },
+    {
+      "word": "of",
+      "start_ms": 2703,
+      "end_ms": 2783
+    },
+    {
+      "word": "Big",
+      "start_ms": 2783,
+      "end_ms": 2863
+    },
+    {
+      "word": "Data.",
+      "start_ms": 2863,
+      "end_ms": 2952
+    },
+    {
+      "word": "Module",
+      "start_ms": 2952,
+      "end_ms": 3059
+    },
+    {
+      "word": "2",
+      "start_ms": 3059,
+      "end_ms": 3139
+    },
+    {
+      "word": "B3",
+      "start_ms": 3139,
+      "end_ms": 3219
+    },
+    {
+      "word": "Analyze",
+      "start_ms": 3219,
+      "end_ms": 3344
+    },
+    {
+      "word": "the",
+      "start_ms": 3344,
+      "end_ms": 3424
+    },
+    {
+      "word": "core",
+      "start_ms": 3424,
+      "end_ms": 3504
+    },
+    {
+      "word": "components",
+      "start_ms": 3504,
+      "end_ms": 3683
+    },
+    {
+      "word": "of",
+      "start_ms": 3683,
+      "end_ms": 3763
+    },
+    {
+      "word": "the",
+      "start_ms": 3763,
+      "end_ms": 3843
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 3843,
+      "end_ms": 3950
+    },
+    {
+      "word": "ecosystem",
+      "start_ms": 3950,
+      "end_ms": 4111
+    },
+    {
+      "word": "and",
+      "start_ms": 4111,
+      "end_ms": 4191
+    },
+    {
+      "word": "examine",
+      "start_ms": 4191,
+      "end_ms": 4316
+    },
+    {
+      "word": "their",
+      "start_ms": 4316,
+      "end_ms": 4405
+    },
+    {
+      "word": "roles",
+      "start_ms": 4405,
+      "end_ms": 4494
+    },
+    {
+      "word": "in",
+      "start_ms": 4494,
+      "end_ms": 4574
+    },
+    {
+      "word": "managing",
+      "start_ms": 4574,
+      "end_ms": 4717
+    },
+    {
+      "word": "and",
+      "start_ms": 4717,
+      "end_ms": 4797
+    },
+    {
+      "word": "processing",
+      "start_ms": 4797,
+      "end_ms": 4976
+    },
+    {
+      "word": "Big",
+      "start_ms": 4976,
+      "end_ms": 5056
+    },
+    {
+      "word": "Data.",
+      "start_ms": 5056,
+      "end_ms": 5145
+    },
+    {
+      "word": "Module",
+      "start_ms": 5145,
+      "end_ms": 5252
+    },
+    {
+      "word": "2",
+      "start_ms": 5252,
+      "end_ms": 5332
+    },
+    {
+      "word": "B4",
+      "start_ms": 5332,
+      "end_ms": 5412
+    },
+    {
+      "word": "Compare",
+      "start_ms": 5412,
+      "end_ms": 5537
+    },
+    {
+      "word": "and",
+      "start_ms": 5537,
+      "end_ms": 5617
+    },
+    {
+      "word": "contrast",
+      "start_ms": 5617,
+      "end_ms": 5760
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 5760,
+      "end_ms": 5840
+    },
+    {
+      "word": "and",
+      "start_ms": 5840,
+      "end_ms": 5920
+    },
+    {
+      "word": "traditional",
+      "start_ms": 5920,
+      "end_ms": 6117
+    },
+    {
+      "word": "ﬁle",
+      "start_ms": 6117,
+      "end_ms": 6197
+    },
+    {
+      "word": "systems.",
+      "start_ms": 6197,
+      "end_ms": 6340
+    },
+    {
+      "word": "Module",
+      "start_ms": 6340,
+      "end_ms": 6447
+    },
+    {
+      "word": "2",
+      "start_ms": 6447,
+      "end_ms": 6527
+    },
+    {
+      "word": "B5",
+      "start_ms": 6527,
+      "end_ms": 6607
+    },
+    {
+      "word": "Examine",
+      "start_ms": 6607,
+      "end_ms": 6732
+    },
+    {
+      "word": "the",
+      "start_ms": 6732,
+      "end_ms": 6812
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 6812,
+      "end_ms": 6919
+    },
+    {
+      "word": "architecture",
+      "start_ms": 6919,
+      "end_ms": 7134
+    },
+    {
+      "word": "and",
+      "start_ms": 7134,
+      "end_ms": 7214
+    },
+    {
+      "word": "analyze",
+      "start_ms": 7214,
+      "end_ms": 7339
+    },
+    {
+      "word": "how",
+      "start_ms": 7339,
+      "end_ms": 7419
+    },
+    {
+      "word": "NameNode",
+      "start_ms": 7419,
+      "end_ms": 7562
+    },
+    {
+      "word": "and",
+      "start_ms": 7562,
+      "end_ms": 7642
+    },
+    {
+      "word": "DataNode",
+      "start_ms": 7642,
+      "end_ms": 7785
+    },
+    {
+      "word": "collaborate",
+      "start_ms": 7785,
+      "end_ms": 7982
+    },
+    {
+      "word": "to",
+      "start_ms": 7982,
+      "end_ms": 8062
+    },
+    {
+      "word": "manage",
+      "start_ms": 8062,
+      "end_ms": 8169
+    },
+    {
+      "word": "distributed",
+      "start_ms": 8169,
+      "end_ms": 8366
+    },
+    {
+      "word": "data",
+      "start_ms": 8366,
+      "end_ms": 8446
+    },
+    {
+      "word": "storage.",
+      "start_ms": 8446,
+      "end_ms": 8589
+    },
+    {
+      "word": "Module",
+      "start_ms": 8589,
+      "end_ms": 8696
+    },
+    {
+      "word": "2",
+      "start_ms": 8696,
+      "end_ms": 8776
+    },
+    {
+      "word": "B6",
+      "start_ms": 8776,
+      "end_ms": 8856
+    },
+    {
+      "word": "Evaluate",
+      "start_ms": 8856,
+      "end_ms": 8999
+    },
+    {
+      "word": "the",
+      "start_ms": 8999,
+      "end_ms": 9079
+    },
+    {
+      "word": "challenges",
+      "start_ms": 9079,
+      "end_ms": 9258
+    },
+    {
+      "word": "involved",
+      "start_ms": 9258,
+      "end_ms": 9401
+    },
+    {
+      "word": "in",
+      "start_ms": 9401,
+      "end_ms": 9481
+    },
+    {
+      "word": "integrating",
+      "start_ms": 9481,
+      "end_ms": 9678
+    },
+    {
+      "word": "Hadoop,",
+      "start_ms": 9678,
+      "end_ms": 9803
+    },
+    {
+      "word": "Spark,",
+      "start_ms": 9803,
+      "end_ms": 9910
+    },
+    {
+      "word": "and",
+      "start_ms": 9910,
+      "end_ms": 9990
+    },
+    {
+      "word": "NoSQL",
+      "start_ms": 9990,
+      "end_ms": 10079
+    },
+    {
+      "word": "databases",
+      "start_ms": 10079,
+      "end_ms": 10240
+    },
+    {
+      "word": "in",
+      "start_ms": 10240,
+      "end_ms": 10320
+    },
+    {
+      "word": "an",
+      "start_ms": 10320,
+      "end_ms": 10400
+    },
+    {
+      "word": "enterprise",
+      "start_ms": 10400,
+      "end_ms": 10579
+    },
+    {
+      "word": "environment.",
+      "start_ms": 10579,
+      "end_ms": 10794
+    },
+    {
+      "word": "Module",
+      "start_ms": 10794,
+      "end_ms": 10901
+    },
+    {
+      "word": "2",
+      "start_ms": 10901,
+      "end_ms": 10981
+    },
+    {
+      "word": "B7",
+      "start_ms": 10981,
+      "end_ms": 11061
+    },
+    {
+      "word": "Analyze",
+      "start_ms": 11061,
+      "end_ms": 11186
+    },
+    {
+      "word": "how",
+      "start_ms": 11186,
+      "end_ms": 11266
+    },
+    {
+      "word": "FIXED,",
+      "start_ms": 11266,
+      "end_ms": 11373
+    },
+    {
+      "word": "INCLUDE,",
+      "start_ms": 11373,
+      "end_ms": 11516
+    },
+    {
+      "word": "and",
+      "start_ms": 11516,
+      "end_ms": 11596
+    },
+    {
+      "word": "EXCLUDE",
+      "start_ms": 11596,
+      "end_ms": 11721
+    },
+    {
+      "word": "LOD",
+      "start_ms": 11721,
+      "end_ms": 11801
+    },
+    {
+      "word": "expressions",
+      "start_ms": 11801,
+      "end_ms": 11998
+    },
+    {
+      "word": "inﬂuence",
+      "start_ms": 11998,
+      "end_ms": 12141
+    },
+    {
+      "word": "the",
+      "start_ms": 12141,
+      "end_ms": 12221
+    },
+    {
+      "word": "level",
+      "start_ms": 12221,
+      "end_ms": 12310
+    },
+    {
+      "word": "of",
+      "start_ms": 12310,
+      "end_ms": 12390
+    },
+    {
+      "word": "aggregation",
+      "start_ms": 12390,
+      "end_ms": 12587
+    },
+    {
+      "word": "in",
+      "start_ms": 12587,
+      "end_ms": 12667
+    },
+    {
+      "word": "Tableau",
+      "start_ms": 12667,
+      "end_ms": 12792
+    },
+    {
+      "word": "visualizations.",
+      "start_ms": 12792,
+      "end_ms": 13061
+    },
+    {
+      "word": "Module",
+      "start_ms": 13061,
+      "end_ms": 13168
+    },
+    {
+      "word": "3",
+      "start_ms": 13168,
+      "end_ms": 13248
+    },
+    {
+      "word": "B8",
+      "start_ms": 13248,
+      "end_ms": 13328
+    },
+    {
+      "word": "Evaluate",
+      "start_ms": 13328,
+      "end_ms": 13471
+    },
+    {
+      "word": "the",
+      "start_ms": 13471,
+      "end_ms": 13551
+    },
+    {
+      "word": "importance",
+      "start_ms": 13551,
+      "end_ms": 13730
+    },
+    {
+      "word": "of",
+      "start_ms": 13730,
+      "end_ms": 13810
+    },
+    {
+      "word": "data",
+      "start_ms": 13810,
+      "end_ms": 13890
+    },
+    {
+      "word": "connectivity",
+      "start_ms": 13890,
+      "end_ms": 14105
+    },
+    {
+      "word": "in",
+      "start_ms": 14105,
+      "end_ms": 14185
+    },
+    {
+      "word": "Tableau",
+      "start_ms": 14185,
+      "end_ms": 14310
+    },
+    {
+      "word": "when",
+      "start_ms": 14310,
+      "end_ms": 14390
+    },
+    {
+      "word": "integrating",
+      "start_ms": 14390,
+      "end_ms": 14587
+    },
+    {
+      "word": "data",
+      "start_ms": 14587,
+      "end_ms": 14667
+    },
+    {
+      "word": "from",
+      "start_ms": 14667,
+      "end_ms": 14747
+    },
+    {
+      "word": "multiple",
+      "start_ms": 14747,
+      "end_ms": 14890
+    },
+    {
+      "word": "sources.",
+      "start_ms": 14890,
+      "end_ms": 15000
+    },
+    {
+      "word": "Module",
+      "start_ms": 15000,
+      "end_ms": 15040
+    },
+    {
+      "word": "3",
+      "start_ms": 15040,
+      "end_ms": 15080
+    },
+    {
+      "word": "B9",
+      "start_ms": 15080,
+      "end_ms": 15120
+    },
+    {
+      "word": "Analyze",
+      "start_ms": 15120,
+      "end_ms": 15160
+    },
+    {
+      "word": "the",
+      "start_ms": 15160,
+      "end_ms": 15200
+    },
+    {
+      "word": "challenges",
+      "start_ms": 15200,
+      "end_ms": 15240
+    },
+    {
+      "word": "associated",
+      "start_ms": 15240,
+      "end_ms": 15280
+    },
+    {
+      "word": "with",
+      "start_ms": 15280,
+      "end_ms": 15320
+    },
+    {
+      "word": "combining",
+      "start_ms": 15320,
+      "end_ms": 15360
+    },
+    {
+      "word": "data",
+      "start_ms": 15360,
+      "end_ms": 15400
+    },
+    {
+      "word": "from",
+      "start_ms": 15400,
+      "end_ms": 15440
+    },
+    {
+      "word": "heterogeneous",
+      "start_ms": 15440,
+      "end_ms": 15480
+    },
+    {
+      "word": "sources",
+      "start_ms": 15480,
+      "end_ms": 15520
+    },
+    {
+      "word": "and",
+      "start_ms": 15520,
+      "end_ms": 15560
+    },
+    {
+      "word": "discuss",
+      "start_ms": 15560,
+      "end_ms": 15600
+    },
+    {
+      "word": "how",
+      "start_ms": 15600,
+      "end_ms": 15640
+    },
+    {
+      "word": "Tableau",
+      "start_ms": 15640,
+      "end_ms": 15680
+    },
+    {
+      "word": "addresses",
+      "start_ms": 15680,
+      "end_ms": 15720
+    },
+    {
+      "word": "them.",
+      "start_ms": 15720,
+      "end_ms": 15760
+    }
+  ]
+}

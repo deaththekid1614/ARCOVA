@@ -1,0 +1,191 @@
+{
+  "scene_id": "scene_004",
+  "sequence_index": 4,
+  "lesson_key": "gen_b58d8700_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "dcfc4d577099637e09e93b6d463b1a7b",
+  "duration_ms": 13461,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Big",
+      "start_ms": 0,
+      "end_ms": 238
+    },
+    {
+      "word": "Data",
+      "start_ms": 238,
+      "end_ms": 554
+    },
+    {
+      "word": ":",
+      "start_ms": 554,
+      "end_ms": 633
+    },
+    {
+      "word": "data",
+      "start_ms": 633,
+      "end_ms": 950
+    },
+    {
+      "word": "too",
+      "start_ms": 950,
+      "end_ms": 1188
+    },
+    {
+      "word": "large",
+      "start_ms": 1188,
+      "end_ms": 1584
+    },
+    {
+      "word": "and",
+      "start_ms": 1584,
+      "end_ms": 1821
+    },
+    {
+      "word": "complex",
+      "start_ms": 1821,
+      "end_ms": 2375
+    },
+    {
+      "word": "for",
+      "start_ms": 2375,
+      "end_ms": 2613
+    },
+    {
+      "word": "such",
+      "start_ms": 2613,
+      "end_ms": 2930
+    },
+    {
+      "word": "systems,",
+      "start_ms": 2930,
+      "end_ms": 3563
+    },
+    {
+      "word": "so",
+      "start_ms": 3563,
+      "end_ms": 3722
+    },
+    {
+      "word": "we",
+      "start_ms": 3722,
+      "end_ms": 3880
+    },
+    {
+      "word": "use",
+      "start_ms": 3880,
+      "end_ms": 4117
+    },
+    {
+      "word": "many",
+      "start_ms": 4117,
+      "end_ms": 4434
+    },
+    {
+      "word": "computers",
+      "start_ms": 4434,
+      "end_ms": 5147
+    },
+    {
+      "word": "working",
+      "start_ms": 5147,
+      "end_ms": 5701
+    },
+    {
+      "word": "together",
+      "start_ms": 5701,
+      "end_ms": 6335
+    },
+    {
+      "word": "(a",
+      "start_ms": 6335,
+      "end_ms": 6493
+    },
+    {
+      "word": "cluster)",
+      "start_ms": 6493,
+      "end_ms": 7126
+    },
+    {
+      "word": "with",
+      "start_ms": 7126,
+      "end_ms": 7443
+    },
+    {
+      "word": "tools",
+      "start_ms": 7443,
+      "end_ms": 7839
+    },
+    {
+      "word": "like",
+      "start_ms": 7839,
+      "end_ms": 8156
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 8156,
+      "end_ms": 8631
+    },
+    {
+      "word": "and",
+      "start_ms": 8631,
+      "end_ms": 8868
+    },
+    {
+      "word": "Spark.",
+      "start_ms": 8868,
+      "end_ms": 9344
+    },
+    {
+      "word": "Characteristics",
+      "start_ms": 9344,
+      "end_ms": 10531
+    },
+    {
+      "word": ":",
+      "start_ms": 10531,
+      "end_ms": 10610
+    },
+    {
+      "word": "the",
+      "start_ms": 10610,
+      "end_ms": 10848
+    },
+    {
+      "word": "special",
+      "start_ms": 10848,
+      "end_ms": 11402
+    },
+    {
+      "word": "features",
+      "start_ms": 11402,
+      "end_ms": 12036
+    },
+    {
+      "word": "that",
+      "start_ms": 12036,
+      "end_ms": 12352
+    },
+    {
+      "word": "make",
+      "start_ms": 12352,
+      "end_ms": 12669
+    },
+    {
+      "word": "data",
+      "start_ms": 12669,
+      "end_ms": 12986
+    },
+    {
+      "word": "'Big'.",
+      "start_ms": 12986,
+      "end_ms": 13461
+    }
+  ]
+}

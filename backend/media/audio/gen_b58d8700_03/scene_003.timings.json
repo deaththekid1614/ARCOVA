@@ -1,0 +1,186 @@
+{
+  "scene_id": "scene_003",
+  "sequence_index": 3,
+  "lesson_key": "gen_b58d8700_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "44464c1c3061c6d4674292c9dde1e6ca",
+  "duration_ms": 13076,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Explanation",
+      "start_ms": 0,
+      "end_ms": 836
+    },
+    {
+      "word": "from",
+      "start_ms": 836,
+      "end_ms": 1140
+    },
+    {
+      "word": "Zero",
+      "start_ms": 1140,
+      "end_ms": 1444
+    },
+    {
+      "word": "Data",
+      "start_ms": 1444,
+      "end_ms": 1749
+    },
+    {
+      "word": ":",
+      "start_ms": 1749,
+      "end_ms": 1825
+    },
+    {
+      "word": "facts",
+      "start_ms": 1825,
+      "end_ms": 2205
+    },
+    {
+      "word": "such",
+      "start_ms": 2205,
+      "end_ms": 2509
+    },
+    {
+      "word": "as",
+      "start_ms": 2509,
+      "end_ms": 2661
+    },
+    {
+      "word": "sales",
+      "start_ms": 2661,
+      "end_ms": 3041
+    },
+    {
+      "word": "records,",
+      "start_ms": 3041,
+      "end_ms": 3649
+    },
+    {
+      "word": "photos,",
+      "start_ms": 3649,
+      "end_ms": 4181
+    },
+    {
+      "word": "tweets,",
+      "start_ms": 4181,
+      "end_ms": 4713
+    },
+    {
+      "word": "sensor",
+      "start_ms": 4713,
+      "end_ms": 5170
+    },
+    {
+      "word": "readings.",
+      "start_ms": 5170,
+      "end_ms": 5854
+    },
+    {
+      "word": "Traditional",
+      "start_ms": 5854,
+      "end_ms": 6690
+    },
+    {
+      "word": "database",
+      "start_ms": 6690,
+      "end_ms": 7298
+    },
+    {
+      "word": ":",
+      "start_ms": 7298,
+      "end_ms": 7374
+    },
+    {
+      "word": "stores",
+      "start_ms": 7374,
+      "end_ms": 7830
+    },
+    {
+      "word": "neat",
+      "start_ms": 7830,
+      "end_ms": 8134
+    },
+    {
+      "word": "rows",
+      "start_ms": 8134,
+      "end_ms": 8439
+    },
+    {
+      "word": "and",
+      "start_ms": 8439,
+      "end_ms": 8667
+    },
+    {
+      "word": "columns",
+      "start_ms": 8667,
+      "end_ms": 9199
+    },
+    {
+      "word": "on",
+      "start_ms": 9199,
+      "end_ms": 9351
+    },
+    {
+      "word": "one",
+      "start_ms": 9351,
+      "end_ms": 9579
+    },
+    {
+      "word": "machine.",
+      "start_ms": 9579,
+      "end_ms": 10187
+    },
+    {
+      "word": "It",
+      "start_ms": 10187,
+      "end_ms": 10339
+    },
+    {
+      "word": "slows",
+      "start_ms": 10339,
+      "end_ms": 10719
+    },
+    {
+      "word": "down",
+      "start_ms": 10719,
+      "end_ms": 11023
+    },
+    {
+      "word": "or",
+      "start_ms": 11023,
+      "end_ms": 11175
+    },
+    {
+      "word": "fails",
+      "start_ms": 11175,
+      "end_ms": 11556
+    },
+    {
+      "word": "when",
+      "start_ms": 11556,
+      "end_ms": 11860
+    },
+    {
+      "word": "data",
+      "start_ms": 11860,
+      "end_ms": 12164
+    },
+    {
+      "word": "becomes",
+      "start_ms": 12164,
+      "end_ms": 12696
+    },
+    {
+      "word": "huge.",
+      "start_ms": 12696,
+      "end_ms": 13076
+    }
+  ]
+}

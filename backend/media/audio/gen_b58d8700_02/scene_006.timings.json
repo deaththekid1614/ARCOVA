@@ -1,0 +1,176 @@
+{
+  "scene_id": "scene_006",
+  "sequence_index": 6,
+  "lesson_key": "gen_b58d8700_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "08f4acb5a445d5bf19aac0169f4f8f2e",
+  "duration_ms": 12307,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Module",
+      "start_ms": 0,
+      "end_ms": 387
+    },
+    {
+      "word": "3",
+      "start_ms": 387,
+      "end_ms": 451
+    },
+    {
+      "word": "B11",
+      "start_ms": 451,
+      "end_ms": 644
+    },
+    {
+      "word": "Assess",
+      "start_ms": 644,
+      "end_ms": 1031
+    },
+    {
+      "word": "the",
+      "start_ms": 1031,
+      "end_ms": 1224
+    },
+    {
+      "word": "advantages",
+      "start_ms": 1224,
+      "end_ms": 1869
+    },
+    {
+      "word": "and",
+      "start_ms": 1869,
+      "end_ms": 2062
+    },
+    {
+      "word": "challenges",
+      "start_ms": 2062,
+      "end_ms": 2706
+    },
+    {
+      "word": "of",
+      "start_ms": 2706,
+      "end_ms": 2835
+    },
+    {
+      "word": "implementing",
+      "start_ms": 2835,
+      "end_ms": 3608
+    },
+    {
+      "word": "real-time",
+      "start_ms": 3608,
+      "end_ms": 4188
+    },
+    {
+      "word": "analytics",
+      "start_ms": 4188,
+      "end_ms": 4768
+    },
+    {
+      "word": "in",
+      "start_ms": 4768,
+      "end_ms": 4897
+    },
+    {
+      "word": "organizations.",
+      "start_ms": 4897,
+      "end_ms": 5799
+    },
+    {
+      "word": "Module",
+      "start_ms": 5799,
+      "end_ms": 6186
+    },
+    {
+      "word": "3",
+      "start_ms": 6186,
+      "end_ms": 6250
+    },
+    {
+      "word": "B12",
+      "start_ms": 6250,
+      "end_ms": 6443
+    },
+    {
+      "word": "Analyze",
+      "start_ms": 6443,
+      "end_ms": 6894
+    },
+    {
+      "word": "the",
+      "start_ms": 6894,
+      "end_ms": 7088
+    },
+    {
+      "word": "key",
+      "start_ms": 7088,
+      "end_ms": 7281
+    },
+    {
+      "word": "features",
+      "start_ms": 7281,
+      "end_ms": 7797
+    },
+    {
+      "word": "of",
+      "start_ms": 7797,
+      "end_ms": 7925
+    },
+    {
+      "word": "an",
+      "start_ms": 7925,
+      "end_ms": 8054
+    },
+    {
+      "word": "eﬀective",
+      "start_ms": 8054,
+      "end_ms": 8570
+    },
+    {
+      "word": "interactive",
+      "start_ms": 8570,
+      "end_ms": 9279
+    },
+    {
+      "word": "dashboard",
+      "start_ms": 9279,
+      "end_ms": 9858
+    },
+    {
+      "word": "and",
+      "start_ms": 9858,
+      "end_ms": 10052
+    },
+    {
+      "word": "their",
+      "start_ms": 10052,
+      "end_ms": 10374
+    },
+    {
+      "word": "contribution",
+      "start_ms": 10374,
+      "end_ms": 11147
+    },
+    {
+      "word": "to",
+      "start_ms": 11147,
+      "end_ms": 11276
+    },
+    {
+      "word": "decision",
+      "start_ms": 11276,
+      "end_ms": 11792
+    },
+    {
+      "word": "support.",
+      "start_ms": 11792,
+      "end_ms": 12307
+    }
+  ]
+}

@@ -51,6 +51,11 @@ class Settings(BaseSettings):
     ASSEMBLY_VIDEO_FPS: int = 24
     ASSEMBLY_SYNC_POLICY: str = "extend_visual_never_truncate_narration"
 
+    # Stage 4/5 persistence & reliability
+    SYNC_GENERATION: bool = True
+    MAIN_INSTITUTION_CODE: str = "ARCOVA-MAIN"
+    MAIN_INSTITUTION_NAME: str = "ARCOVA Academy"
+
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),
         env_file_encoding="utf-8",

@@ -1,0 +1,176 @@
+{
+  "scene_id": "scene_009",
+  "sequence_index": 9,
+  "lesson_key": "gen_b58d8700_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "48f55c007cc6d6a5ced145d047ca238a",
+  "duration_ms": 12307,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Module",
+      "start_ms": 0,
+      "end_ms": 385
+    },
+    {
+      "word": "4",
+      "start_ms": 385,
+      "end_ms": 449
+    },
+    {
+      "word": "B17",
+      "start_ms": 449,
+      "end_ms": 641
+    },
+    {
+      "word": "Evaluate",
+      "start_ms": 641,
+      "end_ms": 1154
+    },
+    {
+      "word": "the",
+      "start_ms": 1154,
+      "end_ms": 1346
+    },
+    {
+      "word": "signiﬁcance",
+      "start_ms": 1346,
+      "end_ms": 2051
+    },
+    {
+      "word": "of",
+      "start_ms": 2051,
+      "end_ms": 2179
+    },
+    {
+      "word": "Spark's",
+      "start_ms": 2179,
+      "end_ms": 2628
+    },
+    {
+      "word": "in-memory",
+      "start_ms": 2628,
+      "end_ms": 3205
+    },
+    {
+      "word": "processing",
+      "start_ms": 3205,
+      "end_ms": 3846
+    },
+    {
+      "word": "model",
+      "start_ms": 3846,
+      "end_ms": 4166
+    },
+    {
+      "word": "for",
+      "start_ms": 4166,
+      "end_ms": 4359
+    },
+    {
+      "word": "large-scale",
+      "start_ms": 4359,
+      "end_ms": 5064
+    },
+    {
+      "word": "data",
+      "start_ms": 5064,
+      "end_ms": 5320
+    },
+    {
+      "word": "analytics.",
+      "start_ms": 5320,
+      "end_ms": 5961
+    },
+    {
+      "word": "Module",
+      "start_ms": 5961,
+      "end_ms": 6346
+    },
+    {
+      "word": "4",
+      "start_ms": 6346,
+      "end_ms": 6410
+    },
+    {
+      "word": "B18",
+      "start_ms": 6410,
+      "end_ms": 6602
+    },
+    {
+      "word": "Assess",
+      "start_ms": 6602,
+      "end_ms": 6987
+    },
+    {
+      "word": "the",
+      "start_ms": 6987,
+      "end_ms": 7179
+    },
+    {
+      "word": "contribution",
+      "start_ms": 7179,
+      "end_ms": 7948
+    },
+    {
+      "word": "of",
+      "start_ms": 7948,
+      "end_ms": 8076
+    },
+    {
+      "word": "Spark",
+      "start_ms": 8076,
+      "end_ms": 8397
+    },
+    {
+      "word": "MLlib",
+      "start_ms": 8397,
+      "end_ms": 8717
+    },
+    {
+      "word": "to",
+      "start_ms": 8717,
+      "end_ms": 8846
+    },
+    {
+      "word": "the",
+      "start_ms": 8846,
+      "end_ms": 9038
+    },
+    {
+      "word": "implementation",
+      "start_ms": 9038,
+      "end_ms": 9935
+    },
+    {
+      "word": "of",
+      "start_ms": 9935,
+      "end_ms": 10064
+    },
+    {
+      "word": "end-to-end",
+      "start_ms": 10064,
+      "end_ms": 10705
+    },
+    {
+      "word": "machine",
+      "start_ms": 10705,
+      "end_ms": 11153
+    },
+    {
+      "word": "learning",
+      "start_ms": 11153,
+      "end_ms": 11666
+    },
+    {
+      "word": "pipelines.",
+      "start_ms": 11666,
+      "end_ms": 12307
+    }
+  ]
+}

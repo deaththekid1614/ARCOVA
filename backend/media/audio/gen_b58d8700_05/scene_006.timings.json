@@ -1,0 +1,211 @@
+{
+  "scene_id": "scene_006",
+  "sequence_index": 6,
+  "lesson_key": "gen_b58d8700_05",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "b78eedc81ae26eaaf14391ba3a009164",
+  "duration_ms": 15000,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "fraud",
+      "start_ms": 0,
+      "end_ms": 357
+    },
+    {
+      "word": "alerts",
+      "start_ms": 357,
+      "end_ms": 786
+    },
+    {
+      "word": "Spark",
+      "start_ms": 786,
+      "end_ms": 1143
+    },
+    {
+      "word": "Streaming,",
+      "start_ms": 1143,
+      "end_ms": 1857
+    },
+    {
+      "word": "real-time",
+      "start_ms": 1857,
+      "end_ms": 2500
+    },
+    {
+      "word": "analytics",
+      "start_ms": 2500,
+      "end_ms": 3143
+    },
+    {
+      "word": "Variety",
+      "start_ms": 3143,
+      "end_ms": 3643
+    },
+    {
+      "word": "Diﬀerent",
+      "start_ms": 3643,
+      "end_ms": 4214
+    },
+    {
+      "word": "data",
+      "start_ms": 4214,
+      "end_ms": 4500
+    },
+    {
+      "word": "types",
+      "start_ms": 4500,
+      "end_ms": 4857
+    },
+    {
+      "word": "Business",
+      "start_ms": 4857,
+      "end_ms": 5429
+    },
+    {
+      "word": "needs",
+      "start_ms": 5429,
+      "end_ms": 5786
+    },
+    {
+      "word": "all",
+      "start_ms": 5786,
+      "end_ms": 6000
+    },
+    {
+      "word": "data,",
+      "start_ms": 6000,
+      "end_ms": 6357
+    },
+    {
+      "word": "not",
+      "start_ms": 6357,
+      "end_ms": 6571
+    },
+    {
+      "word": "only",
+      "start_ms": 6571,
+      "end_ms": 6857
+    },
+    {
+      "word": "tables",
+      "start_ms": 6857,
+      "end_ms": 7286
+    },
+    {
+      "word": "NoSQL,",
+      "start_ms": 7286,
+      "end_ms": 7714
+    },
+    {
+      "word": "data",
+      "start_ms": 7714,
+      "end_ms": 8000
+    },
+    {
+      "word": "lakes,",
+      "start_ms": 8000,
+      "end_ms": 8429
+    },
+    {
+      "word": "Spark",
+      "start_ms": 8429,
+      "end_ms": 8786
+    },
+    {
+      "word": "SQL",
+      "start_ms": 8786,
+      "end_ms": 9000
+    },
+    {
+      "word": "Analysis",
+      "start_ms": 9000,
+      "end_ms": 9571
+    },
+    {
+      "word": "1.",
+      "start_ms": 9571,
+      "end_ms": 9714
+    },
+    {
+      "word": "Volume",
+      "start_ms": 9714,
+      "end_ms": 10143
+    },
+    {
+      "word": "forces",
+      "start_ms": 10143,
+      "end_ms": 10571
+    },
+    {
+      "word": "a",
+      "start_ms": 10571,
+      "end_ms": 10643
+    },
+    {
+      "word": "move",
+      "start_ms": 10643,
+      "end_ms": 10929
+    },
+    {
+      "word": "from",
+      "start_ms": 10929,
+      "end_ms": 11214
+    },
+    {
+      "word": "one",
+      "start_ms": 11214,
+      "end_ms": 11429
+    },
+    {
+      "word": "big",
+      "start_ms": 11429,
+      "end_ms": 11643
+    },
+    {
+      "word": "server",
+      "start_ms": 11643,
+      "end_ms": 12071
+    },
+    {
+      "word": "to",
+      "start_ms": 12071,
+      "end_ms": 12214
+    },
+    {
+      "word": "many",
+      "start_ms": 12214,
+      "end_ms": 12500
+    },
+    {
+      "word": "cheap",
+      "start_ms": 12500,
+      "end_ms": 12857
+    },
+    {
+      "word": "machines",
+      "start_ms": 12857,
+      "end_ms": 13429
+    },
+    {
+      "word": "(horizontal",
+      "start_ms": 13429,
+      "end_ms": 14214
+    },
+    {
+      "word": "scaling).",
+      "start_ms": 14214,
+      "end_ms": 14857
+    },
+    {
+      "word": "2.",
+      "start_ms": 14857,
+      "end_ms": 15000
+    }
+  ]
+}

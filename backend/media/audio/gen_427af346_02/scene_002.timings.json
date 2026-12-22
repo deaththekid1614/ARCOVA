@@ -1,0 +1,76 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_427af346_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "65e090f6f77aef21179d4b3df093cb73",
+  "duration_ms": 4615,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "findings.",
+      "start_ms": 0,
+      "end_ms": 670
+    },
+    {
+      "word": "Python",
+      "start_ms": 670,
+      "end_ms": 1117
+    },
+    {
+      "word": "and",
+      "start_ms": 1117,
+      "end_ms": 1340
+    },
+    {
+      "word": "SQL",
+      "start_ms": 1340,
+      "end_ms": 1563
+    },
+    {
+      "word": "are",
+      "start_ms": 1563,
+      "end_ms": 1786
+    },
+    {
+      "word": "common",
+      "start_ms": 1786,
+      "end_ms": 2233
+    },
+    {
+      "word": "tools",
+      "start_ms": 2233,
+      "end_ms": 2605
+    },
+    {
+      "word": "for",
+      "start_ms": 2605,
+      "end_ms": 2829
+    },
+    {
+      "word": "data",
+      "start_ms": 2829,
+      "end_ms": 3126
+    },
+    {
+      "word": "handling",
+      "start_ms": 3126,
+      "end_ms": 3722
+    },
+    {
+      "word": "and",
+      "start_ms": 3722,
+      "end_ms": 3945
+    },
+    {
+      "word": "analysis.",
+      "start_ms": 3945,
+      "end_ms": 4615
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import {
   archiveCourse,
   assignTeacher,
@@ -25,6 +25,7 @@ import {
   listSources,
   loginOperator,
   previewCourse,
+  processStuckJobs,
   publishCourse,
   regenerateSceneAudio,
   retryJob,
@@ -41,28 +42,62 @@ import {
   UserMe,
 } from "./api";
 
-type TabKey = "upload" | "jobs" | "courses" | "audit";
+type TabKey = "upload" | "jobs" | "studio" | "audit";
+type StudioTab = "content" | "access";
+type ToastState = { type: "ok" | "error"; text: string } | null;
 
 const DEV_ROLES = ["developer_operator", "platform_admin", "platform_owner"];
+const LS_TAB = "arcova_dev_tab_v2";
+const LS_COURSE = "arcova_dev_course_v2";
+const LS_JOB = "arcova_dev_job_v2";
 
-function statusPillClass(status: string): string {
-  if (["published", "approved", "awaiting_review", "completed", "active"].includes(status))
+const PIPELINE_STEPS = [
+  "uploaded",
+  "validating",
+  "extracting",
+  "planning",
+  "generating_voice_and_visuals",
+  "assembling",
+  "quality_check",
+  "awaiting_review",
+  "published",
+];
+
+function statusPill(status: string): string {
+  const s = (status || "").toLowerCase();
+  if (["published", "approved", "awaiting_review", "completed", "active", "processed"].includes(s)) {
     return "pill pill-ok";
-  if (["failed", "rejected", "archived", "inactive"].includes(status)) return "pill pill-danger";
-  if (["needs_regeneration", "quality_check", "assembling", "draft"].includes(status))
+  }
+  if (["failed", "rejected", "archived", "inactive"].includes(s)) {
+    return "pill pill-danger";
+  }
+  if (["needs_regeneration", "draft", "quality_check", "assembling"].includes(s)) {
     return "pill pill-warn";
-  if (
-    [
-      "extracting",
-      "planning",
-      "generating_voice_and_visuals",
-      "validating",
-      "received",
-      "uploaded",
-    ].includes(status)
-  )
+  }
+  if (s === "uploaded" || s === "received" || s === "extracting" || s === "planning" || s === "generating_voice_and_visuals" || s === "validating") {
     return "pill pill-info";
+  }
   return "pill";
+}
+
+function formatDuration(ms: number | null | undefined): string {
+  if (!ms || ms <= 0) return "0s";
+  const sec = ms / 1000;
+  if (sec < 60) return `${sec.toFixed(1)}s`;
+  const m = Math.floor(sec / 60);
+  const s = Math.round(sec % 60);
+  return `${m}m ${s}s`;
+}
+
+function formatJsonEntries(obj: Record<string, unknown> | null | undefined): [string, string][] {
+  if (!obj) return [];
+  return Object.entries(obj).map(([k, v]) => {
+    let val = "";
+    if (v === null || v === undefined) val = "—";
+    else if (typeof v === "object") val = JSON.stringify(v);
+    else val = String(v);
+    return [k, val];
+  });
 }
 
 export default function App() {
@@ -76,11 +111,10 @@ export default function App() {
   const [loginError, setLoginError] = useState<string | null>(null);
   const [loginBusy, setLoginBusy] = useState(false);
 
-  // Shell
+  // UI shell
   const [tab, setTab] = useState<TabKey>("upload");
-  const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [toast, setToast] = useState<ToastState>(null);
+  const [busyKey, setBusyKey] = useState<string | null>(null);
 
   // Upload & sources
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -92,7 +126,9 @@ export default function App() {
   const [copyrightConfirmed, setCopyrightConfirmed] = useState(false);
   const [startJobImmediately, setStartJobImmediately] = useState(true);
   const [sources, setSources] = useState<SourceDocumentSummary[]>([]);
-  const [selectedSourceDetail, setSelectedSourceDetail] = useState<{
+  const [sourcesLoading, setSourcesLoading] = useState(false);
+  const [sourceSearch, setSourceSearch] = useState("");
+  const [inspectSource, setInspectSource] = useState<{
     source_document: SourceDocumentSummary;
     extraction: {
       raw_text: string | null;
@@ -104,29 +140,54 @@ export default function App() {
 
   // Jobs
   const [jobs, setJobs] = useState<GenerationJobSummary[]>([]);
+  const [jobsLoading, setJobsLoading] = useState(false);
+  const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
   const [selectedJob, setSelectedJob] = useState<GenerationJobDetail | null>(null);
+  const [jobInnerTab, setJobInnerTab] = useState<"checks" | "assembly" | "events">("checks");
 
   // Courses
   const [courses, setCourses] = useState<DeveloperCourseListItem[]>([]);
+  const [coursesLoading, setCoursesLoading] = useState(false);
+  const [courseSearch, setCourseSearch] = useState("");
+  const [courseFilter, setCourseFilter] = useState<"all" | "published" | "draft">("all");
+  const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
   const [selectedCourse, setSelectedCourse] = useState<DeveloperCoursePreviewResponse | null>(null);
   const [courseAccess, setCourseAccess] = useState<DeveloperCourseAccessResponse | null>(null);
+  const [studioTab, setStudioTab] = useState<StudioTab>("content");
+  const [reviewNotes, setReviewNotes] = useState("");
   const [assignEmail, setAssignEmail] = useState("teacher1@arcova.edu");
   const [enrollEmail, setEnrollEmail] = useState("student1@arcova.edu");
-  const [lessonEditDraft, setLessonEditDraft] = useState<
-    Record<string, { title: string; xp_reward: number; summary: string }>
-  >({});
-  const [sceneDraft, setSceneDraft] = useState<Record<string, string>>({});
-  const [questionDraft, setQuestionDraft] = useState<
+
+  // Drafts
+  const [lessonDrafts, setLessonDrafts] = useState<Record<string, { title: string; summary: string; xp_reward: number }>>({});
+  const [sceneDrafts, setSceneDrafts] = useState<Record<string, string>>({});
+  const [questionDrafts, setQuestionDrafts] = useState<
     Record<string, { prompt: string; correct_answer: string; hint: string; explanation: string }>
   >({});
-  const [reviewNotes, setReviewNotes] = useState("");
-  const [regenBusySceneId, setRegenBusySceneId] = useState<string | null>(null);
 
   // Audit
   const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
+  const [auditSearch, setAuditSearch] = useState("");
+
+  const restoredRef = useRef(false);
+
+  function showToast(type: "ok" | "error", text: string) {
+    setToast({ type, text });
+  }
 
   useEffect(() => {
-    async function restore() {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 5500);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  function selectTab(next: TabKey) {
+    setTab(next);
+    localStorage.setItem(LS_TAB, next);
+  }
+
+  useEffect(() => {
+    async function restoreAuth() {
       const token = getStoredToken();
       if (!token) {
         setCheckingAuth(false);
@@ -145,30 +206,39 @@ export default function App() {
         setCheckingAuth(false);
       }
     }
-    restore();
+    restoreAuth();
   }, []);
 
-  async function refreshSources() {
+  async function refreshSources(silent = false) {
+    if (!silent) setSourcesLoading(true);
     try {
       setSources(await listSources());
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load sources");
+      if (!silent) showToast("error", err instanceof Error ? err.message : "Failed to load sources");
+    } finally {
+      setSourcesLoading(false);
     }
   }
 
-  async function refreshJobs() {
+  async function refreshJobs(silent = false) {
+    if (!silent) setJobsLoading(true);
     try {
       setJobs(await listJobs());
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load jobs");
+      if (!silent) showToast("error", err instanceof Error ? err.message : "Failed to load jobs");
+    } finally {
+      setJobsLoading(false);
     }
   }
 
-  async function refreshCourses() {
+  async function refreshCourses(silent = false) {
+    if (!silent) setCoursesLoading(true);
     try {
       setCourses(await listDeveloperCourses());
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load courses");
+      if (!silent) showToast("error", err instanceof Error ? err.message : "Failed to load courses");
+    } finally {
+      setCoursesLoading(false);
     }
   }
 
@@ -176,40 +246,131 @@ export default function App() {
     try {
       setAuditLogs(await fetchAuditLogs(200));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load audit logs");
+      showToast("error", err instanceof Error ? err.message : "Failed to load audit logs");
     }
   }
 
-  async function refreshAccess(courseId: string) {
+  function hydrateCourseDrafts(preview: DeveloperCoursePreviewResponse) {
+    const lDraft: Record<string, { title: string; summary: string; xp_reward: number }> = {};
+    const sDraft: Record<string, string> = {};
+    const qDraft: Record<string, { prompt: string; correct_answer: string; hint: string; explanation: string }> = {};
+    for (const mod of preview.modules) {
+      for (const lesson of mod.lessons) {
+        lDraft[lesson.id] = {
+          title: lesson.title,
+          summary: lesson.summary ?? "",
+          xp_reward: lesson.xp_reward,
+        };
+        for (const scene of lesson.scenes) {
+          sDraft[scene.id] = scene.narration_text;
+        }
+        for (const a of lesson.assessments) {
+          for (const q of a.questions) {
+            qDraft[q.id] = {
+              prompt: q.prompt,
+              correct_answer: q.correct_answer,
+              hint: q.hint ?? "",
+              explanation: q.explanation ?? "",
+            };
+          }
+        }
+      }
+    }
+    setLessonDrafts(lDraft);
+    setSceneDrafts(sDraft);
+    setQuestionDrafts(qDraft);
+  }
+
+  async function openCourse(courseId: string, silent = false) {
     try {
-      setCourseAccess(await getCourseAccess(courseId));
+      const [preview, access] = await Promise.all([
+        previewCourse(courseId),
+        getCourseAccess(courseId),
+      ]);
+      setSelectedCourseId(courseId);
+      localStorage.setItem(LS_COURSE, courseId);
+      setSelectedCourse(preview);
+      setCourseAccess(access);
+      hydrateCourseDrafts(preview);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load course access");
+      if (!silent) showToast("error", err instanceof Error ? err.message : "Failed to open course");
+      if (silent && localStorage.getItem(LS_COURSE) === courseId) {
+        localStorage.removeItem(LS_COURSE);
+      }
     }
   }
+
+  async function openJob(jobId: string, silent = false) {
+    try {
+      const detail = await getJobDetail(jobId);
+      setSelectedJobId(jobId);
+      localStorage.setItem(LS_JOB, jobId);
+      setSelectedJob(detail);
+    } catch (err) {
+      if (!silent) showToast("error", err instanceof Error ? err.message : "Failed to open job");
+      if (silent && localStorage.getItem(LS_JOB) === jobId) {
+        localStorage.removeItem(LS_JOB);
+      }
+    }
+  }
+
+  // Restore persisted tab/course/job after login
+  useEffect(() => {
+    if (!user) {
+      restoredRef.current = false;
+      return;
+    }
+    if (restoredRef.current) return;
+    restoredRef.current = true;
+
+    const savedTab = localStorage.getItem(LS_TAB) as TabKey | null;
+    if (savedTab && ["upload", "jobs", "studio", "audit"].includes(savedTab)) {
+      setTab(savedTab);
+    }
+    refreshSources(true);
+    refreshJobs(true);
+    refreshCourses(true);
+
+    const savedCourse = localStorage.getItem(LS_COURSE);
+    if (savedCourse) openCourse(savedCourse, true);
+    const savedJob = localStorage.getItem(LS_JOB);
+    if (savedJob) openJob(savedJob, true);
+  }, [user]);
 
   useEffect(() => {
     if (!user) return;
-    if (tab === "upload") refreshSources();
-    if (tab === "jobs") refreshJobs();
-    if (tab === "courses") refreshCourses();
+    if (tab === "upload") refreshSources(true);
+    if (tab === "jobs") refreshJobs(true);
+    if (tab === "studio") refreshCourses(true);
     if (tab === "audit") refreshAudit();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, tab]);
 
+  // Auto-poll active jobs
+  const hasActiveJobs = useMemo(
+    () =>
+      jobs.some((j) =>
+        ["received", "uploaded", "validating", "extracting", "planning", "awaiting_generation", "generating_voice_and_visuals", "assembling", "quality_check"].includes(
+          j.status
+        )
+      ),
+    [jobs]
+  );
+
   useEffect(() => {
-    if (!user || tab !== "jobs") return;
+    if (!user) return;
+    if (!hasActiveJobs && !(selectedJob && ["received", "uploaded", "validating", "extracting", "planning", "awaiting_generation", "generating_voice_and_visuals", "assembling", "quality_check"].includes(selectedJob.job.status))) {
+      return;
+    }
     const timer = setInterval(() => {
-      refreshJobs();
-      if (selectedJob) {
-        getJobDetail(selectedJob.job.id)
+      refreshJobs(true);
+      if (selectedJobId) {
+        getJobDetail(selectedJobId)
           .then((d) => setSelectedJob(d))
           .catch(() => {});
       }
     }, 2500);
     return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, tab, selectedJob?.job.id]);
+  }, [user, hasActiveJobs, selectedJobId, selectedJob?.job.status]);
 
   async function handleLogin(e: FormEvent) {
     e.preventDefault();
@@ -223,7 +384,6 @@ export default function App() {
         return;
       }
       setUser(data.user);
-      setTab("upload");
     } catch (err) {
       setLoginError(err instanceof Error ? err.message : "Login failed");
     } finally {
@@ -234,33 +394,24 @@ export default function App() {
   function handleLogout() {
     clearStoredToken();
     setUser(null);
+    setSelectedCourse(null);
+    setSelectedCourseId(null);
+    setSelectedJob(null);
+    setSelectedJobId(null);
     setSources([]);
     setJobs([]);
     setCourses([]);
-    setSelectedJob(null);
-    setSelectedCourse(null);
-    setCourseAccess(null);
     setAuditLogs([]);
   }
 
   async function handleUpload(e: FormEvent) {
     e.preventDefault();
-    setError(null);
-    setNotice(null);
     const file = fileInputRef.current?.files?.[0];
-    if (!file) {
-      setError("Please choose a PDF, DOCX, or PPTX file.");
-      return;
-    }
-    if (!moduleTitle.trim()) {
-      setError("Module title is required.");
-      return;
-    }
-    if (!copyrightConfirmed) {
-      setError("Please confirm copyright/permission before uploading.");
-      return;
-    }
-    setBusy(true);
+    if (!file) return showToast("error", "Choose a PDF, DOCX, or PPTX file.");
+    if (!moduleTitle.trim()) return showToast("error", "Module title is required.");
+    if (!copyrightConfirmed) return showToast("error", "Confirm copyright/permission first.");
+
+    setBusyKey("upload");
     try {
       const res = await uploadSourceModule({
         file,
@@ -272,323 +423,265 @@ export default function App() {
         copyrightConfirmed,
         startJob: startJobImmediately,
       });
-      setNotice(`${res.message} Job ID: ${res.job_id ?? "none"}`);
+      showToast("ok", `${res.message}${res.job_id ? ` (job ${res.job_id.slice(0, 8)})` : ""}`);
       setModuleTitle("");
       setSubject("");
       if (fileInputRef.current) fileInputRef.current.value = "";
-      await refreshSources();
-      await refreshJobs();
-      setTab("jobs");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Upload failed");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function openSourceDetail(sourceId: string) {
-    setError(null);
-    try {
-      setSelectedSourceDetail(await getSourceDetail(sourceId));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load source detail");
-    }
-  }
-
-  async function openJobDetail(jobId: string) {
-    setError(null);
-    try {
-      setSelectedJob(await getJobDetail(jobId));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load job detail");
-    }
-  }
-
-  async function handleStartJob(jobId: string) {
-    setBusy(true);
-    setError(null);
-    try {
-      const res = await startJob(jobId);
-      setNotice(res.message);
-      await refreshJobs();
-      await openJobDetail(jobId);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to start job");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function handleRetryJob(jobId: string) {
-    setBusy(true);
-    setError(null);
-    try {
-      const res = await retryJob(jobId);
-      setNotice(res.message);
-      await refreshJobs();
-      await openJobDetail(jobId);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to retry job");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function openCoursePreview(courseId: string) {
-    setError(null);
-    setNotice(null);
-    try {
-      const [preview, access] = await Promise.all([
-        previewCourse(courseId),
-        getCourseAccess(courseId),
-      ]);
-      setSelectedCourse(preview);
-      setCourseAccess(access);
-
-      const lDraft: Record<string, { title: string; xp_reward: number; summary: string }> = {};
-      const sDraft: Record<string, string> = {};
-      const qDraft: Record<
-        string,
-        { prompt: string; correct_answer: string; hint: string; explanation: string }
-      > = {};
-
-      for (const mod of preview.modules) {
-        for (const lesson of mod.lessons) {
-          lDraft[lesson.id] = {
-            title: lesson.title,
-            xp_reward: lesson.xp_reward,
-            summary: lesson.summary ?? "",
-          };
-          for (const scene of lesson.scenes) {
-            sDraft[scene.id] = scene.narration_text;
-          }
-          for (const assessment of lesson.assessments) {
-            for (const q of assessment.questions) {
-              qDraft[q.id] = {
-                prompt: q.prompt,
-                correct_answer: q.correct_answer,
-                hint: q.hint ?? "",
-                explanation: q.explanation ?? "",
-              };
-            }
-          }
-        }
+      await Promise.all([refreshSources(true), refreshJobs(true), refreshCourses(true)]);
+      if (res.job_id) {
+        await openJob(res.job_id, true);
+        selectTab("jobs");
       }
-      setLessonEditDraft(lDraft);
-      setSceneDraft(sDraft);
-      setQuestionDraft(qDraft);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load course preview");
+      showToast("error", err instanceof Error ? err.message : "Upload failed");
+    } finally {
+      setBusyKey(null);
+    }
+  }
+
+  async function handleInspectSource(sourceId: string) {
+    try {
+      const detail = await getSourceDetail(sourceId);
+      setInspectSource(detail);
+    } catch (err) {
+      showToast("error", err instanceof Error ? err.message : "Failed to inspect source");
+    }
+  }
+
+  async function handleStartOrRetryJob(jobId: string, isRetry: boolean) {
+    setBusyKey(`job-${jobId}`);
+    try {
+      const res = isRetry ? await retryJob(jobId) : await startJob(jobId);
+      showToast("ok", res.message);
+      await refreshJobs(true);
+      await openJob(jobId, true);
+      await refreshCourses(true);
+    } catch (err) {
+      showToast("error", err instanceof Error ? err.message : "Job action failed");
+    } finally {
+      setBusyKey(null);
+    }
+  }
+
+  async function handleProcessStuckJobs() {
+    setBusyKey("process-stuck");
+    try {
+      const res = await processStuckJobs();
+      showToast("ok", res.message);
+      await Promise.all([refreshJobs(true), refreshCourses(true), refreshSources(true)]);
+      if (selectedJobId) await openJob(selectedJobId, true);
+    } catch (err) {
+      showToast("error", err instanceof Error ? err.message : "Failed to process stuck jobs");
+    } finally {
+      setBusyKey(null);
     }
   }
 
   async function handleSaveLesson(lesson: DeveloperLessonItem) {
-    const draft = lessonEditDraft[lesson.id];
-    if (!draft) return;
-    setError(null);
-    setBusy(true);
+    const d = lessonDrafts[lesson.id];
+    if (!d) return;
+    setBusyKey(`lesson-${lesson.id}`);
     try {
       await updateLesson(lesson.id, {
-        title: draft.title,
-        summary: draft.summary,
-        xp_reward: draft.xp_reward,
+        title: d.title,
+        summary: d.summary,
+        xp_reward: d.xp_reward,
       });
-      setNotice("Lesson updated.");
-      if (selectedCourse) await openCoursePreview(selectedCourse.id);
+      showToast("ok", "Lesson saved.");
+      if (selectedCourseId) await openCourse(selectedCourseId, true);
+      await refreshCourses(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Lesson update failed");
+      showToast("error", err instanceof Error ? err.message : "Lesson save failed");
     } finally {
-      setBusy(false);
+      setBusyKey(null);
     }
   }
 
   async function handleSaveScene(scene: DeveloperSceneItem) {
-    const text = sceneDraft[scene.id] ?? "";
-    if (!text.trim()) {
-      setError("Narration cannot be empty.");
-      return;
-    }
-    setError(null);
-    setBusy(true);
+    const text = sceneDrafts[scene.id] ?? "";
+    if (!text.trim()) return showToast("error", "Narration cannot be empty.");
+    setBusyKey(`scene-save-${scene.id}`);
     try {
       await updateScene(scene.id, { narration_text: text });
-      setNotice("Scene updated and media re-synthesized/reassembled.");
-      if (selectedCourse) await openCoursePreview(selectedCourse.id);
+      showToast("ok", "Scene narration saved and audio re-synthesized.");
+      if (selectedCourseId) await openCourse(selectedCourseId, true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Scene update failed");
+      showToast("error", err instanceof Error ? err.message : "Scene update failed");
     } finally {
-      setBusy(false);
+      setBusyKey(null);
     }
   }
 
-  async function handleRegenerateSceneAudio(scene: DeveloperSceneItem) {
-    setError(null);
-    setBusy(true);
-    setRegenBusySceneId(scene.id);
+  async function handleRegenScene(scene: DeveloperSceneItem) {
+    setBusyKey(`scene-regen-${scene.id}`);
     try {
       const res = await regenerateSceneAudio(scene.id);
-      setNotice(res.message);
-      if (selectedCourse) await openCoursePreview(selectedCourse.id);
+      showToast("ok", res.message);
+      if (selectedCourseId) await openCourse(selectedCourseId, true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Regenerate audio failed");
+      showToast("error", err instanceof Error ? err.message : "Regenerate audio failed");
     } finally {
-      setRegenBusySceneId(null);
-      setBusy(false);
+      setBusyKey(null);
     }
   }
 
   async function handleSaveQuestion(q: DeveloperQuestionItem) {
-    const draft = questionDraft[q.id];
-    if (!draft) return;
-    setError(null);
-    setBusy(true);
+    const d = questionDrafts[q.id];
+    if (!d) return;
+    setBusyKey(`q-${q.id}`);
     try {
       await updateQuestion(q.id, {
-        prompt: draft.prompt,
-        correct_answer: draft.correct_answer,
-        hint: draft.hint,
-        explanation: draft.explanation,
+        prompt: d.prompt,
+        correct_answer: d.correct_answer,
+        hint: d.hint,
+        explanation: d.explanation,
       });
-      setNotice("Question updated.");
-      if (selectedCourse) await openCoursePreview(selectedCourse.id);
+      showToast("ok", "Question saved.");
+      if (selectedCourseId) await openCourse(selectedCourseId, true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Question update failed");
+      showToast("error", err instanceof Error ? err.message : "Question save failed");
     } finally {
-      setBusy(false);
+      setBusyKey(null);
     }
   }
 
   async function handleReview(decision: "approved" | "rejected" | "needs_regeneration") {
-    if (!selectedCourse) return;
-    setError(null);
-    setBusy(true);
+    if (!selectedCourseId) return;
+    setBusyKey(`review-${decision}`);
     try {
-      const res = await reviewCourse(selectedCourse.id, decision, reviewNotes);
-      setNotice(res.message);
+      const res = await reviewCourse(selectedCourseId, decision, reviewNotes);
+      showToast("ok", res.message);
       setReviewNotes("");
-      await openCoursePreview(selectedCourse.id);
-      await refreshCourses();
+      await openCourse(selectedCourseId, true);
+      await refreshCourses(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Review decision failed");
+      showToast("error", err instanceof Error ? err.message : "Review failed");
     } finally {
-      setBusy(false);
+      setBusyKey(null);
     }
   }
 
   async function handlePublishAction(action: "publish" | "unpublish" | "archive") {
-    if (!selectedCourse) return;
-    setError(null);
-    setBusy(true);
+    if (!selectedCourseId) return;
+    setBusyKey(`pub-${action}`);
     try {
-      let res;
-      if (action === "publish") res = await publishCourse(selectedCourse.id);
-      else if (action === "unpublish") res = await unpublishCourse(selectedCourse.id);
-      else res = await archiveCourse(selectedCourse.id);
-      setNotice(res.message);
-      await openCoursePreview(selectedCourse.id);
-      await refreshCourses();
+      const res =
+        action === "publish"
+          ? await publishCourse(selectedCourseId)
+          : action === "unpublish"
+          ? await unpublishCourse(selectedCourseId)
+          : await archiveCourse(selectedCourseId);
+      showToast("ok", res.message);
+      await openCourse(selectedCourseId, true);
+      await refreshCourses(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : `Failed to ${action} course`);
+      showToast("error", err instanceof Error ? err.message : `Failed to ${action}`);
     } finally {
-      setBusy(false);
+      setBusyKey(null);
     }
   }
 
   async function handleAssignTeacher() {
-    if (!selectedCourse || !assignEmail.trim()) return;
-    setError(null);
-    setBusy(true);
+    if (!selectedCourseId || !assignEmail.trim()) return;
+    setBusyKey("assign-teacher");
     try {
-      const res = await assignTeacher(selectedCourse.id, assignEmail.trim());
-      setNotice(res.message);
-      await refreshAccess(selectedCourse.id);
-      await refreshCourses();
+      const res = await assignTeacher(selectedCourseId, assignEmail.trim());
+      showToast("ok", res.message);
+      await openCourse(selectedCourseId, true);
+      await refreshCourses(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Assign teacher failed");
+      showToast("error", err instanceof Error ? err.message : "Assign teacher failed");
     } finally {
-      setBusy(false);
+      setBusyKey(null);
     }
   }
 
   async function handleEnrollStudent() {
-    if (!selectedCourse || !enrollEmail.trim()) return;
-    setError(null);
-    setBusy(true);
+    if (!selectedCourseId || !enrollEmail.trim()) return;
+    setBusyKey("enroll-student");
     try {
-      const res = await enrollStudent(selectedCourse.id, enrollEmail.trim());
-      setNotice(res.message);
-      await refreshAccess(selectedCourse.id);
-      await refreshCourses();
+      const res = await enrollStudent(selectedCourseId, enrollEmail.trim());
+      showToast("ok", res.message);
+      await openCourse(selectedCourseId, true);
+      await refreshCourses(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Enroll student failed");
+      showToast("error", err instanceof Error ? err.message : "Enroll student failed");
     } finally {
-      setBusy(false);
+      setBusyKey(null);
     }
   }
 
   async function handleUnassignTeacher(assignmentId: string) {
-    if (!selectedCourse) return;
-    setError(null);
-    setBusy(true);
+    if (!selectedCourseId) return;
+    setBusyKey(`unassign-${assignmentId}`);
     try {
-      const res = await unassignTeacher(selectedCourse.id, assignmentId);
-      setNotice(res.message);
-      await refreshAccess(selectedCourse.id);
-      await refreshCourses();
+      const res = await unassignTeacher(selectedCourseId, assignmentId);
+      showToast("ok", res.message);
+      await openCourse(selectedCourseId, true);
+      await refreshCourses(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Remove teacher failed");
+      showToast("error", err instanceof Error ? err.message : "Remove teacher failed");
     } finally {
-      setBusy(false);
+      setBusyKey(null);
     }
   }
 
   async function handleUnenrollStudent(enrollmentId: string) {
-    if (!selectedCourse) return;
-    setError(null);
-    setBusy(true);
+    if (!selectedCourseId) return;
+    setBusyKey(`unenroll-${enrollmentId}`);
     try {
-      const res = await unenrollStudent(selectedCourse.id, enrollmentId);
-      setNotice(res.message);
-      await refreshAccess(selectedCourse.id);
-      await refreshCourses();
+      const res = await unenrollStudent(selectedCourseId, enrollmentId);
+      showToast("ok", res.message);
+      await openCourse(selectedCourseId, true);
+      await refreshCourses(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Remove student failed");
+      showToast("error", err instanceof Error ? err.message : "Remove student failed");
     } finally {
-      setBusy(false);
+      setBusyKey(null);
     }
   }
 
-  function publishBlockReason(course: DeveloperCoursePreviewResponse): string | null {
-    const totalLessons = course.modules.reduce((sum, m) => sum + m.lessons.length, 0);
-    if (totalLessons === 0) return "Cannot publish: course has 0 lessons.";
-    if (course.latest_job_status && course.latest_review_decision !== "approved") {
-      return "Approve this course in review first (generated from a job).";
-    }
-    return null;
-  }
-
-  function renderAudioQaList(items: AudioQaItem[], compact = false) {
-    if (!items || items.length === 0) return null;
-    const failed = items.filter((i) => !i.passed);
-    return (
-      <div className="quality-list">
-        {items.map((item, idx) => (
-          <div key={`${item.code}-${item.scene_id ?? "global"}-${idx}`} className="quality-row">
-            <span className="mono">{item.code}</span>
-            <span>{item.message}</span>
-            <span className={item.passed ? "pill pill-ok" : "pill pill-danger"}>
-              {item.passed ? "PASS" : "FAIL"}
-            </span>
-          </div>
-        ))}
-        {compact && failed.length > 0 && (
-          <div className="error-box" style={{ marginTop: 6, marginBottom: 0 }}>
-            {failed.length} audio QA check(s) failed.
-          </div>
-        )}
-      </div>
+  const filteredSources = useMemo(() => {
+    const q = sourceSearch.trim().toLowerCase();
+    if (!q) return sources;
+    return sources.filter(
+      (s) =>
+        s.original_filename.toLowerCase().includes(q) ||
+        s.module_title.toLowerCase().includes(q) ||
+        s.status.toLowerCase().includes(q)
     );
-  }
+  }, [sources, sourceSearch]);
+
+  const filteredCourses = useMemo(() => {
+    const q = courseSearch.trim().toLowerCase();
+    return courses.filter((c) => {
+      if (courseFilter === "published" && c.status !== "published") return false;
+      if (courseFilter === "draft" && c.status !== "draft") return false;
+      if (!q) return true;
+      return c.title.toLowerCase().includes(q) || (c.description ?? "").toLowerCase().includes(q);
+    });
+  }, [courses, courseSearch, courseFilter]);
+
+  const filteredAudit = useMemo(() => {
+    const q = auditSearch.trim().toLowerCase();
+    if (!q) return auditLogs;
+    return auditLogs.filter(
+      (l) =>
+        l.action.toLowerCase().includes(q) ||
+        l.entity_type.toLowerCase().includes(q) ||
+        (l.entity_id ?? "").toLowerCase().includes(q)
+    );
+  }, [auditLogs, auditSearch]);
+
+  const stuckCount = useMemo(
+    () =>
+      jobs.filter((j) =>
+        ["received", "uploaded", "validating", "extracting", "planning", "awaiting_generation", "generating_voice_and_visuals", "assembling", "quality_check"].includes(
+          j.status
+        )
+      ).length,
+    [jobs]
+  );
 
   if (checkingAuth) {
     return (
@@ -606,15 +699,12 @@ export default function App() {
         <div className="main-container">
           <div className="login-wrap">
             <h1>ARCOVA Internal Ops</h1>
-            <p className="login-sub">
-              Operator sign-in with email, password, and 6-digit authenticator code.
-            </p>
+            <p className="login-sub">Operator sign-in with email, password, and 6-digit authenticator code.</p>
             {loginError && <div className="error-box">{loginError}</div>}
             <form onSubmit={handleLogin}>
               <div className="field">
-                <label htmlFor="dev-email">Email</label>
+                <label>Email</label>
                 <input
-                  id="dev-email"
                   type="email"
                   required
                   value={email}
@@ -623,9 +713,8 @@ export default function App() {
                 />
               </div>
               <div className="field">
-                <label htmlFor="dev-password">Password</label>
+                <label>Password</label>
                 <input
-                  id="dev-password"
                   type="password"
                   required
                   value={password}
@@ -633,9 +722,8 @@ export default function App() {
                 />
               </div>
               <div className="field">
-                <label htmlFor="dev-otp">Authenticator code (6 digits)</label>
+                <label>Authenticator code (6 digits)</label>
                 <input
-                  id="dev-otp"
                   type="text"
                   inputMode="numeric"
                   maxLength={6}
@@ -645,13 +733,8 @@ export default function App() {
                   placeholder="123456"
                 />
               </div>
-              <button
-                type="submit"
-                className="btn btn-primary"
-                style={{ width: "100%" }}
-                disabled={loginBusy}
-              >
-                {loginBusy ? "Signing in..." : "Sign in"}
+              <button className="btn btn-primary" type="submit" style={{ width: "100%" }} disabled={loginBusy}>
+                {loginBusy ? <><span className="spinner" /> Signing in...</> : "Sign in"}
               </button>
             </form>
           </div>
@@ -660,7 +743,15 @@ export default function App() {
     );
   }
 
-  const blockReason = selectedCourse ? publishBlockReason(selectedCourse) : null;
+  const publishBlockReason = (() => {
+    if (!selectedCourse) return null;
+    const totalLessons = selectedCourse.modules.reduce((s, m) => s + m.lessons.length, 0);
+    if (totalLessons === 0) return "Cannot publish: 0 lessons.";
+    if (selectedCourse.latest_job_status && selectedCourse.latest_review_decision !== "approved") {
+      return "Approve in review first.";
+    }
+    return null;
+  })();
 
   return (
     <div className="app-shell">
@@ -669,857 +760,742 @@ export default function App() {
           <span className="brand-badge">ARCOVA</span>
           <span>Internal Content Ops</span>
         </div>
-        <div className="topbar-user">
-          <a
-            className="btn btn-secondary btn-small"
-            href="http://localhost:5173"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Student Portal ↗
-          </a>
-          <a
-            className="btn btn-secondary btn-small"
-            href="http://localhost:5174"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Teacher Portal ↗
-          </a>
-          <span>
-            {user.full_name} ({user.email}) · MFA {user.mfa_enabled ? "ON" : "OFF"}
-          </span>
-          <button className="btn btn-danger btn-small" onClick={handleLogout}>
-            Sign out
-          </button>
+        <div className="topbar-right">
+          <a className="btn btn-ghost btn-sm" href="http://localhost:5173" target="_blank" rel="noreferrer">Student ↗</a>
+          <a className="btn btn-ghost btn-sm" href="http://localhost:5174" target="_blank" rel="noreferrer">Teacher ↗</a>
+          <span className="pill pill-ok">MFA {user.mfa_enabled ? "ON" : "OFF"}</span>
+          <span>{user.email}</span>
+          <button className="btn btn-danger btn-sm" onClick={handleLogout}>Sign out</button>
         </div>
       </header>
 
       <main className="main-container">
-        {error && <div className="error-box">{error}</div>}
-        {notice && <div className="ok-box">{notice}</div>}
-
-        <div className="tabs">
-          {(
-            [
-              ["upload", "Upload & Intake"],
-              ["jobs", "Jobs & Pipeline"],
-              ["courses", "Courses & Publishing"],
-              ["audit", "Audit Logs"],
-            ] as [TabKey, string][]
-          ).map(([k, label]) => (
-            <button
-              key={k}
-              className={`tab-btn ${tab === k ? "tab-btn-active" : ""}`}
-              onClick={() => setTab(k)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <nav className="nav-bar">
+          <button className={`nav-item ${tab === "upload" ? "nav-item-active" : ""}`} onClick={() => selectTab("upload")}>
+            Upload & Intake
+          </button>
+          <button className={`nav-item ${tab === "jobs" ? "nav-item-active" : ""}`} onClick={() => selectTab("jobs")}>
+            Jobs & Pipeline {stuckCount > 0 ? `(${stuckCount})` : ""}
+          </button>
+          <button className={`nav-item ${tab === "studio" ? "nav-item-active" : ""}`} onClick={() => selectTab("studio")}>
+            Courses & Studio
+          </button>
+          <button className={`nav-item ${tab === "audit" ? "nav-item-active" : ""}`} onClick={() => selectTab("audit")}>
+            Audit Logs
+          </button>
+        </nav>
 
         {/* UPLOAD & INTAKE */}
         {tab === "upload" && (
-          <div>
-            <h2 className="section-title">Upload Teacher Module</h2>
-            <div className="card">
+          <div className="split-layout">
+            <div className="panel">
+              <div className="panel-header">
+                <h2 className="panel-title">Upload Module</h2>
+              </div>
               <form onSubmit={handleUpload}>
+                <div className="field">
+                  <label>Source file (PDF / DOCX / PPTX)</label>
+                  <input ref={fileInputRef} type="file" accept=".pdf,.docx,.pptx" required className="file-drop" />
+                </div>
+                <div className="field">
+                  <label>Module title</label>
+                  <input value={moduleTitle} onChange={(e) => setModuleTitle(e.target.value)} placeholder="e.g. Python Basics Module" required />
+                </div>
                 <div className="upload-grid">
                   <div className="field">
-                    <label htmlFor="module-file">Source file (PDF / DOCX / PPTX)</label>
-                    <input id="module-file" ref={fileInputRef} type="file" accept=".pdf,.docx,.pptx" required />
+                    <label>Subject</label>
+                    <input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Python" />
                   </div>
                   <div className="field">
-                    <label htmlFor="module-title">Module title</label>
-                    <input
-                      id="module-title"
-                      type="text"
-                      required
-                      value={moduleTitle}
-                      onChange={(e) => setModuleTitle(e.target.value)}
-                      placeholder="e.g. Python Basics Module"
-                    />
+                    <label>Language</label>
+                    <input value={language} onChange={(e) => setLanguage(e.target.value)} />
                   </div>
                   <div className="field">
-                    <label htmlFor="module-subject">Subject</label>
-                    <input
-                      id="module-subject"
-                      type="text"
-                      value={subject}
-                      onChange={(e) => setSubject(e.target.value)}
-                      placeholder="e.g. Python"
-                    />
+                    <label>Target level</label>
+                    <input value={targetLevel} onChange={(e) => setTargetLevel(e.target.value)} />
                   </div>
                   <div className="field">
-                    <label htmlFor="module-language">Language</label>
-                    <input
-                      id="module-language"
-                      type="text"
-                      value={language}
-                      onChange={(e) => setLanguage(e.target.value)}
-                    />
-                  </div>
-                  <div className="field">
-                    <label htmlFor="module-level">Target student level</label>
-                    <input
-                      id="module-level"
-                      type="text"
-                      value={targetLevel}
-                      onChange={(e) => setTargetLevel(e.target.value)}
-                    />
-                  </div>
-                  <div className="field">
-                    <label htmlFor="module-teacher">Teacher contact email</label>
-                    <input
-                      id="module-teacher"
-                      type="email"
-                      value={teacherEmail}
-                      onChange={(e) => setTeacherEmail(e.target.value)}
-                    />
+                    <label>Teacher email</label>
+                    <input type="email" value={teacherEmail} onChange={(e) => setTeacherEmail(e.target.value)} />
                   </div>
                 </div>
-
                 <label className="checkbox-row">
-                  <input
-                    type="checkbox"
-                    checked={copyrightConfirmed}
-                    onChange={(e) => setCopyrightConfirmed(e.target.checked)}
-                  />
-                  I confirm the teacher module has permission/copyright clearance for ARCOVA processing.
+                  <input type="checkbox" checked={copyrightConfirmed} onChange={(e) => setCopyrightConfirmed(e.target.checked)} />
+                  Copyright / permission clearance confirmed
                 </label>
-
                 <label className="checkbox-row">
-                  <input
-                    type="checkbox"
-                    checked={startJobImmediately}
-                    onChange={(e) => setStartJobImmediately(e.target.checked)}
-                  />
-                  Start AI generation job immediately after upload.
+                  <input type="checkbox" checked={startJobImmediately} onChange={(e) => setStartJobImmediately(e.target.checked)} />
+                  Run generation pipeline immediately
                 </label>
-
-                <button className="btn btn-primary" type="submit" disabled={busy}>
-                  {busy ? "Uploading..." : "Upload module"}
+                <button className="btn btn-primary" type="submit" style={{ width: "100%" }} disabled={busyKey === "upload"}>
+                  {busyKey === "upload" ? <><span className="spinner" /> Uploading & processing...</> : "Upload & Generate"}
                 </button>
               </form>
             </div>
 
-            <h2 className="section-title">Uploaded Sources</h2>
-            {sources.length === 0 ? (
-              <p className="muted">No source modules uploaded yet.</p>
-            ) : (
-              <div className="card">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Filename</th>
-                      <th>Type</th>
-                      <th>Size</th>
-                      <th>Title</th>
-                      <th>Status</th>
-                      <th>Uploaded</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sources.map((s) => (
-                      <tr key={s.id}>
-                        <td>{s.original_filename}</td>
-                        <td>{s.file_type}</td>
-                        <td>{Math.round(s.file_size_bytes / 1024)} KB</td>
-                        <td>{s.module_title}</td>
-                        <td>
-                          <span className={statusPillClass(s.status)}>{s.status}</span>
-                        </td>
-                        <td>{new Date(s.created_at).toLocaleString()}</td>
-                        <td>
-                          <button className="btn btn-small" onClick={() => openSourceDetail(s.id)}>
-                            Inspect
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            <div className="panel">
+              <div className="panel-header">
+                <h2 className="panel-title">Uploaded Sources ({filteredSources.length})</h2>
+                <button className="btn btn-ghost btn-sm" onClick={() => refreshSources()}>Refresh</button>
               </div>
-            )}
-
-            {selectedSourceDetail && (
-              <div className="card">
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <h3 style={{ marginTop: 0 }}>
-                    Source: {selectedSourceDetail.source_document.original_filename}
-                  </h3>
-                  <button
-                    className="btn btn-secondary btn-small"
-                    onClick={() => setSelectedSourceDetail(null)}
-                  >
-                    Close
-                  </button>
-                </div>
-                <div className="muted" style={{ fontSize: 13, marginBottom: 10 }}>
-                  Checksum:{" "}
-                  <span className="mono">{selectedSourceDetail.source_document.checksum_sha256}</span>
-                </div>
-                {selectedSourceDetail.extraction ? (
-                  <div>
-                    <div className="muted" style={{ fontSize: 13 }}>
-                      Pages: {selectedSourceDetail.extraction.page_count ?? "—"} · Slides:{" "}
-                      {selectedSourceDetail.extraction.slide_count ?? "—"} · References:{" "}
-                      {selectedSourceDetail.extraction.references.length}
-                    </div>
-                    {selectedSourceDetail.extraction.references.length > 0 && (
-                      <div style={{ marginTop: 10 }}>
-                        {selectedSourceDetail.extraction.references.map((r) => (
-                          <div key={r.id} className="preview-scene">
-                            <strong>{r.ref_label}</strong>: {r.excerpt ?? "(no excerpt)"}
-                          </div>
-                        ))}
+              <div className="field" style={{ marginBottom: 10 }}>
+                <input
+                  value={sourceSearch}
+                  onChange={(e) => setSourceSearch(e.target.value)}
+                  placeholder="Filter by filename, title, status..."
+                />
+              </div>
+              {sourcesLoading ? (
+                <p className="muted">Loading sources...</p>
+              ) : filteredSources.length === 0 ? (
+                <div className="empty-state">No uploaded sources yet.</div>
+              ) : (
+                <div className="list-scroll">
+                  {filteredSources.map((s) => (
+                    <div key={s.id} className="list-item" onClick={() => handleInspectSource(s.id)}>
+                      <div className="list-title">{s.original_filename}</div>
+                      <div className="list-meta">
+                        <span className={statusPill(s.status)}>{s.status}</span>
+                        <span>{s.module_title}</span>
+                        <span>{s.file_type.toUpperCase()} · {Math.round(s.file_size_bytes / 1024)} KB</span>
+                        <span>{new Date(s.created_at).toLocaleString()}</span>
                       </div>
-                    )}
-                  </div>
-                ) : (
-                  <p className="muted">No extraction yet (run the job first).</p>
-                )}
-              </div>
-            )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
 
         {/* JOBS & PIPELINE */}
         {tab === "jobs" && (
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h2 className="section-title">Generation Jobs</h2>
-              <button className="btn btn-secondary btn-small" onClick={refreshJobs}>
-                Refresh
-              </button>
-            </div>
-            {jobs.length === 0 ? (
-              <p className="muted">No generation jobs yet.</p>
-            ) : (
-              <div className="card">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Job ID</th>
-                      <th>Status</th>
-                      <th>Stage</th>
-                      <th>Attempts</th>
-                      <th>Course</th>
-                      <th>Created</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {jobs.map((j) => (
-                      <tr key={j.id}>
-                        <td className="mono" style={{ fontSize: 12 }}>
-                          {j.id.slice(0, 8)}...
-                        </td>
-                        <td>
-                          <span className={statusPillClass(j.status)}>{j.status}</span>
-                        </td>
-                        <td>{j.current_stage ?? "—"}</td>
-                        <td>{j.attempt_count}</td>
-                        <td>{j.course_id ? `${j.course_id.slice(0, 8)}...` : "—"}</td>
-                        <td>{new Date(j.created_at).toLocaleString()}</td>
-                        <td>
-                          <button className="btn btn-small" onClick={() => openJobDetail(j.id)}>
-                            Open
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-
-            {selectedJob && (
-              <div className="card">
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
-                  <div>
-                    <h3 style={{ margin: 0 }}>Job {selectedJob.job.id.slice(0, 8)}...</h3>
-                    <div className="muted" style={{ fontSize: 13 }}>
-                      Status:{" "}
-                      <span className={statusPillClass(selectedJob.job.status)}>
-                        {selectedJob.job.status}
-                      </span>{" "}
-                      · Stage: {selectedJob.job.current_stage ?? "—"} · Attempts:{" "}
-                      {selectedJob.job.attempt_count}
-                    </div>
-                    {selectedJob.job.error_message && (
-                      <div className="error-box" style={{ marginTop: 10, marginBottom: 0 }}>
-                        {selectedJob.job.error_message}
-                      </div>
-                    )}
-                  </div>
-                  <div className="action-row" style={{ marginTop: 0 }}>
-                    {(selectedJob.job.status === "received" || selectedJob.job.status === "uploaded") && (
-                      <button
-                        className="btn btn-primary btn-small"
-                        disabled={busy}
-                        onClick={() => handleStartJob(selectedJob.job.id)}
-                      >
-                        Start job
-                      </button>
-                    )}
-                    {["failed", "needs_regeneration", "rejected"].includes(selectedJob.job.status) && (
-                      <button
-                        className="btn btn-warn btn-small"
-                        disabled={busy}
-                        onClick={() => handleRetryJob(selectedJob.job.id)}
-                      >
-                        Retry job
-                      </button>
-                    )}
-                    {selectedJob.job.course_id && (
-                      <button
-                        className="btn btn-small"
-                        onClick={() => {
-                          setTab("courses");
-                          openCoursePreview(selectedJob.job.course_id as string);
-                        }}
-                      >
-                        Preview / Review Course
-                      </button>
-                    )}
-                    <button className="btn btn-secondary btn-small" onClick={() => setSelectedJob(null)}>
-                      Close
+          <div className="split-layout">
+            <div className="panel">
+              <div className="panel-header">
+                <h2 className="panel-title">Jobs ({jobs.length})</h2>
+                <div className="inline-row">
+                  {stuckCount > 0 && (
+                    <button className="btn btn-warn btn-sm" disabled={busyKey === "process-stuck"} onClick={handleProcessStuckJobs}>
+                      {busyKey === "process-stuck" ? "Running..." : `Process stuck (${stuckCount})`}
                     </button>
-                  </div>
+                  )}
+                  <button className="btn btn-ghost btn-sm" onClick={() => refreshJobs()}>Refresh</button>
                 </div>
-
-                <h4 style={{ marginBottom: 6 }}>Quality Checks</h4>
-                {selectedJob.quality_checks.length === 0 ? (
-                  <p className="muted" style={{ fontSize: 13 }}>
-                    No quality checks yet.
-                  </p>
-                ) : (
-                  <div className="quality-list">
-                    {selectedJob.quality_checks.map((c) => (
-                      <div key={c.code} className="quality-row">
-                        <span className="mono">{c.code}</span>
-                        <span>{c.message}</span>
-                        <span className={c.passed ? "pill pill-ok" : "pill pill-danger"}>
-                          {c.passed ? "PASS" : "FAIL"}
-                        </span>
+              </div>
+              {jobsLoading ? (
+                <p className="muted">Loading jobs...</p>
+              ) : jobs.length === 0 ? (
+                <div className="empty-state">No jobs yet.</div>
+              ) : (
+                <div className="list-scroll">
+                  {jobs.map((j) => (
+                    <div
+                      key={j.id}
+                      className={`list-item ${selectedJobId === j.id ? "list-item-active" : ""}`}
+                      onClick={() => openJob(j.id)}
+                    >
+                      <div className="list-title">Job {j.id.slice(0, 8)}</div>
+                      <div className="list-meta">
+                        <span className={statusPill(j.status)}>{j.status}</span>
+                        <span>stage: {j.current_stage ?? "—"}</span>
+                        <span>try: {j.attempt_count}</span>
+                        <span>{new Date(j.created_at).toLocaleString()}</span>
                       </div>
-                    ))}
-                  </div>
-                )}
-
-                {selectedJob.audio_qa.length > 0 && (
-                  <>
-                    <h4 style={{ marginTop: 16, marginBottom: 6 }}>Audio QA</h4>
-                    {renderAudioQaList(selectedJob.audio_qa)}
-                  </>
-                )}
-
-                {selectedJob.telemetry && (
-                  <>
-                    <h4 style={{ marginTop: 16, marginBottom: 6 }}>Telemetry</h4>
-                    <div className="quality-row">
-                      <span className="mono">{JSON.stringify(selectedJob.telemetry)}</span>
-                    </div>
-                  </>
-                )}
-
-                {selectedJob.assembly && (
-                  <>
-                    <h4 style={{ marginTop: 16, marginBottom: 6 }}>Assembly</h4>
-                    <div className="quality-row">
-                      <span className="mono">{JSON.stringify(selectedJob.assembly)}</span>
-                    </div>
-                  </>
-                )}
-
-                <h4 style={{ marginTop: 16, marginBottom: 6 }}>Events</h4>
-                <div className="event-list">
-                  {selectedJob.events.map((ev) => (
-                    <div key={ev.id} className="event-row">
-                      <span>
-                        {ev.from_status ? `${ev.from_status} → ` : ""}
-                        <strong>{ev.to_status}</strong>
-                        {ev.message ? ` — ${ev.message}` : ""}
-                      </span>
-                      <span className="muted">{new Date(ev.created_at).toLocaleTimeString()}</span>
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* COURSES & PUBLISHING */}
-        {tab === "courses" && (
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h2 className="section-title">Courses & Publishing</h2>
-              <button className="btn btn-secondary btn-small" onClick={refreshCourses}>
-                Refresh
-              </button>
+              )}
             </div>
-            {courses.length === 0 ? (
-              <p className="muted">No courses yet.</p>
-            ) : (
-              <div className="card">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Title</th>
-                      <th>Status</th>
-                      <th>Lessons</th>
-                      <th>Teachers</th>
-                      <th>Students</th>
-                      <th>Review</th>
-                      <th>Published</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {courses.map((c) => (
-                      <tr key={c.id}>
-                        <td>{c.title}</td>
-                        <td>
-                          <span className={statusPillClass(c.status)}>{c.status}</span>
-                        </td>
-                        <td>{c.lesson_count}</td>
-                        <td>{c.assigned_teachers_count}</td>
-                        <td>{c.enrolled_students_count}</td>
-                        <td>
-                          {c.latest_review_decision ? (
-                            <span className={statusPillClass(c.latest_review_decision)}>
-                              {c.latest_review_decision}
-                            </span>
-                          ) : (
-                            <span className="muted">—</span>
-                          )}
-                        </td>
-                        <td>
-                          {c.published_at ? new Date(c.published_at).toLocaleString() : "—"}
-                        </td>
-                        <td>
-                          <button className="btn btn-small" onClick={() => openCoursePreview(c.id)}>
-                            Preview / Review
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
 
-            {selectedCourse && (
-              <div className="card">
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-                  <div>
-                    <h3 style={{ margin: 0 }}>{selectedCourse.title}</h3>
-                    <div className="muted" style={{ fontSize: 13 }}>
-                      Status:{" "}
-                      <span className={statusPillClass(selectedCourse.status)}>
-                        {selectedCourse.status}
-                      </span>{" "}
-                      · Modules: {selectedCourse.modules.length} · Latest review:{" "}
-                      {selectedCourse.latest_review_decision ?? "none"}
-                      {selectedCourse.latest_job_status
-                        ? ` · Latest job: ${selectedCourse.latest_job_status}`
-                        : ""}
+            <div className="panel">
+              {!selectedJob ? (
+                <div className="empty-state">Select a job on the left to inspect pipeline status, audio QA, and assembly.</div>
+              ) : (
+                <>
+                  <div className="panel-header">
+                    <div>
+                      <h2 className="panel-title">Job {selectedJob.job.id.slice(0, 8)}</h2>
+                      <div className="muted" style={{ fontSize: 12 }}>
+                        Status: <span className={statusPill(selectedJob.job.status)}>{selectedJob.job.status}</span>{" "}
+                        · Stage: {selectedJob.job.current_stage ?? "—"} · Attempts: {selectedJob.job.attempt_count}
+                      </div>
                     </div>
-                    {selectedCourse.status !== "published" && (
-                      <div className="error-box" style={{ marginTop: 10, marginBottom: 0 }}>
-                        Not published — hidden from Student and Teacher portals until approved &amp; published.
-                      </div>
-                    )}
-                    {selectedCourse.latest_review_notes && (
-                      <div className="muted" style={{ fontSize: 13, marginTop: 6 }}>
-                        Last review note: "{selectedCourse.latest_review_notes}"
-                      </div>
-                    )}
-                  </div>
-                  <button className="btn btn-secondary btn-small" onClick={() => setSelectedCourse(null)}>
-                    Close
-                  </button>
-                </div>
-
-                <div className="field" style={{ marginTop: 12 }}>
-                  <label htmlFor="review-notes">Review notes (optional)</label>
-                  <textarea
-                    id="review-notes"
-                    rows={2}
-                    value={reviewNotes}
-                    onChange={(e) => setReviewNotes(e.target.value)}
-                    placeholder="Optional reviewer notes..."
-                  />
-                </div>
-
-                <div className="action-row">
-                  <button
-                    className="btn btn-ok btn-small"
-                    disabled={busy}
-                    onClick={() => handleReview("approved")}
-                  >
-                    Approve
-                  </button>
-                  <button
-                    className="btn btn-warn btn-small"
-                    disabled={busy}
-                    onClick={() => handleReview("needs_regeneration")}
-                  >
-                    Needs Regeneration
-                  </button>
-                  <button
-                    className="btn btn-danger btn-small"
-                    disabled={busy}
-                    onClick={() => handleReview("rejected")}
-                  >
-                    Reject (unpublish)
-                  </button>
-                  <button
-                    className="btn btn-primary btn-small"
-                    disabled={busy || selectedCourse.status === "published" || Boolean(blockReason)}
-                    onClick={() => handlePublishAction("publish")}
-                  >
-                    Publish
-                  </button>
-                  <button
-                    className="btn btn-small"
-                    disabled={busy || selectedCourse.status !== "published"}
-                    onClick={() => handlePublishAction("unpublish")}
-                  >
-                    Unpublish
-                  </button>
-                  <button
-                    className="btn btn-small"
-                    disabled={busy}
-                    onClick={() => handlePublishAction("archive")}
-                  >
-                    Archive
-                  </button>
-                </div>
-                {blockReason && (
-                  <div className="muted" style={{ fontSize: 13, marginTop: 8 }}>
-                    {blockReason}
-                  </div>
-                )}
-
-                {/* ACCESS MANAGEMENT */}
-                <div style={{ marginTop: 20 }}>
-                  <h4 style={{ marginBottom: 8 }}>Course Access</h4>
-                  <div className="upload-grid">
-                    <div className="field">
-                      <label htmlFor="assign-email">Assign teacher by email</label>
-                      <div className="inline-edit-row" style={{ marginTop: 0 }}>
-                        <input
-                          id="assign-email"
-                          type="email"
-                          value={assignEmail}
-                          onChange={(e) => setAssignEmail(e.target.value)}
-                        />
-                        <button className="btn btn-small" disabled={busy} onClick={handleAssignTeacher}>
-                          Assign
+                    <div className="inline-row">
+                      {["received", "uploaded"].includes(selectedJob.job.status) && (
+                        <button
+                          className="btn btn-primary btn-sm"
+                          disabled={busyKey === `job-${selectedJob.job.id}`}
+                          onClick={() => handleStartOrRetryJob(selectedJob.job.id, false)}
+                        >
+                          {busyKey === `job-${selectedJob.job.id}` ? <><span className="spinner" /> Running...</> : "Run Pipeline"}
                         </button>
-                      </div>
-                    </div>
-                    <div className="field">
-                      <label htmlFor="enroll-email">Enroll student by email</label>
-                      <div className="inline-edit-row" style={{ marginTop: 0 }}>
-                        <input
-                          id="enroll-email"
-                          type="email"
-                          value={enrollEmail}
-                          onChange={(e) => setEnrollEmail(e.target.value)}
-                        />
-                        <button className="btn btn-small" disabled={busy} onClick={handleEnrollStudent}>
-                          Enroll
+                      )}
+                      {["failed", "needs_regeneration", "rejected"].includes(selectedJob.job.status) && (
+                        <button
+                          className="btn btn-warn btn-sm"
+                          disabled={busyKey === `job-${selectedJob.job.id}`}
+                          onClick={() => handleStartOrRetryJob(selectedJob.job.id, true)}
+                        >
+                          {busyKey === `job-${selectedJob.job.id}` ? <><span className="spinner" /> Retrying...</> : "Retry Pipeline"}
                         </button>
-                      </div>
+                      )}
+                      {selectedJob.job.course_id && (
+                        <button
+                          className="btn btn-sm"
+                          onClick={() => {
+                            selectTab("studio");
+                            openCourse(selectedJob.job.course_id as string);
+                          }}
+                        >
+                          Open in Studio →
+                        </button>
+                      )}
                     </div>
                   </div>
 
-                  {courseAccess ? (
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginTop: 8 }}>
-                      <div>
-                        <div className="muted" style={{ fontSize: 12, marginBottom: 4 }}>
-                          Assigned Teachers ({courseAccess.teachers.length})
-                        </div>
-                        {courseAccess.teachers.length === 0 ? (
-                          <p className="muted" style={{ fontSize: 13, margin: 0 }}>
-                            No teachers assigned.
-                          </p>
-                        ) : (
-                          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                            {courseAccess.teachers.map((t) => (
-                              <div key={t.assignment_id} className="quality-row">
-                                <span>
-                                  {t.full_name} ({t.email})
-                                </span>
-                                <button
-                                  className="btn btn-danger btn-small"
-                                  disabled={busy}
-                                  onClick={() => handleUnassignTeacher(t.assignment_id)}
-                                >
-                                  Remove
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
+                  {selectedJob.job.error_message && <div className="error-box">{selectedJob.job.error_message}</div>}
 
-                      <div>
-                        <div className="muted" style={{ fontSize: 12, marginBottom: 4 }}>
-                          Enrolled Students ({courseAccess.students.length})
-                        </div>
-                        {courseAccess.students.length === 0 ? (
-                          <p className="muted" style={{ fontSize: 13, margin: 0 }}>
-                            No active students enrolled.
-                          </p>
-                        ) : (
-                          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                            {courseAccess.students.map((s) => (
-                              <div key={s.enrollment_id} className="quality-row">
-                                <span>
-                                  {s.full_name} ({s.email})
-                                </span>
-                                <button
-                                  className="btn btn-danger btn-small"
-                                  disabled={busy}
-                                  onClick={() => handleUnenrollStudent(s.enrollment_id)}
-                                >
-                                  Remove
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  ) : (
-                    <p className="muted" style={{ fontSize: 13 }}>
-                      Loading course access...
-                    </p>
-                  )}
-                </div>
-
-                <h4 style={{ marginTop: 18 }}>Generated Content (Preview &amp; Edit)</h4>
-                {selectedCourse.modules.map((mod) => (
-                  <div key={mod.id} style={{ marginBottom: 16 }}>
-                    <div className="mono" style={{ fontSize: 13, color: "var(--accent)", marginBottom: 6 }}>
-                      Module {mod.sequence_index}: {mod.title}
-                    </div>
-
-                    {mod.lessons.map((lesson) => {
-                      const lDraft = lessonEditDraft[lesson.id] ?? {
-                        title: lesson.title,
-                        xp_reward: lesson.xp_reward,
-                        summary: lesson.summary ?? "",
-                      };
+                  {/* Visual timeline */}
+                  <div className="timeline">
+                    {PIPELINE_STEPS.map((step) => {
+                      const isFail = ["failed", "rejected", "needs_regeneration"].includes(selectedJob.job.status) && selectedJob.job.current_stage === step;
+                      const isCurrent = selectedJob.job.current_stage === step || selectedJob.job.status === step;
+                      const idx = PIPELINE_STEPS.indexOf(step);
+                      const currentIdx = PIPELINE_STEPS.indexOf(selectedJob.job.status);
+                      const isDone = currentIdx > idx || selectedJob.job.status === "awaiting_review" && idx < PIPELINE_STEPS.length - 1 || selectedJob.job.status === "published";
                       return (
-                        <div key={lesson.id} className="preview-lesson">
-                          <div className="inline-edit-row" style={{ marginTop: 0 }}>
-                            <input
-                              value={lDraft.title}
-                              onChange={(e) =>
-                                setLessonEditDraft((prev) => ({
-                                  ...prev,
-                                  [lesson.id]: { ...lDraft, title: e.target.value },
-                                }))
-                              }
-                              placeholder="Lesson title"
-                              style={{ minWidth: 220 }}
-                            />
-                            <input
-                              type="number"
-                              value={lDraft.xp_reward}
-                              onChange={(e) =>
-                                setLessonEditDraft((prev) => ({
-                                  ...prev,
-                                  [lesson.id]: { ...lDraft, xp_reward: Number(e.target.value) || 0 },
-                                }))
-                              }
-                              style={{ width: 80 }}
-                              title="XP reward"
-                            />
-                            <button
-                              className="btn btn-small"
-                              disabled={busy}
-                              onClick={() => handleSaveLesson(lesson)}
-                            >
-                              Save lesson
-                            </button>
-                          </div>
-
-                          <div className="field" style={{ marginTop: 8, marginBottom: 8 }}>
-                            <label>Summary</label>
-                            <input
-                              value={lDraft.summary}
-                              onChange={(e) =>
-                                setLessonEditDraft((prev) => ({
-                                  ...prev,
-                                  [lesson.id]: { ...lDraft, summary: e.target.value },
-                                }))
-                              }
-                            />
-                          </div>
-
-                          <div className="muted" style={{ fontSize: 12, marginBottom: 4 }}>
-                            Scenes ({lesson.scenes.length})
-                          </div>
-                          {lesson.scenes.map((scene) => (
-                            <div key={scene.id} className="preview-scene">
-                              <div className="mono" style={{ fontSize: 12, marginBottom: 4 }}>
-                                {scene.scene_id} · {scene.duration_ms ?? scene.target_duration_ms ?? 0} ms ·{" "}
-                                {scene.voice_asset_key ?? "no audio"}
-                              </div>
-                              <div className="muted" style={{ fontSize: 12, marginBottom: 4 }}>
-                                Provider: {scene.audio_provider ?? "—"} · Model:{" "}
-                                {scene.audio_model ?? "—"} · Cache:{" "}
-                                {scene.audio_cache_key ? scene.audio_cache_key.slice(0, 8) : "—"}
-                              </div>
-                              <textarea
-                                rows={2}
-                                style={{ width: "100%" }}
-                                value={sceneDraft[scene.id] ?? scene.narration_text}
-                                onChange={(e) =>
-                                  setSceneDraft((prev) => ({ ...prev, [scene.id]: e.target.value }))
-                                }
-                              />
-                              <div className="inline-edit-row">
-                                <button
-                                  className="btn btn-small"
-                                  disabled={busy}
-                                  onClick={() => handleSaveScene(scene)}
-                                >
-                                  Save scene
-                                </button>
-                                <button
-                                  className="btn btn-small"
-                                  disabled={busy || regenBusySceneId === scene.id}
-                                  onClick={() => handleRegenerateSceneAudio(scene)}
-                                >
-                                  {regenBusySceneId === scene.id
-                                    ? "Regenerating..."
-                                    : "Regenerate audio"}
-                                </button>
-                              </div>
-                              {scene.audio_qa && scene.audio_qa.length > 0 && (
-                                <div style={{ marginTop: 6 }}>
-                                  {renderAudioQaList(scene.audio_qa, true)}
-                                </div>
-                              )}
-                            </div>
-                          ))}
-
-                          {lesson.assessments.map((assessment) => (
-                            <div key={assessment.id} style={{ marginTop: 10 }}>
-                              <div className="muted" style={{ fontSize: 12, marginBottom: 4 }}>
-                                Assessment: {assessment.title} (max {assessment.max_score})
-                              </div>
-                              {assessment.questions.map((q) => {
-                                const qDraft = questionDraft[q.id] ?? {
-                                  prompt: q.prompt,
-                                  correct_answer: q.correct_answer,
-                                  hint: q.hint ?? "",
-                                  explanation: q.explanation ?? "",
-                                };
-                                return (
-                                  <div key={q.id} className="preview-scene">
-                                    <div className="field" style={{ marginBottom: 6 }}>
-                                      <label>Question {q.sequence_index} prompt</label>
-                                      <input
-                                        value={qDraft.prompt}
-                                        onChange={(e) =>
-                                          setQuestionDraft((prev) => ({
-                                            ...prev,
-                                            [q.id]: { ...qDraft, prompt: e.target.value },
-                                          }))
-                                        }
-                                      />
-                                    </div>
-                                    <div className="inline-edit-row" style={{ marginTop: 0 }}>
-                                      <input
-                                        value={qDraft.correct_answer}
-                                        onChange={(e) =>
-                                          setQuestionDraft((prev) => ({
-                                            ...prev,
-                                            [q.id]: { ...qDraft, correct_answer: e.target.value },
-                                          }))
-                                        }
-                                        placeholder="Correct answer"
-                                      />
-                                      <input
-                                        value={qDraft.hint}
-                                        onChange={(e) =>
-                                          setQuestionDraft((prev) => ({
-                                            ...prev,
-                                            [q.id]: { ...qDraft, hint: e.target.value },
-                                          }))
-                                        }
-                                        placeholder="Hint"
-                                      />
-                                      <input
-                                        value={qDraft.explanation}
-                                        onChange={(e) =>
-                                          setQuestionDraft((prev) => ({
-                                            ...prev,
-                                            [q.id]: { ...qDraft, explanation: e.target.value },
-                                          }))
-                                        }
-                                        placeholder="Explanation"
-                                      />
-                                      <button
-                                        className="btn btn-small"
-                                        disabled={busy}
-                                        onClick={() => handleSaveQuestion(q)}
-                                      >
-                                        Save question
-                                      </button>
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          ))}
+                        <div
+                          key={step}
+                          className={`timeline-step ${isFail ? "timeline-step-fail" : isCurrent ? "timeline-step-current" : isDone ? "timeline-step-done" : ""}`}
+                        >
+                          <span style={{ fontWeight: 700 }}>{step.replace(/_/g, " ")}</span>
+                          <span>{isFail ? "failed" : isCurrent ? "active" : isDone ? "done" : "pending"}</span>
                         </div>
                       );
                     })}
                   </div>
+
+                  {selectedJob.telemetry && (
+                    <div className="stat-grid">
+                      <div className="stat-card">
+                        <div className="stat-label">Lessons / Scenes</div>
+                        <div className="stat-value">{String(selectedJob.telemetry.lesson_count ?? 0)} / {String(selectedJob.telemetry.scene_count ?? 0)}</div>
+                      </div>
+                      <div className="stat-card">
+                        <div className="stat-label">Total Audio</div>
+                        <div className="stat-value">{formatDuration(Number(selectedJob.telemetry.total_audio_ms ?? 0))}</div>
+                      </div>
+                      <div className="stat-card">
+                        <div className="stat-label">Cache Hits / Misses</div>
+                        <div className="stat-value">{String(selectedJob.telemetry.cache_hits ?? 0)} / {String(selectedJob.telemetry.cache_misses ?? 0)}</div>
+                      </div>
+                      <div className="stat-card">
+                        <div className="stat-label">Audio QA</div>
+                        <div className="stat-value" style={{ color: selectedJob.telemetry.audio_qa_passed ? "var(--ok)" : "var(--danger)" }}>
+                          {selectedJob.telemetry.audio_qa_passed ? "PASS" : "FAIL"}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="tabs">
+                    <button className={`tab ${jobInnerTab === "checks" ? "tab-active" : ""}`} onClick={() => setJobInnerTab("checks")}>
+                      Quality & Audio QA
+                    </button>
+                    <button className={`tab ${jobInnerTab === "assembly" ? "tab-active" : ""}`} onClick={() => setJobInnerTab("assembly")}>
+                      Assembly & Telemetry
+                    </button>
+                    <button className={`tab ${jobInnerTab === "events" ? "tab-active" : ""}`} onClick={() => setJobInnerTab("events")}>
+                      Events ({selectedJob.events.length})
+                    </button>
+                  </div>
+
+                  {jobInnerTab === "checks" && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                      <div>
+                        <h4 style={{ margin: "0 0 6px", fontSize: 13 }}>Quality Checks ({selectedJob.quality_checks.length})</h4>
+                        {selectedJob.quality_checks.length === 0 ? (
+                          <p className="muted" style={{ margin: 0 }}>No checks recorded.</p>
+                        ) : (
+                          <div className="qa-list">
+                            {selectedJob.quality_checks.map((c, idx) => (
+                              <div key={`${c.code}-${idx}`} className={`qa-row ${c.passed ? "" : "qa-row-fail"}`}>
+                                <span className="mono">{c.code}</span>
+                                <span style={{ flex: 1 }}>{c.message}</span>
+                                <span className={c.passed ? "pill pill-ok" : "pill pill-danger"}>{c.passed ? "PASS" : "FAIL"}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      <div>
+                        <h4 style={{ margin: "0 0 6px", fontSize: 13 }}>Audio QA ({selectedJob.audio_qa.length})</h4>
+                        {selectedJob.audio_qa.length === 0 ? (
+                          <p className="muted" style={{ margin: 0 }}>No audio QA items.</p>
+                        ) : (
+                          <div className="qa-list">
+                            {selectedJob.audio_qa.map((item: AudioQaItem, idx: number) => (
+                              <div key={`${item.code}-${item.scene_id ?? "g"}-${idx}`} className={`qa-row ${item.passed ? "" : "qa-row-fail"}`}>
+                                <span className="mono">{item.scene_id ? `${item.scene_id} · ` : ""}{item.code}</span>
+                                <span style={{ flex: 1 }}>{item.message}</span>
+                                <span className={item.passed ? "pill pill-ok" : "pill pill-danger"}>{item.passed ? "PASS" : "FAIL"}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {jobInnerTab === "assembly" && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                      <div>
+                        <h4 style={{ margin: "0 0 6px", fontSize: 13 }}>Telemetry</h4>
+                        {!selectedJob.telemetry ? (
+                          <p className="muted" style={{ margin: 0 }}>No telemetry yet.</p>
+                        ) : (
+                          <div className="kv-grid">
+                            {formatJsonEntries(selectedJob.telemetry).map(([k, v]) => (
+                              <div key={k} className="kv-item">
+                                <div className="kv-key">{k}</div>
+                                <div className="kv-val">{v}</div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      <div>
+                        <h4 style={{ margin: "0 0 6px", fontSize: 13 }}>Assembly</h4>
+                        {!selectedJob.assembly ? (
+                          <p className="muted" style={{ margin: 0 }}>No assembly info yet.</p>
+                        ) : (
+                          <div className="kv-grid">
+                            {formatJsonEntries(selectedJob.assembly).map(([k, v]) => (
+                              <div key={k} className="kv-item">
+                                <div className="kv-key">{k}</div>
+                                <div className="kv-val">{v}</div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {jobInnerTab === "events" && (
+                    <div className="event-list">
+                      {selectedJob.events.map((ev) => (
+                        <div key={ev.id} className="event-row">
+                          <span>
+                            {ev.from_status ? `${ev.from_status} → ` : ""}
+                            <strong>{ev.to_status}</strong>
+                            {ev.message ? ` — ${ev.message}` : ""}
+                          </span>
+                          <span className="muted">{new Date(ev.created_at).toLocaleTimeString()}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* COURSES & STUDIO */}
+        {tab === "studio" && (
+          <div className="split-layout">
+            <div className="panel">
+              <div className="panel-header">
+                <h2 className="panel-title">Courses ({filteredCourses.length})</h2>
+                <button className="btn btn-ghost btn-sm" onClick={() => refreshCourses()}>Refresh</button>
+              </div>
+              <div className="field" style={{ marginBottom: 8 }}>
+                <input value={courseSearch} onChange={(e) => setCourseSearch(e.target.value)} placeholder="Search courses..." />
+              </div>
+              <div className="inline-row" style={{ marginBottom: 10 }}>
+                {(["all", "published", "draft"] as const).map((f) => (
+                  <button
+                    key={f}
+                    className={`btn btn-sm ${courseFilter === f ? "btn-primary" : "btn-ghost"}`}
+                    onClick={() => setCourseFilter(f)}
+                  >
+                    {f}
+                  </button>
                 ))}
               </div>
-            )}
+              {coursesLoading ? (
+                <p className="muted">Loading courses...</p>
+              ) : filteredCourses.length === 0 ? (
+                <div className="empty-state">No courses found.</div>
+              ) : (
+                <div className="list-scroll">
+                  {filteredCourses.map((c) => (
+                    <div
+                      key={c.id}
+                      className={`list-item ${selectedCourseId === c.id ? "list-item-active" : ""}`}
+                      onClick={() => openCourse(c.id)}
+                    >
+                      <div className="list-title">{c.title}</div>
+                      <div className="list-meta">
+                        <span className={statusPill(c.status)}>{c.status}</span>
+                        {c.latest_review_decision && <span className={statusPill(c.latest_review_decision)}>{c.latest_review_decision}</span>}
+                        <span>{c.lesson_count} lessons</span>
+                        <span>{c.assigned_teachers_count} T · {c.enrolled_students_count} S</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="panel">
+              {!selectedCourse ? (
+                <div className="empty-state">Select a course on the left to edit content, preview audio, review, and publish.</div>
+              ) : (
+                <>
+                  <div className="panel-header">
+                    <div>
+                      <h2 className="panel-title">{selectedCourse.title}</h2>
+                      <div className="muted" style={{ fontSize: 12 }}>
+                        Status: <span className={statusPill(selectedCourse.status)}>{selectedCourse.status}</span>{" "}
+                        · Review: {selectedCourse.latest_review_decision ?? "none"}
+                        {selectedCourse.latest_job_status ? ` · Job: ${selectedCourse.latest_job_status}` : ""}
+                      </div>
+                    </div>
+                    <button className="btn btn-ghost btn-sm" onClick={() => { setSelectedCourse(null); setSelectedCourseId(null); localStorage.removeItem(LS_COURSE); }}>
+                      Close
+                    </button>
+                  </div>
+
+                  {selectedCourse.status !== "published" && (
+                    <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>
+                      Not published — students/teachers will not see this course until approved and published.
+                    </div>
+                  )}
+                  {selectedCourse.latest_review_notes && (
+                    <div className="ok-box">Last review note: "{selectedCourse.latest_review_notes}"</div>
+                  )}
+
+                  <div className="action-bar">
+                    <div className="action-bar-group">
+                      <button className="btn btn-ok btn-sm" disabled={Boolean(busyKey)} onClick={() => handleReview("approved")}>
+                        {busyKey === "review-approved" ? <><span className="spinner" /> Approving...</> : "Approve"}
+                      </button>
+                      <button className="btn btn-primary btn-sm" disabled={Boolean(busyKey) || selectedCourse.status === "published" || Boolean(publishBlockReason)} onClick={() => handlePublishAction("publish")}>
+                        {busyKey === "pub-publish" ? <><span className="spinner" /> Publishing...</> : "Publish"}
+                      </button>
+                      <button className="btn btn-warn btn-sm" disabled={Boolean(busyKey)} onClick={() => handleReview("needs_regeneration")}>
+                        Needs Changes
+                      </button>
+                      <button className="btn btn-danger btn-sm" disabled={Boolean(busyKey)} onClick={() => handleReview("rejected")}>
+                        Reject / Unpublish
+                      </button>
+                    </div>
+                    <div className="action-bar-spacer" />
+                    <div className="action-bar-group">
+                      {selectedCourse.status === "published" && (
+                        <button className="btn btn-sm" disabled={Boolean(busyKey)} onClick={() => handlePublishAction("unpublish")}>
+                          Unpublish
+                        </button>
+                      )}
+                      <button className="btn btn-ghost btn-sm" disabled={Boolean(busyKey)} onClick={() => handlePublishAction("archive")}>
+                        Archive
+                      </button>
+                    </div>
+                  </div>
+                  {publishBlockReason && <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>{publishBlockReason}</div>}
+
+                  <div className="tabs">
+                    <button className={`tab ${studioTab === "content" ? "tab-active" : ""}`} onClick={() => setStudioTab("content")}>
+                      Content & Audio
+                    </button>
+                    <button className={`tab ${studioTab === "access" ? "tab-active" : ""}`} onClick={() => setStudioTab("access")}>
+                      Publishing & Access
+                    </button>
+                  </div>
+
+                  {studioTab === "content" && (
+                    <div>
+                      {selectedCourse.modules.length === 0 ? (
+                        <div className="empty-state">No lessons/modules generated yet.</div>
+                      ) : (
+                        selectedCourse.modules.map((mod) => (
+                          <div key={mod.id} style={{ marginBottom: 16 }}>
+                            <div className="mono" style={{ fontSize: 12, color: "var(--accent)", marginBottom: 8 }}>
+                              Module {mod.sequence_index}: {mod.title}
+                            </div>
+                            {mod.lessons.map((lesson, lIdx) => {
+                              const ld = lessonDrafts[lesson.id] ?? { title: lesson.title, summary: lesson.summary ?? "", xp_reward: lesson.xp_reward };
+                              return (
+                                <details key={lesson.id} className="lesson-card" open={lIdx === 0}>
+                                  <summary>
+                                    <span>{lesson.sequence_index}. {lesson.title}</span>
+                                    <span className="list-meta">
+                                      <span className="pill">⚡ {lesson.xp_reward} XP</span>
+                                      <span className="pill">{lesson.scenes.length} scenes</span>
+                                    </span>
+                                  </summary>
+                                  <div className="lesson-body">
+                                    <div className="inline-row">
+                                      <div className="field" style={{ flex: 1, marginBottom: 0 }}>
+                                        <label>Lesson title</label>
+                                        <input
+                                          value={ld.title}
+                                          onChange={(e) => setLessonDrafts((p) => ({ ...p, [lesson.id]: { ...ld, title: e.target.value } }))}
+                                        />
+                                      </div>
+                                      <div className="field" style={{ width: 110, marginBottom: 0 }}>
+                                        <label>XP</label>
+                                        <input
+                                          type="number"
+                                          value={ld.xp_reward}
+                                          onChange={(e) => setLessonDrafts((p) => ({ ...p, [lesson.id]: { ...ld, xp_reward: Number(e.target.value) || 0 } }))}
+                                        />
+                                      </div>
+                                      <button className="btn btn-primary btn-sm" disabled={busyKey === `lesson-${lesson.id}`} onClick={() => handleSaveLesson(lesson)}>
+                                        {busyKey === `lesson-${lesson.id}` ? "Saving..." : "Save Lesson"}
+                                      </button>
+                                    </div>
+                                    <div className="field" style={{ marginBottom: 0 }}>
+                                      <label>Summary</label>
+                                      <input
+                                        value={ld.summary}
+                                        onChange={(e) => setLessonDrafts((p) => ({ ...p, [lesson.id]: { ...ld, summary: e.target.value } }))}
+                                      />
+                                    </div>
+
+                                    <div>
+                                      <div className="muted" style={{ fontSize: 12, marginBottom: 6, fontWeight: 600 }}>Scenes & Audio ({lesson.scenes.length})</div>
+                                      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                                        {lesson.scenes.map((scene) => {
+                                          const text = sceneDrafts[scene.id] ?? scene.narration_text;
+                                          const failedQa = scene.audio_qa.filter((q) => !q.passed);
+                                          return (
+                                            <div key={scene.id} className="scene-card">
+                                              <div className="scene-head">
+                                                <span>{scene.scene_id} · {formatDuration(scene.duration_ms ?? scene.target_duration_ms)}</span>
+                                                <span>
+                                                  {scene.audio_provider ?? "—"} / {scene.audio_model ?? "—"}
+                                                  {scene.audio_cache_key ? ` · cache ${scene.audio_cache_key.slice(0, 8)}` : ""}
+                                                </span>
+                                              </div>
+                                              <textarea
+                                                rows={2}
+                                                value={text}
+                                                onChange={(e) => setSceneDrafts((p) => ({ ...p, [scene.id]: e.target.value }))}
+                                                style={{ width: "100%" }}
+                                              />
+                                              {scene.audio_url && (
+                                                <audio className="audio-preview" controls preload="none" src={scene.audio_url} />
+                                              )}
+                                              <div className="list-meta">
+                                                <span className={failedQa.length === 0 ? "pill pill-ok" : "pill pill-danger"}>
+                                                  QA {scene.audio_qa.length - failedQa.length}/{scene.audio_qa.length} pass
+                                                </span>
+                                                {failedQa.map((f) => (
+                                                  <span key={f.code} className="pill pill-danger" title={f.message}>
+                                                    {f.code}: {f.message}
+                                                  </span>
+                                                ))}
+                                              </div>
+                                              <div className="inline-row">
+                                                <button
+                                                  className="btn btn-sm"
+                                                  disabled={Boolean(busyKey)}
+                                                  onClick={() => handleSaveScene(scene)}
+                                                >
+                                                  {busyKey === `scene-save-${scene.id}` ? "Saving..." : "Save & Re-synth"}
+                                                </button>
+                                                <button
+                                                  className="btn btn-regen btn-sm"
+                                                  disabled={Boolean(busyKey)}
+                                                  onClick={() => handleRegenScene(scene)}
+                                                >
+                                                  {busyKey === `scene-regen-${scene.id}` ? <><span className="spinner" /> Regenerating...</> : "Regenerate Audio"}
+                                                </button>
+                                              </div>
+                                            </div>
+                                          );
+                                        })}
+                                      </div>
+                                    </div>
+
+                                    {lesson.assessments.map((assessment) => (
+                                      <div key={assessment.id}>
+                                        <div className="muted" style={{ fontSize: 12, marginBottom: 6, fontWeight: 600 }}>
+                                          Assessment: {assessment.title} (max {assessment.max_score})
+                                        </div>
+                                        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                                          {assessment.questions.map((q) => {
+                                            const qd = questionDrafts[q.id] ?? {
+                                              prompt: q.prompt,
+                                              correct_answer: q.correct_answer,
+                                              hint: q.hint ?? "",
+                                              explanation: q.explanation ?? "",
+                                            };
+                                            return (
+                                              <div key={q.id} className="scene-card" style={{ borderLeftColor: "var(--accent)" }}>
+                                                <div className="field" style={{ marginBottom: 0 }}>
+                                                  <label>Q{q.sequence_index} Prompt</label>
+                                                  <input
+                                                    value={qd.prompt}
+                                                    onChange={(e) => setQuestionDrafts((p) => ({ ...p, [q.id]: { ...qd, prompt: e.target.value } }))}
+                                                  />
+                                                </div>
+                                                <div className="upload-grid">
+                                                  <div className="field" style={{ marginBottom: 0 }}>
+                                                    <label>Correct answer</label>
+                                                    <input
+                                                      value={qd.correct_answer}
+                                                      onChange={(e) => setQuestionDrafts((p) => ({ ...p, [q.id]: { ...qd, correct_answer: e.target.value } }))}
+                                                    />
+                                                  </div>
+                                                  <div className="field" style={{ marginBottom: 0 }}>
+                                                    <label>Hint</label>
+                                                    <input
+                                                      value={qd.hint}
+                                                      onChange={(e) => setQuestionDrafts((p) => ({ ...p, [q.id]: { ...qd, hint: e.target.value } }))}
+                                                    />
+                                                  </div>
+                                                  <div className="field" style={{ marginBottom: 0 }}>
+                                                    <label>Explanation</label>
+                                                    <input
+                                                      value={qd.explanation}
+                                                      onChange={(e) => setQuestionDrafts((p) => ({ ...p, [q.id]: { ...qd, explanation: e.target.value } }))}
+                                                    />
+                                                  </div>
+                                                </div>
+                                                <div className="inline-row">
+                                                  <button className="btn btn-sm" disabled={busyKey === `q-${q.id}`} onClick={() => handleSaveQuestion(q)}>
+                                                    {busyKey === `q-${q.id}` ? "Saving..." : "Save Question"}
+                                                  </button>
+                                                </div>
+                                              </div>
+                                            );
+                                          })}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </details>
+                              );
+                            })}
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  )}
+
+                  {studioTab === "access" && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                      <div className="panel" style={{ background: "var(--surface-2)" }}>
+                        <div className="muted" style={{ fontSize: 12, fontWeight: 600, marginBottom: 6 }}>Review Notes</div>
+                        <textarea
+                          rows={2}
+                          placeholder="Optional notes for approval/rejection..."
+                          value={reviewNotes}
+                          onChange={(e) => setReviewNotes(e.target.value)}
+                          style={{ width: "100%", background: "var(--bg)", color: "var(--text)", border: "1px solid var(--border)", borderRadius: 8, padding: 9 }}
+                        />
+                      </div>
+
+                      <div className="upload-grid">
+                        <div className="panel" style={{ background: "var(--surface-2)" }}>
+                          <div className="muted" style={{ fontSize: 12, fontWeight: 600, marginBottom: 8 }}>Assign Teacher</div>
+                          <div className="inline-row">
+                            <input
+                              type="email"
+                              value={assignEmail}
+                              onChange={(e) => setAssignEmail(e.target.value)}
+                              placeholder="teacher1@arcova.edu"
+                              style={{ flex: 1, background: "var(--bg)", color: "var(--text)", border: "1px solid var(--border)", borderRadius: 8, padding: "8px 10px" }}
+                            />
+                            <button className="btn btn-primary btn-sm" disabled={busyKey === "assign-teacher"} onClick={handleAssignTeacher}>
+                              {busyKey === "assign-teacher" ? "Assigning..." : "Assign"}
+                            </button>
+                          </div>
+                          <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
+                            {courseAccess?.teachers.length ? (
+                              courseAccess.teachers.map((t) => (
+                                <div key={t.assignment_id} className="qa-row">
+                                  <span>{t.full_name} ({t.email})</span>
+                                  <button className="btn btn-danger btn-sm" disabled={Boolean(busyKey)} onClick={() => handleUnassignTeacher(t.assignment_id)}>
+                                    Remove
+                                  </button>
+                                </div>
+                              ))
+                            ) : (
+                              <div className="muted" style={{ fontSize: 12 }}>No teachers assigned.</div>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="panel" style={{ background: "var(--surface-2)" }}>
+                          <div className="muted" style={{ fontSize: 12, fontWeight: 600, marginBottom: 8 }}>Enroll Student</div>
+                          <div className="inline-row">
+                            <input
+                              type="email"
+                              value={enrollEmail}
+                              onChange={(e) => setEnrollEmail(e.target.value)}
+                              placeholder="student1@arcova.edu"
+                              style={{ flex: 1, background: "var(--bg)", color: "var(--text)", border: "1px solid var(--border)", borderRadius: 8, padding: "8px 10px" }}
+                            />
+                            <button className="btn btn-primary btn-sm" disabled={busyKey === "enroll-student"} onClick={handleEnrollStudent}>
+                              {busyKey === "enroll-student" ? "Enrolling..." : "Enroll"}
+                            </button>
+                          </div>
+                          <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
+                            {courseAccess?.students.length ? (
+                              courseAccess.students.map((s) => (
+                                <div key={s.enrollment_id} className="qa-row">
+                                  <span>{s.full_name} ({s.email})</span>
+                                  <button className="btn btn-danger btn-sm" disabled={Boolean(busyKey)} onClick={() => handleUnenrollStudent(s.enrollment_id)}>
+                                    Remove
+                                  </button>
+                                </div>
+                              ))
+                            ) : (
+                              <div className="muted" style={{ fontSize: 12 }}>No active students enrolled.</div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
           </div>
         )}
 
         {/* AUDIT LOGS */}
         {tab === "audit" && (
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h2 className="section-title">Audit Logs</h2>
-              <button className="btn btn-secondary btn-small" onClick={refreshAudit}>
-                Refresh
-              </button>
+          <div className="panel">
+            <div className="panel-header">
+              <h2 className="panel-title">Audit Logs ({filteredAudit.length})</h2>
+              <button className="btn btn-ghost btn-sm" onClick={refreshAudit}>Refresh</button>
             </div>
-            {auditLogs.length === 0 ? (
-              <p className="muted">No audit logs yet.</p>
+            <div className="field" style={{ marginBottom: 10 }}>
+              <input value={auditSearch} onChange={(e) => setAuditSearch(e.target.value)} placeholder="Filter by action or entity..." />
+            </div>
+            {filteredAudit.length === 0 ? (
+              <div className="empty-state">No audit logs yet.</div>
             ) : (
-              <div>
-                {auditLogs.map((log) => (
-                  <div key={log.id} className="audit-row">
+              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                {filteredAudit.map((log) => (
+                  <div key={log.id} className="qa-row" style={{ alignItems: "flex-start" }}>
                     <div>
                       <strong>{log.action}</strong>{" "}
-                      <span className="muted">
-                        on {log.entity_type} {log.entity_id ? `(${log.entity_id.slice(0, 8)}...)` : ""}
-                      </span>
+                      <span className="muted">on {log.entity_type} {log.entity_id ? `(${log.entity_id.slice(0, 8)})` : ""}</span>
                       {log.metadata_json && (
-                        <div className="muted mono" style={{ fontSize: 12, marginTop: 2 }}>
+                        <div className="mono muted" style={{ fontSize: 11, marginTop: 2 }}>
                           {JSON.stringify(log.metadata_json)}
                         </div>
                       )}
                     </div>
-                    <span className="muted" style={{ whiteSpace: "nowrap" }}>
+                    <span className="muted" style={{ whiteSpace: "nowrap", fontSize: 11 }}>
                       {new Date(log.created_at).toLocaleString()}
                     </span>
                   </div>
@@ -1529,6 +1505,46 @@ export default function App() {
           </div>
         )}
       </main>
+
+      {inspectSource && (
+        <div className="modal-backdrop" onClick={() => setInspectSource(null)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h3 style={{ margin: 0 }}>Source: {inspectSource.source_document.original_filename}</h3>
+              <button className="btn btn-ghost btn-sm" onClick={() => setInspectSource(null)}>Close</button>
+            </div>
+            <div className="kv-grid" style={{ marginBottom: 12 }}>
+              <div className="kv-item"><div className="kv-key">Title</div><div className="kv-val">{inspectSource.source_document.module_title}</div></div>
+              <div className="kv-item"><div className="kv-key">Type / Size</div><div className="kv-val">{inspectSource.source_document.file_type} · {Math.round(inspectSource.source_document.file_size_bytes / 1024)} KB</div></div>
+              <div className="kv-item"><div className="kv-key">Status</div><div className="kv-val">{inspectSource.source_document.status}</div></div>
+              <div className="kv-item"><div className="kv-key">Checksum</div><div className="kv-val">{inspectSource.source_document.checksum_sha256.slice(0, 24)}...</div></div>
+            </div>
+            {inspectSource.extraction ? (
+              <>
+                <div className="muted" style={{ fontSize: 12, marginBottom: 8 }}>
+                  Pages: {inspectSource.extraction.page_count ?? "—"} · Slides: {inspectSource.extraction.slide_count ?? "—"} · References: {inspectSource.extraction.references.length}
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 300, overflowY: "auto" }}>
+                  {inspectSource.extraction.references.map((r) => (
+                    <div key={r.id} className="kv-item">
+                      <div className="kv-key">{r.ref_label}</div>
+                      <div className="kv-val">{r.excerpt ?? "(no excerpt)"}</div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <p className="muted">No extraction yet.</p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {toast && (
+        <div className={`toast ${toast.type === "ok" ? "toast-ok" : "toast-error"}`} onClick={() => setToast(null)}>
+          {toast.text}
+        </div>
+      )}
     </div>
   );
 }

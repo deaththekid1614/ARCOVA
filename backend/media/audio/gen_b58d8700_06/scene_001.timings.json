@@ -1,0 +1,121 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_b58d8700_06",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "2fb091af340065f911afded94dc73dae",
+  "duration_ms": 8076,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Real-Life",
+      "start_ms": 0,
+      "end_ms": 542
+    },
+    {
+      "word": "Example",
+      "start_ms": 542,
+      "end_ms": 964
+    },
+    {
+      "word": "Online",
+      "start_ms": 964,
+      "end_ms": 1326
+    },
+    {
+      "word": "shopping",
+      "start_ms": 1326,
+      "end_ms": 1808
+    },
+    {
+      "word": "site:",
+      "start_ms": 1808,
+      "end_ms": 2109
+    },
+    {
+      "word": "millions",
+      "start_ms": 2109,
+      "end_ms": 2592
+    },
+    {
+      "word": "of",
+      "start_ms": 2592,
+      "end_ms": 2712
+    },
+    {
+      "word": "orders",
+      "start_ms": 2712,
+      "end_ms": 3074
+    },
+    {
+      "word": "(Volume),",
+      "start_ms": 3074,
+      "end_ms": 3616
+    },
+    {
+      "word": "live",
+      "start_ms": 3616,
+      "end_ms": 3857
+    },
+    {
+      "word": "clicks",
+      "start_ms": 3857,
+      "end_ms": 4219
+    },
+    {
+      "word": "and",
+      "start_ms": 4219,
+      "end_ms": 4400
+    },
+    {
+      "word": "payments",
+      "start_ms": 4400,
+      "end_ms": 4882
+    },
+    {
+      "word": "(Velocity),",
+      "start_ms": 4882,
+      "end_ms": 5545
+    },
+    {
+      "word": "plus",
+      "start_ms": 5545,
+      "end_ms": 5786
+    },
+    {
+      "word": "product",
+      "start_ms": 5786,
+      "end_ms": 6208
+    },
+    {
+      "word": "photos,",
+      "start_ms": 6208,
+      "end_ms": 6630
+    },
+    {
+      "word": "reviews",
+      "start_ms": 6630,
+      "end_ms": 7051
+    },
+    {
+      "word": "and",
+      "start_ms": 7051,
+      "end_ms": 7232
+    },
+    {
+      "word": "logs",
+      "start_ms": 7232,
+      "end_ms": 7473
+    },
+    {
+      "word": "(Variety).",
+      "start_ms": 7473,
+      "end_ms": 8076
+    }
+  ]
+}

@@ -2,10 +2,11 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from app.auth.security import hash_password
+from app.config import settings
 from app.db.session import SessionLocal
 from app.models import (
     Answer,
@@ -13,15 +14,23 @@ from app.models import (
     AssessmentAttempt,
     ClassGroup,
     Course,
+    DocumentExtraction,
     Enrollment,
+    GenerationAttempt,
+    GenerationJob,
+    GenerationJobEvent,
     Institution,
     InstitutionMembership,
     LearningEvent,
     Lesson,
     LessonProgress,
+    LessonScene,
     Module,
+    PublicationReview,
     Question,
     Role,
+    SourceDocument,
+    SourceReference,
     TeacherAssignment,
     User,
     UserRole,
@@ -29,6 +38,7 @@ from app.models import (
 
 SEED_INST_A_CODE = "ARCOVA-SEED-A"
 SEED_INST_B_CODE = "ARCOVA-SEED-B"
+SEED_COURSE_TITLES = ["Intro to Data Science", "Unpublished Draft Course"]
 
 TEACHER1_EMAIL = "teacher1@arcova.edu"
 TEACHER2_EMAIL = "teacher2@arcova.edu"
@@ -50,7 +60,23 @@ def ensure_role(db: Session, name: str, description: str) -> Role:
     return role
 
 
+def _ensure_main_institution(db: Session) -> Institution:
+    main = db.scalars(
+        select(Institution).where(Institution.code == settings.MAIN_INSTITUTION_CODE)
+    ).first()
+    if main is None:
+        main = Institution(
+            name=settings.MAIN_INSTITUTION_NAME,
+            code=settings.MAIN_INSTITUTION_CODE,
+        )
+        db.add(main)
+        db.flush()
+    return main
+
+
 def clear_previous_seed(db: Session) -> None:
+    main_inst = _ensure_main_institution(db)
+
     seed_emails = [
         TEACHER1_EMAIL,
         TEACHER2_EMAIL,
@@ -73,30 +99,43 @@ def clear_previous_seed(db: Session) -> None:
     )
     seed_inst_ids = [i.id for i in seed_institutions]
 
+    # Protect all user-uploaded content by moving it out of seed institutions to ARCOVA-MAIN
+    if seed_inst_ids:
+        db.execute(
+            update(SourceDocument)
+            .where(SourceDocument.institution_id.in_(seed_inst_ids))
+            .values(institution_id=main_inst.id)
+        )
+        db.execute(
+            update(GenerationJob)
+            .where(GenerationJob.institution_id.in_(seed_inst_ids))
+            .values(institution_id=main_inst.id)
+        )
+        db.execute(
+            update(Course)
+            .where(
+                Course.institution_id.in_(seed_inst_ids),
+                Course.title.notin_(SEED_COURSE_TITLES),
+            )
+            .values(institution_id=main_inst.id)
+        )
+        db.flush()
+
     seed_courses = []
     if seed_inst_ids:
         seed_courses = list(
             db.scalars(
-                select(Course).where(Course.institution_id.in_(seed_inst_ids))
+                select(Course).where(
+                    Course.institution_id.in_(seed_inst_ids),
+                    Course.title.in_(SEED_COURSE_TITLES),
+                )
             ).all()
         )
     seed_course_ids = [c.id for c in seed_courses]
 
     if seed_user_ids:
-        attempt_ids = list(
-            db.scalars(
-                select(AssessmentAttempt.id).where(
-                    AssessmentAttempt.student_id.in_(seed_user_ids)
-                )
-            ).all()
-        )
-        if attempt_ids:
-            db.execute(delete(Answer).where(Answer.attempt_id.in_(attempt_ids)))
-            db.execute(
-                delete(AssessmentAttempt).where(
-                    AssessmentAttempt.id.in_(attempt_ids)
-                )
-            )
+        db.execute(delete(Answer).where(Answer.student_id.in_(seed_user_ids)))
+        db.execute(delete(AssessmentAttempt).where(AssessmentAttempt.student_id.in_(seed_user_ids)))
         db.execute(delete(LearningEvent).where(LearningEvent.student_id.in_(seed_user_ids)))
         db.execute(delete(LessonProgress).where(LessonProgress.student_id.in_(seed_user_ids)))
         db.execute(delete(Enrollment).where(Enrollment.student_id.in_(seed_user_ids)))
@@ -112,15 +151,30 @@ def clear_previous_seed(db: Session) -> None:
             ).all()
         )
         if assessment_ids:
+            attempt_ids = list(
+                db.scalars(
+                    select(AssessmentAttempt.id).where(
+                        AssessmentAttempt.assessment_id.in_(assessment_ids)
+                    )
+                ).all()
+            )
+            if attempt_ids:
+                db.execute(delete(Answer).where(Answer.attempt_id.in_(attempt_ids)))
+                db.execute(
+                    delete(AssessmentAttempt).where(AssessmentAttempt.id.in_(attempt_ids))
+                )
             db.execute(delete(Question).where(Question.assessment_id.in_(assessment_ids)))
             db.execute(delete(Assessment).where(Assessment.id.in_(assessment_ids)))
         if lesson_ids:
+            db.execute(delete(LessonScene).where(LessonScene.lesson_id.in_(lesson_ids)))
             db.execute(delete(Lesson).where(Lesson.id.in_(lesson_ids)))
         module_ids = list(
             db.scalars(select(Module.id).where(Module.course_id.in_(seed_course_ids))).all()
         )
         if module_ids:
             db.execute(delete(Module).where(Module.id.in_(module_ids)))
+        db.execute(delete(Enrollment).where(Enrollment.course_id.in_(seed_course_ids)))
+        db.execute(delete(TeacherAssignment).where(TeacherAssignment.course_id.in_(seed_course_ids)))
         db.execute(delete(Course).where(Course.id.in_(seed_course_ids)))
 
     if seed_inst_ids:
@@ -208,18 +262,10 @@ def run_seed() -> None:
 
         db.add_all(
             [
-                InstitutionMembership(
-                    user_id=teacher1.id, institution_id=inst_a.id, role_label="teacher"
-                ),
-                InstitutionMembership(
-                    user_id=teacher2.id, institution_id=inst_b.id, role_label="teacher"
-                ),
-                InstitutionMembership(
-                    user_id=student1.id, institution_id=inst_a.id, role_label="student"
-                ),
-                InstitutionMembership(
-                    user_id=student2.id, institution_id=inst_a.id, role_label="student"
-                ),
+                InstitutionMembership(user_id=teacher1.id, institution_id=inst_a.id, role_label="teacher"),
+                InstitutionMembership(user_id=teacher2.id, institution_id=inst_b.id, role_label="teacher"),
+                InstitutionMembership(user_id=student1.id, institution_id=inst_a.id, role_label="student"),
+                InstitutionMembership(user_id=student2.id, institution_id=inst_a.id, role_label="student"),
             ]
         )
         db.flush()
@@ -235,11 +281,7 @@ def run_seed() -> None:
         db.add(course1)
         db.flush()
 
-        module1 = Module(
-            course_id=course1.id,
-            title="Foundations Hall",
-            sequence_index=1,
-        )
+        module1 = Module(course_id=course1.id, title="Foundations Hall", sequence_index=1)
         db.add(module1)
         db.flush()
 

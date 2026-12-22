@@ -148,6 +148,43 @@ def _title_for_section(section: dict[str, Any], index: int) -> str:
     return f"Lesson {index}"
 
 
+def _chunk_text_for_scenes(text: str, *, max_words: int = 40) -> list[str]:
+    """Split section text into digestible scene narration chunks (~40 words each)."""
+    cleaned = normalize_whitespace(text)
+    if not cleaned:
+        return []
+
+    sentences = split_sentences(cleaned)
+    if not sentences:
+        sentences = [cleaned]
+
+    # Split any single over-long sentence into word chunks
+    expanded: list[str] = []
+    for sentence in sentences:
+        words = sentence.split()
+        if len(words) <= max_words:
+            expanded.append(sentence)
+        else:
+            for i in range(0, len(words), max_words):
+                expanded.append(" ".join(words[i : i + max_words]))
+
+    chunks: list[str] = []
+    current_words: list[str] = []
+
+    for sentence in expanded:
+        sw = sentence.split()
+        if current_words and len(current_words) + len(sw) > max_words:
+            chunks.append(" ".join(current_words))
+            current_words = list(sw)
+        else:
+            current_words.extend(sw)
+
+    if current_words:
+        chunks.append(" ".join(current_words))
+
+    return chunks or [cleaned]
+
+
 def _build_scenes_for_section(
     section: dict[str, Any],
     *,
@@ -155,19 +192,19 @@ def _build_scenes_for_section(
 ) -> list[PlannedScene]:
     label = str(section.get("ref_label") or "page:1")
     text = normalize_whitespace(section.get("text") or "")
-    sentences = split_sentences(text)
+    chunks = _chunk_text_for_scenes(text, max_words=40)
 
-    if not sentences:
-        sentences = ["Overview of this section."]
-        # caller will attach a warning separately
+    if not chunks:
+        chunks = ["Overview of this section."]
 
-    if len(sentences) >= 4:
-        mid = len(sentences) // 2
-        chunks = [" ".join(sentences[:mid]), " ".join(sentences[mid:])]
-    elif len(sentences) >= 2:
-        chunks = [sentences[0], " ".join(sentences[1:])]
-    else:
-        chunks = [sentences[0], f"Recap: {sentences[0]}"]
+    if len(chunks) == 1:
+        single = chunks[0]
+        words = single.split()
+        if len(words) >= 12:
+            mid = max(1, len(words) // 2)
+            chunks = [" ".join(words[:mid]), " ".join(words[mid:])]
+        else:
+            chunks = [single, f"Recap: {single}"]
 
     scenes: list[PlannedScene] = []
     for seq, narration in enumerate(chunks, start=1):
