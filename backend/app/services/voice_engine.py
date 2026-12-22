@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -15,6 +17,11 @@ from app.services.audio_provider import (
 )
 from app.services.media import get_media_root
 from app.services.scene_contract import CONTRACT_VERSION, scene_cache_key
+
+# Ensure project root is importable so ai_pipeline.* works
+_PROJECT_ROOT = Path(__file__).resolve().parents[3]
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 
 
 class VoiceEngineError(RuntimeError):
@@ -70,9 +77,15 @@ def _build_vtt_from_word_timings(
             start = int(chunk[0].get("start_ms", 0))
             end = int(chunk[-1].get("end_ms", start + 300))
             end = min(duration_ms, max(end, start + 50))
-            text = " ".join(str(w.get("word", "")).strip() for w in chunk if str(w.get("word", "")).strip())
+            text = " ".join(
+                str(w.get("word", "")).strip()
+                for w in chunk
+                if str(w.get("word", "")).strip()
+            )
             if text:
-                cues.append(f"{idx}\n{_fmt_vtt_ts(start)} --> {_fmt_vtt_ts(end)}\n{text}\n")
+                cues.append(
+                    f"{idx}\n{_fmt_vtt_ts(start)} --> {_fmt_vtt_ts(end)}\n{text}\n"
+                )
                 idx += 1
             chunk = []
 
@@ -80,9 +93,15 @@ def _build_vtt_from_word_timings(
         start = int(chunk[0].get("start_ms", 0))
         end = int(chunk[-1].get("end_ms", duration_ms))
         end = min(duration_ms, max(end, start + 50))
-        text = " ".join(str(w.get("word", "")).strip() for w in chunk if str(w.get("word", "")).strip())
+        text = " ".join(
+            str(w.get("word", "")).strip()
+            for w in chunk
+            if str(w.get("word", "")).strip()
+        )
         if text:
-            cues.append(f"{idx}\n{_fmt_vtt_ts(start)} --> {_fmt_vtt_ts(end)}\n{text}\n")
+            cues.append(
+                f"{idx}\n{_fmt_vtt_ts(start)} --> {_fmt_vtt_ts(end)}\n{text}\n"
+            )
 
     return "WEBVTT\n\n" + "\n".join(cues)
 
@@ -109,7 +128,11 @@ def _transcode_to_playback_mp3(master_wav: Path, mp3_path: Path, bitrate: str) -
         str(mp3_path),
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True)
-    return proc.returncode == 0 and mp3_path.is_file() and mp3_path.stat().st_size > 0
+    return (
+        proc.returncode == 0
+        and mp3_path.is_file()
+        and mp3_path.stat().st_size > 0
+    )
 
 
 def _read_json(path: Path) -> dict | None:
@@ -119,6 +142,30 @@ def _read_json(path: Path) -> dict | None:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return None
+
+
+def _proportional_timings_from_text(text: str, duration_ms: int) -> list[dict]:
+    words = re.findall(r"\S+", (text or "").strip())
+    if not words or duration_ms <= 0:
+        return []
+    weights = [max(1, len(w)) for w in words]
+    total = sum(weights)
+    out: list[dict] = []
+    prev_end = 0
+    cum = 0
+    for idx, (w, wt) in enumerate(zip(words, weights)):
+        cum += wt
+        if idx == len(words) - 1:
+            end = duration_ms
+        else:
+            raw_end = int(round(duration_ms * cum / total))
+            end = max(prev_end + 10, min(duration_ms - 10, raw_end))
+        start = prev_end
+        if end <= start:
+            end = min(duration_ms, start + 10)
+        out.append({"word": w, "start_ms": start, "end_ms": end})
+        prev_end = end
+    return out
 
 
 def _normalize_word_timings(
@@ -164,6 +211,39 @@ def _normalize_word_timings(
     return normalized
 
 
+def _whisper_align_words(
+    wav_path: Path,
+    *,
+    language: str,
+) -> list[dict]:
+    """Run faster-whisper on generated audio and return [{word, start_ms, end_ms}]."""
+    try:
+        from ai_pipeline.voice_engine.whisper_aligner import WhisperAligner
+    except Exception as exc:
+        raise VoiceEngineError(f"Whisper aligner unavailable: {exc}") from exc
+
+    aligner = WhisperAligner(
+        model_size=settings.WHISPER_MODEL_SIZE,
+        device=settings.WHISPER_DEVICE,
+        compute_type=settings.WHISPER_COMPUTE_TYPE,
+    )
+    result = aligner.align(wav_path, language=language or "en")
+    words = result.get("words") or []
+    cleaned: list[dict] = []
+    for w in words:
+        text = str(w.get("word", "")).strip()
+        if not text:
+            continue
+        cleaned.append(
+            {
+                "word": text,
+                "start_ms": int(w.get("start_ms", 0)),
+                "end_ms": int(w.get("end_ms", 0)),
+            }
+        )
+    return cleaned
+
+
 def synthesize_scene_voice(
     *,
     lesson_key: str,
@@ -187,7 +267,10 @@ def synthesize_scene_voice(
         raise VoiceEngineError("scene_id is required for voice synthesis.")
 
     chosen_provider = provider or get_audio_provider()
-    profile = (voice_profile or settings.VOICE_DEFAULT_PROFILE).strip() or settings.VOICE_DEFAULT_PROFILE
+    profile = (
+        (voice_profile or settings.VOICE_DEFAULT_PROFILE).strip()
+        or settings.VOICE_DEFAULT_PROFILE
+    )
 
     cache_key = scene_cache_key(
         contract_version=contract_version,
@@ -227,21 +310,28 @@ def synthesize_scene_voice(
             word_timings = existing_meta.get("words") or []
             duration_ms = int(existing_meta.get("duration_ms") or 0)
             if duration_ms > 0 and word_timings:
-                # Ensure cached timings are valid (backward compatibility with older cached files)
                 max_end = max(int(w.get("end_ms", 0)) for w in word_timings)
                 if max_end <= duration_ms:
-                    playback_exists = mp3_path.is_file() and mp3_path.stat().st_size > 0
+                    playback_exists = (
+                        mp3_path.is_file() and mp3_path.stat().st_size > 0
+                    )
                     if not playback_exists:
                         _transcode_to_playback_mp3(
                             wav_path, mp3_path, settings.AUDIO_PLAYBACK_BITRATE
                         )
-                        playback_exists = mp3_path.is_file() and mp3_path.stat().st_size > 0
+                        playback_exists = (
+                            mp3_path.is_file() and mp3_path.stat().st_size > 0
+                        )
                     return VoiceSceneResult(
                         scene_id=scene_id,
                         sequence_index=sequence_index,
                         lesson_key=lesson_key,
-                        provider=str(existing_meta.get("provider") or chosen_provider.name),
-                        model=str(existing_meta.get("model") or chosen_provider.model),
+                        provider=str(
+                            existing_meta.get("provider") or chosen_provider.name
+                        ),
+                        model=str(
+                            existing_meta.get("model") or chosen_provider.model
+                        ),
                         cache_key=cache_key,
                         cached=True,
                         duration_ms=duration_ms,
@@ -272,10 +362,31 @@ def synthesize_scene_voice(
         raise VoiceEngineError("Audio provider did not produce a master WAV file.")
 
     duration_ms = max(200, int(synth.duration_ms))
-    words_payload = [
-        {"word": wt.word, "start_ms": int(wt.start_ms), "end_ms": int(wt.end_ms)}
+    qa_flags: list[str] = []
+
+    # Word timings: prefer provider timings; else run Whisper; else proportional fallback.
+    words_payload: list[dict] = [
+        {
+            "word": wt.word,
+            "start_ms": int(wt.start_ms),
+            "end_ms": int(wt.end_ms),
+        }
         for wt in synth.word_timings
     ]
+
+    if not words_payload:
+        try:
+            whispered = _whisper_align_words(wav_path, language=language)
+            if whispered:
+                words_payload = whispered
+            else:
+                qa_flags.append("whisper_returned_no_words")
+        except Exception:
+            qa_flags.append("whisper_alignment_failed")
+
+    if not words_payload:
+        words_payload = _proportional_timings_from_text(text, duration_ms)
+        qa_flags.append("word_timings_fallback_proportional")
 
     normalized_words = _normalize_word_timings(words_payload, duration_ms)
 
@@ -292,6 +403,7 @@ def synthesize_scene_voice(
         "sample_rate": synth.sample_rate,
         "channels": synth.channels,
         "estimated_cost_usd": synth.estimated_cost_usd,
+        "qa_flags": qa_flags,
         "words": normalized_words,
     }
     _write_json(timings_path, timings_data)
@@ -319,7 +431,7 @@ def synthesize_scene_voice(
         word_timings_key=timings_key,
         words_count=len(normalized_words),
         estimated_cost_usd=synth.estimated_cost_usd,
-        qa_flags=[],
+        qa_flags=qa_flags,
     )
 
 

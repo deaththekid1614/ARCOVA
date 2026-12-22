@@ -56,6 +56,17 @@ class Settings(BaseSettings):
     MAIN_INSTITUTION_CODE: str = "ARCOVA-MAIN"
     MAIN_INSTITUTION_NAME: str = "ARCOVA Academy"
 
+    # Stage 5A — real TTS (Kokoro) + word alignment (faster-whisper)
+    KOKORO_REPO_ID: str = "hexgrad/Kokoro-82M"
+    KOKORO_LANG_CODE: str = "a"          # 'a' = American English, 'b' = British
+    KOKORO_VOICE: str = "af_heart"       # default voice from Kokoro-82M
+    KOKORO_SPEED: float = 1.0
+    KOKORO_DEVICE: str = "cpu"           # 'cpu' or 'cuda'
+
+    WHISPER_MODEL_SIZE: str = "base"     # tiny / base / small / medium
+    WHISPER_DEVICE: str = "cpu"
+    WHISPER_COMPUTE_TYPE: str = "int8"   # int8 on CPU, float16 on CUDA
+
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),
         env_file_encoding="utf-8",

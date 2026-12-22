@@ -1,0 +1,67 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_ba37dccb_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "2f7ba949c5465979fabfb4789b417e04",
+  "duration_ms": 3600,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Update",
+      "start_ms": 0,
+      "end_ms": 580
+    },
+    {
+      "word": "at",
+      "start_ms": 580,
+      "end_ms": 740
+    },
+    {
+      "word": "stage",
+      "start_ms": 740,
+      "end_ms": 1060
+    },
+    {
+      "word": "4",
+      "start_ms": 1060,
+      "end_ms": 1400
+    },
+    {
+      "word": "narration",
+      "start_ms": 1400,
+      "end_ms": 1820
+    },
+    {
+      "word": "text",
+      "start_ms": 1820,
+      "end_ms": 2240
+    },
+    {
+      "word": "for",
+      "start_ms": 2240,
+      "end_ms": 2420
+    },
+    {
+      "word": "the",
+      "start_ms": 2420,
+      "end_ms": 2520
+    },
+    {
+      "word": "first",
+      "start_ms": 2520,
+      "end_ms": 2700
+    },
+    {
+      "word": "scene.",
+      "start_ms": 2700,
+      "end_ms": 3600
+    }
+  ]
+}

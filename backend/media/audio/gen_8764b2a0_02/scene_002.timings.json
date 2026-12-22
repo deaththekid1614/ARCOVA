@@ -1,0 +1,72 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_8764b2a0_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "3bd778a7cae0b927e323a27bb5c2ded2",
+  "duration_ms": 6025,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Ordered",
+      "start_ms": 0,
+      "end_ms": 680
+    },
+    {
+      "word": "items,",
+      "start_ms": 680,
+      "end_ms": 980
+    },
+    {
+      "word": "dictionaries",
+      "start_ms": 1420,
+      "end_ms": 1940
+    },
+    {
+      "word": "map",
+      "start_ms": 1940,
+      "end_ms": 2240
+    },
+    {
+      "word": "keys",
+      "start_ms": 2240,
+      "end_ms": 2560
+    },
+    {
+      "word": "to",
+      "start_ms": 2560,
+      "end_ms": 2760
+    },
+    {
+      "word": "values.",
+      "start_ms": 2760,
+      "end_ms": 3140
+    },
+    {
+      "word": "Tupils",
+      "start_ms": 3740,
+      "end_ms": 4080
+    },
+    {
+      "word": "are",
+      "start_ms": 4080,
+      "end_ms": 4260
+    },
+    {
+      "word": "immutable",
+      "start_ms": 4260,
+      "end_ms": 4720
+    },
+    {
+      "word": "sequences.",
+      "start_ms": 4720,
+      "end_ms": 6025
+    }
+  ]
+}

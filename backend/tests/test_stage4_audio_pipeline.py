@@ -265,10 +265,23 @@ def test_stage4_pipeline_end_to_end_and_regenerate_scene_audio():
     ).json()
     lesson = preview["modules"][0]["lessons"][0]
     scene = lesson["scenes"][0]
-    assert scene["audio_provider"] == "local_synth"
+    assert scene["audio_provider"] in {"kokoro", "local_synth"}
     assert scene["audio_cache_key"]
     assert len(scene["audio_qa"]) >= 1
     assert all(item["passed"] for item in scene["audio_qa"])
+
+    # If real TTS (kokoro) is active, verify Whisper alignment produced real timings
+    if scene["audio_provider"] == "kokoro":
+        import json
+        from pathlib import Path
+        media_root = Path("media")
+        timings_path = media_root / scene["word_timings_key"]
+        assert timings_path.is_file(), "Kokoro scene must have timings JSON"
+        tdata = json.loads(timings_path.read_text(encoding="utf-8"))
+        assert tdata.get("provider") == "kokoro"
+        assert len(tdata.get("words") or []) > 0
+        flags = tdata.get("qa_flags") or []
+        assert "word_timings_fallback_proportional" not in flags
 
     # Regenerate scene audio explicitly (forces new synthesis, keeps deterministic keys)
     regen_resp = client.post(

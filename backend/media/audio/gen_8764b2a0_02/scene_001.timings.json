@@ -1,0 +1,72 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_8764b2a0_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "9a99266d02bf6330170b9db92fbdb41f",
+  "duration_ms": 5800,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Data",
+      "start_ms": 0,
+      "end_ms": 540
+    },
+    {
+      "word": "types",
+      "start_ms": 540,
+      "end_ms": 880
+    },
+    {
+      "word": "integers",
+      "start_ms": 880,
+      "end_ms": 1200
+    },
+    {
+      "word": "represent",
+      "start_ms": 1200,
+      "end_ms": 1760
+    },
+    {
+      "word": "whole",
+      "start_ms": 1760,
+      "end_ms": 2000
+    },
+    {
+      "word": "numbers,",
+      "start_ms": 2000,
+      "end_ms": 2400
+    },
+    {
+      "word": "strings",
+      "start_ms": 3080,
+      "end_ms": 3220
+    },
+    {
+      "word": "represent",
+      "start_ms": 3220,
+      "end_ms": 3760
+    },
+    {
+      "word": "text,",
+      "start_ms": 3760,
+      "end_ms": 4220
+    },
+    {
+      "word": "lists",
+      "start_ms": 4700,
+      "end_ms": 4800
+    },
+    {
+      "word": "hold.",
+      "start_ms": 4800,
+      "end_ms": 5800
+    }
+  ]
+}
