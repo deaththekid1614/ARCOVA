@@ -101,11 +101,21 @@ export interface GenerationJobSummary {
   completed_at: string | null;
 }
 
+export interface AudioQaItem {
+  code: string;
+  passed: boolean;
+  message: string;
+  scene_id: string | null;
+}
+
 export interface GenerationJobDetail {
   job: GenerationJobSummary;
   events: GenerationJobEventItem[];
   attempts: GenerationAttemptItem[];
   quality_checks: { code: string; passed: boolean; message: string }[];
+  audio_qa: AudioQaItem[];
+  assembly: Record<string, unknown> | null;
+  telemetry: Record<string, unknown> | null;
 }
 
 export interface StartJobResponse {
@@ -125,6 +135,10 @@ export interface DeveloperSceneItem {
   subtitle_asset_key: string | null;
   word_timings_key: string | null;
   source_refs: unknown[] | null;
+  audio_provider: string | null;
+  audio_model: string | null;
+  audio_cache_key: string | null;
+  audio_qa: AudioQaItem[];
 }
 
 export interface DeveloperQuestionItem {
@@ -237,6 +251,19 @@ export interface AccessRemovalResponse {
   message: string;
 }
 
+export interface RegenerateSceneAudioResponse {
+  scene_row_id: string;
+  scene_id: string;
+  duration_ms: number | null;
+  voice_asset_key: string | null;
+  subtitle_asset_key: string | null;
+  word_timings_key: string | null;
+  visual_asset_key: string | null;
+  audio_cache_key: string | null;
+  audio_qa: AudioQaItem[];
+  message: string;
+}
+
 export interface ReviewDecisionResponse {
   review_id: string;
   course_id: string;
@@ -294,7 +321,6 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     ...(options.headers as Record<string, string> | undefined),
   };
 
-  // Do not set Content-Type for FormData uploads; browser sets boundary
   if (options.body && !(options.body instanceof FormData) && !headers["Content-Type"]) {
     headers["Content-Type"] = "application/json";
   }
@@ -317,7 +343,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
         message = errData.detail[0]?.msg ?? message;
       }
     } catch {
-      // keep default message
+      // keep default
     }
     throw new Error(message);
   }
@@ -430,6 +456,15 @@ export async function updateScene(
     method: "PATCH",
     body: JSON.stringify(payload),
   });
+}
+
+export async function regenerateSceneAudio(
+  sceneRowId: string
+): Promise<RegenerateSceneAudioResponse> {
+  return request<RegenerateSceneAudioResponse>(
+    `/developer/scenes/${sceneRowId}/regenerate-audio`,
+    { method: "POST" }
+  );
 }
 
 export async function updateQuestion(

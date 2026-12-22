@@ -43,3 +43,30 @@ def retry_generation_job_task(job_id: str, actor_id: str | None = None) -> dict:
         return {"job_id": job_id, "status": job.status}
     finally:
         db.close()
+
+
+@celery_app.task(name="arcova.regenerate_scene_audio")
+def regenerate_scene_audio_task(
+    scene_row_id: str,
+    narration_text: str | None = None,
+) -> dict:
+    """Optional Celery task: regenerate audio/timings/subtitles/QA for one LessonScene."""
+    from app.db.session import SessionLocal
+    from app.services.generation_pipeline import regenerate_scene_audio_in_session
+
+    db = SessionLocal()
+    try:
+        scene, qa_items = regenerate_scene_audio_in_session(
+            db,
+            uuid.UUID(scene_row_id),
+            narration_text=narration_text,
+        )
+        db.commit()
+        return {
+            "scene_row_id": str(scene.id),
+            "scene_id": scene.scene_id,
+            "duration_ms": scene.duration_ms,
+            "audio_qa_passed": all(getattr(i, "passed", False) for i in qa_items),
+        }
+    finally:
+        db.close()

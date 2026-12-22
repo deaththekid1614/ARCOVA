@@ -402,3 +402,30 @@ textarea {
   font-size: 13px;
   margin-bottom: 6px;
 }
+
+/* Stage 4: audio QA / telemetry polish */
+.quality-row {
+  word-break: break-word;
+}
+
+.quality-row .mono {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.btn-regen {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.audio-qa-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  background: var(--surface-2);
+  color: var(--muted);
+  margin-right: 4px;
+}

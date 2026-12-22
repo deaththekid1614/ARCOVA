@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import {
   archiveCourse,
   assignTeacher,
+  AudioQaItem,
   AuditLogItem,
   clearStoredToken,
   DeveloperCourseAccessResponse,
@@ -25,6 +26,7 @@ import {
   loginOperator,
   previewCourse,
   publishCourse,
+  regenerateSceneAudio,
   retryJob,
   reviewCourse,
   SourceDocumentSummary,
@@ -50,9 +52,14 @@ function statusPillClass(status: string): string {
   if (["needs_regeneration", "quality_check", "assembling", "draft"].includes(status))
     return "pill pill-warn";
   if (
-    ["extracting", "planning", "generating_voice_and_visuals", "validating", "received", "uploaded"].includes(
-      status
-    )
+    [
+      "extracting",
+      "planning",
+      "generating_voice_and_visuals",
+      "validating",
+      "received",
+      "uploaded",
+    ].includes(status)
   )
     return "pill pill-info";
   return "pill";
@@ -113,6 +120,7 @@ export default function App() {
     Record<string, { prompt: string; correct_answer: string; hint: string; explanation: string }>
   >({});
   const [reviewNotes, setReviewNotes] = useState("");
+  const [regenBusySceneId, setRegenBusySceneId] = useState<string | null>(null);
 
   // Audit
   const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
@@ -404,11 +412,27 @@ export default function App() {
     setBusy(true);
     try {
       await updateScene(scene.id, { narration_text: text });
-      setNotice("Scene updated and placeholder media re-synthesized.");
+      setNotice("Scene updated and media re-synthesized/reassembled.");
       if (selectedCourse) await openCoursePreview(selectedCourse.id);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Scene update failed");
     } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleRegenerateSceneAudio(scene: DeveloperSceneItem) {
+    setError(null);
+    setBusy(true);
+    setRegenBusySceneId(scene.id);
+    try {
+      const res = await regenerateSceneAudio(scene.id);
+      setNotice(res.message);
+      if (selectedCourse) await openCoursePreview(selectedCourse.id);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Regenerate audio failed");
+    } finally {
+      setRegenBusySceneId(null);
       setBusy(false);
     }
   }
@@ -541,6 +565,29 @@ export default function App() {
       return "Approve this course in review first (generated from a job).";
     }
     return null;
+  }
+
+  function renderAudioQaList(items: AudioQaItem[], compact = false) {
+    if (!items || items.length === 0) return null;
+    const failed = items.filter((i) => !i.passed);
+    return (
+      <div className="quality-list">
+        {items.map((item, idx) => (
+          <div key={`${item.code}-${item.scene_id ?? "global"}-${idx}`} className="quality-row">
+            <span className="mono">{item.code}</span>
+            <span>{item.message}</span>
+            <span className={item.passed ? "pill pill-ok" : "pill pill-danger"}>
+              {item.passed ? "PASS" : "FAIL"}
+            </span>
+          </div>
+        ))}
+        {compact && failed.length > 0 && (
+          <div className="error-box" style={{ marginTop: 6, marginBottom: 0 }}>
+            {failed.length} audio QA check(s) failed.
+          </div>
+        )}
+      </div>
+    );
   }
 
   if (checkingAuth) {
@@ -962,6 +1009,31 @@ export default function App() {
                   </div>
                 )}
 
+                {selectedJob.audio_qa.length > 0 && (
+                  <>
+                    <h4 style={{ marginTop: 16, marginBottom: 6 }}>Audio QA</h4>
+                    {renderAudioQaList(selectedJob.audio_qa)}
+                  </>
+                )}
+
+                {selectedJob.telemetry && (
+                  <>
+                    <h4 style={{ marginTop: 16, marginBottom: 6 }}>Telemetry</h4>
+                    <div className="quality-row">
+                      <span className="mono">{JSON.stringify(selectedJob.telemetry)}</span>
+                    </div>
+                  </>
+                )}
+
+                {selectedJob.assembly && (
+                  <>
+                    <h4 style={{ marginTop: 16, marginBottom: 6 }}>Assembly</h4>
+                    <div className="quality-row">
+                      <span className="mono">{JSON.stringify(selectedJob.assembly)}</span>
+                    </div>
+                  </>
+                )}
+
                 <h4 style={{ marginTop: 16, marginBottom: 6 }}>Events</h4>
                 <div className="event-list">
                   {selectedJob.events.map((ev) => (
@@ -1302,6 +1374,11 @@ export default function App() {
                                 {scene.scene_id} · {scene.duration_ms ?? scene.target_duration_ms ?? 0} ms ·{" "}
                                 {scene.voice_asset_key ?? "no audio"}
                               </div>
+                              <div className="muted" style={{ fontSize: 12, marginBottom: 4 }}>
+                                Provider: {scene.audio_provider ?? "—"} · Model:{" "}
+                                {scene.audio_model ?? "—"} · Cache:{" "}
+                                {scene.audio_cache_key ? scene.audio_cache_key.slice(0, 8) : "—"}
+                              </div>
                               <textarea
                                 rows={2}
                                 style={{ width: "100%" }}
@@ -1318,7 +1395,21 @@ export default function App() {
                                 >
                                   Save scene
                                 </button>
+                                <button
+                                  className="btn btn-small"
+                                  disabled={busy || regenBusySceneId === scene.id}
+                                  onClick={() => handleRegenerateSceneAudio(scene)}
+                                >
+                                  {regenBusySceneId === scene.id
+                                    ? "Regenerating..."
+                                    : "Regenerate audio"}
+                                </button>
                               </div>
+                              {scene.audio_qa && scene.audio_qa.length > 0 && (
+                                <div style={{ marginTop: 6 }}>
+                                  {renderAudioQaList(scene.audio_qa, true)}
+                                </div>
+                              )}
                             </div>
                           ))}
 
