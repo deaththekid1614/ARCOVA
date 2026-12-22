@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-import re
+import shutil
+import subprocess
 import uuid
-from dataclasses import dataclass
-from datetime import datetime, timezone
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -12,7 +12,6 @@ from sqlalchemy.orm import Session
 
 from app.models import (
     Assessment,
-    AuditLog,
     Course,
     DocumentExtraction,
     GenerationAttempt,
@@ -27,15 +26,23 @@ from app.models import (
     SourceReference,
     utcnow,
 )
+from app.services.assembly import AssemblyError, AssemblyResult, assemble_lesson_media
+from app.services.audio_qa import AudioQaItem, run_audio_qa_for_scenes
 from app.services.document_extraction import (
     DocumentExtractionError,
     ExtractedDocument,
     extract_document_from_storage,
 )
+from app.services.lesson_planning import (
+    PlanWarning,
+    plan_lessons_from_extraction,
+)
 from app.services.media import get_media_root
-from app.services.media_synth import synthesize_lesson_scene_media
 from app.services.source_storage import SourceStorageError
-from app.services.audit import record_audit
+from app.services.voice_engine import (
+    VoiceEngineError,
+    synthesize_scene_voice,
+)
 
 ACTIVE_JOB_STATUSES = {
     "received",
@@ -58,47 +65,21 @@ class GenerationPipelineError(RuntimeError):
 
 
 @dataclass
-class PlannedScene:
-    scene_id: str
-    sequence_index: int
-    narration_text: str
-    source_refs: list[str]
-
-
-@dataclass
-class PlannedQuestion:
-    sequence_index: int
-    prompt: str
-    correct_answer: str
-    points: float
-    hint: str
-    explanation: str
-
-
-@dataclass
-class PlannedAssessment:
-    title: str
-    max_score: float
-    questions: list[PlannedQuestion]
-
-
-@dataclass
-class PlannedLesson:
-    title: str
-    summary: str
-    learning_objective: str
-    worked_example: str
-    recap_text: str
-    xp_reward: int
-    scenes: list[PlannedScene]
-    assessment: PlannedAssessment
-
-
-@dataclass
 class QualityCheckResult:
     code: str
     passed: bool
     message: str
+
+
+@dataclass
+class BuildDraftResult:
+    course: Course
+    plan_warnings: list[PlanWarning] = field(default_factory=list)
+    audio_qa_items: list[AudioQaItem] = field(default_factory=list)
+    assembly_by_lesson: dict[str, dict[str, Any]] = field(default_factory=dict)
+    assembly_all_passed: bool = True
+    assembly_warnings: list[str] = field(default_factory=list)
+    telemetry: dict[str, Any] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------
@@ -174,155 +155,32 @@ def create_generation_job(
 
 
 # ---------------------------------------------------------------------------
-# Planning helpers
+# Visual placeholder helper
 # ---------------------------------------------------------------------------
 
 
-def _extract_keywords(text: str) -> list[str]:
-    tokens = re.findall(r"[A-Za-z][A-Za-z0-9_-]{2,}", text or "")
-    stop = {
-        "the", "and", "for", "with", "that", "this", "from", "into", "your",
-        "about", "have", "will", "what", "when", "where", "which", "their",
-        "used", "using", "can", "are", "was", "were", "not", "you", "our",
-        "lesson", "module", "page", "slide", "section",
-    }
-    seen: set[str] = set()
-    out: list[str] = []
-    for t in tokens:
-        low = t.lower()
-        if low in stop or low in seen:
-            continue
-        seen.add(low)
-        out.append(low)
-        if len(out) >= 8:
-            break
-    return out
-
-
-def _split_into_sentences(text: str) -> list[str]:
-    cleaned = " ".join((text or "").split())
-    if not cleaned:
-        return []
-    parts = re.split(r"(?<=[.!?])\s+", cleaned)
-    return [p.strip() for p in parts if p.strip()]
-
-
-def _sections_from_extraction(extraction: DocumentExtraction) -> list[dict[str, Any]]:
-    structure = extraction.structure_json or {}
-    sections = structure.get("sections")
-    if isinstance(sections, list) and sections:
-        return [s for s in sections if isinstance(s, dict)]
-    # fallback: split raw_text into chunks
-    raw = (extraction.raw_text or "").strip()
-    if not raw:
-        return []
-    chunks = [c.strip() for c in raw.split("\n\n") if c.strip()]
-    return [
-        {
-            "ref_type": "page",
-            "ref_label": f"page:{i}",
-            "sequence_index": i,
-            "text": c,
-        }
-        for i, c in enumerate(chunks, start=1)
+def _write_placeholder_mp4(path: Path, duration_sec: float) -> bool:
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.is_file() and path.stat().st_size > 0:
+        return True
+    cmd = [
+        ffmpeg,
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        f"color=c=0x141927:s=640x360:d={max(0.5, duration_sec):.2f}:r=24",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        str(path),
     ]
-
-
-def _title_from_section(section: dict[str, Any], index: int) -> str:
-    title = (section.get("title") or "").strip()
-    if title:
-        return title[:120]
-    text = (section.get("text") or "").strip()
-    first_line = text.split("\n")[0].strip() if text else ""
-    if first_line:
-        return first_line[:90]
-    return f"Lesson {index}"
-
-
-def _build_scenes_for_section(section: dict[str, Any]) -> list[PlannedScene]:
-    label = str(section.get("ref_label") or "page:1")
-    text = " ".join((section.get("text") or "").split())
-    sentences = _split_into_sentences(text)
-    if not sentences:
-        sentences = [text or "Overview of this section."]
-
-    # Split sentences into up to 2 scenes if there is enough text
-    if len(sentences) >= 4:
-        mid = len(sentences) // 2
-        chunks = [" ".join(sentences[:mid]), " ".join(sentences[mid:])]
-    elif len(sentences) >= 2:
-        chunks = [sentences[0], " ".join(sentences[1:])]
-    else:
-        chunks = [sentences[0], f"Recap: {sentences[0]}"]
-
-    scenes: list[PlannedScene] = []
-    for seq, narration in enumerate(chunks, start=1):
-        scenes.append(
-            PlannedScene(
-                scene_id=f"scene_{seq:03d}",
-                sequence_index=seq,
-                narration_text=narration[:1200],
-                source_refs=[label],
-            )
-        )
-    return scenes
-
-
-def plan_lessons_from_extraction(extraction: DocumentExtraction) -> list[PlannedLesson]:
-    sections = _sections_from_extraction(extraction)
-    if not sections:
-        raise GenerationPipelineError("No extractable sections available for planning.")
-
-    planned: list[PlannedLesson] = []
-    for idx, section in enumerate(sections[:6], start=1):
-        title = _title_from_section(section, idx)
-        section_text = " ".join((section.get("text") or "").split())
-        label = str(section.get("ref_label") or f"page:{idx}")
-        scenes = _build_scenes_for_section(section)
-        keywords = _extract_keywords(f"{title} {section_text}")
-
-        key_term_1 = keywords[0] if len(keywords) >= 1 else "concept"
-        key_term_2 = keywords[1] if len(keywords) >= 2 else key_term_1
-
-        assessment = PlannedAssessment(
-            title=f"{title} Check",
-            max_score=100.0,
-            questions=[
-                PlannedQuestion(
-                    sequence_index=1,
-                    prompt=f"Which key term is introduced in '{title}'?",
-                    correct_answer=key_term_1,
-                    points=50.0,
-                    hint=f"Look back at {label}.",
-                    explanation=f"The source section {label} introduces '{key_term_1}'.",
-                ),
-                PlannedQuestion(
-                    sequence_index=2,
-                    prompt=f"Name another key term from '{title}'.",
-                    correct_answer=key_term_2,
-                    points=50.0,
-                    hint="Check the main sentence of the section.",
-                    explanation=f"'{key_term_2}' is highlighted in {label}.",
-                ),
-            ],
-        )
-
-        planned.append(
-            PlannedLesson(
-                title=title,
-                summary=section_text[:280] if section_text else f"Lesson generated from {label}.",
-                learning_objective=f"Understand {title.lower()} from source {label}.",
-                worked_example=f"Source ({label}): {scenes[0].narration_text}",
-                recap_text=scenes[-1].narration_text[:280],
-                xp_reward=10,
-                scenes=scenes,
-                assessment=assessment,
-            )
-        )
-
-    if not planned:
-        raise GenerationPipelineError("Lesson planning produced zero lessons.")
-    return planned
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    return proc.returncode == 0 and path.is_file() and path.stat().st_size > 0
 
 
 # ---------------------------------------------------------------------------
@@ -386,6 +244,7 @@ def run_quality_checks(
 
     missing_audio: list[str] = []
     missing_subtitles: list[str] = []
+    missing_timings: list[str] = []
     missing_narration: list[str] = []
     total_duration_ms = 0
 
@@ -413,6 +272,11 @@ def run_quality_checks(
                     missing_subtitles.append(scene.subtitle_asset_key)
             else:
                 missing_subtitles.append(f"{lesson.title}/{scene.scene_id}:missing_key")
+            if scene.word_timings_key:
+                if not (media_root / scene.word_timings_key).is_file():
+                    missing_timings.append(scene.word_timings_key)
+            else:
+                missing_timings.append(f"{lesson.title}/{scene.scene_id}:missing_key")
             total_duration_ms += int(scene.duration_ms or scene.target_duration_ms or 0)
 
     checks.append(
@@ -434,6 +298,13 @@ def run_quality_checks(
             code="subtitle_assets",
             passed=len(missing_subtitles) == 0,
             message="All subtitle assets exist." if not missing_subtitles else f"Missing subtitles: {missing_subtitles[:3]}",
+        )
+    )
+    checks.append(
+        QualityCheckResult(
+            code="word_timings_assets",
+            passed=len(missing_timings) == 0,
+            message="All word timing files exist." if not missing_timings else f"Missing timings: {missing_timings[:3]}",
         )
     )
     checks.append(
@@ -515,8 +386,8 @@ def _build_draft_course(
     *,
     job: GenerationJob,
     source: SourceDocument,
-    planned_lessons: list[PlannedLesson],
-) -> Course:
+    extraction: DocumentExtraction,
+) -> BuildDraftResult:
     institution = _resolve_institution(db, source)
 
     course: Course | None = db.get(Course, job.course_id) if job.course_id else None
@@ -542,6 +413,13 @@ def _build_draft_course(
         course.description = f"Regenerated from source document '{source.original_filename}'."
         course.updated_at = utcnow()
 
+    plan = plan_lessons_from_extraction(
+        extraction,
+        max_lessons=6,
+        voice_profile="alby_default",
+        xp_reward=10,
+    )
+
     module = Module(
         course_id=course.id,
         title=source.subject or "Generated Module",
@@ -550,16 +428,30 @@ def _build_draft_course(
     db.add(module)
     db.flush()
 
-    for l_idx, planned in enumerate(planned_lessons, start=1):
+    media_root = get_media_root()
+    media_root.mkdir(parents=True, exist_ok=True)
+
+    all_audio_qa: list[AudioQaItem] = []
+    assembly_by_lesson: dict[str, dict[str, Any]] = {}
+    assembly_warnings: list[str] = []
+    assembly_all_passed = True
+
+    cache_hits = 0
+    cache_misses = 0
+    total_audio_ms = 0
+    scene_count = 0
+    estimated_cost_total = 0.0
+
+    for l_idx, planned in enumerate(plan.lessons, start=1):
+        lesson_key = f"gen_{course.id.hex[:8]}_{l_idx:02d}"
+
         lesson = Lesson(
             course_id=course.id,
             module_id=module.id,
             title=planned.title,
             summary=planned.summary,
             sequence_index=l_idx,
-            target_duration_ms=sum(
-                2000 for _ in planned.scenes
-            ),
+            target_duration_ms=0,
             learning_objective=planned.learning_objective,
             worked_example=planned.worked_example,
             recap_text=planned.recap_text,
@@ -569,71 +461,164 @@ def _build_draft_course(
         db.add(lesson)
         db.flush()
 
-        lesson_key = f"gen_{lesson.id.hex[:10]}"
-        scene_payload = [
-            {
-                "scene_id": s.scene_id,
-                "narration_text": s.narration_text,
-            }
-            for s in planned.scenes
-        ]
-        synth_results = synthesize_lesson_scene_media(
-            lesson_key=lesson_key,
-            scenes=scene_payload,
-            generate_video=True,
-        )
+        lesson_total_ms = 0
+        qa_scene_dicts: list[dict[str, Any]] = []
+        assembly_scene_dicts: list[dict[str, Any]] = []
 
-        total_ms = 0
-        for s_idx, (planned_scene, synth) in enumerate(
-            zip(planned.scenes, synth_results), start=1
-        ):
-            total_ms += synth.duration_ms
-            db.add(
-                LessonScene(
-                    lesson_id=lesson.id,
+        for s_idx, planned_scene in enumerate(planned.scenes, start=1):
+            try:
+                voice_res = synthesize_scene_voice(
+                    lesson_key=lesson_key,
                     scene_id=planned_scene.scene_id,
                     sequence_index=s_idx,
                     narration_text=planned_scene.narration_text,
-                    target_duration_ms=synth.duration_ms,
-                    duration_ms=synth.duration_ms,
-                    voice_asset_key=synth.voice_asset_key,
-                    visual_asset_key=synth.visual_asset_key,
-                    subtitle_asset_key=synth.subtitle_asset_key,
-                    word_timings_key=synth.word_timings_key,
-                    source_refs_json=planned_scene.source_refs,
+                    voice_profile=planned_scene.voice_profile,
+                    language=source.language or "en",
                 )
+            except VoiceEngineError as exc:
+                raise GenerationPipelineError(
+                    f"Voice synthesis failed for {lesson_key}/{planned_scene.scene_id}: {exc}"
+                ) from exc
+
+            if voice_res.cached:
+                cache_hits += 1
+            else:
+                cache_misses += 1
+            estimated_cost_total += float(voice_res.estimated_cost_usd or 0.0)
+
+            visual_key = f"video/{lesson_key}/{planned_scene.scene_id}.mp4"
+            visual_ok = _write_placeholder_mp4(
+                media_root / visual_key,
+                duration_sec=voice_res.duration_ms / 1000.0,
             )
+
+            scene_row = LessonScene(
+                lesson_id=lesson.id,
+                scene_id=planned_scene.scene_id,
+                sequence_index=s_idx,
+                narration_text=planned_scene.narration_text,
+                target_duration_ms=voice_res.duration_ms,
+                duration_ms=voice_res.duration_ms,
+                voice_asset_key=voice_res.voice_asset_key,
+                visual_asset_key=visual_key if visual_ok else None,
+                subtitle_asset_key=voice_res.subtitle_asset_key,
+                word_timings_key=voice_res.word_timings_key,
+                source_refs_json=planned_scene.source_refs,
+            )
+            db.add(scene_row)
+
+            lesson_total_ms += voice_res.duration_ms
+            total_audio_ms += voice_res.duration_ms
+            scene_count += 1
+
+            qa_scene_dicts.append(
+                {
+                    "scene_id": planned_scene.scene_id,
+                    "voice_asset_key": voice_res.voice_asset_key,
+                    "subtitle_asset_key": voice_res.subtitle_asset_key,
+                    "word_timings_key": voice_res.word_timings_key,
+                    "playback_asset_key": voice_res.playback_asset_key,
+                    "duration_ms": voice_res.duration_ms,
+                }
+            )
+            assembly_scene_dicts.append(
+                {
+                    "scene_id": planned_scene.scene_id,
+                    "sequence_index": s_idx,
+                    "voice_asset_key": voice_res.voice_asset_key,
+                    "visual_asset_key": visual_key if visual_ok else None,
+                    "subtitle_asset_key": voice_res.subtitle_asset_key,
+                    "duration_ms": voice_res.duration_ms,
+                }
+            )
+
             if s_idx == 1:
-                lesson.audio_asset_key = synth.voice_asset_key
-                lesson.subtitle_asset_key = synth.subtitle_asset_key
-                lesson.video_asset_key = synth.visual_asset_key
+                lesson.audio_asset_key = voice_res.voice_asset_key
+                lesson.subtitle_asset_key = voice_res.subtitle_asset_key
+                lesson.video_asset_key = visual_key if visual_ok else None
 
-        lesson.target_duration_ms = total_ms
-
-        assessment = Assessment(
-            course_id=course.id,
-            lesson_id=lesson.id,
-            title=planned.assessment.title,
-            max_score=planned.assessment.max_score,
-        )
-        db.add(assessment)
+        lesson.target_duration_ms = lesson_total_ms
         db.flush()
 
-        for q in planned.assessment.questions:
-            db.add(
-                Question(
-                    assessment_id=assessment.id,
-                    sequence_index=q.sequence_index,
-                    prompt=q.prompt,
-                    question_type="short_answer",
-                    correct_answer=q.correct_answer,
-                    points=q.points,
-                    hint=q.hint,
-                    explanation=q.explanation,
-                )
+        # Per-lesson audio QA (normalize loudness, verify timings/subtitles, playback mp3)
+        qa_report = run_audio_qa_for_scenes(
+            lesson_key=lesson_key,
+            scenes=qa_scene_dicts,
+            normalize=True,
+            refresh_playback=True,
+        )
+        all_audio_qa.extend(qa_report.items)
+
+        # Deterministic assembly per lesson
+        try:
+            assembly_result: AssemblyResult = assemble_lesson_media(
+                lesson_key=lesson_key,
+                scenes=assembly_scene_dicts,
             )
+            assembly_by_lesson[lesson_key] = assembly_result.to_dict()
+            for w in assembly_result.warnings:
+                assembly_warnings.append(f"{lesson_key}: {w}")
+        except AssemblyError as exc:
+            assembly_all_passed = False
+            assembly_by_lesson[lesson_key] = {
+                "error": str(exc),
+                "policy": "failed",
+            }
+            assembly_warnings.append(f"{lesson_key}: {exc}")
+
+        # Assessment + grounded questions
+        if planned.assessment is not None:
+            assessment = Assessment(
+                course_id=course.id,
+                lesson_id=lesson.id,
+                title=planned.assessment.title,
+                max_score=planned.assessment.max_score,
+            )
+            db.add(assessment)
+            db.flush()
+
+            for q in planned.assessment.questions:
+                db.add(
+                    Question(
+                        assessment_id=assessment.id,
+                        sequence_index=q.sequence_index,
+                        prompt=q.prompt,
+                        question_type="short_answer",
+                        correct_answer=q.correct_answer,
+                        points=q.points,
+                        hint=q.hint,
+                        explanation=q.explanation,
+                    )
+                )
+
     db.flush()
-    return course
+
+    audio_qa_all_passed = all(item.passed for item in all_audio_qa)
+    if not audio_qa_all_passed:
+        assembly_all_passed = False
+
+    telemetry = {
+        "provider": "configured_voice_provider",
+        "lesson_count": len(plan.lessons),
+        "scene_count": scene_count,
+        "total_audio_ms": total_audio_ms,
+        "cache_hits": cache_hits,
+        "cache_misses": cache_misses,
+        "estimated_cost_usd": round(estimated_cost_total, 6),
+        "plan_warning_count": len(plan.warnings),
+        "audio_qa_passed": audio_qa_all_passed,
+        "assembly_passed": assembly_all_passed,
+    }
+
+    return BuildDraftResult(
+        course=course,
+        plan_warnings=plan.warnings,
+        audio_qa_items=all_audio_qa,
+        assembly_by_lesson=assembly_by_lesson,
+        assembly_all_passed=assembly_all_passed,
+        assembly_warnings=assembly_warnings,
+        telemetry=telemetry,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -722,22 +707,58 @@ def run_generation_job_in_session(
         source.status = "extracted"
         db.flush()
 
-        transition_job_status(db, job, "planning", stage="planning", actor_id=actor_id, message="Planning modules, lessons and assessments.")
-        planned_lessons = plan_lessons_from_extraction(extraction)
+        transition_job_status(db, job, "planning", stage="planning", actor_id=actor_id, message="Planning grounded modules, lessons and scenes.")
+        transition_job_status(db, job, "awaiting_generation", stage="awaiting_generation", actor_id=actor_id, message="Synthesizing scenes and draft course.")
+        transition_job_status(db, job, "generating_voice_and_visuals", stage="generating_voice_and_visuals", actor_id=actor_id, message="Synthesizing voice audio, timings, subtitles and visuals.")
+        transition_job_status(db, job, "assembling", stage="assembling", actor_id=actor_id, message="Assembling lesson media with audio authority.")
 
-        transition_job_status(db, job, "awaiting_generation", stage="awaiting_generation", actor_id=actor_id, message="Generating draft course structure.")
-        course = _build_draft_course(db, job=job, source=source, planned_lessons=planned_lessons)
+        build_result = _build_draft_course(
+            db,
+            job=job,
+            source=source,
+            extraction=extraction,
+        )
+        course = build_result.course
 
-        transition_job_status(db, job, "generating_voice_and_visuals", stage="generating_voice_and_visuals", actor_id=actor_id, message="Placeholder voice/visual media synthesized.")
-        transition_job_status(db, job, "assembling", stage="assembling", actor_id=actor_id, message="Assembling lesson assets and scene contract.")
-        transition_job_status(db, job, "quality_check", stage="quality_check", actor_id=actor_id, message="Running automated quality checks.")
+        transition_job_status(db, job, "quality_check", stage="quality_check", actor_id=actor_id, message="Running automated quality and audio checks.")
 
         checks = run_quality_checks(db, job=job, course=course)
+        checks.append(
+            QualityCheckResult(
+                code="audio_qa_passed",
+                passed=all(i.passed for i in build_result.audio_qa_items),
+                message=(
+                    f"Audio QA items: {len(build_result.audio_qa_items)}, failed: "
+                    f"{sum(1 for i in build_result.audio_qa_items if not i.passed)}"
+                ),
+            )
+        )
+        checks.append(
+            QualityCheckResult(
+                code="assembly_passed",
+                passed=build_result.assembly_all_passed,
+                message=(
+                    "All lessons assembled."
+                    if build_result.assembly_all_passed
+                    else f"Assembly warnings: {build_result.assembly_warnings[:2]}"
+                ),
+            )
+        )
+
         failed_checks = [c for c in checks if not c.passed]
         meta = dict(job.metadata_json or {})
         meta["quality_checks"] = [
             {"code": c.code, "passed": c.passed, "message": c.message} for c in checks
         ]
+        meta["audio_qa"] = [item.to_dict() for item in build_result.audio_qa_items]
+        meta["assembly"] = {
+            "policy": "extend_visual_never_truncate_narration",
+            "all_passed": build_result.assembly_all_passed,
+            "lessons": build_result.assembly_by_lesson,
+            "warnings": build_result.assembly_warnings,
+        }
+        meta["telemetry"] = build_result.telemetry
+        meta["plan_warnings"] = [w.to_dict() for w in build_result.plan_warnings]
         job.metadata_json = meta
         db.flush()
 
@@ -767,7 +788,11 @@ def run_generation_job_in_session(
             stage="awaiting_review",
             actor_id=actor_id,
             message="Generation complete; ready for human review.",
-            payload={"course_id": str(course.id), "lesson_count": len(planned_lessons)},
+            payload={
+                "course_id": str(course.id),
+                "lesson_count": build_result.telemetry.get("lesson_count", 0),
+                "scene_count": build_result.telemetry.get("scene_count", 0),
+            },
         )
         source.status = "processed"
         db.commit()
@@ -824,13 +849,90 @@ def retry_generation_job(
         actor_id=actor_id,
         message="Retry requested.",
     )
-    record_audit(
-        db,
-        action="generation_job_retry",
-        entity_type="generation_job",
-        entity_id=job.id,
-        actor_id=actor_id,
-        metadata={"attempt_count": job.attempt_count},
-    )
     db.commit()
     return job
+
+
+def regenerate_scene_audio_in_session(
+    db: Session,
+    scene_row_id: uuid.UUID,
+    *,
+    narration_text: str | None = None,
+) -> tuple[LessonScene, list[AudioQaItem]]:
+    """Regenerate audio + timings + subtitles + QA for a single LessonScene."""
+    scene = db.get(LessonScene, scene_row_id)
+    if scene is None:
+        raise GenerationPipelineError("Lesson scene not found")
+
+    if narration_text is not None:
+        cleaned = narration_text.strip()
+        if not cleaned:
+            raise GenerationPipelineError("narration_text cannot be empty")
+        scene.narration_text = cleaned
+
+    lesson = db.get(Lesson, scene.lesson_id)
+    if lesson is None:
+        raise GenerationPipelineError("Parent lesson not found")
+
+    lesson_key = None
+    if scene.voice_asset_key and "/" in scene.voice_asset_key:
+        parts = scene.voice_asset_key.split("/")
+        if len(parts) >= 2:
+            lesson_key = parts[1]
+    if not lesson_key:
+        lesson_key = f"lesson_{lesson.id.hex[:8]}"
+
+    voice_res = synthesize_scene_voice(
+        lesson_key=lesson_key,
+        scene_id=scene.scene_id,
+        sequence_index=scene.sequence_index,
+        narration_text=scene.narration_text,
+        force_regenerate=True,
+    )
+
+    media_root = get_media_root()
+    visual_key = scene.visual_asset_key or f"video/{lesson_key}/{scene.scene_id}.mp4"
+    visual_ok = _write_placeholder_mp4(
+        media_root / visual_key,
+        duration_sec=voice_res.duration_ms / 1000.0,
+    )
+
+    scene.duration_ms = voice_res.duration_ms
+    scene.target_duration_ms = voice_res.duration_ms
+    scene.voice_asset_key = voice_res.voice_asset_key
+    scene.subtitle_asset_key = voice_res.subtitle_asset_key
+    scene.word_timings_key = voice_res.word_timings_key
+    if visual_ok:
+        scene.visual_asset_key = visual_key
+
+    # Recompute lesson totals
+    all_scenes = list(
+        db.scalars(
+            select(LessonScene).where(LessonScene.lesson_id == lesson.id)
+        ).all()
+    )
+    total_ms = sum(int(s.duration_ms or s.target_duration_ms or 0) for s in all_scenes)
+    lesson.target_duration_ms = total_ms
+    if scene.sequence_index == 1 or not lesson.audio_asset_key:
+        lesson.audio_asset_key = scene.voice_asset_key
+        lesson.subtitle_asset_key = scene.subtitle_asset_key
+        lesson.video_asset_key = scene.visual_asset_key
+
+    qa_report = run_audio_qa_for_scenes(
+        lesson_key=lesson_key,
+        scenes=[
+            {
+                "scene_id": scene.scene_id,
+                "voice_asset_key": scene.voice_asset_key,
+                "subtitle_asset_key": scene.subtitle_asset_key,
+                "word_timings_key": scene.word_timings_key,
+                "playback_asset_key": voice_res.playback_asset_key,
+                "duration_ms": scene.duration_ms,
+            }
+        ],
+        normalize=True,
+        refresh_playback=True,
+    )
+
+    db.flush()
+    return scene, qa_report.items

@@ -1,0 +1,66 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "assembletest_001",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "a2aed676d11fa01b0f8eaa3e25899a8e",
+  "duration_ms": 3846,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Second",
+      "start_ms": 0,
+      "end_ms": 524
+    },
+    {
+      "word": "scene",
+      "start_ms": 524,
+      "end_ms": 961
+    },
+    {
+      "word": "for",
+      "start_ms": 961,
+      "end_ms": 1223
+    },
+    {
+      "word": "assembly",
+      "start_ms": 1223,
+      "end_ms": 1922
+    },
+    {
+      "word": "test",
+      "start_ms": 1922,
+      "end_ms": 2271
+    },
+    {
+      "word": "with",
+      "start_ms": 2271,
+      "end_ms": 2620
+    },
+    {
+      "word": "a",
+      "start_ms": 2620,
+      "end_ms": 2707
+    },
+    {
+      "word": "bit",
+      "start_ms": 2707,
+      "end_ms": 2969
+    },
+    {
+      "word": "more",
+      "start_ms": 2969,
+      "end_ms": 3318
+    },
+    {
+      "word": "words.",
+      "start_ms": 3318,
+      "end_ms": 3846
+    }
+  ]
+}

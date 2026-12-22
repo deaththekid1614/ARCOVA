@@ -1,0 +1,41 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "assembletest_001",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "f4ab928a64b79fb9bee3444b9e7c435d",
+  "duration_ms": 1923,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "First",
+      "start_ms": 0,
+      "end_ms": 369
+    },
+    {
+      "word": "scene",
+      "start_ms": 369,
+      "end_ms": 738
+    },
+    {
+      "word": "for",
+      "start_ms": 738,
+      "end_ms": 959
+    },
+    {
+      "word": "assembly",
+      "start_ms": 959,
+      "end_ms": 1550
+    },
+    {
+      "word": "test.",
+      "start_ms": 1550,
+      "end_ms": 1923
+    }
+  ]
+}

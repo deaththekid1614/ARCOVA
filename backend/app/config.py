@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 
     AI_TEXT_PROVIDER: str | None = None
     AI_TEXT_API_KEY: str | None = None
-    AI_VOICE_PROVIDER: str | None = None
+    AI_VOICE_PROVIDER: str = "local_synth"
     AI_VOICE_API_KEY: str | None = None
     AI_VIDEO_PROVIDER: str | None = None
     AI_VIDEO_API_KEY: str | None = None
@@ -37,6 +37,19 @@ class Settings(BaseSettings):
     USE_CELERY_WORKER: bool = False
     MFA_ISSUER: str = "ARCOVA"
     MFA_TOTP_VALID_WINDOW: int = 1
+
+    # Stage 4 — audio/voice pipeline
+    VOICE_DEFAULT_PROFILE: str = "alby_default"
+    VOICE_DEFAULT_MODEL: str = "local-synth-v1"
+    AUDIO_SAMPLE_RATE: int = 24000
+    AUDIO_CHANNELS: int = 1
+    AUDIO_LOUDNESS_LUFS: float = -16.0
+    AUDIO_TRUE_PEAK_DB: float = -1.5
+    AUDIO_PLAYBACK_FORMAT: str = "mp3"
+    AUDIO_PLAYBACK_BITRATE: str = "128k"
+    AUDIO_CACHE_ENABLED: bool = True
+    ASSEMBLY_VIDEO_FPS: int = 24
+    ASSEMBLY_SYNC_POLICY: str = "extend_visual_never_truncate_narration"
 
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),

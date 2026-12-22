@@ -91,11 +91,21 @@ class GenerationJobSummary(BaseModel):
     completed_at: datetime | None = None
 
 
+class AudioQaItem(BaseModel):
+    code: str
+    passed: bool
+    message: str
+    scene_id: str | None = None
+
+
 class GenerationJobDetail(BaseModel):
     job: GenerationJobSummary
     events: list[GenerationJobEventItem] = Field(default_factory=list)
     attempts: list[GenerationAttemptItem] = Field(default_factory=list)
     quality_checks: list[dict[str, Any]] = Field(default_factory=list)
+    audio_qa: list[AudioQaItem] = Field(default_factory=list)
+    assembly: dict[str, Any] | None = None
+    telemetry: dict[str, Any] | None = None
 
 
 class StartJobResponse(BaseModel):
@@ -115,6 +125,10 @@ class DeveloperSceneItem(BaseModel):
     subtitle_asset_key: str | None = None
     word_timings_key: str | None = None
     source_refs: list[Any] | None = None
+    audio_provider: str | None = None
+    audio_model: str | None = None
+    audio_cache_key: str | None = None
+    audio_qa: list[AudioQaItem] = Field(default_factory=list)
 
 
 class DeveloperQuestionItem(BaseModel):
@@ -238,6 +252,19 @@ class DeveloperLessonUpdateRequest(BaseModel):
 
 class DeveloperSceneUpdateRequest(BaseModel):
     narration_text: str | None = None
+
+
+class RegenerateSceneAudioResponse(BaseModel):
+    scene_row_id: uuid.UUID
+    scene_id: str
+    duration_ms: int | None = None
+    voice_asset_key: str | None = None
+    subtitle_asset_key: str | None = None
+    word_timings_key: str | None = None
+    visual_asset_key: str | None = None
+    audio_cache_key: str | None = None
+    audio_qa: list[AudioQaItem] = Field(default_factory=list)
+    message: str
 
 
 class DeveloperQuestionUpdateRequest(BaseModel):

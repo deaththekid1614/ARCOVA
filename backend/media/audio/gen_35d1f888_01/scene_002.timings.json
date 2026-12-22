@@ -1,0 +1,116 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_35d1f888_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "f57998d663af87bad2c71e2b4746fef4",
+  "duration_ms": 7692,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "It",
+      "start_ms": 0,
+      "end_ms": 138
+    },
+    {
+      "word": "helps",
+      "start_ms": 138,
+      "end_ms": 484
+    },
+    {
+      "word": "teams",
+      "start_ms": 484,
+      "end_ms": 830
+    },
+    {
+      "word": "make",
+      "start_ms": 830,
+      "end_ms": 1107
+    },
+    {
+      "word": "decisions",
+      "start_ms": 1107,
+      "end_ms": 1730
+    },
+    {
+      "word": "from",
+      "start_ms": 1730,
+      "end_ms": 2007
+    },
+    {
+      "word": "evidence.",
+      "start_ms": 2007,
+      "end_ms": 2630
+    },
+    {
+      "word": "Every",
+      "start_ms": 2630,
+      "end_ms": 2976
+    },
+    {
+      "word": "project",
+      "start_ms": 2976,
+      "end_ms": 3461
+    },
+    {
+      "word": "starts",
+      "start_ms": 3461,
+      "end_ms": 3876
+    },
+    {
+      "word": "by",
+      "start_ms": 3876,
+      "end_ms": 4014
+    },
+    {
+      "word": "framing",
+      "start_ms": 4014,
+      "end_ms": 4499
+    },
+    {
+      "word": "a",
+      "start_ms": 4499,
+      "end_ms": 4579
+    },
+    {
+      "word": "clear",
+      "start_ms": 4579,
+      "end_ms": 4925
+    },
+    {
+      "word": "problem",
+      "start_ms": 4925,
+      "end_ms": 5410
+    },
+    {
+      "word": "statement",
+      "start_ms": 5410,
+      "end_ms": 6033
+    },
+    {
+      "word": "before",
+      "start_ms": 6033,
+      "end_ms": 6448
+    },
+    {
+      "word": "collecting",
+      "start_ms": 6448,
+      "end_ms": 7140
+    },
+    {
+      "word": "any",
+      "start_ms": 7140,
+      "end_ms": 7347
+    },
+    {
+      "word": "data.",
+      "start_ms": 7347,
+      "end_ms": 7692
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_c1b9eaf8_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "bef2ddf63ecc7eeb2be6393b0e6b287b",
+  "duration_ms": 3076,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Reviewed",
+      "start_ms": 0,
+      "end_ms": 447
+    },
+    {
+      "word": "narration:",
+      "start_ms": 447,
+      "end_ms": 1006
+    },
+    {
+      "word": "Python",
+      "start_ms": 1006,
+      "end_ms": 1341
+    },
+    {
+      "word": "is",
+      "start_ms": 1341,
+      "end_ms": 1452
+    },
+    {
+      "word": "a",
+      "start_ms": 1452,
+      "end_ms": 1532
+    },
+    {
+      "word": "readable",
+      "start_ms": 1532,
+      "end_ms": 1979
+    },
+    {
+      "word": "programming",
+      "start_ms": 1979,
+      "end_ms": 2594
+    },
+    {
+      "word": "language.",
+      "start_ms": 2594,
+      "end_ms": 3076
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_c1b9eaf8_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "bba55404beaf51e06c8e614b0641c05e",
+  "duration_ms": 4230,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Functions",
+      "start_ms": 0,
+      "end_ms": 576
+    },
+    {
+      "word": "group",
+      "start_ms": 576,
+      "end_ms": 896
+    },
+    {
+      "word": "reusable",
+      "start_ms": 896,
+      "end_ms": 1408
+    },
+    {
+      "word": "logic.",
+      "start_ms": 1408,
+      "end_ms": 1792
+    },
+    {
+      "word": "Loops",
+      "start_ms": 1792,
+      "end_ms": 2112
+    },
+    {
+      "word": "repeat",
+      "start_ms": 2112,
+      "end_ms": 2496
+    },
+    {
+      "word": "work",
+      "start_ms": 2496,
+      "end_ms": 2752
+    },
+    {
+      "word": "until",
+      "start_ms": 2752,
+      "end_ms": 3072
+    },
+    {
+      "word": "a",
+      "start_ms": 3072,
+      "end_ms": 3152
+    },
+    {
+      "word": "condition",
+      "start_ms": 3152,
+      "end_ms": 3728
+    },
+    {
+      "word": "changes.",
+      "start_ms": 3728,
+      "end_ms": 4230
+    }
+  ]
+}

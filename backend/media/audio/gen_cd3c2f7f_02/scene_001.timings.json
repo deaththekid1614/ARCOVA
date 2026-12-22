@@ -1,0 +1,81 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_cd3c2f7f_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "ccef8c4834f0a3c3bddb1c079ce95efe",
+  "duration_ms": 5000,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "words": [
+    {
+      "word": "Lifecycle",
+      "start_ms": 0,
+      "end_ms": 523
+    },
+    {
+      "word": "Collect",
+      "start_ms": 523,
+      "end_ms": 929
+    },
+    {
+      "word": "data,",
+      "start_ms": 929,
+      "end_ms": 1219
+    },
+    {
+      "word": "clean",
+      "start_ms": 1219,
+      "end_ms": 1509
+    },
+    {
+      "word": "it,",
+      "start_ms": 1509,
+      "end_ms": 1683
+    },
+    {
+      "word": "explore",
+      "start_ms": 1683,
+      "end_ms": 2089
+    },
+    {
+      "word": "patterns,",
+      "start_ms": 2089,
+      "end_ms": 2612
+    },
+    {
+      "word": "then",
+      "start_ms": 2612,
+      "end_ms": 2844
+    },
+    {
+      "word": "evaluate",
+      "start_ms": 2844,
+      "end_ms": 3309
+    },
+    {
+      "word": "models",
+      "start_ms": 3309,
+      "end_ms": 3657
+    },
+    {
+      "word": "and",
+      "start_ms": 3657,
+      "end_ms": 3831
+    },
+    {
+      "word": "communicate",
+      "start_ms": 3831,
+      "end_ms": 4470
+    },
+    {
+      "word": "findings.",
+      "start_ms": 4470,
+      "end_ms": 5000
+    }
+  ]
+}

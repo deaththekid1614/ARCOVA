@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import uuid
 from typing import Any
 
@@ -45,9 +46,10 @@ from app.models import (
 )
 from app.schemas.developer import (
     AccessRemovalResponse,
+    AssignedTeacherItem,
     AssignTeacherRequest,
     AssignTeacherResponse,
-    AssignedTeacherItem,
+    AudioQaItem,
     AuditLogItem,
     DeveloperAssessmentItem,
     DeveloperCourseAccessResponse,
@@ -61,14 +63,15 @@ from app.schemas.developer import (
     DeveloperSceneItem,
     DeveloperSceneUpdateRequest,
     DocumentExtractionResponse,
+    EnrolledStudentItem,
     EnrollStudentRequest,
     EnrollStudentResponse,
-    EnrolledStudentItem,
     GenerationAttemptItem,
     GenerationJobDetail,
     GenerationJobEventItem,
     GenerationJobSummary,
     PublishActionResponse,
+    RegenerateSceneAudioResponse,
     ReviewDecisionRequest,
     ReviewDecisionResponse,
     SourceDocumentSummary,
@@ -76,15 +79,18 @@ from app.schemas.developer import (
     StartJobResponse,
     UploadModuleResponse,
 )
+from app.services.assembly import AssemblyError, assemble_lesson_media
+from app.services.audio_qa import run_audio_qa_for_scenes
 from app.services.audit import list_audit_logs, record_audit
 from app.services.generation_pipeline import (
     GenerationPipelineError,
     create_generation_job,
+    regenerate_scene_audio_in_session,
     retry_generation_job,
     run_generation_job,
     transition_job_status,
 )
-from app.services.media_synth import synthesize_lesson_scene_media
+from app.services.media import get_media_root
 from app.services.source_storage import SourceStorageError, save_source_file
 
 router = APIRouter(prefix="/developer", tags=["developer"])
@@ -195,7 +201,82 @@ def _get_job_or_404(db: Session, job_id: uuid.UUID) -> GenerationJob:
     return job
 
 
+def _to_schema_audio_qa(items: list) -> list[AudioQaItem]:
+    """Convert service/dataclass/dict audio QA items into schema AudioQaItem safely."""
+    result: list[AudioQaItem] = []
+    for item in items or []:
+        if isinstance(item, AudioQaItem):
+            result.append(item)
+        elif isinstance(item, dict) and "code" in item:
+            result.append(
+                AudioQaItem(
+                    code=str(item.get("code")),
+                    passed=bool(item.get("passed")),
+                    message=str(item.get("message") or ""),
+                    scene_id=item.get("scene_id"),
+                )
+            )
+        elif hasattr(item, "code") and hasattr(item, "passed"):
+            result.append(
+                AudioQaItem(
+                    code=str(getattr(item, "code")),
+                    passed=bool(getattr(item, "passed")),
+                    message=str(getattr(item, "message", "") or ""),
+                    scene_id=getattr(item, "scene_id", None),
+                )
+            )
+    return result
+
+
+def _read_scene_audio_meta(
+    scene: LessonScene,
+) -> tuple[str | None, str | None, str | None]:
+    if not scene.word_timings_key:
+        return None, None, None
+    path = get_media_root() / scene.word_timings_key
+    if not path.is_file():
+        return None, None, None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return (
+            data.get("provider"),
+            data.get("model"),
+            data.get("cache_key"),
+        )
+    except Exception:
+        return None, None, None
+
+
+def _scene_audio_qa(scene: LessonScene) -> list[AudioQaItem]:
+    if not scene.voice_asset_key:
+        return [
+            AudioQaItem(
+                code="audio_asset_exists",
+                passed=False,
+                message="Scene has no voice_asset_key.",
+                scene_id=scene.scene_id,
+            )
+        ]
+    report = run_audio_qa_for_scenes(
+        lesson_key="preview",
+        scenes=[
+            {
+                "scene_id": scene.scene_id,
+                "voice_asset_key": scene.voice_asset_key,
+                "subtitle_asset_key": scene.subtitle_asset_key,
+                "word_timings_key": scene.word_timings_key,
+                "duration_ms": scene.duration_ms or scene.target_duration_ms,
+            }
+        ],
+        normalize=False,
+        refresh_playback=False,
+    )
+    return _to_schema_audio_qa(report.items)
+
+
 def _serialize_scene(scene: LessonScene) -> DeveloperSceneItem:
+    provider, model, cache_key = _read_scene_audio_meta(scene)
+    qa_items = _scene_audio_qa(scene)
     return DeveloperSceneItem(
         id=scene.id,
         scene_id=scene.scene_id,
@@ -208,6 +289,10 @@ def _serialize_scene(scene: LessonScene) -> DeveloperSceneItem:
         subtitle_asset_key=scene.subtitle_asset_key,
         word_timings_key=scene.word_timings_key,
         source_refs=scene.source_refs_json,
+        audio_provider=provider,
+        audio_model=model,
+        audio_cache_key=cache_key,
+        audio_qa=qa_items,
     )
 
 
@@ -339,6 +424,44 @@ def _serialize_course_preview(
         latest_review_at=latest_review.created_at if latest_review else None,
         latest_job_status=latest_job.status if latest_job else None,
     )
+
+
+def _reassemble_lesson_media(
+    db: Session, lesson_id: uuid.UUID
+) -> dict[str, Any] | None:
+    lesson = db.get(Lesson, lesson_id)
+    if lesson is None:
+        return None
+    scenes = list(
+        db.scalars(
+            select(LessonScene)
+            .where(LessonScene.lesson_id == lesson.id)
+            .order_by(LessonScene.sequence_index.asc())
+        ).all()
+    )
+    if not scenes:
+        return None
+    lesson_key = None
+    if scenes[0].voice_asset_key and "/" in scenes[0].voice_asset_key:
+        lesson_key = scenes[0].voice_asset_key.split("/")[1]
+    if not lesson_key:
+        lesson_key = f"gen_{lesson.course_id.hex[:8]}_{lesson.sequence_index:02d}"
+    scene_dicts = [
+        {
+            "scene_id": s.scene_id,
+            "sequence_index": s.sequence_index,
+            "voice_asset_key": s.voice_asset_key,
+            "visual_asset_key": s.visual_asset_key,
+            "subtitle_asset_key": s.subtitle_asset_key,
+            "duration_ms": s.duration_ms or s.target_duration_ms,
+        }
+        for s in scenes
+    ]
+    try:
+        res = assemble_lesson_media(lesson_key=lesson_key, scenes=scene_dicts)
+        return res.to_dict()
+    except AssemblyError:
+        return None
 
 
 # ---------------------------------------------------------------------------
@@ -572,6 +695,14 @@ def get_generation_job(
     if not isinstance(quality_checks, list):
         quality_checks = []
 
+    audio_qa_items: list[AudioQaItem] = []
+    raw_audio_qa = meta.get("audio_qa", [])
+    if isinstance(raw_audio_qa, list):
+        audio_qa_items = _to_schema_audio_qa(raw_audio_qa)
+
+    assembly = meta.get("assembly") if isinstance(meta.get("assembly"), dict) else None
+    telemetry = meta.get("telemetry") if isinstance(meta.get("telemetry"), dict) else None
+
     return GenerationJobDetail(
         job=_job_summary(job),
         events=[
@@ -600,6 +731,9 @@ def get_generation_job(
             for a in attempts
         ],
         quality_checks=quality_checks,
+        audio_qa=audio_qa_items,
+        assembly=assembly,
+        telemetry=telemetry,
     )
 
 
@@ -772,46 +906,25 @@ def update_scene(
             status_code=status.HTTP_404_NOT_FOUND, detail="Scene not found"
         )
 
-    if payload.narration_text is not None:
-        new_text = payload.narration_text.strip()
-        if not new_text:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="narration_text cannot be empty",
-            )
-        scene.narration_text = new_text
+    new_text = payload.narration_text.strip() if payload.narration_text is not None else None
+    if payload.narration_text is not None and not new_text:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="narration_text cannot be empty",
+        )
 
-        lesson_key = None
-        if scene.voice_asset_key and "/" in scene.voice_asset_key:
-            parts = scene.voice_asset_key.split("/")
-            if len(parts) >= 2:
-                lesson_key = parts[1]
-        if lesson_key:
-            synth_list = synthesize_lesson_scene_media(
-                lesson_key=lesson_key,
-                scenes=[
-                    {
-                        "scene_id": scene.scene_id,
-                        "narration_text": new_text,
-                    }
-                ],
-                generate_video=True,
-            )
-            synth = synth_list[0]
-            scene.duration_ms = synth.duration_ms
-            scene.target_duration_ms = synth.duration_ms
-            scene.voice_asset_key = synth.voice_asset_key
-            scene.subtitle_asset_key = synth.subtitle_asset_key
-            scene.word_timings_key = synth.word_timings_key
-            if synth.visual_asset_key:
-                scene.visual_asset_key = synth.visual_asset_key
+    try:
+        scene, _qa_items = regenerate_scene_audio_in_session(
+            db,
+            scene.id,
+            narration_text=new_text,
+        )
+    except GenerationPipelineError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)
+        ) from exc
 
-            lesson = db.get(Lesson, scene.lesson_id)
-            if lesson is not None and scene.sequence_index == 1:
-                lesson.audio_asset_key = synth.voice_asset_key
-                lesson.subtitle_asset_key = synth.subtitle_asset_key
-                lesson.video_asset_key = synth.visual_asset_key
-                lesson.target_duration_ms = synth.duration_ms
+    _reassemble_lesson_media(db, scene.lesson_id)
 
     record_audit(
         db,
@@ -824,6 +937,59 @@ def update_scene(
     db.commit()
     db.refresh(scene)
     return _serialize_scene(scene)
+
+
+@router.post(
+    "/scenes/{scene_row_id}/regenerate-audio",
+    response_model=RegenerateSceneAudioResponse,
+)
+def regenerate_scene_audio_endpoint(
+    scene_row_id: uuid.UUID,
+    current_user: User = Depends(require_roles(*DEV_ROLES)),
+    db: Session = Depends(get_db),
+) -> RegenerateSceneAudioResponse:
+    scene = db.get(LessonScene, scene_row_id)
+    if scene is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Scene not found"
+        )
+    try:
+        scene, qa_items = regenerate_scene_audio_in_session(
+            db,
+            scene.id,
+            narration_text=None,
+        )
+    except GenerationPipelineError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)
+        ) from exc
+
+    _reassemble_lesson_media(db, scene.lesson_id)
+
+    record_audit(
+        db,
+        action="scene_audio_regenerated",
+        entity_type="lesson_scene",
+        entity_id=scene.id,
+        actor_id=current_user.id,
+        metadata={"scene_id": scene.scene_id},
+    )
+    db.commit()
+    db.refresh(scene)
+    _provider, _model, cache_key = _read_scene_audio_meta(scene)
+
+    return RegenerateSceneAudioResponse(
+        scene_row_id=scene.id,
+        scene_id=scene.scene_id,
+        duration_ms=scene.duration_ms,
+        voice_asset_key=scene.voice_asset_key,
+        subtitle_asset_key=scene.subtitle_asset_key,
+        word_timings_key=scene.word_timings_key,
+        visual_asset_key=scene.visual_asset_key,
+        audio_cache_key=cache_key,
+        audio_qa=_to_schema_audio_qa(qa_items),
+        message="Scene audio regenerated and lesson media reassembled.",
+    )
 
 
 @router.patch("/questions/{question_id}", response_model=DeveloperQuestionItem)
@@ -890,7 +1056,6 @@ def review_course(
     db.add(review)
     db.flush()
 
-    # Any non-approved decision immediately revokes publication so portals stop showing it
     was_published = course.status == "published" or course.published_at is not None
     if decision in {"rejected", "needs_regeneration"}:
         course.status = "draft"
