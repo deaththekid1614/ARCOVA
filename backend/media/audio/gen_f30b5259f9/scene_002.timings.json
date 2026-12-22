@@ -1,0 +1,160 @@
+{
+  "duration_ms": 11923,
+  "words": [
+    {
+      "word": "Velocity",
+      "start_ms": 0,
+      "end_ms": 384
+    },
+    {
+      "word": "real-time",
+      "start_ms": 384,
+      "end_ms": 768
+    },
+    {
+      "word": "processing",
+      "start_ms": 768,
+      "end_ms": 1152
+    },
+    {
+      "word": "(Spark",
+      "start_ms": 1152,
+      "end_ms": 1536
+    },
+    {
+      "word": "Streaming).",
+      "start_ms": 1536,
+      "end_ms": 1920
+    },
+    {
+      "word": "Variety",
+      "start_ms": 1920,
+      "end_ms": 2304
+    },
+    {
+      "word": "\ufb02exible",
+      "start_ms": 2304,
+      "end_ms": 2688
+    },
+    {
+      "word": "stores",
+      "start_ms": 2688,
+      "end_ms": 3072
+    },
+    {
+      "word": "(NoSQL,",
+      "start_ms": 3072,
+      "end_ms": 3456
+    },
+    {
+      "word": "data",
+      "start_ms": 3456,
+      "end_ms": 3840
+    },
+    {
+      "word": "lakes,",
+      "start_ms": 3840,
+      "end_ms": 4224
+    },
+    {
+      "word": "Spark",
+      "start_ms": 4224,
+      "end_ms": 4608
+    },
+    {
+      "word": "SQL).",
+      "start_ms": 4608,
+      "end_ms": 4992
+    },
+    {
+      "word": "The",
+      "start_ms": 4992,
+      "end_ms": 5376
+    },
+    {
+      "word": "3",
+      "start_ms": 5376,
+      "end_ms": 5760
+    },
+    {
+      "word": "Vs",
+      "start_ms": 5760,
+      "end_ms": 6144
+    },
+    {
+      "word": "are",
+      "start_ms": 6144,
+      "end_ms": 6528
+    },
+    {
+      "word": "connected.",
+      "start_ms": 6528,
+      "end_ms": 6912
+    },
+    {
+      "word": "Big",
+      "start_ms": 6912,
+      "end_ms": 7296
+    },
+    {
+      "word": "Data",
+      "start_ms": 7296,
+      "end_ms": 7680
+    },
+    {
+      "word": "&",
+      "start_ms": 7680,
+      "end_ms": 8064
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 8064,
+      "end_ms": 8448
+    },
+    {
+      "word": "\ue088",
+      "start_ms": 8448,
+      "end_ms": 8832
+    },
+    {
+      "word": "Section",
+      "start_ms": 8832,
+      "end_ms": 9216
+    },
+    {
+      "word": "B",
+      "start_ms": 9216,
+      "end_ms": 9600
+    },
+    {
+      "word": "notes",
+      "start_ms": 9600,
+      "end_ms": 9984
+    },
+    {
+      "word": "-",
+      "start_ms": 9984,
+      "end_ms": 10368
+    },
+    {
+      "word": "page",
+      "start_ms": 10368,
+      "end_ms": 10752
+    },
+    {
+      "word": "6",
+      "start_ms": 10752,
+      "end_ms": 11136
+    },
+    {
+      "word": "of",
+      "start_ms": 11136,
+      "end_ms": 11520
+    },
+    {
+      "word": "38",
+      "start_ms": 11520,
+      "end_ms": 11904
+    }
+  ]
+}

@@ -167,6 +167,64 @@ class DeveloperCoursePreviewResponse(BaseModel):
     status: str
     published_at: datetime | None = None
     modules: list[DeveloperModuleItem] = Field(default_factory=list)
+    latest_review_decision: str | None = None
+    latest_review_notes: str | None = None
+    latest_review_at: datetime | None = None
+    latest_job_status: str | None = None
+
+
+class DeveloperCourseListItem(BaseModel):
+    id: uuid.UUID
+    institution_id: uuid.UUID
+    title: str
+    description: str | None = None
+    status: str
+    published_at: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+    module_count: int = 0
+    lesson_count: int = 0
+    assigned_teachers_count: int = 0
+    enrolled_students_count: int = 0
+    latest_review_decision: str | None = None
+    latest_review_notes: str | None = None
+    latest_review_at: datetime | None = None
+    latest_job_status: str | None = None
+
+
+class AssignedTeacherItem(BaseModel):
+    assignment_id: uuid.UUID
+    teacher_id: uuid.UUID
+    email: EmailStr
+    full_name: str
+    institution_id: uuid.UUID
+    class_id: uuid.UUID | None = None
+    created_at: datetime
+
+
+class EnrolledStudentItem(BaseModel):
+    enrollment_id: uuid.UUID
+    student_id: uuid.UUID
+    email: EmailStr
+    full_name: str
+    institution_identifier: str | None = None
+    institution_id: uuid.UUID
+    class_id: uuid.UUID | None = None
+    status: str
+    enrolled_at: datetime
+
+
+class DeveloperCourseAccessResponse(BaseModel):
+    course_id: uuid.UUID
+    course_title: str
+    course_status: str
+    teachers: list[AssignedTeacherItem] = Field(default_factory=list)
+    students: list[EnrolledStudentItem] = Field(default_factory=list)
+
+
+class AccessRemovalResponse(BaseModel):
+    removed: bool
+    message: str
 
 
 class DeveloperLessonUpdateRequest(BaseModel):

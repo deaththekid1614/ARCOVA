@@ -14,7 +14,7 @@ from fastapi import (
     UploadFile,
     status,
 )
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.auth.security import require_roles
@@ -44,10 +44,14 @@ from app.models import (
     utcnow,
 )
 from app.schemas.developer import (
+    AccessRemovalResponse,
     AssignTeacherRequest,
     AssignTeacherResponse,
+    AssignedTeacherItem,
     AuditLogItem,
     DeveloperAssessmentItem,
+    DeveloperCourseAccessResponse,
+    DeveloperCourseListItem,
     DeveloperCoursePreviewResponse,
     DeveloperLessonItem,
     DeveloperLessonUpdateRequest,
@@ -59,6 +63,7 @@ from app.schemas.developer import (
     DocumentExtractionResponse,
     EnrollStudentRequest,
     EnrollStudentResponse,
+    EnrolledStudentItem,
     GenerationAttemptItem,
     GenerationJobDetail,
     GenerationJobEventItem,
@@ -270,6 +275,26 @@ def _serialize_lesson(db: Session, lesson: Lesson) -> DeveloperLessonItem:
     )
 
 
+def _latest_review_for_course(
+    db: Session, course_id: uuid.UUID
+) -> PublicationReview | None:
+    return db.scalars(
+        select(PublicationReview)
+        .where(PublicationReview.course_id == course_id)
+        .order_by(PublicationReview.created_at.desc())
+    ).first()
+
+
+def _latest_job_for_course(
+    db: Session, course_id: uuid.UUID
+) -> GenerationJob | None:
+    return db.scalars(
+        select(GenerationJob)
+        .where(GenerationJob.course_id == course_id)
+        .order_by(GenerationJob.created_at.desc())
+    ).first()
+
+
 def _serialize_course_preview(
     db: Session, course: Course
 ) -> DeveloperCoursePreviewResponse:
@@ -297,6 +322,10 @@ def _serialize_course_preview(
                 lessons=[_serialize_lesson(db, l) for l in lessons],
             )
         )
+
+    latest_review = _latest_review_for_course(db, course.id)
+    latest_job = _latest_job_for_course(db, course.id)
+
     return DeveloperCoursePreviewResponse(
         id=course.id,
         institution_id=course.institution_id,
@@ -305,6 +334,10 @@ def _serialize_course_preview(
         status=course.status,
         published_at=course.published_at,
         modules=module_items,
+        latest_review_decision=latest_review.decision if latest_review else None,
+        latest_review_notes=latest_review.notes if latest_review else None,
+        latest_review_at=latest_review.created_at if latest_review else None,
+        latest_job_status=latest_job.status if latest_job else None,
     )
 
 
@@ -619,30 +652,75 @@ def retry_job_endpoint(
 # ---------------------------------------------------------------------------
 
 
-@router.get("/courses")
+@router.get("/courses", response_model=list[DeveloperCourseListItem])
 def list_developer_courses(
     current_user: User = Depends(require_roles(*DEV_ROLES)),
     db: Session = Depends(get_db),
-) -> list[dict[str, Any]]:
+) -> list[DeveloperCourseListItem]:
     courses = list(
         db.scalars(select(Course).order_by(Course.created_at.desc())).all()
     )
-    return [
-        {
-            "id": str(c.id),
-            "institution_id": str(c.institution_id),
-            "title": c.title,
-            "description": c.description,
-            "status": c.status,
-            "published_at": c.published_at.isoformat() if c.published_at else None,
-            "created_at": c.created_at.isoformat() if c.created_at else None,
-            "updated_at": c.updated_at.isoformat() if c.updated_at else None,
-        }
-        for c in courses
-    ]
+    items: list[DeveloperCourseListItem] = []
+    for c in courses:
+        module_count = int(
+            db.scalar(
+                select(func.count(Module.id)).where(Module.course_id == c.id)
+            )
+            or 0
+        )
+        lesson_count = int(
+            db.scalar(
+                select(func.count(Lesson.id)).where(Lesson.course_id == c.id)
+            )
+            or 0
+        )
+        assigned_teachers_count = int(
+            db.scalar(
+                select(func.count(TeacherAssignment.id)).where(
+                    TeacherAssignment.course_id == c.id
+                )
+            )
+            or 0
+        )
+        enrolled_students_count = int(
+            db.scalar(
+                select(func.count(Enrollment.id)).where(
+                    Enrollment.course_id == c.id,
+                    Enrollment.status == "active",
+                )
+            )
+            or 0
+        )
+        latest_review = _latest_review_for_course(db, c.id)
+        latest_job = _latest_job_for_course(db, c.id)
+
+        items.append(
+            DeveloperCourseListItem(
+                id=c.id,
+                institution_id=c.institution_id,
+                title=c.title,
+                description=c.description,
+                status=c.status,
+                published_at=c.published_at,
+                created_at=c.created_at,
+                updated_at=c.updated_at,
+                module_count=module_count,
+                lesson_count=lesson_count,
+                assigned_teachers_count=assigned_teachers_count,
+                enrolled_students_count=enrolled_students_count,
+                latest_review_decision=latest_review.decision if latest_review else None,
+                latest_review_notes=latest_review.notes if latest_review else None,
+                latest_review_at=latest_review.created_at if latest_review else None,
+                latest_job_status=latest_job.status if latest_job else None,
+            )
+        )
+    return items
 
 
-@router.get("/courses/{course_id}/preview", response_model=DeveloperCoursePreviewResponse)
+@router.get(
+    "/courses/{course_id}/preview",
+    response_model=DeveloperCoursePreviewResponse,
+)
 def preview_course(
     course_id: uuid.UUID,
     current_user: User = Depends(require_roles(*DEV_ROLES)),
@@ -799,11 +877,7 @@ def review_course(
             detail="decision must be one of: approved, rejected, needs_regeneration",
         )
 
-    latest_job = db.scalars(
-        select(GenerationJob)
-        .where(GenerationJob.course_id == course.id)
-        .order_by(GenerationJob.created_at.desc())
-    ).first()
+    latest_job = _latest_job_for_course(db, course.id)
 
     review = PublicationReview(
         course_id=course.id,
@@ -815,6 +889,22 @@ def review_course(
     )
     db.add(review)
     db.flush()
+
+    # Any non-approved decision immediately revokes publication so portals stop showing it
+    was_published = course.status == "published" or course.published_at is not None
+    if decision in {"rejected", "needs_regeneration"}:
+        course.status = "draft"
+        course.published_at = None
+        course.updated_at = utcnow()
+        if was_published:
+            record_audit(
+                db,
+                action="course_unpublished",
+                entity_type="course",
+                entity_id=course.id,
+                actor_id=current_user.id,
+                metadata={"reason": f"review_{decision}"},
+            )
 
     if latest_job is not None:
         transition_job_status(
@@ -836,10 +926,12 @@ def review_course(
             "review_id": str(review.id),
             "job_id": str(latest_job.id) if latest_job else None,
             "notes": payload.notes,
+            "course_status": course.status,
         },
     )
     db.commit()
     db.refresh(review)
+    db.refresh(course)
 
     return ReviewDecisionResponse(
         review_id=review.id,
@@ -847,7 +939,11 @@ def review_course(
         job_id=latest_job.id if latest_job else None,
         decision=decision,
         course_status=course.status,
-        message=f"Course marked as {decision}.",
+        message=(
+            f"Course marked as {decision}."
+            if decision == "approved"
+            else f"Course marked as {decision} and unpublished (hidden from portals)."
+        ),
     )
 
 
@@ -862,18 +958,18 @@ def publish_course(
 ) -> PublishActionResponse:
     course = _get_course_or_404(db, course_id)
 
-    latest_job = db.scalars(
-        select(GenerationJob)
-        .where(GenerationJob.course_id == course.id)
-        .order_by(GenerationJob.created_at.desc())
-    ).first()
+    lesson_count = int(
+        db.scalar(select(func.count(Lesson.id)).where(Lesson.course_id == course.id)) or 0
+    )
+    if lesson_count == 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Cannot publish a course that has zero lessons.",
+        )
 
+    latest_job = _latest_job_for_course(db, course.id)
     if latest_job is not None:
-        latest_review = db.scalars(
-            select(PublicationReview)
-            .where(PublicationReview.course_id == course.id)
-            .order_by(PublicationReview.created_at.desc())
-        ).first()
+        latest_review = _latest_review_for_course(db, course.id)
         if latest_review is None or latest_review.decision != "approved":
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -964,12 +1060,12 @@ def archive_course(
     return PublishActionResponse(
         course_id=course.id,
         status=course.status,
-        message="Course archived.",
+        message="Course archived and hidden from portals.",
     )
 
 
 # ---------------------------------------------------------------------------
-# Assignments & enrollment
+# Assignments, enrollment & access management
 # ---------------------------------------------------------------------------
 
 
@@ -1028,6 +1124,45 @@ def assign_teacher_to_course(
     )
 
 
+@router.delete(
+    "/courses/{course_id}/assign-teacher/{assignment_id}",
+    response_model=AccessRemovalResponse,
+)
+def unassign_teacher_from_course(
+    course_id: uuid.UUID,
+    assignment_id: uuid.UUID,
+    current_user: User = Depends(require_roles(*DEV_ROLES)),
+    db: Session = Depends(get_db),
+) -> AccessRemovalResponse:
+    course = _get_course_or_404(db, course_id)
+    assignment = db.scalars(
+        select(TeacherAssignment).where(
+            TeacherAssignment.id == assignment_id,
+            TeacherAssignment.course_id == course.id,
+        )
+    ).first()
+    if assignment is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Teacher assignment not found for this course",
+        )
+    teacher_id = str(assignment.teacher_id)
+    db.delete(assignment)
+    record_audit(
+        db,
+        action="teacher_unassigned",
+        entity_type="course",
+        entity_id=course.id,
+        actor_id=current_user.id,
+        metadata={"assignment_id": str(assignment_id), "teacher_id": teacher_id},
+    )
+    db.commit()
+    return AccessRemovalResponse(
+        removed=True,
+        message="Teacher removed from course.",
+    )
+
+
 @router.post(
     "/courses/{course_id}/enroll-student",
     response_model=EnrollStudentResponse,
@@ -1059,26 +1194,138 @@ def enroll_student_in_course(
         )
         db.add(existing)
         db.flush()
-        record_audit(
-            db,
-            action="student_enrolled",
-            entity_type="course",
-            entity_id=course.id,
-            actor_id=current_user.id,
-            metadata={
-                "student_id": str(student.id),
-                "student_email": student.email,
-                "enrollment_id": str(existing.id),
-            },
-        )
-        db.commit()
-        db.refresh(existing)
+    elif existing.status != "active":
+        existing.status = "active"
+        existing.institution_id = institution_id
+        if payload.class_id is not None:
+            existing.class_id = payload.class_id
+        existing.enrolled_at = utcnow()
+        db.flush()
+
+    record_audit(
+        db,
+        action="student_enrolled",
+        entity_type="course",
+        entity_id=course.id,
+        actor_id=current_user.id,
+        metadata={
+            "student_id": str(student.id),
+            "student_email": student.email,
+            "enrollment_id": str(existing.id),
+        },
+    )
+    db.commit()
+    db.refresh(existing)
 
     return EnrollStudentResponse(
         enrollment_id=existing.id,
         student_id=student.id,
         course_id=course.id,
         message="Student enrolled in course.",
+    )
+
+
+@router.delete(
+    "/courses/{course_id}/enroll-student/{enrollment_id}",
+    response_model=AccessRemovalResponse,
+)
+def unenroll_student_from_course(
+    course_id: uuid.UUID,
+    enrollment_id: uuid.UUID,
+    current_user: User = Depends(require_roles(*DEV_ROLES)),
+    db: Session = Depends(get_db),
+) -> AccessRemovalResponse:
+    course = _get_course_or_404(db, course_id)
+    enrollment = db.scalars(
+        select(Enrollment).where(
+            Enrollment.id == enrollment_id,
+            Enrollment.course_id == course.id,
+        )
+    ).first()
+    if enrollment is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Student enrollment not found for this course",
+        )
+    enrollment.status = "inactive"
+    record_audit(
+        db,
+        action="student_unenrolled",
+        entity_type="course",
+        entity_id=course.id,
+        actor_id=current_user.id,
+        metadata={
+            "enrollment_id": str(enrollment.id),
+            "student_id": str(enrollment.student_id),
+        },
+    )
+    db.commit()
+    return AccessRemovalResponse(
+        removed=True,
+        message="Student enrollment deactivated; student no longer sees this course.",
+    )
+
+
+@router.get(
+    "/courses/{course_id}/access",
+    response_model=DeveloperCourseAccessResponse,
+)
+def get_course_access(
+    course_id: uuid.UUID,
+    current_user: User = Depends(require_roles(*DEV_ROLES)),
+    db: Session = Depends(get_db),
+) -> DeveloperCourseAccessResponse:
+    course = _get_course_or_404(db, course_id)
+
+    teacher_rows = db.execute(
+        select(TeacherAssignment, User)
+        .join(User, User.id == TeacherAssignment.teacher_id)
+        .where(TeacherAssignment.course_id == course.id)
+        .order_by(TeacherAssignment.created_at.desc())
+    ).all()
+    teachers = [
+        AssignedTeacherItem(
+            assignment_id=assignment.id,
+            teacher_id=teacher.id,
+            email=teacher.email,
+            full_name=teacher.full_name,
+            institution_id=assignment.institution_id,
+            class_id=assignment.class_id,
+            created_at=assignment.created_at,
+        )
+        for assignment, teacher in teacher_rows
+    ]
+
+    student_rows = db.execute(
+        select(Enrollment, User)
+        .join(User, User.id == Enrollment.student_id)
+        .where(
+            Enrollment.course_id == course.id,
+            Enrollment.status == "active",
+        )
+        .order_by(Enrollment.enrolled_at.desc())
+    ).all()
+    students = [
+        EnrolledStudentItem(
+            enrollment_id=enrollment.id,
+            student_id=student.id,
+            email=student.email,
+            full_name=student.full_name,
+            institution_identifier=student.institution_identifier,
+            institution_id=enrollment.institution_id,
+            class_id=enrollment.class_id,
+            status=enrollment.status,
+            enrolled_at=enrollment.enrolled_at,
+        )
+        for enrollment, student in student_rows
+    ]
+
+    return DeveloperCourseAccessResponse(
+        course_id=course.id,
+        course_title=course.title,
+        course_status=course.status,
+        teachers=teachers,
+        students=students,
     )
 
 

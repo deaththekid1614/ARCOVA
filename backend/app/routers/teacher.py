@@ -52,20 +52,18 @@ def _score_percent(score: float, max_score: float) -> float:
     return round((score / max_score) * 100.0, 2)
 
 
-def _get_teacher_assignments(
-    db: Session,
-    teacher_id: uuid.UUID,
-) -> list[TeacherAssignment]:
-    stmt = select(TeacherAssignment).where(TeacherAssignment.teacher_id == teacher_id)
-    return list(db.scalars(stmt).all())
-
-
 def _get_assigned_course_ids(
     db: Session,
     teacher_id: uuid.UUID,
 ) -> set[uuid.UUID]:
-    stmt = select(TeacherAssignment.course_id).where(
-        TeacherAssignment.teacher_id == teacher_id
+    """Only courses that are BOTH assigned to this teacher AND currently published."""
+    stmt = (
+        select(TeacherAssignment.course_id)
+        .join(Course, TeacherAssignment.course_id == Course.id)
+        .where(
+            TeacherAssignment.teacher_id == teacher_id,
+            Course.status == "published",
+        )
     )
     return set(db.scalars(stmt).all())
 
@@ -74,6 +72,7 @@ def _get_assigned_students_for_teacher(
     db: Session,
     teacher_id: uuid.UUID,
 ) -> list[tuple[Enrollment, User, Course]]:
+    """Only active enrollments in courses assigned to this teacher AND published."""
     stmt = (
         select(Enrollment, User, Course)
         .join(TeacherAssignment, TeacherAssignment.course_id == Enrollment.course_id)
@@ -83,6 +82,7 @@ def _get_assigned_students_for_teacher(
             TeacherAssignment.teacher_id == teacher_id,
             Enrollment.status == "active",
             User.is_active.is_(True),
+            Course.status == "published",
         )
     )
     return list(db.execute(stmt).all())
@@ -140,7 +140,6 @@ def teacher_dashboard_overview(
             last_updated=now,
         )
 
-    # Active students: distinct students with a qualifying learning event in period
     active_stmt = select(func.count(func.distinct(LearningEvent.student_id))).where(
         LearningEvent.student_id.in_(student_ids),
         LearningEvent.course_id.in_(assigned_course_ids),
@@ -148,13 +147,13 @@ def teacher_dashboard_overview(
     active_stmt = _filter_events_query(active_stmt, effective_from, date_to)
     active_students = db.scalar(active_stmt) or 0
 
-    # Total lessons per assigned course
-    lessons_stmt = select(Lesson.course_id, func.count(Lesson.id)).where(
-        Lesson.course_id.in_(assigned_course_ids)
-    ).group_by(Lesson.course_id)
+    lessons_stmt = (
+        select(Lesson.course_id, func.count(Lesson.id))
+        .where(Lesson.course_id.in_(assigned_course_ids))
+        .group_by(Lesson.course_id)
+    )
     total_lessons_by_course: dict[uuid.UUID, int] = dict(db.execute(lessons_stmt).all())
 
-    # Completed lessons per (student, course)
     completed_stmt = (
         select(
             LessonProgress.student_id,
@@ -172,7 +171,6 @@ def teacher_dashboard_overview(
         (row[0], row[1]): row[2] for row in db.execute(completed_stmt).all()
     }
 
-    # Course completion percentages per student-course pair
     completion_percentages: list[float] = []
     seen_pairs: set[tuple[uuid.UUID, uuid.UUID]] = set()
     for enrollment, student, course in pairs:
@@ -191,7 +189,6 @@ def teacher_dashboard_overview(
         else 0.0
     )
 
-    # Average assessment score percentage across all attempts in assigned courses
     attempts_stmt = (
         select(AssessmentAttempt.score, AssessmentAttempt.max_score)
         .join(Assessment, Assessment.id == AssessmentAttempt.assessment_id)
@@ -212,8 +209,6 @@ def teacher_dashboard_overview(
         else 0.0
     )
 
-    # Students needing attention: transparent rules
-    # Rule: repeated difficulty (avg score < 50%) OR (not completed all lessons and inactive > 14 days)
     attention_count = 0
     attempts_by_student: dict[uuid.UUID, list[float]] = defaultdict(list)
     for student_id, score, max_score in db.execute(
@@ -250,8 +245,11 @@ def teacher_dashboard_overview(
         )
         student_completion_pcts = [
             round(
-                (completed_by_pair.get((student_id, cid), 0)
-                 / total_lessons_by_course.get(cid, 1)) * 100.0,
+                (
+                    completed_by_pair.get((student_id, cid), 0)
+                    / total_lessons_by_course.get(cid, 1)
+                )
+                * 100.0,
                 2,
             )
             for cid in assigned_course_ids
@@ -264,10 +262,7 @@ def teacher_dashboard_overview(
         last_act = last_activity_by_student.get(student_id)
         inactive_too_long = (
             not fully_completed
-            and (
-                last_act is None
-                or (now - last_act) > timedelta(days=14)
-            )
+            and (last_act is None or (now - last_act) > timedelta(days=14))
         )
         low_score = avg_score is not None and avg_score < 50.0
         if low_score or inactive_too_long:
@@ -295,7 +290,9 @@ def list_teacher_courses(
 
     courses = list(
         db.scalars(
-            select(Course).where(Course.id.in_(course_ids)).order_by(Course.title.asc())
+            select(Course)
+            .where(Course.id.in_(course_ids), Course.status == "published")
+            .order_by(Course.title.asc())
         ).all()
     )
 
@@ -385,9 +382,17 @@ def teacher_course_performance(
             detail="Course not found or not assigned to you",
         )
 
-    course = db.get(Course, course_id)
+    course = db.scalars(
+        select(Course).where(
+            Course.id == course_id,
+            Course.status == "published",
+        )
+    ).first()
     if course is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Course not found or not published",
+        )
 
     now = utcnow()
 

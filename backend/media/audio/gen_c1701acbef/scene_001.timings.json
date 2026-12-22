@@ -1,0 +1,915 @@
+{
+  "duration_ms": 12000,
+  "words": [
+    {
+      "word": "B1",
+      "start_ms": 0,
+      "end_ms": 65
+    },
+    {
+      "word": "Module",
+      "start_ms": 65,
+      "end_ms": 130
+    },
+    {
+      "word": "2",
+      "start_ms": 130,
+      "end_ms": 195
+    },
+    {
+      "word": "\u2013",
+      "start_ms": 195,
+      "end_ms": 260
+    },
+    {
+      "word": "Big",
+      "start_ms": 260,
+      "end_ms": 325
+    },
+    {
+      "word": "Data",
+      "start_ms": 325,
+      "end_ms": 390
+    },
+    {
+      "word": "Technologies",
+      "start_ms": 390,
+      "end_ms": 455
+    },
+    {
+      "word": "Full",
+      "start_ms": 455,
+      "end_ms": 520
+    },
+    {
+      "word": "Question",
+      "start_ms": 520,
+      "end_ms": 585
+    },
+    {
+      "word": "B1.",
+      "start_ms": 585,
+      "end_ms": 650
+    },
+    {
+      "word": "Describe",
+      "start_ms": 650,
+      "end_ms": 715
+    },
+    {
+      "word": "Big",
+      "start_ms": 715,
+      "end_ms": 780
+    },
+    {
+      "word": "Data",
+      "start_ms": 780,
+      "end_ms": 845
+    },
+    {
+      "word": "and",
+      "start_ms": 845,
+      "end_ms": 910
+    },
+    {
+      "word": "identify",
+      "start_ms": 910,
+      "end_ms": 975
+    },
+    {
+      "word": "its",
+      "start_ms": 975,
+      "end_ms": 1040
+    },
+    {
+      "word": "main",
+      "start_ms": 1040,
+      "end_ms": 1105
+    },
+    {
+      "word": "characteristics.",
+      "start_ms": 1105,
+      "end_ms": 1170
+    },
+    {
+      "word": "(9",
+      "start_ms": 1170,
+      "end_ms": 1235
+    },
+    {
+      "word": "marks)",
+      "start_ms": 1235,
+      "end_ms": 1300
+    },
+    {
+      "word": "Simple",
+      "start_ms": 1300,
+      "end_ms": 1365
+    },
+    {
+      "word": "Introduction",
+      "start_ms": 1365,
+      "end_ms": 1430
+    },
+    {
+      "word": "Big",
+      "start_ms": 1430,
+      "end_ms": 1495
+    },
+    {
+      "word": "Data",
+      "start_ms": 1495,
+      "end_ms": 1560
+    },
+    {
+      "word": "means",
+      "start_ms": 1560,
+      "end_ms": 1625
+    },
+    {
+      "word": "data",
+      "start_ms": 1625,
+      "end_ms": 1690
+    },
+    {
+      "word": "that",
+      "start_ms": 1690,
+      "end_ms": 1755
+    },
+    {
+      "word": "is",
+      "start_ms": 1755,
+      "end_ms": 1820
+    },
+    {
+      "word": "so",
+      "start_ms": 1820,
+      "end_ms": 1885
+    },
+    {
+      "word": "big,",
+      "start_ms": 1885,
+      "end_ms": 1950
+    },
+    {
+      "word": "fast",
+      "start_ms": 1950,
+      "end_ms": 2015
+    },
+    {
+      "word": "and",
+      "start_ms": 2015,
+      "end_ms": 2080
+    },
+    {
+      "word": "varied",
+      "start_ms": 2080,
+      "end_ms": 2145
+    },
+    {
+      "word": "that",
+      "start_ms": 2145,
+      "end_ms": 2210
+    },
+    {
+      "word": "normal",
+      "start_ms": 2210,
+      "end_ms": 2275
+    },
+    {
+      "word": "tools",
+      "start_ms": 2275,
+      "end_ms": 2340
+    },
+    {
+      "word": "(like",
+      "start_ms": 2340,
+      "end_ms": 2405
+    },
+    {
+      "word": "a",
+      "start_ms": 2405,
+      "end_ms": 2470
+    },
+    {
+      "word": "single",
+      "start_ms": 2470,
+      "end_ms": 2535
+    },
+    {
+      "word": "database",
+      "start_ms": 2535,
+      "end_ms": 2600
+    },
+    {
+      "word": "on",
+      "start_ms": 2600,
+      "end_ms": 2665
+    },
+    {
+      "word": "one",
+      "start_ms": 2665,
+      "end_ms": 2730
+    },
+    {
+      "word": "computer)",
+      "start_ms": 2730,
+      "end_ms": 2795
+    },
+    {
+      "word": "cannot",
+      "start_ms": 2795,
+      "end_ms": 2860
+    },
+    {
+      "word": "store",
+      "start_ms": 2860,
+      "end_ms": 2925
+    },
+    {
+      "word": "or",
+      "start_ms": 2925,
+      "end_ms": 2990
+    },
+    {
+      "word": "process",
+      "start_ms": 2990,
+      "end_ms": 3055
+    },
+    {
+      "word": "it",
+      "start_ms": 3055,
+      "end_ms": 3120
+    },
+    {
+      "word": "properly.",
+      "start_ms": 3120,
+      "end_ms": 3185
+    },
+    {
+      "word": "Explanation",
+      "start_ms": 3185,
+      "end_ms": 3250
+    },
+    {
+      "word": "from",
+      "start_ms": 3250,
+      "end_ms": 3315
+    },
+    {
+      "word": "Zero",
+      "start_ms": 3315,
+      "end_ms": 3380
+    },
+    {
+      "word": "Data",
+      "start_ms": 3380,
+      "end_ms": 3445
+    },
+    {
+      "word": ":",
+      "start_ms": 3445,
+      "end_ms": 3510
+    },
+    {
+      "word": "facts",
+      "start_ms": 3510,
+      "end_ms": 3575
+    },
+    {
+      "word": "such",
+      "start_ms": 3575,
+      "end_ms": 3640
+    },
+    {
+      "word": "as",
+      "start_ms": 3640,
+      "end_ms": 3705
+    },
+    {
+      "word": "sales",
+      "start_ms": 3705,
+      "end_ms": 3770
+    },
+    {
+      "word": "records,",
+      "start_ms": 3770,
+      "end_ms": 3835
+    },
+    {
+      "word": "photos,",
+      "start_ms": 3835,
+      "end_ms": 3900
+    },
+    {
+      "word": "tweets,",
+      "start_ms": 3900,
+      "end_ms": 3965
+    },
+    {
+      "word": "sensor",
+      "start_ms": 3965,
+      "end_ms": 4030
+    },
+    {
+      "word": "readings.",
+      "start_ms": 4030,
+      "end_ms": 4095
+    },
+    {
+      "word": "Traditional",
+      "start_ms": 4095,
+      "end_ms": 4160
+    },
+    {
+      "word": "database",
+      "start_ms": 4160,
+      "end_ms": 4225
+    },
+    {
+      "word": ":",
+      "start_ms": 4225,
+      "end_ms": 4290
+    },
+    {
+      "word": "stores",
+      "start_ms": 4290,
+      "end_ms": 4355
+    },
+    {
+      "word": "neat",
+      "start_ms": 4355,
+      "end_ms": 4420
+    },
+    {
+      "word": "rows",
+      "start_ms": 4420,
+      "end_ms": 4485
+    },
+    {
+      "word": "and",
+      "start_ms": 4485,
+      "end_ms": 4550
+    },
+    {
+      "word": "columns",
+      "start_ms": 4550,
+      "end_ms": 4615
+    },
+    {
+      "word": "on",
+      "start_ms": 4615,
+      "end_ms": 4680
+    },
+    {
+      "word": "one",
+      "start_ms": 4680,
+      "end_ms": 4745
+    },
+    {
+      "word": "machine.",
+      "start_ms": 4745,
+      "end_ms": 4810
+    },
+    {
+      "word": "It",
+      "start_ms": 4810,
+      "end_ms": 4875
+    },
+    {
+      "word": "slows",
+      "start_ms": 4875,
+      "end_ms": 4940
+    },
+    {
+      "word": "down",
+      "start_ms": 4940,
+      "end_ms": 5005
+    },
+    {
+      "word": "or",
+      "start_ms": 5005,
+      "end_ms": 5070
+    },
+    {
+      "word": "fails",
+      "start_ms": 5070,
+      "end_ms": 5135
+    },
+    {
+      "word": "when",
+      "start_ms": 5135,
+      "end_ms": 5200
+    },
+    {
+      "word": "data",
+      "start_ms": 5200,
+      "end_ms": 5265
+    },
+    {
+      "word": "becomes",
+      "start_ms": 5265,
+      "end_ms": 5330
+    },
+    {
+      "word": "huge.",
+      "start_ms": 5330,
+      "end_ms": 5395
+    },
+    {
+      "word": "Big",
+      "start_ms": 5395,
+      "end_ms": 5460
+    },
+    {
+      "word": "Data",
+      "start_ms": 5460,
+      "end_ms": 5525
+    },
+    {
+      "word": ":",
+      "start_ms": 5525,
+      "end_ms": 5590
+    },
+    {
+      "word": "data",
+      "start_ms": 5590,
+      "end_ms": 5655
+    },
+    {
+      "word": "too",
+      "start_ms": 5655,
+      "end_ms": 5720
+    },
+    {
+      "word": "large",
+      "start_ms": 5720,
+      "end_ms": 5785
+    },
+    {
+      "word": "and",
+      "start_ms": 5785,
+      "end_ms": 5850
+    },
+    {
+      "word": "complex",
+      "start_ms": 5850,
+      "end_ms": 5915
+    },
+    {
+      "word": "for",
+      "start_ms": 5915,
+      "end_ms": 5980
+    },
+    {
+      "word": "such",
+      "start_ms": 5980,
+      "end_ms": 6045
+    },
+    {
+      "word": "systems,",
+      "start_ms": 6045,
+      "end_ms": 6110
+    },
+    {
+      "word": "so",
+      "start_ms": 6110,
+      "end_ms": 6175
+    },
+    {
+      "word": "we",
+      "start_ms": 6175,
+      "end_ms": 6240
+    },
+    {
+      "word": "use",
+      "start_ms": 6240,
+      "end_ms": 6305
+    },
+    {
+      "word": "many",
+      "start_ms": 6305,
+      "end_ms": 6370
+    },
+    {
+      "word": "computers",
+      "start_ms": 6370,
+      "end_ms": 6435
+    },
+    {
+      "word": "working",
+      "start_ms": 6435,
+      "end_ms": 6500
+    },
+    {
+      "word": "together",
+      "start_ms": 6500,
+      "end_ms": 6565
+    },
+    {
+      "word": "(a",
+      "start_ms": 6565,
+      "end_ms": 6630
+    },
+    {
+      "word": "cluster)",
+      "start_ms": 6630,
+      "end_ms": 6695
+    },
+    {
+      "word": "with",
+      "start_ms": 6695,
+      "end_ms": 6760
+    },
+    {
+      "word": "tools",
+      "start_ms": 6760,
+      "end_ms": 6825
+    },
+    {
+      "word": "like",
+      "start_ms": 6825,
+      "end_ms": 6890
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 6890,
+      "end_ms": 6955
+    },
+    {
+      "word": "and",
+      "start_ms": 6955,
+      "end_ms": 7020
+    },
+    {
+      "word": "Spark.",
+      "start_ms": 7020,
+      "end_ms": 7085
+    },
+    {
+      "word": "Characteristics",
+      "start_ms": 7085,
+      "end_ms": 7150
+    },
+    {
+      "word": ":",
+      "start_ms": 7150,
+      "end_ms": 7215
+    },
+    {
+      "word": "the",
+      "start_ms": 7215,
+      "end_ms": 7280
+    },
+    {
+      "word": "special",
+      "start_ms": 7280,
+      "end_ms": 7345
+    },
+    {
+      "word": "features",
+      "start_ms": 7345,
+      "end_ms": 7410
+    },
+    {
+      "word": "that",
+      "start_ms": 7410,
+      "end_ms": 7475
+    },
+    {
+      "word": "make",
+      "start_ms": 7475,
+      "end_ms": 7540
+    },
+    {
+      "word": "data",
+      "start_ms": 7540,
+      "end_ms": 7605
+    },
+    {
+      "word": "'Big'.",
+      "start_ms": 7605,
+      "end_ms": 7670
+    },
+    {
+      "word": "They",
+      "start_ms": 7670,
+      "end_ms": 7735
+    },
+    {
+      "word": "are",
+      "start_ms": 7735,
+      "end_ms": 7800
+    },
+    {
+      "word": "called",
+      "start_ms": 7800,
+      "end_ms": 7865
+    },
+    {
+      "word": "the",
+      "start_ms": 7865,
+      "end_ms": 7930
+    },
+    {
+      "word": "Vs",
+      "start_ms": 7930,
+      "end_ms": 7995
+    },
+    {
+      "word": "of",
+      "start_ms": 7995,
+      "end_ms": 8060
+    },
+    {
+      "word": "Big",
+      "start_ms": 8060,
+      "end_ms": 8125
+    },
+    {
+      "word": "Data.",
+      "start_ms": 8125,
+      "end_ms": 8190
+    },
+    {
+      "word": "The",
+      "start_ms": 8190,
+      "end_ms": 8255
+    },
+    {
+      "word": "5",
+      "start_ms": 8255,
+      "end_ms": 8320
+    },
+    {
+      "word": "Vs:",
+      "start_ms": 8320,
+      "end_ms": 8385
+    },
+    {
+      "word": "Volume",
+      "start_ms": 8385,
+      "end_ms": 8450
+    },
+    {
+      "word": "(size),",
+      "start_ms": 8450,
+      "end_ms": 8515
+    },
+    {
+      "word": "Velocity",
+      "start_ms": 8515,
+      "end_ms": 8580
+    },
+    {
+      "word": "(speed),",
+      "start_ms": 8580,
+      "end_ms": 8645
+    },
+    {
+      "word": "Variety",
+      "start_ms": 8645,
+      "end_ms": 8710
+    },
+    {
+      "word": "(types),",
+      "start_ms": 8710,
+      "end_ms": 8775
+    },
+    {
+      "word": "Veracity",
+      "start_ms": 8775,
+      "end_ms": 8840
+    },
+    {
+      "word": "(trust),",
+      "start_ms": 8840,
+      "end_ms": 8905
+    },
+    {
+      "word": "Value",
+      "start_ms": 8905,
+      "end_ms": 8970
+    },
+    {
+      "word": "(usefulness).",
+      "start_ms": 8970,
+      "end_ms": 9035
+    },
+    {
+      "word": "Main",
+      "start_ms": 9035,
+      "end_ms": 9100
+    },
+    {
+      "word": "Answer",
+      "start_ms": 9100,
+      "end_ms": 9165
+    },
+    {
+      "word": "\u2013",
+      "start_ms": 9165,
+      "end_ms": 9230
+    },
+    {
+      "word": "9",
+      "start_ms": 9230,
+      "end_ms": 9295
+    },
+    {
+      "word": "Marks",
+      "start_ms": 9295,
+      "end_ms": 9360
+    },
+    {
+      "word": "Write",
+      "start_ms": 9360,
+      "end_ms": 9425
+    },
+    {
+      "word": "this",
+      "start_ms": 9425,
+      "end_ms": 9490
+    },
+    {
+      "word": "in",
+      "start_ms": 9490,
+      "end_ms": 9555
+    },
+    {
+      "word": "the",
+      "start_ms": 9555,
+      "end_ms": 9620
+    },
+    {
+      "word": "exam",
+      "start_ms": 9620,
+      "end_ms": 9685
+    },
+    {
+      "word": "(97",
+      "start_ms": 9685,
+      "end_ms": 9750
+    },
+    {
+      "word": "words)",
+      "start_ms": 9750,
+      "end_ms": 9815
+    },
+    {
+      "word": "De\ufb01nition",
+      "start_ms": 9815,
+      "end_ms": 9880
+    },
+    {
+      "word": "Big",
+      "start_ms": 9880,
+      "end_ms": 9945
+    },
+    {
+      "word": "Data",
+      "start_ms": 9945,
+      "end_ms": 10010
+    },
+    {
+      "word": "is",
+      "start_ms": 10010,
+      "end_ms": 10075
+    },
+    {
+      "word": "extremely",
+      "start_ms": 10075,
+      "end_ms": 10140
+    },
+    {
+      "word": "large,",
+      "start_ms": 10140,
+      "end_ms": 10205
+    },
+    {
+      "word": "fast-growing",
+      "start_ms": 10205,
+      "end_ms": 10270
+    },
+    {
+      "word": "and",
+      "start_ms": 10270,
+      "end_ms": 10335
+    },
+    {
+      "word": "varied",
+      "start_ms": 10335,
+      "end_ms": 10400
+    },
+    {
+      "word": "data",
+      "start_ms": 10400,
+      "end_ms": 10465
+    },
+    {
+      "word": "that",
+      "start_ms": 10465,
+      "end_ms": 10530
+    },
+    {
+      "word": "traditional",
+      "start_ms": 10530,
+      "end_ms": 10595
+    },
+    {
+      "word": "databases",
+      "start_ms": 10595,
+      "end_ms": 10660
+    },
+    {
+      "word": "cannot",
+      "start_ms": 10660,
+      "end_ms": 10725
+    },
+    {
+      "word": "store",
+      "start_ms": 10725,
+      "end_ms": 10790
+    },
+    {
+      "word": "or",
+      "start_ms": 10790,
+      "end_ms": 10855
+    },
+    {
+      "word": "process",
+      "start_ms": 10855,
+      "end_ms": 10920
+    },
+    {
+      "word": "e\ufb03ciently.",
+      "start_ms": 10920,
+      "end_ms": 10985
+    },
+    {
+      "word": "Main",
+      "start_ms": 10985,
+      "end_ms": 11050
+    },
+    {
+      "word": "Characteristics",
+      "start_ms": 11050,
+      "end_ms": 11115
+    },
+    {
+      "word": "(5",
+      "start_ms": 11115,
+      "end_ms": 11180
+    },
+    {
+      "word": "Vs)",
+      "start_ms": 11180,
+      "end_ms": 11245
+    },
+    {
+      "word": "1.",
+      "start_ms": 11245,
+      "end_ms": 11310
+    },
+    {
+      "word": "Volume",
+      "start_ms": 11310,
+      "end_ms": 11375
+    },
+    {
+      "word": "\u2013",
+      "start_ms": 11375,
+      "end_ms": 11440
+    },
+    {
+      "word": "huge",
+      "start_ms": 11440,
+      "end_ms": 11505
+    },
+    {
+      "word": "size",
+      "start_ms": 11505,
+      "end_ms": 11570
+    },
+    {
+      "word": "(terabytes",
+      "start_ms": 11570,
+      "end_ms": 11635
+    },
+    {
+      "word": "to",
+      "start_ms": 11635,
+      "end_ms": 11700
+    },
+    {
+      "word": "petabytes),",
+      "start_ms": 11700,
+      "end_ms": 11765
+    },
+    {
+      "word": "e.g.",
+      "start_ms": 11765,
+      "end_ms": 11830
+    }
+  ]
+}

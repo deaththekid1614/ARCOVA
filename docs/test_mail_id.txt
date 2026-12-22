@@ -15,3 +15,9 @@ DEVELOPER :
 
 operator1@arcova.edu
 ArcovaPass123!
+
+
+appy this is backend to genrate code :
+
+python -c "import pyotp; print(pyotp.TOTP('JBSWY3DPEHPK3PXP').now())"
+

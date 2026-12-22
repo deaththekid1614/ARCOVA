@@ -1,0 +1,370 @@
+{
+  "duration_ms": 12000,
+  "words": [
+    {
+      "word": "Real-Life",
+      "start_ms": 0,
+      "end_ms": 164
+    },
+    {
+      "word": "Example",
+      "start_ms": 164,
+      "end_ms": 328
+    },
+    {
+      "word": "Facebook/Instagram:",
+      "start_ms": 328,
+      "end_ms": 492
+    },
+    {
+      "word": "millions",
+      "start_ms": 492,
+      "end_ms": 656
+    },
+    {
+      "word": "of",
+      "start_ms": 656,
+      "end_ms": 820
+    },
+    {
+      "word": "photos",
+      "start_ms": 820,
+      "end_ms": 984
+    },
+    {
+      "word": "and",
+      "start_ms": 984,
+      "end_ms": 1148
+    },
+    {
+      "word": "posts",
+      "start_ms": 1148,
+      "end_ms": 1312
+    },
+    {
+      "word": "every",
+      "start_ms": 1312,
+      "end_ms": 1476
+    },
+    {
+      "word": "minute",
+      "start_ms": 1476,
+      "end_ms": 1640
+    },
+    {
+      "word": "(Volume),",
+      "start_ms": 1640,
+      "end_ms": 1804
+    },
+    {
+      "word": "uploaded",
+      "start_ms": 1804,
+      "end_ms": 1968
+    },
+    {
+      "word": "constantly",
+      "start_ms": 1968,
+      "end_ms": 2132
+    },
+    {
+      "word": "(Velocity),",
+      "start_ms": 2132,
+      "end_ms": 2296
+    },
+    {
+      "word": "as",
+      "start_ms": 2296,
+      "end_ms": 2460
+    },
+    {
+      "word": "text,",
+      "start_ms": 2460,
+      "end_ms": 2624
+    },
+    {
+      "word": "images",
+      "start_ms": 2624,
+      "end_ms": 2788
+    },
+    {
+      "word": "and",
+      "start_ms": 2788,
+      "end_ms": 2952
+    },
+    {
+      "word": "video",
+      "start_ms": 2952,
+      "end_ms": 3116
+    },
+    {
+      "word": "(Variety),",
+      "start_ms": 3116,
+      "end_ms": 3280
+    },
+    {
+      "word": "some",
+      "start_ms": 3280,
+      "end_ms": 3444
+    },
+    {
+      "word": "fake",
+      "start_ms": 3444,
+      "end_ms": 3608
+    },
+    {
+      "word": "or",
+      "start_ms": 3608,
+      "end_ms": 3772
+    },
+    {
+      "word": "spam",
+      "start_ms": 3772,
+      "end_ms": 3936
+    },
+    {
+      "word": "(Veracity),",
+      "start_ms": 3936,
+      "end_ms": 4100
+    },
+    {
+      "word": "and",
+      "start_ms": 4100,
+      "end_ms": 4264
+    },
+    {
+      "word": "used",
+      "start_ms": 4264,
+      "end_ms": 4428
+    },
+    {
+      "word": "to",
+      "start_ms": 4428,
+      "end_ms": 4592
+    },
+    {
+      "word": "show",
+      "start_ms": 4592,
+      "end_ms": 4756
+    },
+    {
+      "word": "you",
+      "start_ms": 4756,
+      "end_ms": 4920
+    },
+    {
+      "word": "useful",
+      "start_ms": 4920,
+      "end_ms": 5084
+    },
+    {
+      "word": "ads",
+      "start_ms": 5084,
+      "end_ms": 5248
+    },
+    {
+      "word": "(Value).",
+      "start_ms": 5248,
+      "end_ms": 5412
+    },
+    {
+      "word": "Important",
+      "start_ms": 5412,
+      "end_ms": 5576
+    },
+    {
+      "word": "Exam",
+      "start_ms": 5576,
+      "end_ms": 5740
+    },
+    {
+      "word": "Keywords",
+      "start_ms": 5740,
+      "end_ms": 5904
+    },
+    {
+      "word": "Big",
+      "start_ms": 5904,
+      "end_ms": 6068
+    },
+    {
+      "word": "Data",
+      "start_ms": 6068,
+      "end_ms": 6232
+    },
+    {
+      "word": "5",
+      "start_ms": 6232,
+      "end_ms": 6396
+    },
+    {
+      "word": "Vs",
+      "start_ms": 6396,
+      "end_ms": 6560
+    },
+    {
+      "word": "Volume",
+      "start_ms": 6560,
+      "end_ms": 6724
+    },
+    {
+      "word": "Velocity",
+      "start_ms": 6724,
+      "end_ms": 6888
+    },
+    {
+      "word": "Variety",
+      "start_ms": 6888,
+      "end_ms": 7052
+    },
+    {
+      "word": "Veracity",
+      "start_ms": 7052,
+      "end_ms": 7216
+    },
+    {
+      "word": "Value",
+      "start_ms": 7216,
+      "end_ms": 7380
+    },
+    {
+      "word": "cluster",
+      "start_ms": 7380,
+      "end_ms": 7544
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 7544,
+      "end_ms": 7708
+    },
+    {
+      "word": "Spark",
+      "start_ms": 7708,
+      "end_ms": 7872
+    },
+    {
+      "word": "structured",
+      "start_ms": 7872,
+      "end_ms": 8036
+    },
+    {
+      "word": "/",
+      "start_ms": 8036,
+      "end_ms": 8200
+    },
+    {
+      "word": "unstructured",
+      "start_ms": 8200,
+      "end_ms": 8364
+    },
+    {
+      "word": "Quick",
+      "start_ms": 8364,
+      "end_ms": 8528
+    },
+    {
+      "word": "Memory",
+      "start_ms": 8528,
+      "end_ms": 8692
+    },
+    {
+      "word": "Trick",
+      "start_ms": 8692,
+      "end_ms": 8856
+    },
+    {
+      "word": "Vs",
+      "start_ms": 8856,
+      "end_ms": 9020
+    },
+    {
+      "word": "=",
+      "start_ms": 9020,
+      "end_ms": 9184
+    },
+    {
+      "word": "'Very",
+      "start_ms": 9184,
+      "end_ms": 9348
+    },
+    {
+      "word": "Valuable",
+      "start_ms": 9348,
+      "end_ms": 9512
+    },
+    {
+      "word": "Vast",
+      "start_ms": 9512,
+      "end_ms": 9676
+    },
+    {
+      "word": "Variety",
+      "start_ms": 9676,
+      "end_ms": 9840
+    },
+    {
+      "word": "Velocity'.",
+      "start_ms": 9840,
+      "end_ms": 10004
+    },
+    {
+      "word": "Count",
+      "start_ms": 10004,
+      "end_ms": 10168
+    },
+    {
+      "word": "them",
+      "start_ms": 10168,
+      "end_ms": 10332
+    },
+    {
+      "word": "on",
+      "start_ms": 10332,
+      "end_ms": 10496
+    },
+    {
+      "word": "one",
+      "start_ms": 10496,
+      "end_ms": 10660
+    },
+    {
+      "word": "hand:",
+      "start_ms": 10660,
+      "end_ms": 10824
+    },
+    {
+      "word": "Vo-Ve-Va-Ve-Va",
+      "start_ms": 10824,
+      "end_ms": 10988
+    },
+    {
+      "word": "=",
+      "start_ms": 10988,
+      "end_ms": 11152
+    },
+    {
+      "word": "Volume,",
+      "start_ms": 11152,
+      "end_ms": 11316
+    },
+    {
+      "word": "Velocity,",
+      "start_ms": 11316,
+      "end_ms": 11480
+    },
+    {
+      "word": "Variety,",
+      "start_ms": 11480,
+      "end_ms": 11644
+    },
+    {
+      "word": "Veracity,",
+      "start_ms": 11644,
+      "end_ms": 11808
+    },
+    {
+      "word": "Value.",
+      "start_ms": 11808,
+      "end_ms": 11972
+    }
+  ]
+}

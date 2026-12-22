@@ -1,0 +1,60 @@
+{
+  "duration_ms": 4230,
+  "words": [
+    {
+      "word": "Functions",
+      "start_ms": 0,
+      "end_ms": 384
+    },
+    {
+      "word": "group",
+      "start_ms": 384,
+      "end_ms": 768
+    },
+    {
+      "word": "reusable",
+      "start_ms": 768,
+      "end_ms": 1152
+    },
+    {
+      "word": "logic.",
+      "start_ms": 1152,
+      "end_ms": 1536
+    },
+    {
+      "word": "Loops",
+      "start_ms": 1536,
+      "end_ms": 1920
+    },
+    {
+      "word": "repeat",
+      "start_ms": 1920,
+      "end_ms": 2304
+    },
+    {
+      "word": "work",
+      "start_ms": 2304,
+      "end_ms": 2688
+    },
+    {
+      "word": "until",
+      "start_ms": 2688,
+      "end_ms": 3072
+    },
+    {
+      "word": "a",
+      "start_ms": 3072,
+      "end_ms": 3456
+    },
+    {
+      "word": "condition",
+      "start_ms": 3456,
+      "end_ms": 3840
+    },
+    {
+      "word": "changes.",
+      "start_ms": 3840,
+      "end_ms": 4224
+    }
+  ]
+}

@@ -275,13 +275,11 @@ def test_stage3_content_ops_end_to_end():
     assert scene0["audio_url"] and "token=" in scene0["audio_url"]
     assert scene0["subtitle_url"] and "token=" in scene0["subtitle_url"]
 
-    # Signed media works
     audio_rel = scene0["audio_url"].replace("http://127.0.0.1:8000", "")
     media_resp = client.get(audio_rel)
     assert media_resp.status_code == 200
     assert len(media_resp.content) > 100
 
-    # Complete generated lesson -> XP awarded once
     complete_resp = client.post(
         f"/student/lessons/{gen_lesson_summary['id']}/complete",
         headers=student_headers,
@@ -290,7 +288,6 @@ def test_stage3_content_ops_end_to_end():
     assert complete_resp.json()["status"] == "completed"
     assert complete_resp.json()["xp_awarded"] == 15
 
-    # Submit generated assessment using correct answers from operator preview
     gen_assessment_id = gen_lesson["assessments"][0]
     student_assessment = client.get(
         f"/student/assessments/{gen_assessment_id}", headers=student_headers
@@ -299,7 +296,6 @@ def test_stage3_content_ops_end_to_end():
     student_qs = student_assessment.json()["questions"]
     assert len(student_qs) >= 2
 
-    # Find correct answers from refreshed operator preview
     refreshed_preview = client.get(
         f"/developer/courses/{course_id}/preview", headers=op_headers
     ).json()
@@ -326,7 +322,7 @@ def test_stage3_content_ops_end_to_end():
     assert submit_data["score"] == submit_data["max_score"]
     assert submit_data["xp_awarded"] > 0
 
-    # 10. Teacher sees assigned generated course + student progress
+    # 10. Teacher sees assigned generated course
     teacher_headers = auth_headers(teacher_token)
     teacher_courses = client.get("/teacher/courses", headers=teacher_headers)
     assert teacher_courses.status_code == 200
@@ -345,3 +341,118 @@ def test_stage3_content_ops_end_to_end():
     assert "course_published" in actions
     assert "teacher_assigned" in actions
     assert "student_enrolled" in actions
+
+
+def test_stage3_review_reject_and_access_controls():
+    op_headers = auth_headers(operator_login())
+    student_headers = auth_headers(login(STUDENT1))
+    teacher_headers = auth_headers(login(TEACHER1))
+
+    courses_resp = client.get("/developer/courses", headers=op_headers)
+    assert courses_resp.status_code == 200
+    courses = courses_resp.json()
+
+    gen_course = next(c for c in courses if c["title"] == "Python Basics Module")
+    course_id = gen_course["id"]
+    assert gen_course["status"] == "published"
+    assert gen_course["lesson_count"] >= 1
+    assert gen_course["assigned_teachers_count"] >= 1
+    assert gen_course["enrolled_students_count"] >= 1
+    assert gen_course["latest_review_decision"] == "approved"
+
+    # Access endpoint lists teacher and student
+    access_resp = client.get(f"/developer/courses/{course_id}/access", headers=op_headers)
+    assert access_resp.status_code == 200
+    access_data = access_resp.json()
+    assert any(t["email"] == TEACHER1["email"] for t in access_data["teachers"])
+    assert any(s["email"] == STUDENT1["email"] for s in access_data["students"])
+
+    # Currently visible to both portals
+    assert "Python Basics Module" in [
+        c["title"] for c in client.get("/student/courses", headers=student_headers).json()
+    ]
+    assert "Python Basics Module" in [
+        c["title"] for c in client.get("/teacher/courses", headers=teacher_headers).json()
+    ]
+
+    # Unenroll student -> disappears from student portal
+    enrollment_id = next(
+        s["enrollment_id"] for s in access_data["students"] if s["email"] == STUDENT1["email"]
+    )
+    unenroll_resp = client.delete(
+        f"/developer/courses/{course_id}/enroll-student/{enrollment_id}",
+        headers=op_headers,
+    )
+    assert unenroll_resp.status_code == 200
+    assert unenroll_resp.json()["removed"] is True
+    assert "Python Basics Module" not in [
+        c["title"] for c in client.get("/student/courses", headers=student_headers).json()
+    ]
+
+    # Unassign teacher -> disappears from teacher portal
+    assignment_id = next(
+        t["assignment_id"] for t in access_data["teachers"] if t["email"] == TEACHER1["email"]
+    )
+    unassign_resp = client.delete(
+        f"/developer/courses/{course_id}/assign-teacher/{assignment_id}",
+        headers=op_headers,
+    )
+    assert unassign_resp.status_code == 200
+    assert unassign_resp.json()["removed"] is True
+    assert "Python Basics Module" not in [
+        c["title"] for c in client.get("/teacher/courses", headers=teacher_headers).json()
+    ]
+
+    # Re-enroll + re-assign -> visible again
+    assert (
+        client.post(
+            f"/developer/courses/{course_id}/enroll-student",
+            headers=op_headers,
+            json={"student_email": STUDENT1["email"]},
+        ).status_code
+        == 200
+    )
+    assert (
+        client.post(
+            f"/developer/courses/{course_id}/assign-teacher",
+            headers=op_headers,
+            json={"teacher_email": TEACHER1["email"]},
+        ).status_code
+        == 200
+    )
+    assert "Python Basics Module" in [
+        c["title"] for c in client.get("/student/courses", headers=student_headers).json()
+    ]
+    assert "Python Basics Module" in [
+        c["title"] for c in client.get("/teacher/courses", headers=teacher_headers).json()
+    ]
+
+    # Reject -> immediately unpublishes and hides from both portals
+    reject_resp = client.post(
+        f"/developer/courses/{course_id}/review",
+        headers=op_headers,
+        json={"decision": "rejected", "notes": "Needs rework"},
+    )
+    assert reject_resp.status_code == 200
+    reject_data = reject_resp.json()
+    assert reject_data["decision"] == "rejected"
+    assert reject_data["course_status"] == "draft"
+
+    assert "Python Basics Module" not in [
+        c["title"] for c in client.get("/student/courses", headers=student_headers).json()
+    ]
+    assert "Python Basics Module" not in [
+        c["title"] for c in client.get("/teacher/courses", headers=teacher_headers).json()
+    ]
+
+    preview = client.get(f"/developer/courses/{course_id}/preview", headers=op_headers).json()
+    assert preview["status"] == "draft"
+    assert preview["published_at"] is None
+    assert preview["latest_review_decision"] == "rejected"
+
+    # Empty draft course (0 lessons) cannot be published
+    draft_course = next(c for c in courses if c["title"] == "Unpublished Draft Course")
+    pub_empty = client.post(
+        f"/developer/courses/{draft_course['id']}/publish", headers=op_headers
+    )
+    assert pub_empty.status_code == 400

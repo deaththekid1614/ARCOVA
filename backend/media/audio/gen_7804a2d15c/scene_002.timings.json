@@ -1,0 +1,830 @@
+{
+  "duration_ms": 12000,
+  "words": [
+    {
+      "word": "Module",
+      "start_ms": 0,
+      "end_ms": 72
+    },
+    {
+      "word": "3",
+      "start_ms": 72,
+      "end_ms": 144
+    },
+    {
+      "word": "B10",
+      "start_ms": 144,
+      "end_ms": 216
+    },
+    {
+      "word": "Examine",
+      "start_ms": 216,
+      "end_ms": 288
+    },
+    {
+      "word": "the",
+      "start_ms": 288,
+      "end_ms": 360
+    },
+    {
+      "word": "role",
+      "start_ms": 360,
+      "end_ms": 432
+    },
+    {
+      "word": "of",
+      "start_ms": 432,
+      "end_ms": 504
+    },
+    {
+      "word": "visual",
+      "start_ms": 504,
+      "end_ms": 576
+    },
+    {
+      "word": "analytics",
+      "start_ms": 576,
+      "end_ms": 648
+    },
+    {
+      "word": "in",
+      "start_ms": 648,
+      "end_ms": 720
+    },
+    {
+      "word": "identifying",
+      "start_ms": 720,
+      "end_ms": 792
+    },
+    {
+      "word": "trends,",
+      "start_ms": 792,
+      "end_ms": 864
+    },
+    {
+      "word": "patterns,",
+      "start_ms": 864,
+      "end_ms": 936
+    },
+    {
+      "word": "and",
+      "start_ms": 936,
+      "end_ms": 1008
+    },
+    {
+      "word": "anomalies",
+      "start_ms": 1008,
+      "end_ms": 1080
+    },
+    {
+      "word": "within",
+      "start_ms": 1080,
+      "end_ms": 1152
+    },
+    {
+      "word": "business",
+      "start_ms": 1152,
+      "end_ms": 1224
+    },
+    {
+      "word": "data.",
+      "start_ms": 1224,
+      "end_ms": 1296
+    },
+    {
+      "word": "Module",
+      "start_ms": 1296,
+      "end_ms": 1368
+    },
+    {
+      "word": "3",
+      "start_ms": 1368,
+      "end_ms": 1440
+    },
+    {
+      "word": "B11",
+      "start_ms": 1440,
+      "end_ms": 1512
+    },
+    {
+      "word": "Assess",
+      "start_ms": 1512,
+      "end_ms": 1584
+    },
+    {
+      "word": "the",
+      "start_ms": 1584,
+      "end_ms": 1656
+    },
+    {
+      "word": "advantages",
+      "start_ms": 1656,
+      "end_ms": 1728
+    },
+    {
+      "word": "and",
+      "start_ms": 1728,
+      "end_ms": 1800
+    },
+    {
+      "word": "challenges",
+      "start_ms": 1800,
+      "end_ms": 1872
+    },
+    {
+      "word": "of",
+      "start_ms": 1872,
+      "end_ms": 1944
+    },
+    {
+      "word": "implementing",
+      "start_ms": 1944,
+      "end_ms": 2016
+    },
+    {
+      "word": "real-time",
+      "start_ms": 2016,
+      "end_ms": 2088
+    },
+    {
+      "word": "analytics",
+      "start_ms": 2088,
+      "end_ms": 2160
+    },
+    {
+      "word": "in",
+      "start_ms": 2160,
+      "end_ms": 2232
+    },
+    {
+      "word": "organizations.",
+      "start_ms": 2232,
+      "end_ms": 2304
+    },
+    {
+      "word": "Module",
+      "start_ms": 2304,
+      "end_ms": 2376
+    },
+    {
+      "word": "3",
+      "start_ms": 2376,
+      "end_ms": 2448
+    },
+    {
+      "word": "B12",
+      "start_ms": 2448,
+      "end_ms": 2520
+    },
+    {
+      "word": "Analyze",
+      "start_ms": 2520,
+      "end_ms": 2592
+    },
+    {
+      "word": "the",
+      "start_ms": 2592,
+      "end_ms": 2664
+    },
+    {
+      "word": "key",
+      "start_ms": 2664,
+      "end_ms": 2736
+    },
+    {
+      "word": "features",
+      "start_ms": 2736,
+      "end_ms": 2808
+    },
+    {
+      "word": "of",
+      "start_ms": 2808,
+      "end_ms": 2880
+    },
+    {
+      "word": "an",
+      "start_ms": 2880,
+      "end_ms": 2952
+    },
+    {
+      "word": "e\ufb00ective",
+      "start_ms": 2952,
+      "end_ms": 3024
+    },
+    {
+      "word": "interactive",
+      "start_ms": 3024,
+      "end_ms": 3096
+    },
+    {
+      "word": "dashboard",
+      "start_ms": 3096,
+      "end_ms": 3168
+    },
+    {
+      "word": "and",
+      "start_ms": 3168,
+      "end_ms": 3240
+    },
+    {
+      "word": "their",
+      "start_ms": 3240,
+      "end_ms": 3312
+    },
+    {
+      "word": "contribution",
+      "start_ms": 3312,
+      "end_ms": 3384
+    },
+    {
+      "word": "to",
+      "start_ms": 3384,
+      "end_ms": 3456
+    },
+    {
+      "word": "decision",
+      "start_ms": 3456,
+      "end_ms": 3528
+    },
+    {
+      "word": "support.",
+      "start_ms": 3528,
+      "end_ms": 3600
+    },
+    {
+      "word": "Module",
+      "start_ms": 3600,
+      "end_ms": 3672
+    },
+    {
+      "word": "3",
+      "start_ms": 3672,
+      "end_ms": 3744
+    },
+    {
+      "word": "B13",
+      "start_ms": 3744,
+      "end_ms": 3816
+    },
+    {
+      "word": "Evaluate",
+      "start_ms": 3816,
+      "end_ms": 3888
+    },
+    {
+      "word": "the",
+      "start_ms": 3888,
+      "end_ms": 3960
+    },
+    {
+      "word": "advantages",
+      "start_ms": 3960,
+      "end_ms": 4032
+    },
+    {
+      "word": "of",
+      "start_ms": 4032,
+      "end_ms": 4104
+    },
+    {
+      "word": "Apache",
+      "start_ms": 4104,
+      "end_ms": 4176
+    },
+    {
+      "word": "Spark",
+      "start_ms": 4176,
+      "end_ms": 4248
+    },
+    {
+      "word": "over",
+      "start_ms": 4248,
+      "end_ms": 4320
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 4320,
+      "end_ms": 4392
+    },
+    {
+      "word": "MapReduce",
+      "start_ms": 4392,
+      "end_ms": 4464
+    },
+    {
+      "word": "for",
+      "start_ms": 4464,
+      "end_ms": 4536
+    },
+    {
+      "word": "large-scale",
+      "start_ms": 4536,
+      "end_ms": 4608
+    },
+    {
+      "word": "data",
+      "start_ms": 4608,
+      "end_ms": 4680
+    },
+    {
+      "word": "analytics.",
+      "start_ms": 4680,
+      "end_ms": 4752
+    },
+    {
+      "word": "Module",
+      "start_ms": 4752,
+      "end_ms": 4824
+    },
+    {
+      "word": "4",
+      "start_ms": 4824,
+      "end_ms": 4896
+    },
+    {
+      "word": "B14",
+      "start_ms": 4896,
+      "end_ms": 4968
+    },
+    {
+      "word": "Analyze",
+      "start_ms": 4968,
+      "end_ms": 5040
+    },
+    {
+      "word": "the",
+      "start_ms": 5040,
+      "end_ms": 5112
+    },
+    {
+      "word": "architecture",
+      "start_ms": 5112,
+      "end_ms": 5184
+    },
+    {
+      "word": "of",
+      "start_ms": 5184,
+      "end_ms": 5256
+    },
+    {
+      "word": "Spark",
+      "start_ms": 5256,
+      "end_ms": 5328
+    },
+    {
+      "word": "Streaming",
+      "start_ms": 5328,
+      "end_ms": 5400
+    },
+    {
+      "word": "and",
+      "start_ms": 5400,
+      "end_ms": 5472
+    },
+    {
+      "word": "examine",
+      "start_ms": 5472,
+      "end_ms": 5544
+    },
+    {
+      "word": "how",
+      "start_ms": 5544,
+      "end_ms": 5616
+    },
+    {
+      "word": "it",
+      "start_ms": 5616,
+      "end_ms": 5688
+    },
+    {
+      "word": "supports",
+      "start_ms": 5688,
+      "end_ms": 5760
+    },
+    {
+      "word": "near",
+      "start_ms": 5760,
+      "end_ms": 5832
+    },
+    {
+      "word": "real-time",
+      "start_ms": 5832,
+      "end_ms": 5904
+    },
+    {
+      "word": "data",
+      "start_ms": 5904,
+      "end_ms": 5976
+    },
+    {
+      "word": "analytics.",
+      "start_ms": 5976,
+      "end_ms": 6048
+    },
+    {
+      "word": "Module",
+      "start_ms": 6048,
+      "end_ms": 6120
+    },
+    {
+      "word": "4",
+      "start_ms": 6120,
+      "end_ms": 6192
+    },
+    {
+      "word": "B15",
+      "start_ms": 6192,
+      "end_ms": 6264
+    },
+    {
+      "word": "Assess",
+      "start_ms": 6264,
+      "end_ms": 6336
+    },
+    {
+      "word": "the",
+      "start_ms": 6336,
+      "end_ms": 6408
+    },
+    {
+      "word": "role",
+      "start_ms": 6408,
+      "end_ms": 6480
+    },
+    {
+      "word": "of",
+      "start_ms": 6480,
+      "end_ms": 6552
+    },
+    {
+      "word": "partitioning,",
+      "start_ms": 6552,
+      "end_ms": 6624
+    },
+    {
+      "word": "caching,",
+      "start_ms": 6624,
+      "end_ms": 6696
+    },
+    {
+      "word": "and",
+      "start_ms": 6696,
+      "end_ms": 6768
+    },
+    {
+      "word": "query",
+      "start_ms": 6768,
+      "end_ms": 6840
+    },
+    {
+      "word": "optimization",
+      "start_ms": 6840,
+      "end_ms": 6912
+    },
+    {
+      "word": "in",
+      "start_ms": 6912,
+      "end_ms": 6984
+    },
+    {
+      "word": "improving",
+      "start_ms": 6984,
+      "end_ms": 7056
+    },
+    {
+      "word": "Spark",
+      "start_ms": 7056,
+      "end_ms": 7128
+    },
+    {
+      "word": "application",
+      "start_ms": 7128,
+      "end_ms": 7200
+    },
+    {
+      "word": "performance.",
+      "start_ms": 7200,
+      "end_ms": 7272
+    },
+    {
+      "word": "Module",
+      "start_ms": 7272,
+      "end_ms": 7344
+    },
+    {
+      "word": "4",
+      "start_ms": 7344,
+      "end_ms": 7416
+    },
+    {
+      "word": "B16",
+      "start_ms": 7416,
+      "end_ms": 7488
+    },
+    {
+      "word": "Analyze",
+      "start_ms": 7488,
+      "end_ms": 7560
+    },
+    {
+      "word": "the",
+      "start_ms": 7560,
+      "end_ms": 7632
+    },
+    {
+      "word": "e\ufb00ectiveness",
+      "start_ms": 7632,
+      "end_ms": 7704
+    },
+    {
+      "word": "of",
+      "start_ms": 7704,
+      "end_ms": 7776
+    },
+    {
+      "word": "lazy",
+      "start_ms": 7776,
+      "end_ms": 7848
+    },
+    {
+      "word": "evaluation",
+      "start_ms": 7848,
+      "end_ms": 7920
+    },
+    {
+      "word": "in",
+      "start_ms": 7920,
+      "end_ms": 7992
+    },
+    {
+      "word": "reducing",
+      "start_ms": 7992,
+      "end_ms": 8064
+    },
+    {
+      "word": "computational",
+      "start_ms": 8064,
+      "end_ms": 8136
+    },
+    {
+      "word": "overhead",
+      "start_ms": 8136,
+      "end_ms": 8208
+    },
+    {
+      "word": "during",
+      "start_ms": 8208,
+      "end_ms": 8280
+    },
+    {
+      "word": "large-scale",
+      "start_ms": 8280,
+      "end_ms": 8352
+    },
+    {
+      "word": "data",
+      "start_ms": 8352,
+      "end_ms": 8424
+    },
+    {
+      "word": "processing.",
+      "start_ms": 8424,
+      "end_ms": 8496
+    },
+    {
+      "word": "Module",
+      "start_ms": 8496,
+      "end_ms": 8568
+    },
+    {
+      "word": "4",
+      "start_ms": 8568,
+      "end_ms": 8640
+    },
+    {
+      "word": "B17",
+      "start_ms": 8640,
+      "end_ms": 8712
+    },
+    {
+      "word": "Evaluate",
+      "start_ms": 8712,
+      "end_ms": 8784
+    },
+    {
+      "word": "the",
+      "start_ms": 8784,
+      "end_ms": 8856
+    },
+    {
+      "word": "signi\ufb01cance",
+      "start_ms": 8856,
+      "end_ms": 8928
+    },
+    {
+      "word": "of",
+      "start_ms": 8928,
+      "end_ms": 9000
+    },
+    {
+      "word": "Spark's",
+      "start_ms": 9000,
+      "end_ms": 9072
+    },
+    {
+      "word": "in-memory",
+      "start_ms": 9072,
+      "end_ms": 9144
+    },
+    {
+      "word": "processing",
+      "start_ms": 9144,
+      "end_ms": 9216
+    },
+    {
+      "word": "model",
+      "start_ms": 9216,
+      "end_ms": 9288
+    },
+    {
+      "word": "for",
+      "start_ms": 9288,
+      "end_ms": 9360
+    },
+    {
+      "word": "large-scale",
+      "start_ms": 9360,
+      "end_ms": 9432
+    },
+    {
+      "word": "data",
+      "start_ms": 9432,
+      "end_ms": 9504
+    },
+    {
+      "word": "analytics.",
+      "start_ms": 9504,
+      "end_ms": 9576
+    },
+    {
+      "word": "Module",
+      "start_ms": 9576,
+      "end_ms": 9648
+    },
+    {
+      "word": "4",
+      "start_ms": 9648,
+      "end_ms": 9720
+    },
+    {
+      "word": "B18",
+      "start_ms": 9720,
+      "end_ms": 9792
+    },
+    {
+      "word": "Assess",
+      "start_ms": 9792,
+      "end_ms": 9864
+    },
+    {
+      "word": "the",
+      "start_ms": 9864,
+      "end_ms": 9936
+    },
+    {
+      "word": "contribution",
+      "start_ms": 9936,
+      "end_ms": 10008
+    },
+    {
+      "word": "of",
+      "start_ms": 10008,
+      "end_ms": 10080
+    },
+    {
+      "word": "Spark",
+      "start_ms": 10080,
+      "end_ms": 10152
+    },
+    {
+      "word": "MLlib",
+      "start_ms": 10152,
+      "end_ms": 10224
+    },
+    {
+      "word": "to",
+      "start_ms": 10224,
+      "end_ms": 10296
+    },
+    {
+      "word": "the",
+      "start_ms": 10296,
+      "end_ms": 10368
+    },
+    {
+      "word": "implementation",
+      "start_ms": 10368,
+      "end_ms": 10440
+    },
+    {
+      "word": "of",
+      "start_ms": 10440,
+      "end_ms": 10512
+    },
+    {
+      "word": "end-to-end",
+      "start_ms": 10512,
+      "end_ms": 10584
+    },
+    {
+      "word": "machine",
+      "start_ms": 10584,
+      "end_ms": 10656
+    },
+    {
+      "word": "learning",
+      "start_ms": 10656,
+      "end_ms": 10728
+    },
+    {
+      "word": "pipelines.",
+      "start_ms": 10728,
+      "end_ms": 10800
+    },
+    {
+      "word": "Module",
+      "start_ms": 10800,
+      "end_ms": 10872
+    },
+    {
+      "word": "4",
+      "start_ms": 10872,
+      "end_ms": 10944
+    },
+    {
+      "word": "Big",
+      "start_ms": 10944,
+      "end_ms": 11016
+    },
+    {
+      "word": "Data",
+      "start_ms": 11016,
+      "end_ms": 11088
+    },
+    {
+      "word": "&",
+      "start_ms": 11088,
+      "end_ms": 11160
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 11160,
+      "end_ms": 11232
+    },
+    {
+      "word": "\ue088",
+      "start_ms": 11232,
+      "end_ms": 11304
+    },
+    {
+      "word": "Section",
+      "start_ms": 11304,
+      "end_ms": 11376
+    },
+    {
+      "word": "B",
+      "start_ms": 11376,
+      "end_ms": 11448
+    },
+    {
+      "word": "notes",
+      "start_ms": 11448,
+      "end_ms": 11520
+    },
+    {
+      "word": "-",
+      "start_ms": 11520,
+      "end_ms": 11592
+    },
+    {
+      "word": "page",
+      "start_ms": 11592,
+      "end_ms": 11664
+    },
+    {
+      "word": "2",
+      "start_ms": 11664,
+      "end_ms": 11736
+    },
+    {
+      "word": "of",
+      "start_ms": 11736,
+      "end_ms": 11808
+    },
+    {
+      "word": "38",
+      "start_ms": 11808,
+      "end_ms": 11880
+    }
+  ]
+}
