@@ -31,6 +31,13 @@ class Settings(BaseSettings):
     XP_LESSON_COMPLETE: int = 10
     XP_ASSESSMENT_BASE: int = 15
 
+    # Stage 3 — internal content operations
+    SOURCE_STORAGE_DIR: str = "storage/sources"
+    MAX_UPLOAD_MB: int = 20
+    USE_CELERY_WORKER: bool = False
+    MFA_ISSUER: str = "ARCOVA"
+    MFA_TOTP_VALID_WINDOW: int = 1
+
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),
         env_file_encoding="utf-8",

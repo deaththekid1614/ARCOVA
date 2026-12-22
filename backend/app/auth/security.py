@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Callable
 
 import jwt
+import pyotp
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pwdlib import PasswordHash
@@ -19,6 +20,13 @@ password_hasher = PasswordHash.recommended()
 bearer_scheme = HTTPBearer(auto_error=False)
 
 JWT_ALGORITHM = "HS256"
+
+# Roles that must authenticate with TOTP MFA
+INTERNAL_PRIVILEGED_ROLES = {
+    "developer_operator",
+    "platform_admin",
+    "platform_owner",
+}
 
 
 def hash_password(plain_password: str) -> str:
@@ -127,3 +135,38 @@ def require_roles(*allowed_roles: str) -> Callable[[User], User]:
         return current_user
 
     return dependency
+
+
+# ---------------------------------------------------------------------------
+# Stage 3 — MFA / TOTP helpers
+# ---------------------------------------------------------------------------
+
+
+def user_has_internal_privileged_role(user: User) -> bool:
+    return bool(set(get_user_role_names(user)) & INTERNAL_PRIVILEGED_ROLES)
+
+
+def user_requires_mfa(user: User) -> bool:
+    return bool(user.mfa_enabled or user_has_internal_privileged_role(user))
+
+
+def generate_mfa_secret() -> str:
+    return pyotp.random_base32()
+
+
+def build_otpauth_uri(secret: str, account_email: str) -> str:
+    totp = pyotp.TOTP(secret)
+    return totp.provisioning_uri(name=account_email, issuer_name=settings.MFA_ISSUER)
+
+
+def verify_totp_code(secret: str | None, otp_code: str | None) -> bool:
+    if not secret or not otp_code:
+        return False
+    cleaned = otp_code.strip()
+    if len(cleaned) != 6 or not cleaned.isdigit():
+        return False
+    try:
+        totp = pyotp.TOTP(secret)
+        return bool(totp.verify(cleaned, valid_window=settings.MFA_TOTP_VALID_WINDOW))
+    except Exception:
+        return False
