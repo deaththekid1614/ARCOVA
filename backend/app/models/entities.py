@@ -218,6 +218,11 @@ class LessonScene(Base):
     subtitle_asset_key: Mapped[str | None] = mapped_column(String(512), nullable=True)
     word_timings_key: Mapped[str | None] = mapped_column(String(512), nullable=True)
     source_refs_json: Mapped[list[Any] | None] = mapped_column(JSON, nullable=True)
+
+    # Stage 5B — AI Lesson Director metadata for this individual scene.
+    # Nullable so existing Stage 4/5A scene records remain compatible.
+    director_metadata_json: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     lesson: Mapped[Lesson] = relationship(back_populates="scenes")

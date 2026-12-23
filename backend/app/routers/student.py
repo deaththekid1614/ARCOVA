@@ -174,6 +174,7 @@ def _build_scene_public(scene: LessonScene) -> ScenePublic:
         subtitle_url=build_signed_media_url(scene.subtitle_asset_key),
         word_timings_url=build_signed_media_url(scene.word_timings_key),
         source_refs=scene.source_refs_json,
+        director_metadata=scene.director_metadata_json,
     )
 
 

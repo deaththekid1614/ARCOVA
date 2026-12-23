@@ -64,6 +64,7 @@ class ScenePublic(BaseModel):
     subtitle_url: str | None = None
     word_timings_url: str | None = None
     source_refs: list[Any] | None = None
+    director_metadata: dict[str, Any] | None = None
 
 
 class LessonDetail(BaseModel):

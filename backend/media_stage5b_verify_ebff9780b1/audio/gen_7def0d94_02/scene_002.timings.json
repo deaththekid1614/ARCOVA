@@ -1,0 +1,97 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_7def0d94_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "8609ef43244d066338f0831739b3ee8b",
+  "duration_ms": 6153,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "too",
+      "start_ms": 0,
+      "end_ms": 212
+    },
+    {
+      "word": "many",
+      "start_ms": 212,
+      "end_ms": 495
+    },
+    {
+      "word": "indexes",
+      "start_ms": 495,
+      "end_ms": 990
+    },
+    {
+      "word": "can",
+      "start_ms": 990,
+      "end_ms": 1202
+    },
+    {
+      "word": "make",
+      "start_ms": 1202,
+      "end_ms": 1485
+    },
+    {
+      "word": "writes",
+      "start_ms": 1485,
+      "end_ms": 1910
+    },
+    {
+      "word": "slower.",
+      "start_ms": 1910,
+      "end_ms": 2405
+    },
+    {
+      "word": "Choose",
+      "start_ms": 2405,
+      "end_ms": 2829
+    },
+    {
+      "word": "indexes",
+      "start_ms": 2829,
+      "end_ms": 3324
+    },
+    {
+      "word": "based",
+      "start_ms": 3324,
+      "end_ms": 3678
+    },
+    {
+      "word": "on",
+      "start_ms": 3678,
+      "end_ms": 3819
+    },
+    {
+      "word": "common",
+      "start_ms": 3819,
+      "end_ms": 4243
+    },
+    {
+      "word": "queries",
+      "start_ms": 4243,
+      "end_ms": 4739
+    },
+    {
+      "word": "and",
+      "start_ms": 4739,
+      "end_ms": 4951
+    },
+    {
+      "word": "measured",
+      "start_ms": 4951,
+      "end_ms": 5516
+    },
+    {
+      "word": "workload.",
+      "start_ms": 5516,
+      "end_ms": 6153
+    }
+  ]
+}

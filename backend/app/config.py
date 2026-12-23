@@ -1,3 +1,4 @@
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,10 +14,21 @@ class Settings(BaseSettings):
     OBJECT_STORAGE_ACCESS_KEY: str | None = None
     OBJECT_STORAGE_SECRET_KEY: str | None = None
 
+    # AI text generation — Stage 5B
     AI_TEXT_PROVIDER: str | None = None
     AI_TEXT_API_KEY: str | None = None
+    AI_TEXT_MODEL: str | None = None
+    AI_TEXT_API_BASE_URL: str | None = None
+    AI_TEXT_TIMEOUT_SECONDS: int = 60
+    AI_TEXT_MAX_RETRIES: int = 2
+    AI_TEXT_MAX_OUTPUT_TOKENS: int = 4096
+    AI_TEXT_REPAIR_ATTEMPTS: int = 1
+
+    # AI voice generation
     AI_VOICE_PROVIDER: str = "local_synth"
     AI_VOICE_API_KEY: str | None = None
+
+    # AI video generation
     AI_VIDEO_PROVIDER: str | None = None
     AI_VIDEO_API_KEY: str | None = None
 
@@ -58,14 +70,14 @@ class Settings(BaseSettings):
 
     # Stage 5A — real TTS (Kokoro) + word alignment (faster-whisper)
     KOKORO_REPO_ID: str = "hexgrad/Kokoro-82M"
-    KOKORO_LANG_CODE: str = "a"          # 'a' = American English, 'b' = British
-    KOKORO_VOICE: str = "af_heart"       # default voice from Kokoro-82M
+    KOKORO_LANG_CODE: str = "a"
+    KOKORO_VOICE: str = "af_heart"
     KOKORO_SPEED: float = 1.0
-    KOKORO_DEVICE: str = "cpu"           # 'cpu' or 'cuda'
+    KOKORO_DEVICE: str = "cpu"
 
-    WHISPER_MODEL_SIZE: str = "base"     # tiny / base / small / medium
+    WHISPER_MODEL_SIZE: str = "base"
     WHISPER_DEVICE: str = "cpu"
-    WHISPER_COMPUTE_TYPE: str = "int8"   # int8 on CPU, float16 on CUDA
+    WHISPER_COMPUTE_TYPE: str = "int8"
 
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),

@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 import json
@@ -298,6 +299,7 @@ def _serialize_scene(scene: LessonScene) -> DeveloperSceneItem:
         subtitle_asset_key=scene.subtitle_asset_key,
         word_timings_key=scene.word_timings_key,
         source_refs=scene.source_refs_json,
+        director_metadata=scene.director_metadata_json,
         audio_provider=provider,
         audio_model=model,
         audio_cache_key=cache_key,

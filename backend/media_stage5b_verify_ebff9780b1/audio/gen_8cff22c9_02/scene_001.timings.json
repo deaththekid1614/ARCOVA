@@ -1,0 +1,72 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_8cff22c9_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "02ff99c833197f1fb8c0993e8d4c0f10",
+  "duration_ms": 4230,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Two",
+      "start_ms": 0,
+      "end_ms": 195
+    },
+    {
+      "word": "The",
+      "start_ms": 195,
+      "end_ms": 390
+    },
+    {
+      "word": "second",
+      "start_ms": 390,
+      "end_ms": 781
+    },
+    {
+      "word": "concept",
+      "start_ms": 781,
+      "end_ms": 1236
+    },
+    {
+      "word": "describes",
+      "start_ms": 1236,
+      "end_ms": 1822
+    },
+    {
+      "word": "structured",
+      "start_ms": 1822,
+      "end_ms": 2473
+    },
+    {
+      "word": "metadata",
+      "start_ms": 2473,
+      "end_ms": 2994
+    },
+    {
+      "word": "attached",
+      "start_ms": 2994,
+      "end_ms": 3514
+    },
+    {
+      "word": "to",
+      "start_ms": 3514,
+      "end_ms": 3644
+    },
+    {
+      "word": "each",
+      "start_ms": 3644,
+      "end_ms": 3905
+    },
+    {
+      "word": "scene",
+      "start_ms": 3905,
+      "end_ms": 4230
+    }
+  ]
+}

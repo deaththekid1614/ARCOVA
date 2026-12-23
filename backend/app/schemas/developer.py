@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 import uuid
@@ -136,6 +137,7 @@ class DeveloperSceneItem(BaseModel):
     audio_cache_key: str | None = None
     audio_url: str | None = None
     audio_qa: list[AudioQaItem] = Field(default_factory=list)
+    director_metadata: dict[str, Any] | None = None
 
 
 class DeveloperQuestionItem(BaseModel):

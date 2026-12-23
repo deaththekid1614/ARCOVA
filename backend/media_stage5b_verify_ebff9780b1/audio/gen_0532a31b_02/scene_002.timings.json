@@ -1,0 +1,72 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_0532a31b_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "local_synth",
+  "model": "local-synth-v1",
+  "cache_key": "37e319178c60e28dbf4f0436a0628eeb",
+  "duration_ms": 4230,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "ordered",
+      "start_ms": 0,
+      "end_ms": 429
+    },
+    {
+      "word": "items.",
+      "start_ms": 429,
+      "end_ms": 797
+    },
+    {
+      "word": "Dictionaries",
+      "start_ms": 797,
+      "end_ms": 1533
+    },
+    {
+      "word": "map",
+      "start_ms": 1533,
+      "end_ms": 1717
+    },
+    {
+      "word": "keys",
+      "start_ms": 1717,
+      "end_ms": 1962
+    },
+    {
+      "word": "to",
+      "start_ms": 1962,
+      "end_ms": 2084
+    },
+    {
+      "word": "values.",
+      "start_ms": 2084,
+      "end_ms": 2513
+    },
+    {
+      "word": "Tuples",
+      "start_ms": 2513,
+      "end_ms": 2881
+    },
+    {
+      "word": "are",
+      "start_ms": 2881,
+      "end_ms": 3065
+    },
+    {
+      "word": "immutable",
+      "start_ms": 3065,
+      "end_ms": 3617
+    },
+    {
+      "word": "sequences.",
+      "start_ms": 3617,
+      "end_ms": 4230
+    }
+  ]
+}
