@@ -1,0 +1,122 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "manual_stage5a_integration",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "4c159e6aae6c43025f89052b23a4c705",
+  "duration_ms": 10325,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Welcome",
+      "start_ms": 0,
+      "end_ms": 640
+    },
+    {
+      "word": "to",
+      "start_ms": 640,
+      "end_ms": 940
+    },
+    {
+      "word": "ARCOVA.",
+      "start_ms": 940,
+      "end_ms": 1840
+    },
+    {
+      "word": "Today",
+      "start_ms": 2440,
+      "end_ms": 2600
+    },
+    {
+      "word": "we",
+      "start_ms": 2600,
+      "end_ms": 2860
+    },
+    {
+      "word": "are",
+      "start_ms": 2860,
+      "end_ms": 3000
+    },
+    {
+      "word": "learning",
+      "start_ms": 3000,
+      "end_ms": 3300
+    },
+    {
+      "word": "about",
+      "start_ms": 3300,
+      "end_ms": 3600
+    },
+    {
+      "word": "data",
+      "start_ms": 3600,
+      "end_ms": 3800
+    },
+    {
+      "word": "science.",
+      "start_ms": 3800,
+      "end_ms": 4300
+    },
+    {
+      "word": "Data",
+      "start_ms": 4860,
+      "end_ms": 5220
+    },
+    {
+      "word": "science",
+      "start_ms": 5220,
+      "end_ms": 5680
+    },
+    {
+      "word": "combines",
+      "start_ms": 5680,
+      "end_ms": 6040
+    },
+    {
+      "word": "questions,",
+      "start_ms": 6040,
+      "end_ms": 6640
+    },
+    {
+      "word": "data,",
+      "start_ms": 7100,
+      "end_ms": 7300
+    },
+    {
+      "word": "and",
+      "start_ms": 7560,
+      "end_ms": 7680
+    },
+    {
+      "word": "code",
+      "start_ms": 7680,
+      "end_ms": 8020
+    },
+    {
+      "word": "to",
+      "start_ms": 8020,
+      "end_ms": 8320
+    },
+    {
+      "word": "discover",
+      "start_ms": 8320,
+      "end_ms": 8700
+    },
+    {
+      "word": "useful",
+      "start_ms": 8700,
+      "end_ms": 9140
+    },
+    {
+      "word": "patterns.",
+      "start_ms": 9140,
+      "end_ms": 10325
+    }
+  ]
+}
