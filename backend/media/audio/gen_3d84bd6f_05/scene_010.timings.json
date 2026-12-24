@@ -1,0 +1,117 @@
+{
+  "scene_id": "scene_010",
+  "sequence_index": 10,
+  "lesson_key": "gen_3d84bd6f_05",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "3c12bcd229d9fe7000463779365c144d",
+  "duration_ms": 10225,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Individual",
+      "start_ms": 0,
+      "end_ms": 680
+    },
+    {
+      "word": "data",
+      "start_ms": 680,
+      "end_ms": 1000
+    },
+    {
+      "word": "fields,",
+      "start_ms": 1000,
+      "end_ms": 1420
+    },
+    {
+      "word": "time",
+      "start_ms": 1600,
+      "end_ms": 1800
+    },
+    {
+      "word": "stamps,",
+      "start_ms": 1800,
+      "end_ms": 2180
+    },
+    {
+      "word": "versioning",
+      "start_ms": 2340,
+      "end_ms": 2760
+    },
+    {
+      "word": "for",
+      "start_ms": 2760,
+      "end_ms": 2920
+    },
+    {
+      "word": "each",
+      "start_ms": 2920,
+      "end_ms": 3160
+    },
+    {
+      "word": "cell",
+      "start_ms": 3160,
+      "end_ms": 3400
+    },
+    {
+      "word": "example,",
+      "start_ms": 3400,
+      "end_ms": 3940
+    },
+    {
+      "word": "use",
+      "start_ms": 4240,
+      "end_ms": 4380
+    },
+    {
+      "word": "case,",
+      "start_ms": 4380,
+      "end_ms": 4680
+    },
+    {
+      "word": "real",
+      "start_ms": 5220,
+      "end_ms": 5480
+    },
+    {
+      "word": "-time",
+      "start_ms": 5480,
+      "end_ms": 5800
+    },
+    {
+      "word": "recommendation",
+      "start_ms": 5800,
+      "end_ms": 6320
+    },
+    {
+      "word": "systems,",
+      "start_ms": 6320,
+      "end_ms": 7120
+    },
+    {
+      "word": "big",
+      "start_ms": 7600,
+      "end_ms": 7880
+    },
+    {
+      "word": "data",
+      "start_ms": 7880,
+      "end_ms": 8180
+    },
+    {
+      "word": "technologies,",
+      "start_ms": 8180,
+      "end_ms": 8760
+    },
+    {
+      "word": "26.",
+      "start_ms": 9100,
+      "end_ms": 10225
+    }
+  ]
+}

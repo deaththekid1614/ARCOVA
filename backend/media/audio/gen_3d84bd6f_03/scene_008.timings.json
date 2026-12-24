@@ -1,0 +1,87 @@
+{
+  "scene_id": "scene_008",
+  "sequence_index": 8,
+  "lesson_key": "gen_3d84bd6f_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "41547d6f8df476472092cbd41a75eedc",
+  "duration_ms": 8225,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Multiple",
+      "start_ms": 0,
+      "end_ms": 580
+    },
+    {
+      "word": "copies",
+      "start_ms": 580,
+      "end_ms": 1160
+    },
+    {
+      "word": "stored",
+      "start_ms": 1160,
+      "end_ms": 1520
+    },
+    {
+      "word": "for",
+      "start_ms": 1520,
+      "end_ms": 1760
+    },
+    {
+      "word": "reliability",
+      "start_ms": 1760,
+      "end_ms": 2180
+    },
+    {
+      "word": "benefits",
+      "start_ms": 2180,
+      "end_ms": 2900
+    },
+    {
+      "word": "parallel",
+      "start_ms": 2900,
+      "end_ms": 3260
+    },
+    {
+      "word": "access,",
+      "start_ms": 3260,
+      "end_ms": 3860
+    },
+    {
+      "word": "improved",
+      "start_ms": 4440,
+      "end_ms": 4880
+    },
+    {
+      "word": "availability,",
+      "start_ms": 4880,
+      "end_ms": 5380
+    },
+    {
+      "word": "big",
+      "start_ms": 5960,
+      "end_ms": 6080
+    },
+    {
+      "word": "data",
+      "start_ms": 6080,
+      "end_ms": 6360
+    },
+    {
+      "word": "technologies",
+      "start_ms": 6360,
+      "end_ms": 6940
+    },
+    {
+      "word": "14.",
+      "start_ms": 6940,
+      "end_ms": 8225
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "scene_id": "scene_042",
+  "sequence_index": 42,
+  "lesson_key": "gen_1a539799_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "eb6ec02de4208052c69d4c4ee186c961",
+  "duration_ms": 10500,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Nine",
+      "start_ms": 340,
+      "end_ms": 500
+    },
+    {
+      "word": "Mark's",
+      "start_ms": 500,
+      "end_ms": 1040
+    },
+    {
+      "word": "Simple",
+      "start_ms": 1040,
+      "end_ms": 1460
+    },
+    {
+      "word": "Introduction",
+      "start_ms": 1460,
+      "end_ms": 2080
+    },
+    {
+      "word": "The",
+      "start_ms": 2080,
+      "end_ms": 2280
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 2280,
+      "end_ms": 2540
+    },
+    {
+      "word": "Ecosystem",
+      "start_ms": 2540,
+      "end_ms": 3160
+    },
+    {
+      "word": "is",
+      "start_ms": 3160,
+      "end_ms": 3640
+    },
+    {
+      "word": "a",
+      "start_ms": 3640,
+      "end_ms": 3740
+    },
+    {
+      "word": "family",
+      "start_ms": 3740,
+      "end_ms": 4080
+    },
+    {
+      "word": "of",
+      "start_ms": 4080,
+      "end_ms": 4320
+    },
+    {
+      "word": "tools",
+      "start_ms": 4320,
+      "end_ms": 4620
+    },
+    {
+      "word": "built",
+      "start_ms": 4620,
+      "end_ms": 5020
+    },
+    {
+      "word": "around",
+      "start_ms": 5020,
+      "end_ms": 5340
+    },
+    {
+      "word": "Hadoop.",
+      "start_ms": 5340,
+      "end_ms": 5880
+    },
+    {
+      "word": "Together",
+      "start_ms": 6380,
+      "end_ms": 6680
+    },
+    {
+      "word": "they",
+      "start_ms": 6680,
+      "end_ms": 6900
+    },
+    {
+      "word": "store,",
+      "start_ms": 6900,
+      "end_ms": 7460
+    },
+    {
+      "word": "process,",
+      "start_ms": 7460,
+      "end_ms": 8260
+    },
+    {
+      "word": "move",
+      "start_ms": 8260,
+      "end_ms": 8720
+    },
+    {
+      "word": "and",
+      "start_ms": 8720,
+      "end_ms": 8920
+    },
+    {
+      "word": "manage",
+      "start_ms": 8920,
+      "end_ms": 9340
+    },
+    {
+      "word": "big",
+      "start_ms": 9340,
+      "end_ms": 9560
+    },
+    {
+      "word": "data.",
+      "start_ms": 9560,
+      "end_ms": 10500
+    }
+  ]
+}

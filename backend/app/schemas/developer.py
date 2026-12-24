@@ -136,6 +136,8 @@ class DeveloperSceneItem(BaseModel):
     audio_model: str | None = None
     audio_cache_key: str | None = None
     audio_url: str | None = None
+    video_url: str | None = None
+    subtitle_url: str | None = None
     audio_qa: list[AudioQaItem] = Field(default_factory=list)
     director_metadata: dict[str, Any] | None = None
 
@@ -171,6 +173,8 @@ class DeveloperLessonItem(BaseModel):
     audio_asset_key: str | None = None
     video_asset_key: str | None = None
     subtitle_asset_key: str | None = None
+    video_url: str | None = None
+    subtitle_url: str | None = None
     scenes: list[DeveloperSceneItem] = Field(default_factory=list)
     assessments: list[DeveloperAssessmentItem] = Field(default_factory=list)
 
@@ -273,6 +277,17 @@ class RegenerateSceneAudioResponse(BaseModel):
     visual_asset_key: str | None = None
     audio_cache_key: str | None = None
     audio_qa: list[AudioQaItem] = Field(default_factory=list)
+    message: str
+
+
+class RegenerateSceneVisualResponse(BaseModel):
+    scene_row_id: uuid.UUID
+    scene_id: str
+    visual_asset_key: str
+    video_url: str | None = None
+    duration_ms: int
+    checksum_sha256: str
+    cached: bool
     message: str
 
 

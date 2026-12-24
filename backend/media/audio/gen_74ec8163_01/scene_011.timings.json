@@ -1,0 +1,177 @@
+{
+  "scene_id": "scene_011",
+  "sequence_index": 11,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "389f6ef1bc9052cd94cc8cc8de072224",
+  "duration_ms": 19375,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Module",
+      "start_ms": 320,
+      "end_ms": 580
+    },
+    {
+      "word": "4B15",
+      "start_ms": 580,
+      "end_ms": 1640
+    },
+    {
+      "word": "assessed",
+      "start_ms": 1640,
+      "end_ms": 2440
+    },
+    {
+      "word": "the",
+      "start_ms": 2440,
+      "end_ms": 2640
+    },
+    {
+      "word": "role",
+      "start_ms": 2640,
+      "end_ms": 2900
+    },
+    {
+      "word": "of",
+      "start_ms": 2900,
+      "end_ms": 3080
+    },
+    {
+      "word": "partitioning,",
+      "start_ms": 3080,
+      "end_ms": 4080
+    },
+    {
+      "word": "caching,",
+      "start_ms": 4080,
+      "end_ms": 4900
+    },
+    {
+      "word": "and",
+      "start_ms": 4900,
+      "end_ms": 5040
+    },
+    {
+      "word": "query",
+      "start_ms": 5040,
+      "end_ms": 5340
+    },
+    {
+      "word": "optimization",
+      "start_ms": 5340,
+      "end_ms": 5840
+    },
+    {
+      "word": "in",
+      "start_ms": 5840,
+      "end_ms": 6540
+    },
+    {
+      "word": "improving",
+      "start_ms": 6540,
+      "end_ms": 6980
+    },
+    {
+      "word": "Spark",
+      "start_ms": 7080,
+      "end_ms": 7360
+    },
+    {
+      "word": "application",
+      "start_ms": 7360,
+      "end_ms": 8060
+    },
+    {
+      "word": "performance.",
+      "start_ms": 8060,
+      "end_ms": 8860
+    },
+    {
+      "word": "Module",
+      "start_ms": 9380,
+      "end_ms": 9820
+    },
+    {
+      "word": "4B16",
+      "start_ms": 9820,
+      "end_ms": 10860
+    },
+    {
+      "word": "analyzed",
+      "start_ms": 10860,
+      "end_ms": 11740
+    },
+    {
+      "word": "the",
+      "start_ms": 11740,
+      "end_ms": 12060
+    },
+    {
+      "word": "effectiveness",
+      "start_ms": 12060,
+      "end_ms": 12580
+    },
+    {
+      "word": "of",
+      "start_ms": 12580,
+      "end_ms": 12920
+    },
+    {
+      "word": "lazy",
+      "start_ms": 12920,
+      "end_ms": 13280
+    },
+    {
+      "word": "evaluation",
+      "start_ms": 13280,
+      "end_ms": 14000
+    },
+    {
+      "word": "in",
+      "start_ms": 14000,
+      "end_ms": 14660
+    },
+    {
+      "word": "reducing",
+      "start_ms": 14660,
+      "end_ms": 15120
+    },
+    {
+      "word": "computational",
+      "start_ms": 15120,
+      "end_ms": 15760
+    },
+    {
+      "word": "overhead",
+      "start_ms": 15760,
+      "end_ms": 16480
+    },
+    {
+      "word": "during",
+      "start_ms": 16480,
+      "end_ms": 17180
+    },
+    {
+      "word": "large-scale",
+      "start_ms": 17180,
+      "end_ms": 17840
+    },
+    {
+      "word": "data",
+      "start_ms": 17840,
+      "end_ms": 18120
+    },
+    {
+      "word": "processing.",
+      "start_ms": 18120,
+      "end_ms": 19375
+    }
+  ]
+}

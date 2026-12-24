@@ -1,0 +1,152 @@
+{
+  "scene_id": "scene_005",
+  "sequence_index": 5,
+  "lesson_key": "gen_3d84bd6f_06",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "3138128ad672b28c894fe759abcfdebd",
+  "duration_ms": 12125,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Introduction",
+      "start_ms": 0,
+      "end_ms": 840
+    },
+    {
+      "word": "to",
+      "start_ms": 840,
+      "end_ms": 1060
+    },
+    {
+      "word": "Pig",
+      "start_ms": 1060,
+      "end_ms": 1260
+    },
+    {
+      "word": "definition,",
+      "start_ms": 1260,
+      "end_ms": 1700
+    },
+    {
+      "word": "a",
+      "start_ms": 2200,
+      "end_ms": 2280
+    },
+    {
+      "word": "high",
+      "start_ms": 2280,
+      "end_ms": 2480
+    },
+    {
+      "word": "-level",
+      "start_ms": 2480,
+      "end_ms": 2740
+    },
+    {
+      "word": "platform",
+      "start_ms": 2740,
+      "end_ms": 3280
+    },
+    {
+      "word": "for",
+      "start_ms": 3280,
+      "end_ms": 3560
+    },
+    {
+      "word": "analyzing",
+      "start_ms": 3560,
+      "end_ms": 4100
+    },
+    {
+      "word": "large",
+      "start_ms": 4100,
+      "end_ms": 4540
+    },
+    {
+      "word": "data",
+      "start_ms": 4540,
+      "end_ms": 4820
+    },
+    {
+      "word": "sets",
+      "start_ms": 4820,
+      "end_ms": 5220
+    },
+    {
+      "word": "using",
+      "start_ms": 5220,
+      "end_ms": 5820
+    },
+    {
+      "word": "the",
+      "start_ms": 5820,
+      "end_ms": 6060
+    },
+    {
+      "word": "Pig",
+      "start_ms": 6060,
+      "end_ms": 6280
+    },
+    {
+      "word": "Latin",
+      "start_ms": 6280,
+      "end_ms": 6600
+    },
+    {
+      "word": "scripting",
+      "start_ms": 6600,
+      "end_ms": 7220
+    },
+    {
+      "word": "language.",
+      "start_ms": 7220,
+      "end_ms": 7560
+    },
+    {
+      "word": "Language",
+      "start_ms": 8180,
+      "end_ms": 8660
+    },
+    {
+      "word": "Pig",
+      "start_ms": 8660,
+      "end_ms": 8980
+    },
+    {
+      "word": "Latin,",
+      "start_ms": 8980,
+      "end_ms": 9420
+    },
+    {
+      "word": "a",
+      "start_ms": 9840,
+      "end_ms": 9920
+    },
+    {
+      "word": "data",
+      "start_ms": 9920,
+      "end_ms": 10240
+    },
+    {
+      "word": "flow",
+      "start_ms": 10240,
+      "end_ms": 10560
+    },
+    {
+      "word": "scripting",
+      "start_ms": 10560,
+      "end_ms": 11180
+    },
+    {
+      "word": "language.",
+      "start_ms": 11180,
+      "end_ms": 12125
+    }
+  ]
+}

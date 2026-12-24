@@ -1,0 +1,122 @@
+{
+  "scene_id": "scene_009",
+  "sequence_index": 9,
+  "lesson_key": "gen_3d84bd6f_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "daff6832f33cf503d985b2a2261922f4",
+  "duration_ms": 11025,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "HDFS",
+      "start_ms": 0,
+      "end_ms": 1020
+    },
+    {
+      "word": "replication",
+      "start_ms": 1020,
+      "end_ms": 1740
+    },
+    {
+      "word": "mechanism",
+      "start_ms": 1740,
+      "end_ms": 2300
+    },
+    {
+      "word": "definition,",
+      "start_ms": 2300,
+      "end_ms": 2900
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 3460,
+      "end_ms": 4340
+    },
+    {
+      "word": "maintains",
+      "start_ms": 4340,
+      "end_ms": 5040
+    },
+    {
+      "word": "multiple",
+      "start_ms": 5040,
+      "end_ms": 5660
+    },
+    {
+      "word": "copies",
+      "start_ms": 5660,
+      "end_ms": 6160
+    },
+    {
+      "word": "of",
+      "start_ms": 6160,
+      "end_ms": 6360
+    },
+    {
+      "word": "every",
+      "start_ms": 6360,
+      "end_ms": 6700
+    },
+    {
+      "word": "data",
+      "start_ms": 6700,
+      "end_ms": 6940
+    },
+    {
+      "word": "block,",
+      "start_ms": 6940,
+      "end_ms": 7220
+    },
+    {
+      "word": "so",
+      "start_ms": 7680,
+      "end_ms": 7940
+    },
+    {
+      "word": "no",
+      "start_ms": 7940,
+      "end_ms": 8180
+    },
+    {
+      "word": "single",
+      "start_ms": 8180,
+      "end_ms": 8520
+    },
+    {
+      "word": "machine",
+      "start_ms": 8520,
+      "end_ms": 8840
+    },
+    {
+      "word": "failure",
+      "start_ms": 8840,
+      "end_ms": 9380
+    },
+    {
+      "word": "puts",
+      "start_ms": 9380,
+      "end_ms": 9680
+    },
+    {
+      "word": "data",
+      "start_ms": 9680,
+      "end_ms": 9920
+    },
+    {
+      "word": "at",
+      "start_ms": 9920,
+      "end_ms": 10120
+    },
+    {
+      "word": "risk.",
+      "start_ms": 10120,
+      "end_ms": 11025
+    }
+  ]
+}

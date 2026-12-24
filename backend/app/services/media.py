@@ -4,6 +4,7 @@ import mimetypes
 from pathlib import Path, PurePosixPath
 
 from app.config import settings
+from app.services.asset_storage import AssetStorageError, get_asset_storage
 
 
 def get_media_root() -> Path:
@@ -68,3 +69,28 @@ def resolve_media_file(asset_key: str | None) -> tuple[Path | None, str]:
     if path is None or not path.is_file():
         return None, "application/octet-stream"
     return path, guess_media_type(path)
+
+
+def upload_media_asset(asset_key: str) -> bool:
+    key = normalize_asset_key(asset_key)
+    if key is None:
+        raise AssetStorageError("Invalid media asset key.")
+    storage = get_asset_storage()
+    if storage is None:
+        return False
+    path = safe_media_path(key)
+    if path is None:
+        raise AssetStorageError("Invalid media asset path.")
+    storage.upload_file(key, path, guess_media_type(path))
+    return True
+
+
+def open_remote_media_asset(asset_key: str) -> tuple[object, str | None, int | None] | None:
+    key = normalize_asset_key(asset_key)
+    if key is None:
+        return None
+    storage = get_asset_storage()
+    if storage is None:
+        return None
+    body, content_type, content_length = storage.open_object(key)
+    return body, content_type or guess_media_type(Path(key)), content_length

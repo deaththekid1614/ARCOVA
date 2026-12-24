@@ -1,0 +1,72 @@
+{
+  "scene_id": "scene_049",
+  "sequence_index": 49,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "08c68b26ffc9fdedcc0543e3e0afed8a",
+  "duration_ms": 5100,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Big",
+      "start_ms": 0,
+      "end_ms": 440
+    },
+    {
+      "word": "Data",
+      "start_ms": 440,
+      "end_ms": 780
+    },
+    {
+      "word": "and",
+      "start_ms": 780,
+      "end_ms": 980
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 980,
+      "end_ms": 1360
+    },
+    {
+      "word": "section,",
+      "start_ms": 1360,
+      "end_ms": 1860
+    },
+    {
+      "word": "B",
+      "start_ms": 2120,
+      "end_ms": 2200
+    },
+    {
+      "word": "-Notes,",
+      "start_ms": 2200,
+      "end_ms": 2620
+    },
+    {
+      "word": "page",
+      "start_ms": 3020,
+      "end_ms": 3180
+    },
+    {
+      "word": "14",
+      "start_ms": 3180,
+      "end_ms": 3740
+    },
+    {
+      "word": "of",
+      "start_ms": 3740,
+      "end_ms": 3980
+    },
+    {
+      "word": "38.",
+      "start_ms": 3980,
+      "end_ms": 5100
+    }
+  ]
+}

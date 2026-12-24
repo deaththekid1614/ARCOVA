@@ -1,0 +1,147 @@
+{
+  "scene_id": "scene_005",
+  "sequence_index": 5,
+  "lesson_key": "gen_3d84bd6f_04",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "811394dc2d680d536e16cbf51c48eda4",
+  "duration_ms": 13625,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Introduction",
+      "start_ms": 0,
+      "end_ms": 860
+    },
+    {
+      "word": "to",
+      "start_ms": 860,
+      "end_ms": 1120
+    },
+    {
+      "word": "MapReduce",
+      "start_ms": 1120,
+      "end_ms": 1600
+    },
+    {
+      "word": "Definition,",
+      "start_ms": 1600,
+      "end_ms": 2260
+    },
+    {
+      "word": "a",
+      "start_ms": 2700,
+      "end_ms": 2760
+    },
+    {
+      "word": "programming",
+      "start_ms": 2760,
+      "end_ms": 3180
+    },
+    {
+      "word": "model",
+      "start_ms": 3180,
+      "end_ms": 3660
+    },
+    {
+      "word": "used",
+      "start_ms": 3660,
+      "end_ms": 4140
+    },
+    {
+      "word": "for",
+      "start_ms": 4140,
+      "end_ms": 4360
+    },
+    {
+      "word": "distributed",
+      "start_ms": 4360,
+      "end_ms": 4920
+    },
+    {
+      "word": "data",
+      "start_ms": 4920,
+      "end_ms": 5220
+    },
+    {
+      "word": "processing",
+      "start_ms": 5220,
+      "end_ms": 5820
+    },
+    {
+      "word": "across",
+      "start_ms": 5820,
+      "end_ms": 6200
+    },
+    {
+      "word": "large",
+      "start_ms": 6200,
+      "end_ms": 6720
+    },
+    {
+      "word": "clusters.",
+      "start_ms": 6720,
+      "end_ms": 7160
+    },
+    {
+      "word": "Goal",
+      "start_ms": 7160,
+      "end_ms": 8280
+    },
+    {
+      "word": "process",
+      "start_ms": 8280,
+      "end_ms": 8680
+    },
+    {
+      "word": "massive",
+      "start_ms": 8680,
+      "end_ms": 9200
+    },
+    {
+      "word": "data",
+      "start_ms": 9200,
+      "end_ms": 9540
+    },
+    {
+      "word": "sets",
+      "start_ms": 9540,
+      "end_ms": 9840
+    },
+    {
+      "word": "efficiently",
+      "start_ms": 9840,
+      "end_ms": 10480
+    },
+    {
+      "word": "in",
+      "start_ms": 10480,
+      "end_ms": 11040
+    },
+    {
+      "word": "parallel",
+      "start_ms": 11040,
+      "end_ms": 11460
+    },
+    {
+      "word": "across",
+      "start_ms": 11460,
+      "end_ms": 12160
+    },
+    {
+      "word": "many",
+      "start_ms": 12160,
+      "end_ms": 12500
+    },
+    {
+      "word": "machines.",
+      "start_ms": 12500,
+      "end_ms": 13625
+    }
+  ]
+}

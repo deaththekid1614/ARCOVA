@@ -1,0 +1,207 @@
+{
+  "scene_id": "scene_037",
+  "sequence_index": 37,
+  "lesson_key": "gen_1a539799_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "e114de835cf49b0a2983ceacc61156de",
+  "duration_ms": 15450,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "plus",
+      "start_ms": 320,
+      "end_ms": 380
+    },
+    {
+      "word": "plus",
+      "start_ms": 380,
+      "end_ms": 700
+    },
+    {
+      "word": "plus",
+      "start_ms": 700,
+      "end_ms": 1160
+    },
+    {
+      "word": "plus",
+      "start_ms": 1160,
+      "end_ms": 1420
+    },
+    {
+      "word": "plus",
+      "start_ms": 1420,
+      "end_ms": 1620
+    },
+    {
+      "word": "backslash",
+      "start_ms": 1620,
+      "end_ms": 2420
+    },
+    {
+      "word": "slash",
+      "start_ms": 2420,
+      "end_ms": 2840
+    },
+    {
+      "word": "v",
+      "start_ms": 2840,
+      "end_ms": 3220
+    },
+    {
+      "word": "big",
+      "start_ms": 3220,
+      "end_ms": 3480
+    },
+    {
+      "word": "data",
+      "start_ms": 3480,
+      "end_ms": 3760
+    },
+    {
+      "word": "analytics",
+      "start_ms": 3760,
+      "end_ms": 4220
+    },
+    {
+      "word": "each",
+      "start_ms": 4220,
+      "end_ms": 4900
+    },
+    {
+      "word": "v",
+      "start_ms": 4900,
+      "end_ms": 5160
+    },
+    {
+      "word": "points",
+      "start_ms": 5160,
+      "end_ms": 5540
+    },
+    {
+      "word": "to",
+      "start_ms": 5540,
+      "end_ms": 5700
+    },
+    {
+      "word": "the",
+      "start_ms": 5700,
+      "end_ms": 5800
+    },
+    {
+      "word": "technology",
+      "start_ms": 5800,
+      "end_ms": 6260
+    },
+    {
+      "word": "that",
+      "start_ms": 6260,
+      "end_ms": 6600
+    },
+    {
+      "word": "solves",
+      "start_ms": 6600,
+      "end_ms": 7000
+    },
+    {
+      "word": "it",
+      "start_ms": 7000,
+      "end_ms": 7200
+    },
+    {
+      "word": "all",
+      "start_ms": 7200,
+      "end_ms": 8000
+    },
+    {
+      "word": "three",
+      "start_ms": 8000,
+      "end_ms": 8200
+    },
+    {
+      "word": "together",
+      "start_ms": 8200,
+      "end_ms": 8520
+    },
+    {
+      "word": "feed",
+      "start_ms": 8520,
+      "end_ms": 8920
+    },
+    {
+      "word": "big",
+      "start_ms": 8920,
+      "end_ms": 9200
+    },
+    {
+      "word": "data",
+      "start_ms": 9200,
+      "end_ms": 9480
+    },
+    {
+      "word": "analytics",
+      "start_ms": 9480,
+      "end_ms": 9960
+    },
+    {
+      "word": "big",
+      "start_ms": 9960,
+      "end_ms": 10900
+    },
+    {
+      "word": "data",
+      "start_ms": 10900,
+      "end_ms": 11200
+    },
+    {
+      "word": "and",
+      "start_ms": 11200,
+      "end_ms": 11440
+    },
+    {
+      "word": "analytics",
+      "start_ms": 11440,
+      "end_ms": 11840
+    },
+    {
+      "word": "section",
+      "start_ms": 11840,
+      "end_ms": 12300
+    },
+    {
+      "word": "b",
+      "start_ms": 12300,
+      "end_ms": 12800
+    },
+    {
+      "word": "notes",
+      "start_ms": 12800,
+      "end_ms": 13020
+    },
+    {
+      "word": "page",
+      "start_ms": 13020,
+      "end_ms": 13640
+    },
+    {
+      "word": "5",
+      "start_ms": 13640,
+      "end_ms": 14060
+    },
+    {
+      "word": "of",
+      "start_ms": 14060,
+      "end_ms": 14300
+    },
+    {
+      "word": "38",
+      "start_ms": 14300,
+      "end_ms": 15450
+    }
+  ]
+}

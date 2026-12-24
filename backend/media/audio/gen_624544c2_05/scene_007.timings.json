@@ -1,0 +1,147 @@
+{
+  "scene_id": "scene_007",
+  "sequence_index": 7,
+  "lesson_key": "gen_624544c2_05",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "d2f1d665e91ec6c8edc5fb69190c0e91",
+  "duration_ms": 13450,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Velocity",
+      "start_ms": 0,
+      "end_ms": 840
+    },
+    {
+      "word": "forces",
+      "start_ms": 840,
+      "end_ms": 1220
+    },
+    {
+      "word": "fast",
+      "start_ms": 1220,
+      "end_ms": 1620
+    },
+    {
+      "word": "near",
+      "start_ms": 1620,
+      "end_ms": 2280
+    },
+    {
+      "word": "real",
+      "start_ms": 2280,
+      "end_ms": 2560
+    },
+    {
+      "word": "-time",
+      "start_ms": 2560,
+      "end_ms": 2800
+    },
+    {
+      "word": "processing",
+      "start_ms": 2800,
+      "end_ms": 3400
+    },
+    {
+      "word": "instead",
+      "start_ms": 3400,
+      "end_ms": 4060
+    },
+    {
+      "word": "of",
+      "start_ms": 4060,
+      "end_ms": 4240
+    },
+    {
+      "word": "slow",
+      "start_ms": 4240,
+      "end_ms": 4520
+    },
+    {
+      "word": "overnight",
+      "start_ms": 4520,
+      "end_ms": 5060
+    },
+    {
+      "word": "batches.",
+      "start_ms": 5060,
+      "end_ms": 5820
+    },
+    {
+      "word": "Three",
+      "start_ms": 6080,
+      "end_ms": 6440
+    },
+    {
+      "word": "variety",
+      "start_ms": 6440,
+      "end_ms": 6920
+    },
+    {
+      "word": "forces",
+      "start_ms": 6920,
+      "end_ms": 7420
+    },
+    {
+      "word": "flexible",
+      "start_ms": 7420,
+      "end_ms": 7920
+    },
+    {
+      "word": "storage",
+      "start_ms": 7920,
+      "end_ms": 8440
+    },
+    {
+      "word": "that",
+      "start_ms": 8440,
+      "end_ms": 8720
+    },
+    {
+      "word": "keeps",
+      "start_ms": 8720,
+      "end_ms": 8920
+    },
+    {
+      "word": "structured,",
+      "start_ms": 8920,
+      "end_ms": 9400
+    },
+    {
+      "word": "semi",
+      "start_ms": 9940,
+      "end_ms": 10100
+    },
+    {
+      "word": "-structured",
+      "start_ms": 10100,
+      "end_ms": 10540
+    },
+    {
+      "word": "and",
+      "start_ms": 10540,
+      "end_ms": 10900
+    },
+    {
+      "word": "unstructured",
+      "start_ms": 10900,
+      "end_ms": 11340
+    },
+    {
+      "word": "data.",
+      "start_ms": 11340,
+      "end_ms": 11800
+    },
+    {
+      "word": "Four.",
+      "start_ms": 12420,
+      "end_ms": 13450
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "scene_id": "scene_004",
+  "sequence_index": 4,
+  "lesson_key": "gen_164ef7e8_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "d781ef242e9123bda1ae5c3934862b63",
+  "duration_ms": 21800,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Business",
+      "start_ms": 0,
+      "end_ms": 540
+    },
+    {
+      "word": "transactions,",
+      "start_ms": 540,
+      "end_ms": 1180
+    },
+    {
+      "word": "social",
+      "start_ms": 1620,
+      "end_ms": 1920
+    },
+    {
+      "word": "media",
+      "start_ms": 1920,
+      "end_ms": 2300
+    },
+    {
+      "word": "IoT,",
+      "start_ms": 2300,
+      "end_ms": 2780
+    },
+    {
+      "word": "devices'",
+      "start_ms": 3420,
+      "end_ms": 3680
+    },
+    {
+      "word": "mobile",
+      "start_ms": 3920,
+      "end_ms": 4100
+    },
+    {
+      "word": "applications,",
+      "start_ms": 4100,
+      "end_ms": 4880
+    },
+    {
+      "word": "sensors,",
+      "start_ms": 5440,
+      "end_ms": 5720
+    },
+    {
+      "word": "the",
+      "start_ms": 6220,
+      "end_ms": 6320
+    },
+    {
+      "word": "challenge",
+      "start_ms": 6320,
+      "end_ms": 6660
+    },
+    {
+      "word": "traditional",
+      "start_ms": 6660,
+      "end_ms": 7200
+    },
+    {
+      "word": "databases",
+      "start_ms": 7200,
+      "end_ms": 7700
+    },
+    {
+      "word": "struggle",
+      "start_ms": 7700,
+      "end_ms": 8460
+    },
+    {
+      "word": "to",
+      "start_ms": 8460,
+      "end_ms": 8700
+    },
+    {
+      "word": "process",
+      "start_ms": 8700,
+      "end_ms": 9060
+    },
+    {
+      "word": "rapidly",
+      "start_ms": 9060,
+      "end_ms": 9640
+    },
+    {
+      "word": "growing",
+      "start_ms": 9640,
+      "end_ms": 9980
+    },
+    {
+      "word": "data",
+      "start_ms": 9980,
+      "end_ms": 10260
+    },
+    {
+      "word": "sets.",
+      "start_ms": 10260,
+      "end_ms": 10740
+    },
+    {
+      "word": "Big",
+      "start_ms": 11460,
+      "end_ms": 11700
+    },
+    {
+      "word": "data",
+      "start_ms": 11700,
+      "end_ms": 12000
+    },
+    {
+      "word": "technologies",
+      "start_ms": 12000,
+      "end_ms": 12640
+    },
+    {
+      "word": "provide",
+      "start_ms": 12640,
+      "end_ms": 13120
+    },
+    {
+      "word": "scalable",
+      "start_ms": 13120,
+      "end_ms": 13720
+    },
+    {
+      "word": "storage",
+      "start_ms": 13720,
+      "end_ms": 14240
+    },
+    {
+      "word": "and",
+      "start_ms": 14240,
+      "end_ms": 14480
+    },
+    {
+      "word": "processing,",
+      "start_ms": 14480,
+      "end_ms": 15020
+    },
+    {
+      "word": "handling",
+      "start_ms": 15700,
+      "end_ms": 15980
+    },
+    {
+      "word": "structured,",
+      "start_ms": 15980,
+      "end_ms": 16520
+    },
+    {
+      "word": "semi",
+      "start_ms": 17140,
+      "end_ms": 17360
+    },
+    {
+      "word": "-structured,",
+      "start_ms": 17360,
+      "end_ms": 17800
+    },
+    {
+      "word": "and",
+      "start_ms": 18160,
+      "end_ms": 18420
+    },
+    {
+      "word": "unstructured",
+      "start_ms": 18420,
+      "end_ms": 18920
+    },
+    {
+      "word": "data",
+      "start_ms": 18920,
+      "end_ms": 19360
+    },
+    {
+      "word": "to",
+      "start_ms": 19360,
+      "end_ms": 19660
+    },
+    {
+      "word": "support",
+      "start_ms": 19660,
+      "end_ms": 19980
+    },
+    {
+      "word": "data",
+      "start_ms": 19980,
+      "end_ms": 20280
+    },
+    {
+      "word": "-driven",
+      "start_ms": 20280,
+      "end_ms": 20560
+    },
+    {
+      "word": "decisions.",
+      "start_ms": 20560,
+      "end_ms": 21800
+    }
+  ]
+}

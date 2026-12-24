@@ -1,0 +1,112 @@
+{
+  "scene_id": "scene_007",
+  "sequence_index": 7,
+  "lesson_key": "gen_3d84bd6f_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "216fe4c41b2cd166a927fe87ee658b5d",
+  "duration_ms": 8450,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Introduction",
+      "start_ms": 0,
+      "end_ms": 840
+    },
+    {
+      "word": "to",
+      "start_ms": 840,
+      "end_ms": 1100
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 1100,
+      "end_ms": 1440
+    },
+    {
+      "word": "definition",
+      "start_ms": 1440,
+      "end_ms": 1880
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 1880,
+      "end_ms": 2800
+    },
+    {
+      "word": "is",
+      "start_ms": 2800,
+      "end_ms": 3200
+    },
+    {
+      "word": "an",
+      "start_ms": 3200,
+      "end_ms": 3340
+    },
+    {
+      "word": "open",
+      "start_ms": 3340,
+      "end_ms": 3600
+    },
+    {
+      "word": "source",
+      "start_ms": 3600,
+      "end_ms": 3920
+    },
+    {
+      "word": "framework",
+      "start_ms": 3920,
+      "end_ms": 4340
+    },
+    {
+      "word": "for",
+      "start_ms": 4340,
+      "end_ms": 4800
+    },
+    {
+      "word": "distributed",
+      "start_ms": 4800,
+      "end_ms": 5320
+    },
+    {
+      "word": "storage",
+      "start_ms": 5320,
+      "end_ms": 5780
+    },
+    {
+      "word": "and",
+      "start_ms": 5780,
+      "end_ms": 6060
+    },
+    {
+      "word": "processing",
+      "start_ms": 6060,
+      "end_ms": 6560
+    },
+    {
+      "word": "of",
+      "start_ms": 6560,
+      "end_ms": 6900
+    },
+    {
+      "word": "large",
+      "start_ms": 6900,
+      "end_ms": 7240
+    },
+    {
+      "word": "data",
+      "start_ms": 7240,
+      "end_ms": 7540
+    },
+    {
+      "word": "sets.",
+      "start_ms": 7540,
+      "end_ms": 8450
+    }
+  ]
+}

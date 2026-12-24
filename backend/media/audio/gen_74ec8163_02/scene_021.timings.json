@@ -1,0 +1,192 @@
+{
+  "scene_id": "scene_021",
+  "sequence_index": 21,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "937c4d183932cfb1e00f2e6e52ff150e",
+  "duration_ms": 13575,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Worker",
+      "start_ms": 0,
+      "end_ms": 680
+    },
+    {
+      "word": "the",
+      "start_ms": 680,
+      "end_ms": 840
+    },
+    {
+      "word": "machines",
+      "start_ms": 840,
+      "end_ms": 1100
+    },
+    {
+      "word": "that",
+      "start_ms": 1100,
+      "end_ms": 1460
+    },
+    {
+      "word": "do",
+      "start_ms": 1460,
+      "end_ms": 1600
+    },
+    {
+      "word": "the",
+      "start_ms": 1600,
+      "end_ms": 1720
+    },
+    {
+      "word": "actual",
+      "start_ms": 1720,
+      "end_ms": 2080
+    },
+    {
+      "word": "work.",
+      "start_ms": 2080,
+      "end_ms": 2500
+    },
+    {
+      "word": "Name",
+      "start_ms": 2920,
+      "end_ms": 3240
+    },
+    {
+      "word": "node,",
+      "start_ms": 3240,
+      "end_ms": 3540
+    },
+    {
+      "word": "stores",
+      "start_ms": 3900,
+      "end_ms": 4340
+    },
+    {
+      "word": "metadata",
+      "start_ms": 4340,
+      "end_ms": 4700
+    },
+    {
+      "word": "information",
+      "start_ms": 4700,
+      "end_ms": 5380
+    },
+    {
+      "word": "about",
+      "start_ms": 5380,
+      "end_ms": 5800
+    },
+    {
+      "word": "data,",
+      "start_ms": 5800,
+      "end_ms": 6160
+    },
+    {
+      "word": "file",
+      "start_ms": 6680,
+      "end_ms": 6940
+    },
+    {
+      "word": "names",
+      "start_ms": 6940,
+      "end_ms": 7260
+    },
+    {
+      "word": "which",
+      "start_ms": 7260,
+      "end_ms": 7700
+    },
+    {
+      "word": "blocks",
+      "start_ms": 7700,
+      "end_ms": 7980
+    },
+    {
+      "word": "make",
+      "start_ms": 7980,
+      "end_ms": 8280
+    },
+    {
+      "word": "a",
+      "start_ms": 8280,
+      "end_ms": 8420
+    },
+    {
+      "word": "file",
+      "start_ms": 8420,
+      "end_ms": 8740
+    },
+    {
+      "word": "which",
+      "start_ms": 8740,
+      "end_ms": 9220
+    },
+    {
+      "word": "data",
+      "start_ms": 9220,
+      "end_ms": 9500
+    },
+    {
+      "word": "node",
+      "start_ms": 9500,
+      "end_ms": 9780
+    },
+    {
+      "word": "holds",
+      "start_ms": 9780,
+      "end_ms": 10100
+    },
+    {
+      "word": "each",
+      "start_ms": 10100,
+      "end_ms": 10360
+    },
+    {
+      "word": "block.",
+      "start_ms": 10360,
+      "end_ms": 10640
+    },
+    {
+      "word": "It",
+      "start_ms": 11280,
+      "end_ms": 11520
+    },
+    {
+      "word": "does",
+      "start_ms": 11520,
+      "end_ms": 11620
+    },
+    {
+      "word": "not",
+      "start_ms": 11620,
+      "end_ms": 11800
+    },
+    {
+      "word": "store",
+      "start_ms": 11800,
+      "end_ms": 12120
+    },
+    {
+      "word": "the",
+      "start_ms": 12120,
+      "end_ms": 12280
+    },
+    {
+      "word": "data",
+      "start_ms": 12280,
+      "end_ms": 12520
+    },
+    {
+      "word": "itself.",
+      "start_ms": 12520,
+      "end_ms": 13575
+    }
+  ]
+}

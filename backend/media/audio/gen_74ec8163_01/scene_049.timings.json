@@ -1,0 +1,122 @@
+{
+  "scene_id": "scene_049",
+  "sequence_index": 49,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "cc4b5b2a0a833ff93bf3839c7f257edc",
+  "duration_ms": 17725,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Diagram",
+      "start_ms": 340,
+      "end_ms": 800
+    },
+    {
+      "word": "slash",
+      "start_ms": 800,
+      "end_ms": 1120
+    },
+    {
+      "word": "Flowchart++",
+      "start_ms": 1120,
+      "end_ms": 2060
+    },
+    {
+      "word": "Workflow",
+      "start_ms": 2060,
+      "end_ms": 2900
+    },
+    {
+      "word": "slash",
+      "start_ms": 2900,
+      "end_ms": 3280
+    },
+    {
+      "word": "Coordination",
+      "start_ms": 3280,
+      "end_ms": 4080
+    },
+    {
+      "word": "Uzi",
+      "start_ms": 4720,
+      "end_ms": 5100
+    },
+    {
+      "word": "Zookeeper++",
+      "start_ms": 5100,
+      "end_ms": 6080
+    },
+    {
+      "word": "Query",
+      "start_ms": 6080,
+      "end_ms": 6780
+    },
+    {
+      "word": "slash",
+      "start_ms": 6780,
+      "end_ms": 7180
+    },
+    {
+      "word": "Script",
+      "start_ms": 7180,
+      "end_ms": 7640
+    },
+    {
+      "word": "Hive",
+      "start_ms": 8120,
+      "end_ms": 8400
+    },
+    {
+      "word": "Pig++",
+      "start_ms": 8400,
+      "end_ms": 9160
+    },
+    {
+      "word": "Processing",
+      "start_ms": 9160,
+      "end_ms": 10040
+    },
+    {
+      "word": "MapReduce++",
+      "start_ms": 10040,
+      "end_ms": 11480
+    },
+    {
+      "word": "Resource",
+      "start_ms": 11480,
+      "end_ms": 12020
+    },
+    {
+      "word": "Management",
+      "start_ms": 12020,
+      "end_ms": 12480
+    },
+    {
+      "word": "Yarn++",
+      "start_ms": 12660,
+      "end_ms": 13900
+    },
+    {
+      "word": "Storage",
+      "start_ms": 13900,
+      "end_ms": 14380
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 14640,
+      "end_ms": 15820
+    },
+    {
+      "word": "HBase++",
+      "start_ms": 15820,
+      "end_ms": 17725
+    }
+  ]
+}

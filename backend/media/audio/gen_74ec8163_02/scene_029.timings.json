@@ -1,0 +1,92 @@
+{
+  "scene_id": "scene_029",
+  "sequence_index": 29,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "c9743e93e2895126b54e5b5a9d1da6f8",
+  "duration_ms": 11975,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Diagram",
+      "start_ms": 0,
+      "end_ms": 740
+    },
+    {
+      "word": "slash",
+      "start_ms": 740,
+      "end_ms": 1220
+    },
+    {
+      "word": "flowchart++1.",
+      "start_ms": 1220,
+      "end_ms": 2580
+    },
+    {
+      "word": "Ask",
+      "start_ms": 3100,
+      "end_ms": 3400
+    },
+    {
+      "word": "Read",
+      "start_ms": 3400,
+      "end_ms": 3700
+    },
+    {
+      "word": "Write,",
+      "start_ms": 3700,
+      "end_ms": 3960
+    },
+    {
+      "word": "Plus",
+      "start_ms": 4460,
+      "end_ms": 4560
+    },
+    {
+      "word": "Bliss",
+      "start_ms": 4560,
+      "end_ms": 4800
+    },
+    {
+      "word": "client",
+      "start_ms": 4800,
+      "end_ms": 5220
+    },
+    {
+      "word": "name",
+      "start_ms": 5220,
+      "end_ms": 5580
+    },
+    {
+      "word": "node",
+      "start_ms": 5580,
+      "end_ms": 5900
+    },
+    {
+      "word": "metadata",
+      "start_ms": 5900,
+      "end_ms": 6460
+    },
+    {
+      "word": "blockmap++++2.",
+      "start_ms": 6460,
+      "end_ms": 8380
+    },
+    {
+      "word": "Block",
+      "start_ms": 9000,
+      "end_ms": 9160
+    },
+    {
+      "word": "locations++++3.",
+      "start_ms": 9160,
+      "end_ms": 11975
+    }
+  ]
+}

@@ -145,7 +145,10 @@ export interface DeveloperSceneItem {
   audio_model: string | null;
   audio_cache_key: string | null;
   audio_url: string | null;
+  video_url: string | null;
+  subtitle_url: string | null;
   audio_qa: AudioQaItem[];
+  director_metadata: Record<string, unknown> | null;
 }
 
 export interface DeveloperQuestionItem {
@@ -179,6 +182,8 @@ export interface DeveloperLessonItem {
   audio_asset_key: string | null;
   video_asset_key: string | null;
   subtitle_asset_key: string | null;
+  video_url: string | null;
+  subtitle_url: string | null;
   scenes: DeveloperSceneItem[];
   assessments: DeveloperAssessmentItem[];
 }
@@ -268,6 +273,17 @@ export interface RegenerateSceneAudioResponse {
   visual_asset_key: string | null;
   audio_cache_key: string | null;
   audio_qa: AudioQaItem[];
+  message: string;
+}
+
+export interface RegenerateSceneVisualResponse {
+  scene_row_id: string;
+  scene_id: string;
+  visual_asset_key: string;
+  video_url: string | null;
+  duration_ms: number;
+  checksum_sha256: string;
+  cached: boolean;
   message: string;
 }
 
@@ -476,6 +492,15 @@ export async function regenerateSceneAudio(
 ): Promise<RegenerateSceneAudioResponse> {
   return request<RegenerateSceneAudioResponse>(
     `/developer/scenes/${sceneRowId}/regenerate-audio`,
+    { method: "POST" }
+  );
+}
+
+export async function regenerateSceneVisual(
+  sceneRowId: string
+): Promise<RegenerateSceneVisualResponse> {
+  return request<RegenerateSceneVisualResponse>(
+    `/developer/scenes/${sceneRowId}/regenerate-visual`,
     { method: "POST" }
   );
 }

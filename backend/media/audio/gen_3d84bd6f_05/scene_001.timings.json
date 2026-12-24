@@ -1,0 +1,92 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_3d84bd6f_05",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "20becbb128f2a49f61235ab1fee554aa",
+  "duration_ms": 8350,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Reduce",
+      "start_ms": 0,
+      "end_ms": 600
+    },
+    {
+      "word": "phase",
+      "start_ms": 600,
+      "end_ms": 900
+    },
+    {
+      "word": "functions,",
+      "start_ms": 900,
+      "end_ms": 1420
+    },
+    {
+      "word": "aggregate",
+      "start_ms": 1780,
+      "end_ms": 2060
+    },
+    {
+      "word": "grouped",
+      "start_ms": 2060,
+      "end_ms": 2420
+    },
+    {
+      "word": "values,",
+      "start_ms": 2420,
+      "end_ms": 2920
+    },
+    {
+      "word": "generate",
+      "start_ms": 3440,
+      "end_ms": 3680
+    },
+    {
+      "word": "final",
+      "start_ms": 3680,
+      "end_ms": 4100
+    },
+    {
+      "word": "results,",
+      "start_ms": 4100,
+      "end_ms": 4680
+    },
+    {
+      "word": "produce",
+      "start_ms": 4980,
+      "end_ms": 5280
+    },
+    {
+      "word": "summarized",
+      "start_ms": 5280,
+      "end_ms": 6060
+    },
+    {
+      "word": "outputs",
+      "start_ms": 6060,
+      "end_ms": 6440
+    },
+    {
+      "word": "word",
+      "start_ms": 6440,
+      "end_ms": 6800
+    },
+    {
+      "word": "count",
+      "start_ms": 6800,
+      "end_ms": 7180
+    },
+    {
+      "word": "application.",
+      "start_ms": 7180,
+      "end_ms": 8350
+    }
+  ]
+}

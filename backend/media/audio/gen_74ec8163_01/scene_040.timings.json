@@ -1,0 +1,192 @@
+{
+  "scene_id": "scene_040",
+  "sequence_index": 40,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "1ff57ff837d47c6d3d60be8eb77da6c2",
+  "duration_ms": 18200,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Final",
+      "start_ms": 320,
+      "end_ms": 580
+    },
+    {
+      "word": "Revision",
+      "start_ms": 580,
+      "end_ms": 1060
+    },
+    {
+      "word": "Volume",
+      "start_ms": 1060,
+      "end_ms": 1480
+    },
+    {
+      "word": "Scalable",
+      "start_ms": 1480,
+      "end_ms": 2140
+    },
+    {
+      "word": "Storage,",
+      "start_ms": 2140,
+      "end_ms": 2720
+    },
+    {
+      "word": "HDFS.",
+      "start_ms": 2720,
+      "end_ms": 3820
+    },
+    {
+      "word": "Velocity",
+      "start_ms": 4000,
+      "end_ms": 4680
+    },
+    {
+      "word": "Real-Time",
+      "start_ms": 4680,
+      "end_ms": 5160
+    },
+    {
+      "word": "Processing,",
+      "start_ms": 5160,
+      "end_ms": 5980
+    },
+    {
+      "word": "Spark",
+      "start_ms": 5980,
+      "end_ms": 6360
+    },
+    {
+      "word": "Streaming.",
+      "start_ms": 6360,
+      "end_ms": 7020
+    },
+    {
+      "word": "Variety",
+      "start_ms": 7420,
+      "end_ms": 7900
+    },
+    {
+      "word": "Flexible",
+      "start_ms": 7900,
+      "end_ms": 8440
+    },
+    {
+      "word": "Stores,",
+      "start_ms": 8440,
+      "end_ms": 9020
+    },
+    {
+      "word": "NoSQL,",
+      "start_ms": 9020,
+      "end_ms": 9880
+    },
+    {
+      "word": "Data",
+      "start_ms": 9880,
+      "end_ms": 10100
+    },
+    {
+      "word": "Lakes,",
+      "start_ms": 10100,
+      "end_ms": 10580
+    },
+    {
+      "word": "Spark",
+      "start_ms": 10580,
+      "end_ms": 10920
+    },
+    {
+      "word": "SQL.",
+      "start_ms": 10920,
+      "end_ms": 11420
+    },
+    {
+      "word": "The",
+      "start_ms": 11700,
+      "end_ms": 12000
+    },
+    {
+      "word": "three",
+      "start_ms": 12000,
+      "end_ms": 12180
+    },
+    {
+      "word": "Vs",
+      "start_ms": 12180,
+      "end_ms": 12440
+    },
+    {
+      "word": "are",
+      "start_ms": 12440,
+      "end_ms": 12620
+    },
+    {
+      "word": "connected.",
+      "start_ms": 12620,
+      "end_ms": 13280
+    },
+    {
+      "word": "Big",
+      "start_ms": 13620,
+      "end_ms": 13880
+    },
+    {
+      "word": "Data",
+      "start_ms": 13880,
+      "end_ms": 14180
+    },
+    {
+      "word": "and",
+      "start_ms": 14180,
+      "end_ms": 14420
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 14420,
+      "end_ms": 14820
+    },
+    {
+      "word": "Section",
+      "start_ms": 14820,
+      "end_ms": 15280
+    },
+    {
+      "word": "B",
+      "start_ms": 15280,
+      "end_ms": 15600
+    },
+    {
+      "word": "Notes,",
+      "start_ms": 15600,
+      "end_ms": 16260
+    },
+    {
+      "word": "page",
+      "start_ms": 16260,
+      "end_ms": 16440
+    },
+    {
+      "word": "6",
+      "start_ms": 16440,
+      "end_ms": 16840
+    },
+    {
+      "word": "of",
+      "start_ms": 16840,
+      "end_ms": 17080
+    },
+    {
+      "word": "38.",
+      "start_ms": 17080,
+      "end_ms": 18200
+    }
+  ]
+}

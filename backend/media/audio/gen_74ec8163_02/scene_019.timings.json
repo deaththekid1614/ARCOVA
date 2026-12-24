@@ -1,0 +1,202 @@
+{
+  "scene_id": "scene_019",
+  "sequence_index": 19,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "21d7bee8753aa96cec7299e9176acd4b",
+  "duration_ms": 17500,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "B5",
+      "start_ms": 0,
+      "end_ms": 780
+    },
+    {
+      "word": "Module",
+      "start_ms": 780,
+      "end_ms": 1140
+    },
+    {
+      "word": "2,",
+      "start_ms": 1140,
+      "end_ms": 1480
+    },
+    {
+      "word": "big",
+      "start_ms": 2000,
+      "end_ms": 2100
+    },
+    {
+      "word": "data",
+      "start_ms": 2100,
+      "end_ms": 2360
+    },
+    {
+      "word": "technologies,",
+      "start_ms": 2360,
+      "end_ms": 3000
+    },
+    {
+      "word": "full",
+      "start_ms": 3320,
+      "end_ms": 3440
+    },
+    {
+      "word": "-question",
+      "start_ms": 3440,
+      "end_ms": 3900
+    },
+    {
+      "word": "B5.",
+      "start_ms": 3900,
+      "end_ms": 4560
+    },
+    {
+      "word": "Examine",
+      "start_ms": 5180,
+      "end_ms": 5600
+    },
+    {
+      "word": "the",
+      "start_ms": 5600,
+      "end_ms": 5820
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 5820,
+      "end_ms": 6120
+    },
+    {
+      "word": "architecture",
+      "start_ms": 6120,
+      "end_ms": 6520
+    },
+    {
+      "word": "and",
+      "start_ms": 6520,
+      "end_ms": 6900
+    },
+    {
+      "word": "analyze",
+      "start_ms": 6900,
+      "end_ms": 7280
+    },
+    {
+      "word": "how",
+      "start_ms": 7280,
+      "end_ms": 7800
+    },
+    {
+      "word": "name",
+      "start_ms": 7800,
+      "end_ms": 8060
+    },
+    {
+      "word": "node",
+      "start_ms": 8060,
+      "end_ms": 8380
+    },
+    {
+      "word": "and",
+      "start_ms": 8380,
+      "end_ms": 8700
+    },
+    {
+      "word": "data",
+      "start_ms": 8700,
+      "end_ms": 8920
+    },
+    {
+      "word": "node",
+      "start_ms": 8920,
+      "end_ms": 9240
+    },
+    {
+      "word": "collaborate",
+      "start_ms": 9240,
+      "end_ms": 9780
+    },
+    {
+      "word": "to",
+      "start_ms": 9780,
+      "end_ms": 10040
+    },
+    {
+      "word": "manage",
+      "start_ms": 10040,
+      "end_ms": 10360
+    },
+    {
+      "word": "distributed",
+      "start_ms": 10360,
+      "end_ms": 11060
+    },
+    {
+      "word": "data",
+      "start_ms": 11060,
+      "end_ms": 11420
+    },
+    {
+      "word": "storage.",
+      "start_ms": 11420,
+      "end_ms": 11840
+    },
+    {
+      "word": "9",
+      "start_ms": 12560,
+      "end_ms": 12940
+    },
+    {
+      "word": "marks,",
+      "start_ms": 12940,
+      "end_ms": 13340
+    },
+    {
+      "word": "simple",
+      "start_ms": 13780,
+      "end_ms": 14080
+    },
+    {
+      "word": "introduction",
+      "start_ms": 14080,
+      "end_ms": 14620
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 14620,
+      "end_ms": 15280
+    },
+    {
+      "word": "uses",
+      "start_ms": 15280,
+      "end_ms": 15580
+    },
+    {
+      "word": "a",
+      "start_ms": 15580,
+      "end_ms": 15760
+    },
+    {
+      "word": "master",
+      "start_ms": 15760,
+      "end_ms": 16120
+    },
+    {
+      "word": "worker",
+      "start_ms": 16120,
+      "end_ms": 16420
+    },
+    {
+      "word": "design.",
+      "start_ms": 16420,
+      "end_ms": 17500
+    }
+  ]
+}

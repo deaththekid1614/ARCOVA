@@ -8,12 +8,15 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import httpx
+
 from app.config import settings
 from app.services.audio_provider import (
     AudioProvider,
     AudioProviderError,
     VoiceSynthesisResult,
     get_audio_provider,
+    get_groq_api_settings,
 )
 from app.services.media import get_media_root
 from app.services.scene_contract import CONTRACT_VERSION, scene_cache_key
@@ -217,6 +220,71 @@ def _whisper_align_words(
     language: str,
 ) -> list[dict]:
     """Run faster-whisper on generated audio and return [{word, start_ms, end_ms}]."""
+    alignment_provider = str(
+        settings.AI_VOICE_ALIGNMENT_PROVIDER or "auto"
+    ).strip().lower()
+    text_base = str(settings.AI_TEXT_API_BASE_URL or "").lower()
+    groq_key_available = bool(
+        (settings.AI_VOICE_API_KEY or "").strip()
+        or (
+            (settings.AI_TEXT_API_KEY or "").strip()
+            and "api.groq.com" in text_base
+        )
+    )
+    groq_tts_selected = str(settings.AI_VOICE_PROVIDER).strip().lower() in {
+        "groq_orpheus",
+        "orpheus",
+        "groq_tts",
+    }
+    use_groq_alignment = (
+        groq_tts_selected
+        or alignment_provider in {"groq", "groq_whisper"}
+        or (alignment_provider == "auto" and groq_key_available)
+    )
+
+    if use_groq_alignment:
+        aligned: list[dict] = []
+        try:
+            api_key, base_url = get_groq_api_settings()
+            with wav_path.open("rb") as audio_file:
+                response = httpx.post(
+                    f"{base_url}/audio/transcriptions",
+                    headers={"Authorization": f"Bearer {api_key}"},
+                    data={
+                        "model": settings.GROQ_STT_MODEL,
+                        "language": language or "en",
+                        "response_format": "verbose_json",
+                        "timestamp_granularities[]": "word",
+                        "temperature": "0",
+                    },
+                    files={"file": (wav_path.name, audio_file, "audio/wav")},
+                    timeout=settings.AI_VOICE_TIMEOUT_SECONDS,
+                )
+            response.raise_for_status()
+            payload = response.json()
+        except (AudioProviderError, httpx.HTTPError, OSError, ValueError) as exc:
+            if alignment_provider != "auto" or groq_tts_selected:
+                raise VoiceEngineError("Groq word alignment failed.") from exc
+        else:
+            words = payload.get("words") or []
+            for word in words:
+                text = str(word.get("word", "")).strip()
+                if not text:
+                    continue
+                aligned.append(
+                    {
+                        "word": text,
+                        "start_ms": int(round(float(word.get("start", 0)) * 1000)),
+                        "end_ms": int(round(float(word.get("end", 0)) * 1000)),
+                    }
+                )
+            if aligned:
+                return aligned
+            if alignment_provider != "auto":
+                raise VoiceEngineError(
+                    "Groq word alignment returned no words."
+                )
+
     try:
         from ai_pipeline.voice_engine.whisper_aligner import WhisperAligner
     except Exception as exc:
@@ -341,7 +409,7 @@ def synthesize_scene_voice(
                         word_timings_key=timings_key,
                         words_count=len(word_timings),
                         estimated_cost_usd=existing_meta.get("estimated_cost_usd"),
-                        qa_flags=[],
+                        qa_flags=list(existing_meta.get("qa_flags") or []),
                     )
 
     wav_path.parent.mkdir(parents=True, exist_ok=True)

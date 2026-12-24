@@ -1,0 +1,92 @@
+{
+  "scene_id": "scene_010",
+  "sequence_index": 10,
+  "lesson_key": "gen_2519b606_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "af0681a33ec14868998089262cd0529a",
+  "duration_ms": 15550,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Diagram",
+      "start_ms": 0,
+      "end_ms": 740
+    },
+    {
+      "word": "slash",
+      "start_ms": 740,
+      "end_ms": 1140
+    },
+    {
+      "word": "flowchart++,",
+      "start_ms": 1140,
+      "end_ms": 1980
+    },
+    {
+      "word": "big",
+      "start_ms": 2620,
+      "end_ms": 2760
+    },
+    {
+      "word": "data++++++++++++.",
+      "start_ms": 2760,
+      "end_ms": 5740
+    },
+    {
+      "word": "A++++++++++++++++++,",
+      "start_ms": 7880,
+      "end_ms": 8680
+    },
+    {
+      "word": "volume",
+      "start_ms": 8920,
+      "end_ms": 9280
+    },
+    {
+      "word": "velocity",
+      "start_ms": 9280,
+      "end_ms": 9960
+    },
+    {
+      "word": "variety,",
+      "start_ms": 9960,
+      "end_ms": 10420
+    },
+    {
+      "word": "veracity,",
+      "start_ms": 10780,
+      "end_ms": 11260
+    },
+    {
+      "word": "value,",
+      "start_ms": 11500,
+      "end_ms": 11780
+    },
+    {
+      "word": "size,",
+      "start_ms": 12160,
+      "end_ms": 12460
+    },
+    {
+      "word": "speed,",
+      "start_ms": 13100,
+      "end_ms": 13300
+    },
+    {
+      "word": "types,",
+      "start_ms": 13780,
+      "end_ms": 14020
+    },
+    {
+      "word": "trust.",
+      "start_ms": 14380,
+      "end_ms": 15550
+    }
+  ]
+}

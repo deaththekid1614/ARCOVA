@@ -1,0 +1,107 @@
+{
+  "scene_id": "scene_011",
+  "sequence_index": 11,
+  "lesson_key": "gen_3d84bd6f_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "df005b12add442b0150b8ba861204333",
+  "duration_ms": 10600,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Handling",
+      "start_ms": 320,
+      "end_ms": 740
+    },
+    {
+      "word": "unstructured",
+      "start_ms": 740,
+      "end_ms": 1420
+    },
+    {
+      "word": "data,",
+      "start_ms": 1420,
+      "end_ms": 1880
+    },
+    {
+      "word": "big",
+      "start_ms": 1880,
+      "end_ms": 2020
+    },
+    {
+      "word": "data",
+      "start_ms": 2020,
+      "end_ms": 2300
+    },
+    {
+      "word": "solutions,",
+      "start_ms": 2300,
+      "end_ms": 3080
+    },
+    {
+      "word": "distributed",
+      "start_ms": 3080,
+      "end_ms": 3660
+    },
+    {
+      "word": "storage",
+      "start_ms": 3660,
+      "end_ms": 4300
+    },
+    {
+      "word": "parallel",
+      "start_ms": 4300,
+      "end_ms": 4820
+    },
+    {
+      "word": "processing,",
+      "start_ms": 4820,
+      "end_ms": 5860
+    },
+    {
+      "word": "fault",
+      "start_ms": 5860,
+      "end_ms": 6140
+    },
+    {
+      "word": "tolerance,",
+      "start_ms": 6140,
+      "end_ms": 6840
+    },
+    {
+      "word": "horizontal",
+      "start_ms": 6840,
+      "end_ms": 7280
+    },
+    {
+      "word": "scaling,",
+      "start_ms": 7280,
+      "end_ms": 7980
+    },
+    {
+      "word": "big",
+      "start_ms": 7980,
+      "end_ms": 8480
+    },
+    {
+      "word": "data",
+      "start_ms": 8480,
+      "end_ms": 8780
+    },
+    {
+      "word": "technologies,",
+      "start_ms": 8780,
+      "end_ms": 9700
+    },
+    {
+      "word": "5.",
+      "start_ms": 9700,
+      "end_ms": 10600
+    }
+  ]
+}

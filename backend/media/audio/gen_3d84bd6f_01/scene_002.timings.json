@@ -1,0 +1,172 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_3d84bd6f_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "23caa2d2fa23f86c45236138ae8b378a",
+  "duration_ms": 16275,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Big",
+      "start_ms": 0,
+      "end_ms": 440
+    },
+    {
+      "word": "data",
+      "start_ms": 440,
+      "end_ms": 700
+    },
+    {
+      "word": "technologies",
+      "start_ms": 700,
+      "end_ms": 1320
+    },
+    {
+      "word": "provide",
+      "start_ms": 1320,
+      "end_ms": 1780
+    },
+    {
+      "word": "scalable",
+      "start_ms": 1780,
+      "end_ms": 2340
+    },
+    {
+      "word": "storage",
+      "start_ms": 2340,
+      "end_ms": 2820
+    },
+    {
+      "word": "and",
+      "start_ms": 2820,
+      "end_ms": 3080
+    },
+    {
+      "word": "processing,",
+      "start_ms": 3080,
+      "end_ms": 3600
+    },
+    {
+      "word": "handling",
+      "start_ms": 4280,
+      "end_ms": 4540
+    },
+    {
+      "word": "structured,",
+      "start_ms": 4540,
+      "end_ms": 5060
+    },
+    {
+      "word": "semi",
+      "start_ms": 5660,
+      "end_ms": 5900
+    },
+    {
+      "word": "-structured,",
+      "start_ms": 5900,
+      "end_ms": 6340
+    },
+    {
+      "word": "and",
+      "start_ms": 6700,
+      "end_ms": 6980
+    },
+    {
+      "word": "unstructured",
+      "start_ms": 6980,
+      "end_ms": 7560
+    },
+    {
+      "word": "data",
+      "start_ms": 7560,
+      "end_ms": 7940
+    },
+    {
+      "word": "to",
+      "start_ms": 7940,
+      "end_ms": 8300
+    },
+    {
+      "word": "support",
+      "start_ms": 8300,
+      "end_ms": 8620
+    },
+    {
+      "word": "data",
+      "start_ms": 8620,
+      "end_ms": 8960
+    },
+    {
+      "word": "-driven",
+      "start_ms": 8960,
+      "end_ms": 9240
+    },
+    {
+      "word": "decisions.",
+      "start_ms": 9240,
+      "end_ms": 9820
+    },
+    {
+      "word": "Examples",
+      "start_ms": 10500,
+      "end_ms": 11020
+    },
+    {
+      "word": "had",
+      "start_ms": 11020,
+      "end_ms": 11420
+    },
+    {
+      "word": "to",
+      "start_ms": 11420,
+      "end_ms": 11540
+    },
+    {
+      "word": "spark",
+      "start_ms": 11540,
+      "end_ms": 11900
+    },
+    {
+      "word": "MongoDB",
+      "start_ms": 11900,
+      "end_ms": 12580
+    },
+    {
+      "word": "Cassandra",
+      "start_ms": 12580,
+      "end_ms": 13200
+    },
+    {
+      "word": "Kafka",
+      "start_ms": 13200,
+      "end_ms": 13760
+    },
+    {
+      "word": "Big",
+      "start_ms": 13760,
+      "end_ms": 14180
+    },
+    {
+      "word": "Data",
+      "start_ms": 14180,
+      "end_ms": 14480
+    },
+    {
+      "word": "Technologies",
+      "start_ms": 14480,
+      "end_ms": 15060
+    },
+    {
+      "word": "too.",
+      "start_ms": 15060,
+      "end_ms": 16275
+    }
+  ]
+}

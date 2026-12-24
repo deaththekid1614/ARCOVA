@@ -1,0 +1,107 @@
+{
+  "scene_id": "scene_003",
+  "sequence_index": 3,
+  "lesson_key": "gen_3d84bd6f_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "71bd2954f614aa8833d0b31c85c0023d",
+  "duration_ms": 9800,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Hadoop",
+      "start_ms": 0,
+      "end_ms": 660
+    },
+    {
+      "word": "Distributed",
+      "start_ms": 660,
+      "end_ms": 1220
+    },
+    {
+      "word": "File",
+      "start_ms": 1220,
+      "end_ms": 1500
+    },
+    {
+      "word": "System,",
+      "start_ms": 1500,
+      "end_ms": 1900
+    },
+    {
+      "word": "HDFS.",
+      "start_ms": 2380,
+      "end_ms": 3060
+    },
+    {
+      "word": "Definition",
+      "start_ms": 3700,
+      "end_ms": 4280
+    },
+    {
+      "word": "a",
+      "start_ms": 4280,
+      "end_ms": 4520
+    },
+    {
+      "word": "distributed",
+      "start_ms": 4520,
+      "end_ms": 5040
+    },
+    {
+      "word": "file",
+      "start_ms": 5040,
+      "end_ms": 5360
+    },
+    {
+      "word": "system",
+      "start_ms": 5360,
+      "end_ms": 5780
+    },
+    {
+      "word": "designed",
+      "start_ms": 5780,
+      "end_ms": 6320
+    },
+    {
+      "word": "to",
+      "start_ms": 6320,
+      "end_ms": 6640
+    },
+    {
+      "word": "store",
+      "start_ms": 6640,
+      "end_ms": 6880
+    },
+    {
+      "word": "large",
+      "start_ms": 6880,
+      "end_ms": 7280
+    },
+    {
+      "word": "files",
+      "start_ms": 7280,
+      "end_ms": 7700
+    },
+    {
+      "word": "across",
+      "start_ms": 7700,
+      "end_ms": 8080
+    },
+    {
+      "word": "multiple",
+      "start_ms": 8080,
+      "end_ms": 8580
+    },
+    {
+      "word": "machines.",
+      "start_ms": 8580,
+      "end_ms": 9800
+    }
+  ]
+}

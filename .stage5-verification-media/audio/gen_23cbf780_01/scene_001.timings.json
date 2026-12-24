@@ -1,0 +1,92 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_23cbf780_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "093ac7398dc3a1fdddf6dad1c96ac0b7",
+  "duration_ms": 7275,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Data",
+      "start_ms": 0,
+      "end_ms": 500
+    },
+    {
+      "word": "Science",
+      "start_ms": 500,
+      "end_ms": 840
+    },
+    {
+      "word": "Foundations",
+      "start_ms": 840,
+      "end_ms": 1500
+    },
+    {
+      "word": "Data",
+      "start_ms": 1500,
+      "end_ms": 2060
+    },
+    {
+      "word": "Science",
+      "start_ms": 2060,
+      "end_ms": 2460
+    },
+    {
+      "word": "combines",
+      "start_ms": 2460,
+      "end_ms": 2840
+    },
+    {
+      "word": "questions,",
+      "start_ms": 2840,
+      "end_ms": 3460
+    },
+    {
+      "word": "data",
+      "start_ms": 3940,
+      "end_ms": 4160
+    },
+    {
+      "word": "and",
+      "start_ms": 4160,
+      "end_ms": 4380
+    },
+    {
+      "word": "code.",
+      "start_ms": 4380,
+      "end_ms": 4720
+    },
+    {
+      "word": "It",
+      "start_ms": 5060,
+      "end_ms": 5340
+    },
+    {
+      "word": "helps",
+      "start_ms": 5340,
+      "end_ms": 5480
+    },
+    {
+      "word": "teams",
+      "start_ms": 5480,
+      "end_ms": 5900
+    },
+    {
+      "word": "make",
+      "start_ms": 5900,
+      "end_ms": 6100
+    },
+    {
+      "word": "decisions.",
+      "start_ms": 6100,
+      "end_ms": 7275
+    }
+  ]
+}

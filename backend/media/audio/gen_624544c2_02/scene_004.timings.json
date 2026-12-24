@@ -1,0 +1,207 @@
+{
+  "scene_id": "scene_004",
+  "sequence_index": 4,
+  "lesson_key": "gen_624544c2_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "95695e943f6d28f889563587ba55538d",
+  "duration_ms": 18500,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Module",
+      "start_ms": 0,
+      "end_ms": 540
+    },
+    {
+      "word": "2,",
+      "start_ms": 540,
+      "end_ms": 920
+    },
+    {
+      "word": "be",
+      "start_ms": 1220,
+      "end_ms": 1280
+    },
+    {
+      "word": "7",
+      "start_ms": 1280,
+      "end_ms": 1620
+    },
+    {
+      "word": "Analyze",
+      "start_ms": 1620,
+      "end_ms": 2240
+    },
+    {
+      "word": "How",
+      "start_ms": 2240,
+      "end_ms": 2360
+    },
+    {
+      "word": "Fixed,",
+      "start_ms": 2360,
+      "end_ms": 2960
+    },
+    {
+      "word": "Include",
+      "start_ms": 3220,
+      "end_ms": 3760
+    },
+    {
+      "word": "and",
+      "start_ms": 3760,
+      "end_ms": 4200
+    },
+    {
+      "word": "exclude",
+      "start_ms": 4200,
+      "end_ms": 4620
+    },
+    {
+      "word": "LOD",
+      "start_ms": 4620,
+      "end_ms": 5120
+    },
+    {
+      "word": "Expressions,",
+      "start_ms": 5120,
+      "end_ms": 5900
+    },
+    {
+      "word": "Influence",
+      "start_ms": 6220,
+      "end_ms": 6580
+    },
+    {
+      "word": "the",
+      "start_ms": 6580,
+      "end_ms": 6840
+    },
+    {
+      "word": "Level",
+      "start_ms": 6840,
+      "end_ms": 7080
+    },
+    {
+      "word": "of",
+      "start_ms": 7080,
+      "end_ms": 7320
+    },
+    {
+      "word": "Aggregation",
+      "start_ms": 7320,
+      "end_ms": 7900
+    },
+    {
+      "word": "in",
+      "start_ms": 7900,
+      "end_ms": 8280
+    },
+    {
+      "word": "Tableau",
+      "start_ms": 8280,
+      "end_ms": 8760
+    },
+    {
+      "word": "Visualizations.",
+      "start_ms": 8760,
+      "end_ms": 9560
+    },
+    {
+      "word": "Module",
+      "start_ms": 10260,
+      "end_ms": 10640
+    },
+    {
+      "word": "3,",
+      "start_ms": 10640,
+      "end_ms": 11080
+    },
+    {
+      "word": "Be",
+      "start_ms": 11500,
+      "end_ms": 11520
+    },
+    {
+      "word": "8",
+      "start_ms": 11520,
+      "end_ms": 11780
+    },
+    {
+      "word": "Evaluate",
+      "start_ms": 11780,
+      "end_ms": 12360
+    },
+    {
+      "word": "the",
+      "start_ms": 12360,
+      "end_ms": 12520
+    },
+    {
+      "word": "Importance",
+      "start_ms": 12520,
+      "end_ms": 13080
+    },
+    {
+      "word": "of",
+      "start_ms": 13080,
+      "end_ms": 13220
+    },
+    {
+      "word": "Data",
+      "start_ms": 13220,
+      "end_ms": 13420
+    },
+    {
+      "word": "Connectivity",
+      "start_ms": 13420,
+      "end_ms": 14160
+    },
+    {
+      "word": "in",
+      "start_ms": 14160,
+      "end_ms": 14620
+    },
+    {
+      "word": "Tableau",
+      "start_ms": 14620,
+      "end_ms": 15240
+    },
+    {
+      "word": "when",
+      "start_ms": 15240,
+      "end_ms": 15740
+    },
+    {
+      "word": "integrating",
+      "start_ms": 15740,
+      "end_ms": 16180
+    },
+    {
+      "word": "data",
+      "start_ms": 16180,
+      "end_ms": 16600
+    },
+    {
+      "word": "from",
+      "start_ms": 16600,
+      "end_ms": 16860
+    },
+    {
+      "word": "multiple",
+      "start_ms": 16860,
+      "end_ms": 17240
+    },
+    {
+      "word": "sources.",
+      "start_ms": 17240,
+      "end_ms": 18500
+    }
+  ]
+}

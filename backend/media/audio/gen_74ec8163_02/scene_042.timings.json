@@ -1,0 +1,212 @@
+{
+  "scene_id": "scene_042",
+  "sequence_index": 42,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "c802ec297ce697de857dcd6c2a8e66cd",
+  "duration_ms": 20275,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Performance",
+      "start_ms": 0,
+      "end_ms": 700
+    },
+    {
+      "word": "and",
+      "start_ms": 700,
+      "end_ms": 1040
+    },
+    {
+      "word": "data",
+      "start_ms": 1040,
+      "end_ms": 1220
+    },
+    {
+      "word": "movement,",
+      "start_ms": 1220,
+      "end_ms": 1640
+    },
+    {
+      "word": "moving",
+      "start_ms": 1980,
+      "end_ms": 2460
+    },
+    {
+      "word": "data",
+      "start_ms": 2460,
+      "end_ms": 2780
+    },
+    {
+      "word": "between",
+      "start_ms": 2780,
+      "end_ms": 3080
+    },
+    {
+      "word": "systems",
+      "start_ms": 3080,
+      "end_ms": 3600
+    },
+    {
+      "word": "adds",
+      "start_ms": 3600,
+      "end_ms": 3980
+    },
+    {
+      "word": "delay",
+      "start_ms": 3980,
+      "end_ms": 4340
+    },
+    {
+      "word": "and",
+      "start_ms": 4340,
+      "end_ms": 4660
+    },
+    {
+      "word": "cost.",
+      "start_ms": 4660,
+      "end_ms": 4980
+    },
+    {
+      "word": "Seven",
+      "start_ms": 5620,
+      "end_ms": 5980
+    },
+    {
+      "word": "cost",
+      "start_ms": 5980,
+      "end_ms": 6340
+    },
+    {
+      "word": "and",
+      "start_ms": 6340,
+      "end_ms": 6640
+    },
+    {
+      "word": "maintenance,",
+      "start_ms": 6640,
+      "end_ms": 6980
+    },
+    {
+      "word": "clusters,",
+      "start_ms": 7640,
+      "end_ms": 7980
+    },
+    {
+      "word": "monitoring",
+      "start_ms": 8380,
+      "end_ms": 8620
+    },
+    {
+      "word": "and",
+      "start_ms": 8620,
+      "end_ms": 8980
+    },
+    {
+      "word": "upgrades",
+      "start_ms": 8980,
+      "end_ms": 9340
+    },
+    {
+      "word": "are",
+      "start_ms": 9340,
+      "end_ms": 9700
+    },
+    {
+      "word": "expensive.",
+      "start_ms": 9700,
+      "end_ms": 10260
+    },
+    {
+      "word": "Evaluation",
+      "start_ms": 11040,
+      "end_ms": 11480
+    },
+    {
+      "word": "the",
+      "start_ms": 11480,
+      "end_ms": 11860
+    },
+    {
+      "word": "benefits,",
+      "start_ms": 11860,
+      "end_ms": 12280
+    },
+    {
+      "word": "scalability,",
+      "start_ms": 12720,
+      "end_ms": 13220
+    },
+    {
+      "word": "speed,",
+      "start_ms": 13600,
+      "end_ms": 13960
+    },
+    {
+      "word": "flexibility",
+      "start_ms": 14280,
+      "end_ms": 14680
+    },
+    {
+      "word": "are",
+      "start_ms": 14680,
+      "end_ms": 15120
+    },
+    {
+      "word": "large,",
+      "start_ms": 15120,
+      "end_ms": 15560
+    },
+    {
+      "word": "but",
+      "start_ms": 15900,
+      "end_ms": 16040
+    },
+    {
+      "word": "success",
+      "start_ms": 16040,
+      "end_ms": 16340
+    },
+    {
+      "word": "needs",
+      "start_ms": 16340,
+      "end_ms": 16700
+    },
+    {
+      "word": "planning,",
+      "start_ms": 16700,
+      "end_ms": 17200
+    },
+    {
+      "word": "common",
+      "start_ms": 17520,
+      "end_ms": 17760
+    },
+    {
+      "word": "standards,",
+      "start_ms": 17760,
+      "end_ms": 18280
+    },
+    {
+      "word": "monitoring",
+      "start_ms": 18640,
+      "end_ms": 18940
+    },
+    {
+      "word": "and",
+      "start_ms": 18940,
+      "end_ms": 19260
+    },
+    {
+      "word": "training.",
+      "start_ms": 19260,
+      "end_ms": 20275
+    }
+  ]
+}

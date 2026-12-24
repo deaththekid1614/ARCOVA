@@ -1,0 +1,177 @@
+{
+  "scene_id": "scene_036",
+  "sequence_index": 36,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "30a2710668e9a2adbc4cd960a20548fc",
+  "duration_ms": 14775,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Nine",
+      "start_ms": 0,
+      "end_ms": 560
+    },
+    {
+      "word": "marks,",
+      "start_ms": 560,
+      "end_ms": 940
+    },
+    {
+      "word": "simple",
+      "start_ms": 1260,
+      "end_ms": 1560
+    },
+    {
+      "word": "introduction",
+      "start_ms": 1560,
+      "end_ms": 2100
+    },
+    {
+      "word": "and",
+      "start_ms": 2100,
+      "end_ms": 2400
+    },
+    {
+      "word": "enterprise,",
+      "start_ms": 2400,
+      "end_ms": 2800
+    },
+    {
+      "word": "a",
+      "start_ms": 3320,
+      "end_ms": 3400
+    },
+    {
+      "word": "big",
+      "start_ms": 3400,
+      "end_ms": 3580
+    },
+    {
+      "word": "company",
+      "start_ms": 3580,
+      "end_ms": 4040
+    },
+    {
+      "word": "often",
+      "start_ms": 4040,
+      "end_ms": 4760
+    },
+    {
+      "word": "wants",
+      "start_ms": 4760,
+      "end_ms": 5000
+    },
+    {
+      "word": "to",
+      "start_ms": 5000,
+      "end_ms": 5180
+    },
+    {
+      "word": "use",
+      "start_ms": 5180,
+      "end_ms": 5400
+    },
+    {
+      "word": "Hadoop,",
+      "start_ms": 5400,
+      "end_ms": 5860
+    },
+    {
+      "word": "Storage,",
+      "start_ms": 6160,
+      "end_ms": 6460
+    },
+    {
+      "word": "Spark,",
+      "start_ms": 7200,
+      "end_ms": 7400
+    },
+    {
+      "word": "Fast",
+      "start_ms": 7720,
+      "end_ms": 7860
+    },
+    {
+      "word": "Processing,",
+      "start_ms": 7860,
+      "end_ms": 8740
+    },
+    {
+      "word": "and",
+      "start_ms": 8800,
+      "end_ms": 8980
+    },
+    {
+      "word": "no",
+      "start_ms": 8980,
+      "end_ms": 9180
+    },
+    {
+      "word": "-sequel",
+      "start_ms": 9180,
+      "end_ms": 9660
+    },
+    {
+      "word": "flexible",
+      "start_ms": 9660,
+      "end_ms": 10040
+    },
+    {
+      "word": "databases",
+      "start_ms": 10040,
+      "end_ms": 10620
+    },
+    {
+      "word": "together.",
+      "start_ms": 10620,
+      "end_ms": 11360
+    },
+    {
+      "word": "Making",
+      "start_ms": 12040,
+      "end_ms": 12260
+    },
+    {
+      "word": "them",
+      "start_ms": 12260,
+      "end_ms": 12440
+    },
+    {
+      "word": "work",
+      "start_ms": 12440,
+      "end_ms": 12700
+    },
+    {
+      "word": "as",
+      "start_ms": 12700,
+      "end_ms": 12920
+    },
+    {
+      "word": "one",
+      "start_ms": 12920,
+      "end_ms": 13140
+    },
+    {
+      "word": "system",
+      "start_ms": 13140,
+      "end_ms": 13560
+    },
+    {
+      "word": "is",
+      "start_ms": 13560,
+      "end_ms": 13780
+    },
+    {
+      "word": "difficult.",
+      "start_ms": 13780,
+      "end_ms": 14775
+    }
+  ]
+}

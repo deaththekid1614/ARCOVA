@@ -1,0 +1,167 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_624544c2_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "39107f6a4f4555f869bdb99728d032aa",
+  "duration_ms": 11775,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Read",
+      "start_ms": 0,
+      "end_ms": 480
+    },
+    {
+      "word": "explanation",
+      "start_ms": 480,
+      "end_ms": 1060
+    },
+    {
+      "word": "from",
+      "start_ms": 1060,
+      "end_ms": 1460
+    },
+    {
+      "word": "zero",
+      "start_ms": 1460,
+      "end_ms": 1780
+    },
+    {
+      "word": "first",
+      "start_ms": 1780,
+      "end_ms": 2140
+    },
+    {
+      "word": "so",
+      "start_ms": 2140,
+      "end_ms": 2580
+    },
+    {
+      "word": "you",
+      "start_ms": 2580,
+      "end_ms": 2740
+    },
+    {
+      "word": "understand",
+      "start_ms": 2740,
+      "end_ms": 3180
+    },
+    {
+      "word": "the",
+      "start_ms": 3180,
+      "end_ms": 3400
+    },
+    {
+      "word": "topic.",
+      "start_ms": 3400,
+      "end_ms": 3900
+    },
+    {
+      "word": "To",
+      "start_ms": 4300,
+      "end_ms": 4540
+    },
+    {
+      "word": "learn",
+      "start_ms": 4540,
+      "end_ms": 4900
+    },
+    {
+      "word": "the",
+      "start_ms": 4900,
+      "end_ms": 5040
+    },
+    {
+      "word": "main",
+      "start_ms": 5040,
+      "end_ms": 5200
+    },
+    {
+      "word": "answer,",
+      "start_ms": 5200,
+      "end_ms": 5640
+    },
+    {
+      "word": "kept",
+      "start_ms": 6000,
+      "end_ms": 6120
+    },
+    {
+      "word": "to",
+      "start_ms": 6120,
+      "end_ms": 6380
+    },
+    {
+      "word": "170",
+      "start_ms": 6380,
+      "end_ms": 6980
+    },
+    {
+      "word": "words",
+      "start_ms": 6980,
+      "end_ms": 7480
+    },
+    {
+      "word": "or",
+      "start_ms": 7480,
+      "end_ms": 7700
+    },
+    {
+      "word": "fewer.",
+      "start_ms": 7700,
+      "end_ms": 8000
+    },
+    {
+      "word": "This",
+      "start_ms": 8540,
+      "end_ms": 8840
+    },
+    {
+      "word": "is",
+      "start_ms": 8840,
+      "end_ms": 9020
+    },
+    {
+      "word": "what",
+      "start_ms": 9020,
+      "end_ms": 9200
+    },
+    {
+      "word": "you",
+      "start_ms": 9200,
+      "end_ms": 9340
+    },
+    {
+      "word": "write",
+      "start_ms": 9340,
+      "end_ms": 9560
+    },
+    {
+      "word": "in",
+      "start_ms": 9560,
+      "end_ms": 9780
+    },
+    {
+      "word": "the",
+      "start_ms": 9780,
+      "end_ms": 9900
+    },
+    {
+      "word": "exam.",
+      "start_ms": 9900,
+      "end_ms": 10240
+    },
+    {
+      "word": "Three.",
+      "start_ms": 10840,
+      "end_ms": 11775
+    }
+  ]
+}

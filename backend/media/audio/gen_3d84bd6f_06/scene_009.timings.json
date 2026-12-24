@@ -1,0 +1,97 @@
+{
+  "scene_id": "scene_009",
+  "sequence_index": 9,
+  "lesson_key": "gen_3d84bd6f_06",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "0b990dd2ef395f9dc30860a8207c972f",
+  "duration_ms": 6850,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Hadoop",
+      "start_ms": 0,
+      "end_ms": 640
+    },
+    {
+      "word": "ecosystem",
+      "start_ms": 640,
+      "end_ms": 1080
+    },
+    {
+      "word": "summary,",
+      "start_ms": 1080,
+      "end_ms": 1680
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 2080,
+      "end_ms": 2700
+    },
+    {
+      "word": "yarn",
+      "start_ms": 2700,
+      "end_ms": 3000
+    },
+    {
+      "word": "map",
+      "start_ms": 3000,
+      "end_ms": 3180
+    },
+    {
+      "word": "reduce,",
+      "start_ms": 3180,
+      "end_ms": 3500
+    },
+    {
+      "word": "hive",
+      "start_ms": 4060,
+      "end_ms": 4200
+    },
+    {
+      "word": "pig",
+      "start_ms": 4200,
+      "end_ms": 4480
+    },
+    {
+      "word": "H",
+      "start_ms": 4480,
+      "end_ms": 4720
+    },
+    {
+      "word": "base",
+      "start_ms": 4720,
+      "end_ms": 4940
+    },
+    {
+      "word": "key",
+      "start_ms": 4940,
+      "end_ms": 5200
+    },
+    {
+      "word": "take",
+      "start_ms": 5200,
+      "end_ms": 5600
+    },
+    {
+      "word": "away",
+      "start_ms": 5600,
+      "end_ms": 5880
+    },
+    {
+      "word": "the",
+      "start_ms": 5880,
+      "end_ms": 6020
+    },
+    {
+      "word": "Hadoop.",
+      "start_ms": 6020,
+      "end_ms": 6850
+    }
+  ]
+}

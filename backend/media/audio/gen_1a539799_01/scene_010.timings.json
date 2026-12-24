@@ -1,0 +1,182 @@
+{
+  "scene_id": "scene_010",
+  "sequence_index": 10,
+  "lesson_key": "gen_1a539799_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "9759965720f3556695f64c70bbca6067",
+  "duration_ms": 16950,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Module",
+      "start_ms": 340,
+      "end_ms": 580
+    },
+    {
+      "word": "3",
+      "start_ms": 580,
+      "end_ms": 1000
+    },
+    {
+      "word": "B13",
+      "start_ms": 1000,
+      "end_ms": 1620
+    },
+    {
+      "word": "evaluate",
+      "start_ms": 1620,
+      "end_ms": 2640
+    },
+    {
+      "word": "the",
+      "start_ms": 2640,
+      "end_ms": 2900
+    },
+    {
+      "word": "advantages",
+      "start_ms": 2900,
+      "end_ms": 3460
+    },
+    {
+      "word": "of",
+      "start_ms": 3460,
+      "end_ms": 3660
+    },
+    {
+      "word": "Apache,",
+      "start_ms": 3660,
+      "end_ms": 4280
+    },
+    {
+      "word": "Spark",
+      "start_ms": 4280,
+      "end_ms": 4660
+    },
+    {
+      "word": "over",
+      "start_ms": 4660,
+      "end_ms": 4980
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 4980,
+      "end_ms": 5380
+    },
+    {
+      "word": "MapReduce",
+      "start_ms": 5380,
+      "end_ms": 5920
+    },
+    {
+      "word": "for",
+      "start_ms": 5920,
+      "end_ms": 6460
+    },
+    {
+      "word": "large-scale",
+      "start_ms": 6460,
+      "end_ms": 7080
+    },
+    {
+      "word": "data",
+      "start_ms": 7080,
+      "end_ms": 7400
+    },
+    {
+      "word": "analytics.",
+      "start_ms": 7400,
+      "end_ms": 7880
+    },
+    {
+      "word": "Module",
+      "start_ms": 8820,
+      "end_ms": 9060
+    },
+    {
+      "word": "4",
+      "start_ms": 9060,
+      "end_ms": 9440
+    },
+    {
+      "word": "B14",
+      "start_ms": 9440,
+      "end_ms": 10040
+    },
+    {
+      "word": "analyze",
+      "start_ms": 10040,
+      "end_ms": 10860
+    },
+    {
+      "word": "the",
+      "start_ms": 10860,
+      "end_ms": 11200
+    },
+    {
+      "word": "architecture",
+      "start_ms": 11200,
+      "end_ms": 11640
+    },
+    {
+      "word": "of",
+      "start_ms": 11640,
+      "end_ms": 11960
+    },
+    {
+      "word": "Spark",
+      "start_ms": 11960,
+      "end_ms": 12240
+    },
+    {
+      "word": "streaming",
+      "start_ms": 12240,
+      "end_ms": 12640
+    },
+    {
+      "word": "and",
+      "start_ms": 12640,
+      "end_ms": 13320
+    },
+    {
+      "word": "examine",
+      "start_ms": 13320,
+      "end_ms": 13680
+    },
+    {
+      "word": "how",
+      "start_ms": 13680,
+      "end_ms": 13980
+    },
+    {
+      "word": "it",
+      "start_ms": 13980,
+      "end_ms": 14120
+    },
+    {
+      "word": "supports",
+      "start_ms": 14120,
+      "end_ms": 14440
+    },
+    {
+      "word": "near-real-time",
+      "start_ms": 14440,
+      "end_ms": 15380
+    },
+    {
+      "word": "data",
+      "start_ms": 15380,
+      "end_ms": 15700
+    },
+    {
+      "word": "analytics.",
+      "start_ms": 15700,
+      "end_ms": 16950
+    }
+  ]
+}

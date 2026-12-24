@@ -1,0 +1,122 @@
+{
+  "scene_id": "scene_044",
+  "sequence_index": 44,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "b2a6a9e4b84f97bbb7d023a21560ee3e",
+  "duration_ms": 10075,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Formats'",
+      "start_ms": 0,
+      "end_ms": 680
+    },
+    {
+      "word": "consistency",
+      "start_ms": 840,
+      "end_ms": 1320
+    },
+    {
+      "word": "security",
+      "start_ms": 1320,
+      "end_ms": 2020
+    },
+    {
+      "word": "skills",
+      "start_ms": 2020,
+      "end_ms": 2640
+    },
+    {
+      "word": "cost",
+      "start_ms": 2640,
+      "end_ms": 3220
+    },
+    {
+      "word": "data",
+      "start_ms": 3220,
+      "end_ms": 3580
+    },
+    {
+      "word": "flows",
+      "start_ms": 3580,
+      "end_ms": 3920
+    },
+    {
+      "word": "from",
+      "start_ms": 3920,
+      "end_ms": 4340
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 4340,
+      "end_ms": 5120
+    },
+    {
+      "word": "to",
+      "start_ms": 5120,
+      "end_ms": 5580
+    },
+    {
+      "word": "Spark",
+      "start_ms": 5580,
+      "end_ms": 5880
+    },
+    {
+      "word": "to",
+      "start_ms": 5880,
+      "end_ms": 6060
+    },
+    {
+      "word": "NoSQL.",
+      "start_ms": 6060,
+      "end_ms": 6500
+    },
+    {
+      "word": "At",
+      "start_ms": 7120,
+      "end_ms": 7340
+    },
+    {
+      "word": "every",
+      "start_ms": 7340,
+      "end_ms": 7620
+    },
+    {
+      "word": "arrow,",
+      "start_ms": 7620,
+      "end_ms": 7920
+    },
+    {
+      "word": "the",
+      "start_ms": 8100,
+      "end_ms": 8140
+    },
+    {
+      "word": "listed",
+      "start_ms": 8140,
+      "end_ms": 8380
+    },
+    {
+      "word": "challenges",
+      "start_ms": 8380,
+      "end_ms": 8880
+    },
+    {
+      "word": "can",
+      "start_ms": 8880,
+      "end_ms": 9160
+    },
+    {
+      "word": "appear.",
+      "start_ms": 9160,
+      "end_ms": 10075
+    }
+  ]
+}

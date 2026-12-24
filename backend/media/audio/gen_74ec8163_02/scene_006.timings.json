@@ -1,0 +1,207 @@
+{
+  "scene_id": "scene_006",
+  "sequence_index": 6,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "963e7cf6b088141224542177318fa53d",
+  "duration_ms": 16975,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "HDFS",
+      "start_ms": 380,
+      "end_ms": 1060
+    },
+    {
+      "word": "is",
+      "start_ms": 1060,
+      "end_ms": 1320
+    },
+    {
+      "word": "built",
+      "start_ms": 1320,
+      "end_ms": 1540
+    },
+    {
+      "word": "for",
+      "start_ms": 1540,
+      "end_ms": 1760
+    },
+    {
+      "word": "big",
+      "start_ms": 1760,
+      "end_ms": 1920
+    },
+    {
+      "word": "data",
+      "start_ms": 1920,
+      "end_ms": 2260
+    },
+    {
+      "word": "on",
+      "start_ms": 2260,
+      "end_ms": 2500
+    },
+    {
+      "word": "many",
+      "start_ms": 2500,
+      "end_ms": 2700
+    },
+    {
+      "word": "machines.",
+      "start_ms": 2700,
+      "end_ms": 3440
+    },
+    {
+      "word": "Traditional",
+      "start_ms": 3440,
+      "end_ms": 4140
+    },
+    {
+      "word": "file",
+      "start_ms": 4140,
+      "end_ms": 4460
+    },
+    {
+      "word": "systems,",
+      "start_ms": 4460,
+      "end_ms": 5040
+    },
+    {
+      "word": "like",
+      "start_ms": 5040,
+      "end_ms": 5440
+    },
+    {
+      "word": "on",
+      "start_ms": 5440,
+      "end_ms": 5580
+    },
+    {
+      "word": "your",
+      "start_ms": 5580,
+      "end_ms": 5680
+    },
+    {
+      "word": "laptop,",
+      "start_ms": 5680,
+      "end_ms": 6340
+    },
+    {
+      "word": "are",
+      "start_ms": 6340,
+      "end_ms": 6600
+    },
+    {
+      "word": "built",
+      "start_ms": 6600,
+      "end_ms": 6820
+    },
+    {
+      "word": "for",
+      "start_ms": 6820,
+      "end_ms": 7060
+    },
+    {
+      "word": "one",
+      "start_ms": 7060,
+      "end_ms": 7220
+    },
+    {
+      "word": "machine.",
+      "start_ms": 7220,
+      "end_ms": 7800
+    },
+    {
+      "word": "Explanation",
+      "start_ms": 8300,
+      "end_ms": 9060
+    },
+    {
+      "word": "from",
+      "start_ms": 9060,
+      "end_ms": 9320
+    },
+    {
+      "word": "Xero",
+      "start_ms": 9320,
+      "end_ms": 9640
+    },
+    {
+      "word": "traditional",
+      "start_ms": 9640,
+      "end_ms": 10180
+    },
+    {
+      "word": "file",
+      "start_ms": 10180,
+      "end_ms": 10520
+    },
+    {
+      "word": "system",
+      "start_ms": 10520,
+      "end_ms": 10960
+    },
+    {
+      "word": "stores",
+      "start_ms": 10960,
+      "end_ms": 11820
+    },
+    {
+      "word": "files",
+      "start_ms": 11820,
+      "end_ms": 12260
+    },
+    {
+      "word": "on",
+      "start_ms": 12260,
+      "end_ms": 12480
+    },
+    {
+      "word": "the",
+      "start_ms": 12480,
+      "end_ms": 12600
+    },
+    {
+      "word": "disk",
+      "start_ms": 12600,
+      "end_ms": 12860
+    },
+    {
+      "word": "of",
+      "start_ms": 12860,
+      "end_ms": 13060
+    },
+    {
+      "word": "one",
+      "start_ms": 13060,
+      "end_ms": 13300
+    },
+    {
+      "word": "computer,",
+      "start_ms": 13300,
+      "end_ms": 14020
+    },
+    {
+      "word": "e.g.",
+      "start_ms": 14020,
+      "end_ms": 14680
+    },
+    {
+      "word": "NTFS,",
+      "start_ms": 14680,
+      "end_ms": 15900
+    },
+    {
+      "word": "XT4.",
+      "start_ms": 15900,
+      "end_ms": 16975
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "scene_id": "scene_019",
+  "sequence_index": 19,
+  "lesson_key": "gen_74ec8163_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "4b3059d5c2c5b4d49761011a8f01b2a1",
+  "duration_ms": 13025,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Main",
+      "start_ms": 0,
+      "end_ms": 520
+    },
+    {
+      "word": "answer",
+      "start_ms": 520,
+      "end_ms": 980
+    },
+    {
+      "word": "9",
+      "start_ms": 980,
+      "end_ms": 1400
+    },
+    {
+      "word": "marks",
+      "start_ms": 1400,
+      "end_ms": 1740
+    },
+    {
+      "word": "write",
+      "start_ms": 1740,
+      "end_ms": 2040
+    },
+    {
+      "word": "this",
+      "start_ms": 2040,
+      "end_ms": 2280
+    },
+    {
+      "word": "in",
+      "start_ms": 2280,
+      "end_ms": 2480
+    },
+    {
+      "word": "the",
+      "start_ms": 2480,
+      "end_ms": 2600
+    },
+    {
+      "word": "exam,",
+      "start_ms": 2600,
+      "end_ms": 2940
+    },
+    {
+      "word": "111",
+      "start_ms": 3500,
+      "end_ms": 4200
+    },
+    {
+      "word": "words.",
+      "start_ms": 4200,
+      "end_ms": 4680
+    },
+    {
+      "word": "Data",
+      "start_ms": 5140,
+      "end_ms": 5320
+    },
+    {
+      "word": "connectivity",
+      "start_ms": 5320,
+      "end_ms": 5900
+    },
+    {
+      "word": "means",
+      "start_ms": 5900,
+      "end_ms": 6440
+    },
+    {
+      "word": "linking",
+      "start_ms": 6440,
+      "end_ms": 6840
+    },
+    {
+      "word": "Tableau",
+      "start_ms": 6840,
+      "end_ms": 7460
+    },
+    {
+      "word": "to",
+      "start_ms": 7460,
+      "end_ms": 7660
+    },
+    {
+      "word": "multiple",
+      "start_ms": 7660,
+      "end_ms": 8000
+    },
+    {
+      "word": "data",
+      "start_ms": 8000,
+      "end_ms": 8400
+    },
+    {
+      "word": "sources",
+      "start_ms": 8400,
+      "end_ms": 8840
+    },
+    {
+      "word": "so",
+      "start_ms": 8840,
+      "end_ms": 9400
+    },
+    {
+      "word": "they",
+      "start_ms": 9400,
+      "end_ms": 9560
+    },
+    {
+      "word": "can",
+      "start_ms": 9560,
+      "end_ms": 9680
+    },
+    {
+      "word": "be",
+      "start_ms": 9680,
+      "end_ms": 9800
+    },
+    {
+      "word": "analyzed",
+      "start_ms": 9800,
+      "end_ms": 10200
+    },
+    {
+      "word": "together.",
+      "start_ms": 10200,
+      "end_ms": 10760
+    },
+    {
+      "word": "Importance",
+      "start_ms": 11460,
+      "end_ms": 12120
+    },
+    {
+      "word": "1.",
+      "start_ms": 12120,
+      "end_ms": 13025
+    }
+  ]
+}

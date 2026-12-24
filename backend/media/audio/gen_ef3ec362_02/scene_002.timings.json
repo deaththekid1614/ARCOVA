@@ -1,0 +1,177 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_ef3ec362_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "9e6bdfa18b6aff0ef39590200cae2efd",
+  "duration_ms": 15000,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Module",
+      "start_ms": 0,
+      "end_ms": 540
+    },
+    {
+      "word": "2,",
+      "start_ms": 540,
+      "end_ms": 880
+    },
+    {
+      "word": "B3,",
+      "start_ms": 1100,
+      "end_ms": 1440
+    },
+    {
+      "word": "analyze",
+      "start_ms": 1980,
+      "end_ms": 2260
+    },
+    {
+      "word": "the",
+      "start_ms": 2260,
+      "end_ms": 2580
+    },
+    {
+      "word": "core",
+      "start_ms": 2580,
+      "end_ms": 2780
+    },
+    {
+      "word": "components",
+      "start_ms": 2780,
+      "end_ms": 3220
+    },
+    {
+      "word": "of",
+      "start_ms": 3220,
+      "end_ms": 3460
+    },
+    {
+      "word": "the",
+      "start_ms": 3460,
+      "end_ms": 3640
+    },
+    {
+      "word": "HADUP",
+      "start_ms": 3640,
+      "end_ms": 3900
+    },
+    {
+      "word": "ecosystem",
+      "start_ms": 3900,
+      "end_ms": 4520
+    },
+    {
+      "word": "and",
+      "start_ms": 4520,
+      "end_ms": 5120
+    },
+    {
+      "word": "examine",
+      "start_ms": 5120,
+      "end_ms": 5520
+    },
+    {
+      "word": "their",
+      "start_ms": 5520,
+      "end_ms": 5740
+    },
+    {
+      "word": "roles",
+      "start_ms": 5740,
+      "end_ms": 6000
+    },
+    {
+      "word": "in",
+      "start_ms": 6000,
+      "end_ms": 6300
+    },
+    {
+      "word": "managing",
+      "start_ms": 6300,
+      "end_ms": 6720
+    },
+    {
+      "word": "and",
+      "start_ms": 6720,
+      "end_ms": 7060
+    },
+    {
+      "word": "processing",
+      "start_ms": 7060,
+      "end_ms": 7540
+    },
+    {
+      "word": "big",
+      "start_ms": 7540,
+      "end_ms": 7920
+    },
+    {
+      "word": "data.",
+      "start_ms": 7920,
+      "end_ms": 8280
+    },
+    {
+      "word": "Module",
+      "start_ms": 9040,
+      "end_ms": 9380
+    },
+    {
+      "word": "2,",
+      "start_ms": 9380,
+      "end_ms": 9760
+    },
+    {
+      "word": "B4,",
+      "start_ms": 10120,
+      "end_ms": 10500
+    },
+    {
+      "word": "compare",
+      "start_ms": 10660,
+      "end_ms": 10960
+    },
+    {
+      "word": "and",
+      "start_ms": 10960,
+      "end_ms": 11360
+    },
+    {
+      "word": "contrast",
+      "start_ms": 11360,
+      "end_ms": 11760
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 11760,
+      "end_ms": 12760
+    },
+    {
+      "word": "and",
+      "start_ms": 12760,
+      "end_ms": 13240
+    },
+    {
+      "word": "traditional",
+      "start_ms": 13240,
+      "end_ms": 13640
+    },
+    {
+      "word": "file",
+      "start_ms": 13640,
+      "end_ms": 13920
+    },
+    {
+      "word": "systems.",
+      "start_ms": 13920,
+      "end_ms": 15000
+    }
+  ]
+}

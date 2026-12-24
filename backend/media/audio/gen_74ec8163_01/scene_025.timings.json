@@ -1,0 +1,187 @@
+{
+  "scene_id": "scene_025",
+  "sequence_index": 25,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "0bc0d0b01c2aa46f49ffdd630d8cfccb",
+  "duration_ms": 16825,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Real-life",
+      "start_ms": 320,
+      "end_ms": 800
+    },
+    {
+      "word": "example",
+      "start_ms": 800,
+      "end_ms": 1240
+    },
+    {
+      "word": "Facebook",
+      "start_ms": 1240,
+      "end_ms": 1700
+    },
+    {
+      "word": "Instagram.",
+      "start_ms": 1700,
+      "end_ms": 2160
+    },
+    {
+      "word": "Millions",
+      "start_ms": 2920,
+      "end_ms": 3280
+    },
+    {
+      "word": "of",
+      "start_ms": 3280,
+      "end_ms": 3460
+    },
+    {
+      "word": "photos",
+      "start_ms": 3460,
+      "end_ms": 3840
+    },
+    {
+      "word": "and",
+      "start_ms": 3840,
+      "end_ms": 4120
+    },
+    {
+      "word": "posts",
+      "start_ms": 4120,
+      "end_ms": 4540
+    },
+    {
+      "word": "every",
+      "start_ms": 4540,
+      "end_ms": 4880
+    },
+    {
+      "word": "minute",
+      "start_ms": 4880,
+      "end_ms": 5160
+    },
+    {
+      "word": "volume.",
+      "start_ms": 5160,
+      "end_ms": 5860
+    },
+    {
+      "word": "Uploaded",
+      "start_ms": 6280,
+      "end_ms": 6660
+    },
+    {
+      "word": "constantly,",
+      "start_ms": 6660,
+      "end_ms": 7460
+    },
+    {
+      "word": "velocity,",
+      "start_ms": 7460,
+      "end_ms": 8300
+    },
+    {
+      "word": "as",
+      "start_ms": 8300,
+      "end_ms": 8780
+    },
+    {
+      "word": "text,",
+      "start_ms": 8780,
+      "end_ms": 9360
+    },
+    {
+      "word": "images",
+      "start_ms": 9360,
+      "end_ms": 9760
+    },
+    {
+      "word": "and",
+      "start_ms": 9760,
+      "end_ms": 10060
+    },
+    {
+      "word": "video",
+      "start_ms": 10060,
+      "end_ms": 10340
+    },
+    {
+      "word": "variety.",
+      "start_ms": 10340,
+      "end_ms": 11180
+    },
+    {
+      "word": "Some",
+      "start_ms": 11580,
+      "end_ms": 11780
+    },
+    {
+      "word": "fake",
+      "start_ms": 11780,
+      "end_ms": 12160
+    },
+    {
+      "word": "or",
+      "start_ms": 12160,
+      "end_ms": 12320
+    },
+    {
+      "word": "spam,",
+      "start_ms": 12320,
+      "end_ms": 12920
+    },
+    {
+      "word": "veracity.",
+      "start_ms": 12920,
+      "end_ms": 13580
+    },
+    {
+      "word": "And",
+      "start_ms": 14140,
+      "end_ms": 14280
+    },
+    {
+      "word": "used",
+      "start_ms": 14280,
+      "end_ms": 14440
+    },
+    {
+      "word": "to",
+      "start_ms": 14440,
+      "end_ms": 14580
+    },
+    {
+      "word": "show",
+      "start_ms": 14580,
+      "end_ms": 14800
+    },
+    {
+      "word": "you",
+      "start_ms": 14800,
+      "end_ms": 14980
+    },
+    {
+      "word": "useful",
+      "start_ms": 14980,
+      "end_ms": 15340
+    },
+    {
+      "word": "ads",
+      "start_ms": 15340,
+      "end_ms": 15740
+    },
+    {
+      "word": "value.",
+      "start_ms": 15740,
+      "end_ms": 16825
+    }
+  ]
+}

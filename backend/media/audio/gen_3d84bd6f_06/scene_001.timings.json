@@ -1,0 +1,142 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_3d84bd6f_06",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "83255450d1e819bf9a5abd6da5037eb1",
+  "duration_ms": 11950,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Introduction",
+      "start_ms": 0,
+      "end_ms": 860
+    },
+    {
+      "word": "to",
+      "start_ms": 860,
+      "end_ms": 1080
+    },
+    {
+      "word": "Hive",
+      "start_ms": 1080,
+      "end_ms": 1380
+    },
+    {
+      "word": "Definition,",
+      "start_ms": 1380,
+      "end_ms": 1960
+    },
+    {
+      "word": "a",
+      "start_ms": 2340,
+      "end_ms": 2400
+    },
+    {
+      "word": "data",
+      "start_ms": 2400,
+      "end_ms": 2700
+    },
+    {
+      "word": "warehouse",
+      "start_ms": 2700,
+      "end_ms": 3140
+    },
+    {
+      "word": "infrastructure",
+      "start_ms": 3140,
+      "end_ms": 4000
+    },
+    {
+      "word": "built",
+      "start_ms": 4000,
+      "end_ms": 4600
+    },
+    {
+      "word": "on",
+      "start_ms": 4600,
+      "end_ms": 4840
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 4840,
+      "end_ms": 5280
+    },
+    {
+      "word": "for",
+      "start_ms": 5280,
+      "end_ms": 5420
+    },
+    {
+      "word": "querying",
+      "start_ms": 5420,
+      "end_ms": 5880
+    },
+    {
+      "word": "and",
+      "start_ms": 5880,
+      "end_ms": 6120
+    },
+    {
+      "word": "analyzing",
+      "start_ms": 6120,
+      "end_ms": 6640
+    },
+    {
+      "word": "large",
+      "start_ms": 6640,
+      "end_ms": 7100
+    },
+    {
+      "word": "-scale",
+      "start_ms": 7100,
+      "end_ms": 7440
+    },
+    {
+      "word": "data.",
+      "start_ms": 7440,
+      "end_ms": 7880
+    },
+    {
+      "word": "Target",
+      "start_ms": 8440,
+      "end_ms": 8820
+    },
+    {
+      "word": "users'",
+      "start_ms": 8820,
+      "end_ms": 9160
+    },
+    {
+      "word": "data",
+      "start_ms": 9420,
+      "end_ms": 9580
+    },
+    {
+      "word": "analysts",
+      "start_ms": 9580,
+      "end_ms": 10040
+    },
+    {
+      "word": "and",
+      "start_ms": 10040,
+      "end_ms": 10480
+    },
+    {
+      "word": "by",
+      "start_ms": 10480,
+      "end_ms": 10680
+    },
+    {
+      "word": "professionals.",
+      "start_ms": 10680,
+      "end_ms": 11950
+    }
+  ]
+}

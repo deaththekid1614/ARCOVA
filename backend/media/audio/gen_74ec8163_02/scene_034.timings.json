@@ -1,0 +1,227 @@
+{
+  "scene_id": "scene_034",
+  "sequence_index": 34,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "5ee1f30a97cf22adad541971f59dd11a",
+  "duration_ms": 18625,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Final",
+      "start_ms": 0,
+      "end_ms": 560
+    },
+    {
+      "word": "revision",
+      "start_ms": 560,
+      "end_ms": 920
+    },
+    {
+      "word": "name",
+      "start_ms": 920,
+      "end_ms": 1220
+    },
+    {
+      "word": "node",
+      "start_ms": 1220,
+      "end_ms": 1460
+    },
+    {
+      "word": "equals",
+      "start_ms": 1460,
+      "end_ms": 1880
+    },
+    {
+      "word": "metadata",
+      "start_ms": 1880,
+      "end_ms": 2240
+    },
+    {
+      "word": "master.",
+      "start_ms": 2240,
+      "end_ms": 3020
+    },
+    {
+      "word": "Data",
+      "start_ms": 3740,
+      "end_ms": 3880
+    },
+    {
+      "word": "node",
+      "start_ms": 3880,
+      "end_ms": 4120
+    },
+    {
+      "word": "equals",
+      "start_ms": 4120,
+      "end_ms": 4620
+    },
+    {
+      "word": "blocks",
+      "start_ms": 4620,
+      "end_ms": 4900
+    },
+    {
+      "word": "worker.",
+      "start_ms": 4900,
+      "end_ms": 5360
+    },
+    {
+      "word": "Client",
+      "start_ms": 5820,
+      "end_ms": 6260
+    },
+    {
+      "word": "asks",
+      "start_ms": 6260,
+      "end_ms": 6560
+    },
+    {
+      "word": "name",
+      "start_ms": 6560,
+      "end_ms": 6840
+    },
+    {
+      "word": "node,",
+      "start_ms": 6840,
+      "end_ms": 7120
+    },
+    {
+      "word": "then",
+      "start_ms": 7420,
+      "end_ms": 7700
+    },
+    {
+      "word": "reads",
+      "start_ms": 7700,
+      "end_ms": 8000
+    },
+    {
+      "word": "rights",
+      "start_ms": 8000,
+      "end_ms": 8320
+    },
+    {
+      "word": "on",
+      "start_ms": 8320,
+      "end_ms": 8540
+    },
+    {
+      "word": "data",
+      "start_ms": 8540,
+      "end_ms": 8700
+    },
+    {
+      "word": "nodes.",
+      "start_ms": 8700,
+      "end_ms": 9100
+    },
+    {
+      "word": "Heartbeats",
+      "start_ms": 9740,
+      "end_ms": 10160
+    },
+    {
+      "word": "Plus",
+      "start_ms": 10160,
+      "end_ms": 10360
+    },
+    {
+      "word": "Block",
+      "start_ms": 10360,
+      "end_ms": 10680
+    },
+    {
+      "word": "reports",
+      "start_ms": 10680,
+      "end_ms": 11080
+    },
+    {
+      "word": "plus",
+      "start_ms": 11080,
+      "end_ms": 11440
+    },
+    {
+      "word": "replication",
+      "start_ms": 11440,
+      "end_ms": 11940
+    },
+    {
+      "word": "equals",
+      "start_ms": 11940,
+      "end_ms": 12540
+    },
+    {
+      "word": "fault",
+      "start_ms": 12540,
+      "end_ms": 12960
+    },
+    {
+      "word": "tolerance.",
+      "start_ms": 12960,
+      "end_ms": 13440
+    },
+    {
+      "word": "Big",
+      "start_ms": 14220,
+      "end_ms": 14340
+    },
+    {
+      "word": "data",
+      "start_ms": 14340,
+      "end_ms": 14700
+    },
+    {
+      "word": "and",
+      "start_ms": 14700,
+      "end_ms": 14900
+    },
+    {
+      "word": "analytics",
+      "start_ms": 14900,
+      "end_ms": 15260
+    },
+    {
+      "word": "section",
+      "start_ms": 15260,
+      "end_ms": 15780
+    },
+    {
+      "word": "be",
+      "start_ms": 15780,
+      "end_ms": 16060
+    },
+    {
+      "word": "notes",
+      "start_ms": 16060,
+      "end_ms": 16300
+    },
+    {
+      "word": "page",
+      "start_ms": 16300,
+      "end_ms": 16820
+    },
+    {
+      "word": "12",
+      "start_ms": 16820,
+      "end_ms": 17160
+    },
+    {
+      "word": "of",
+      "start_ms": 17160,
+      "end_ms": 17440
+    },
+    {
+      "word": "38.",
+      "start_ms": 17440,
+      "end_ms": 18625
+    }
+  ]
+}

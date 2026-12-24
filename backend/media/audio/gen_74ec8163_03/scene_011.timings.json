@@ -1,0 +1,187 @@
+{
+  "scene_id": "scene_011",
+  "sequence_index": 11,
+  "lesson_key": "gen_74ec8163_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "1b1d05af50f6b6c895f0cc526c0369b6",
+  "duration_ms": 13600,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Real",
+      "start_ms": 0,
+      "end_ms": 480
+    },
+    {
+      "word": "-life",
+      "start_ms": 480,
+      "end_ms": 740
+    },
+    {
+      "word": "example",
+      "start_ms": 740,
+      "end_ms": 1260
+    },
+    {
+      "word": "marks",
+      "start_ms": 1260,
+      "end_ms": 1560
+    },
+    {
+      "word": "of",
+      "start_ms": 1560,
+      "end_ms": 1800
+    },
+    {
+      "word": "a",
+      "start_ms": 1800,
+      "end_ms": 1860
+    },
+    {
+      "word": "class.",
+      "start_ms": 1860,
+      "end_ms": 2220
+    },
+    {
+      "word": "View",
+      "start_ms": 2700,
+      "end_ms": 3000
+    },
+    {
+      "word": "shows",
+      "start_ms": 3000,
+      "end_ms": 3460
+    },
+    {
+      "word": "average",
+      "start_ms": 3460,
+      "end_ms": 3800
+    },
+    {
+      "word": "marks",
+      "start_ms": 3800,
+      "end_ms": 4160
+    },
+    {
+      "word": "per",
+      "start_ms": 4160,
+      "end_ms": 4380
+    },
+    {
+      "word": "class.",
+      "start_ms": 4380,
+      "end_ms": 4820
+    },
+    {
+      "word": "Exclude",
+      "start_ms": 5200,
+      "end_ms": 5680
+    },
+    {
+      "word": "class",
+      "start_ms": 5680,
+      "end_ms": 6000
+    },
+    {
+      "word": "gives",
+      "start_ms": 6000,
+      "end_ms": 6340
+    },
+    {
+      "word": "the",
+      "start_ms": 6340,
+      "end_ms": 6580
+    },
+    {
+      "word": "whole",
+      "start_ms": 6580,
+      "end_ms": 6740
+    },
+    {
+      "word": "school",
+      "start_ms": 6740,
+      "end_ms": 7020
+    },
+    {
+      "word": "average",
+      "start_ms": 7020,
+      "end_ms": 7500
+    },
+    {
+      "word": "on",
+      "start_ms": 7500,
+      "end_ms": 7740
+    },
+    {
+      "word": "the",
+      "start_ms": 7740,
+      "end_ms": 7860
+    },
+    {
+      "word": "same",
+      "start_ms": 7860,
+      "end_ms": 8140
+    },
+    {
+      "word": "chart.",
+      "start_ms": 8140,
+      "end_ms": 8540
+    },
+    {
+      "word": "Include",
+      "start_ms": 9160,
+      "end_ms": 9500
+    },
+    {
+      "word": "student",
+      "start_ms": 9500,
+      "end_ms": 9880
+    },
+    {
+      "word": "first",
+      "start_ms": 9880,
+      "end_ms": 10180
+    },
+    {
+      "word": "finds",
+      "start_ms": 10180,
+      "end_ms": 10640
+    },
+    {
+      "word": "each",
+      "start_ms": 10640,
+      "end_ms": 10920
+    },
+    {
+      "word": "student's",
+      "start_ms": 10920,
+      "end_ms": 11440
+    },
+    {
+      "word": "total,",
+      "start_ms": 11440,
+      "end_ms": 11720
+    },
+    {
+      "word": "then",
+      "start_ms": 12100,
+      "end_ms": 12240
+    },
+    {
+      "word": "averages",
+      "start_ms": 12240,
+      "end_ms": 12660
+    },
+    {
+      "word": "them.",
+      "start_ms": 12660,
+      "end_ms": 13600
+    }
+  ]
+}

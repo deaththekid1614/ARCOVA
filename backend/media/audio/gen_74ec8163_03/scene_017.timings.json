@@ -1,0 +1,192 @@
+{
+  "scene_id": "scene_017",
+  "sequence_index": 17,
+  "lesson_key": "gen_74ec8163_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "ddd0c61531e26f6c29a912572d12c312",
+  "duration_ms": 16075,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Excel",
+      "start_ms": 0,
+      "end_ms": 620
+    },
+    {
+      "word": "CSV",
+      "start_ms": 620,
+      "end_ms": 1280
+    },
+    {
+      "word": "files,",
+      "start_ms": 1280,
+      "end_ms": 1840
+    },
+    {
+      "word": "SQL",
+      "start_ms": 2220,
+      "end_ms": 2500
+    },
+    {
+      "word": "databases,",
+      "start_ms": 2500,
+      "end_ms": 2900
+    },
+    {
+      "word": "cloud",
+      "start_ms": 3680,
+      "end_ms": 3780
+    },
+    {
+      "word": "services,",
+      "start_ms": 3780,
+      "end_ms": 4300
+    },
+    {
+      "word": "big",
+      "start_ms": 4660,
+      "end_ms": 4740
+    },
+    {
+      "word": "data",
+      "start_ms": 4740,
+      "end_ms": 5040
+    },
+    {
+      "word": "platforms.",
+      "start_ms": 5040,
+      "end_ms": 5700
+    },
+    {
+      "word": "Connector,",
+      "start_ms": 6180,
+      "end_ms": 6820
+    },
+    {
+      "word": "a",
+      "start_ms": 7200,
+      "end_ms": 7300
+    },
+    {
+      "word": "built",
+      "start_ms": 7300,
+      "end_ms": 7540
+    },
+    {
+      "word": "-in",
+      "start_ms": 7540,
+      "end_ms": 7800
+    },
+    {
+      "word": "Tableau",
+      "start_ms": 7800,
+      "end_ms": 8220
+    },
+    {
+      "word": "option",
+      "start_ms": 8220,
+      "end_ms": 8600
+    },
+    {
+      "word": "to",
+      "start_ms": 8600,
+      "end_ms": 8820
+    },
+    {
+      "word": "link",
+      "start_ms": 8820,
+      "end_ms": 9000
+    },
+    {
+      "word": "to",
+      "start_ms": 9000,
+      "end_ms": 9200
+    },
+    {
+      "word": "one",
+      "start_ms": 9200,
+      "end_ms": 9360
+    },
+    {
+      "word": "type",
+      "start_ms": 9360,
+      "end_ms": 9600
+    },
+    {
+      "word": "of",
+      "start_ms": 9600,
+      "end_ms": 9780
+    },
+    {
+      "word": "source.",
+      "start_ms": 9780,
+      "end_ms": 9960
+    },
+    {
+      "word": "Live",
+      "start_ms": 10700,
+      "end_ms": 11020
+    },
+    {
+      "word": "connection,",
+      "start_ms": 11020,
+      "end_ms": 11500
+    },
+    {
+      "word": "Tableau",
+      "start_ms": 11940,
+      "end_ms": 12340
+    },
+    {
+      "word": "reads",
+      "start_ms": 12340,
+      "end_ms": 12620
+    },
+    {
+      "word": "the",
+      "start_ms": 12620,
+      "end_ms": 12860
+    },
+    {
+      "word": "source",
+      "start_ms": 12860,
+      "end_ms": 13080
+    },
+    {
+      "word": "directly,",
+      "start_ms": 13080,
+      "end_ms": 13620
+    },
+    {
+      "word": "so",
+      "start_ms": 13940,
+      "end_ms": 14140
+    },
+    {
+      "word": "data",
+      "start_ms": 14140,
+      "end_ms": 14440
+    },
+    {
+      "word": "is",
+      "start_ms": 14440,
+      "end_ms": 14720
+    },
+    {
+      "word": "always",
+      "start_ms": 14720,
+      "end_ms": 15040
+    },
+    {
+      "word": "current.",
+      "start_ms": 15040,
+      "end_ms": 16075
+    }
+  ]
+}

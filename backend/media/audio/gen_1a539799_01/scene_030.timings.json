@@ -1,0 +1,207 @@
+{
+  "scene_id": "scene_030",
+  "sequence_index": 30,
+  "lesson_key": "gen_1a539799_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "03debd6b29577094bdd3e1a2125fa684",
+  "duration_ms": 18700,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Problem,",
+      "start_ms": 340,
+      "end_ms": 680
+    },
+    {
+      "word": "old",
+      "start_ms": 680,
+      "end_ms": 1000
+    },
+    {
+      "word": "batch",
+      "start_ms": 1000,
+      "end_ms": 1340
+    },
+    {
+      "word": "tools",
+      "start_ms": 1340,
+      "end_ms": 1680
+    },
+    {
+      "word": "are",
+      "start_ms": 1680,
+      "end_ms": 1900
+    },
+    {
+      "word": "too",
+      "start_ms": 1900,
+      "end_ms": 2100
+    },
+    {
+      "word": "slow.",
+      "start_ms": 2100,
+      "end_ms": 2640
+    },
+    {
+      "word": "Variety",
+      "start_ms": 3000,
+      "end_ms": 3460
+    },
+    {
+      "word": "equals",
+      "start_ms": 3460,
+      "end_ms": 3760
+    },
+    {
+      "word": "how",
+      "start_ms": 3760,
+      "end_ms": 4020
+    },
+    {
+      "word": "many",
+      "start_ms": 4020,
+      "end_ms": 4260
+    },
+    {
+      "word": "types",
+      "start_ms": 4260,
+      "end_ms": 4500
+    },
+    {
+      "word": "of",
+      "start_ms": 4500,
+      "end_ms": 4660
+    },
+    {
+      "word": "data.",
+      "start_ms": 4660,
+      "end_ms": 5060
+    },
+    {
+      "word": "Problem,",
+      "start_ms": 5440,
+      "end_ms": 5940
+    },
+    {
+      "word": "not",
+      "start_ms": 5940,
+      "end_ms": 6280
+    },
+    {
+      "word": "everything",
+      "start_ms": 6280,
+      "end_ms": 6600
+    },
+    {
+      "word": "fits",
+      "start_ms": 6600,
+      "end_ms": 6980
+    },
+    {
+      "word": "in",
+      "start_ms": 6980,
+      "end_ms": 7180
+    },
+    {
+      "word": "rows",
+      "start_ms": 7180,
+      "end_ms": 7480
+    },
+    {
+      "word": "and",
+      "start_ms": 7480,
+      "end_ms": 7780
+    },
+    {
+      "word": "columns.",
+      "start_ms": 7780,
+      "end_ms": 8140
+    },
+    {
+      "word": "Structured",
+      "start_ms": 8920,
+      "end_ms": 9280
+    },
+    {
+      "word": "tables",
+      "start_ms": 9280,
+      "end_ms": 9740
+    },
+    {
+      "word": "with",
+      "start_ms": 9740,
+      "end_ms": 10000
+    },
+    {
+      "word": "fixed",
+      "start_ms": 10000,
+      "end_ms": 10300
+    },
+    {
+      "word": "columns.",
+      "start_ms": 10300,
+      "end_ms": 10980
+    },
+    {
+      "word": "Semi-structured",
+      "start_ms": 11420,
+      "end_ms": 12120
+    },
+    {
+      "word": "equals",
+      "start_ms": 12120,
+      "end_ms": 12600
+    },
+    {
+      "word": "flexible,",
+      "start_ms": 12600,
+      "end_ms": 13340
+    },
+    {
+      "word": "e.g.",
+      "start_ms": 13340,
+      "end_ms": 14060
+    },
+    {
+      "word": "JSON,",
+      "start_ms": 14060,
+      "end_ms": 14820
+    },
+    {
+      "word": "logs.",
+      "start_ms": 14820,
+      "end_ms": 15560
+    },
+    {
+      "word": "Unstructured",
+      "start_ms": 15880,
+      "end_ms": 16420
+    },
+    {
+      "word": "equals",
+      "start_ms": 16420,
+      "end_ms": 16840
+    },
+    {
+      "word": "no",
+      "start_ms": 16840,
+      "end_ms": 17080
+    },
+    {
+      "word": "format,",
+      "start_ms": 17080,
+      "end_ms": 17780
+    },
+    {
+      "word": "e.g.",
+      "start_ms": 17780,
+      "end_ms": 18700
+    }
+  ]
+}

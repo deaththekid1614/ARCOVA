@@ -1,0 +1,172 @@
+{
+  "scene_id": "scene_010",
+  "sequence_index": 10,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "fbed48e84570855bc25163793489fe55",
+  "duration_ms": 16575,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Feature",
+      "start_ms": 0,
+      "end_ms": 540
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 540,
+      "end_ms": 1300
+    },
+    {
+      "word": "traditional",
+      "start_ms": 1300,
+      "end_ms": 1800
+    },
+    {
+      "word": "file",
+      "start_ms": 1800,
+      "end_ms": 2100
+    },
+    {
+      "word": "system",
+      "start_ms": 2100,
+      "end_ms": 2460
+    },
+    {
+      "word": "storage",
+      "start_ms": 2460,
+      "end_ms": 2840
+    },
+    {
+      "word": "distributed",
+      "start_ms": 2840,
+      "end_ms": 3540
+    },
+    {
+      "word": "across",
+      "start_ms": 3540,
+      "end_ms": 3900
+    },
+    {
+      "word": "many",
+      "start_ms": 3900,
+      "end_ms": 4220
+    },
+    {
+      "word": "machines",
+      "start_ms": 4220,
+      "end_ms": 4580
+    },
+    {
+      "word": "single",
+      "start_ms": 4580,
+      "end_ms": 5060
+    },
+    {
+      "word": "machine",
+      "start_ms": 5060,
+      "end_ms": 5400
+    },
+    {
+      "word": "disk",
+      "start_ms": 5400,
+      "end_ms": 5840
+    },
+    {
+      "word": "scalability",
+      "start_ms": 5840,
+      "end_ms": 6600
+    },
+    {
+      "word": "horizontal,",
+      "start_ms": 6600,
+      "end_ms": 7200
+    },
+    {
+      "word": "add",
+      "start_ms": 7540,
+      "end_ms": 8040
+    },
+    {
+      "word": "machines,",
+      "start_ms": 8040,
+      "end_ms": 8640
+    },
+    {
+      "word": "vertical",
+      "start_ms": 8940,
+      "end_ms": 9420
+    },
+    {
+      "word": "bigger",
+      "start_ms": 9420,
+      "end_ms": 9740
+    },
+    {
+      "word": "machine,",
+      "start_ms": 9740,
+      "end_ms": 10260
+    },
+    {
+      "word": "fault",
+      "start_ms": 10760,
+      "end_ms": 10900
+    },
+    {
+      "word": "tolerance",
+      "start_ms": 10900,
+      "end_ms": 11380
+    },
+    {
+      "word": "block",
+      "start_ms": 11380,
+      "end_ms": 11700
+    },
+    {
+      "word": "replication",
+      "start_ms": 11700,
+      "end_ms": 12300
+    },
+    {
+      "word": "limited,",
+      "start_ms": 12300,
+      "end_ms": 12820
+    },
+    {
+      "word": "backups",
+      "start_ms": 13400,
+      "end_ms": 13760
+    },
+    {
+      "word": "raid",
+      "start_ms": 13760,
+      "end_ms": 14120
+    },
+    {
+      "word": "block",
+      "start_ms": 14120,
+      "end_ms": 14460
+    },
+    {
+      "word": "size",
+      "start_ms": 14460,
+      "end_ms": 14820
+    },
+    {
+      "word": "large",
+      "start_ms": 14820,
+      "end_ms": 15260
+    },
+    {
+      "word": "eG.",
+      "start_ms": 15260,
+      "end_ms": 16575
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "scene_id": "scene_010",
+  "sequence_index": 10,
+  "lesson_key": "gen_3d84bd6f_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "d7747b8ea7d38f5ff0478c64151e90ac",
+  "duration_ms": 11000,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Motivation",
+      "start_ms": 340,
+      "end_ms": 880
+    },
+    {
+      "word": "need",
+      "start_ms": 880,
+      "end_ms": 1200
+    },
+    {
+      "word": "for",
+      "start_ms": 1200,
+      "end_ms": 1500
+    },
+    {
+      "word": "big",
+      "start_ms": 1500,
+      "end_ms": 1700
+    },
+    {
+      "word": "data",
+      "start_ms": 1700,
+      "end_ms": 2020
+    },
+    {
+      "word": "technologies,",
+      "start_ms": 2020,
+      "end_ms": 2980
+    },
+    {
+      "word": "traditional",
+      "start_ms": 2980,
+      "end_ms": 3600
+    },
+    {
+      "word": "database",
+      "start_ms": 3600,
+      "end_ms": 4140
+    },
+    {
+      "word": "limitations,",
+      "start_ms": 4140,
+      "end_ms": 5340
+    },
+    {
+      "word": "limited",
+      "start_ms": 5500,
+      "end_ms": 5780
+    },
+    {
+      "word": "scalability",
+      "start_ms": 5780,
+      "end_ms": 6500
+    },
+    {
+      "word": "performance",
+      "start_ms": 6500,
+      "end_ms": 7040
+    },
+    {
+      "word": "bottlenecks,",
+      "start_ms": 7040,
+      "end_ms": 8220
+    },
+    {
+      "word": "high",
+      "start_ms": 8220,
+      "end_ms": 8440
+    },
+    {
+      "word": "infrastructure",
+      "start_ms": 8440,
+      "end_ms": 8940
+    },
+    {
+      "word": "costs",
+      "start_ms": 8940,
+      "end_ms": 9580
+    },
+    {
+      "word": "difficulty.",
+      "start_ms": 9580,
+      "end_ms": 11000
+    }
+  ]
+}

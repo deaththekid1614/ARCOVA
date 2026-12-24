@@ -11,6 +11,7 @@ from typing import Any
 
 from app.config import settings
 from app.services.media import get_media_root
+from app.services.video_qa import run_video_qa
 
 _VTT_TIME_RE = re.compile(r"(\d{2}):(\d{2}):(\d{2})\.(\d{3})")
 
@@ -48,6 +49,9 @@ class AssemblyResult:
     total_duration_ms: int
     assembled_audio_key: str | None
     assembled_subtitle_key: str
+    assembled_video_key: str | None = None
+    assembled_srt_key: str | None = None
+    video_qa: dict[str, Any] = field(default_factory=dict)
     scenes: list[AssembledSceneResult] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
@@ -58,6 +62,9 @@ class AssemblyResult:
             "total_duration_ms": self.total_duration_ms,
             "assembled_audio_key": self.assembled_audio_key,
             "assembled_subtitle_key": self.assembled_subtitle_key,
+            "assembled_video_key": self.assembled_video_key,
+            "assembled_srt_key": self.assembled_srt_key,
+            "video_qa": self.video_qa,
             "scenes": [s.to_dict() for s in self.scenes],
             "warnings": list(self.warnings),
         }
@@ -344,6 +351,24 @@ def _build_combined_vtt(
     return "WEBVTT\n\n" + "\n".join(cue_lines)
 
 
+def _vtt_to_srt(vtt_text: str) -> str:
+    output: list[str] = []
+    cue_index = 0
+    for start_ms, end_ms, cue_text in _parse_vtt_cues(vtt_text):
+        if not cue_text.strip():
+            continue
+        cue_index += 1
+        output.extend(
+            [
+                str(cue_index),
+                f"{_fmt_vtt(start_ms).replace('.', ',')} --> {_fmt_vtt(end_ms).replace('.', ',')}",
+                cue_text.strip(),
+                "",
+            ]
+        )
+    return "\n".join(output)
+
+
 def _combine_audio_mp3(
     *,
     audio_paths: list[Path],
@@ -388,6 +413,11 @@ def assemble_lesson_media(
         raise AssemblyError("lesson_key is required for assembly.")
     if not scenes:
         raise AssemblyError("At least one scene is required for assembly.")
+    video_engine = str(settings.VIDEO_ENGINE).strip().lower()
+    if video_engine not in {"ffmpeg", "ffmpeg_h264"}:
+        raise AssemblyError(
+            f"VIDEO_ENGINE '{video_engine}' is unavailable; configure ffmpeg."
+        )
 
     sorted_scenes = sorted(
         scenes,
@@ -484,6 +514,71 @@ def assemble_lesson_media(
     )
     combined_vtt_path.write_text(combined_vtt_text, encoding="utf-8")
 
+    combined_srt_key = f"subtitles/assembled/{lesson_key}/lesson.srt"
+    combined_srt_path = media_root / combined_srt_key
+    combined_srt_path.write_text(
+        _vtt_to_srt(combined_vtt_text),
+        encoding="utf-8",
+    )
+
+    final_video_key = f"video/assembled/{lesson_key}/lesson.mp4"
+    final_video_path = media_root / final_video_key
+    concat_list = final_video_path.with_suffix(".concat.txt")
+    concat_list.parent.mkdir(parents=True, exist_ok=True)
+    concat_list.write_text(
+        "\n".join(
+            f"file '{(media_root / result.assembled_video_key).as_posix()}'"
+            for result in scene_results
+            if result.assembled_video_key
+        ),
+        encoding="utf-8",
+    )
+    try:
+        _run(
+            [
+                _ffmpeg(),
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(concat_list),
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "23",
+                "-pix_fmt",
+                "yuv420p",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "128k",
+                "-movflags",
+                "+faststart",
+                str(final_video_path),
+            ],
+            "final lesson video concatenation",
+        )
+    finally:
+        concat_list.unlink(missing_ok=True)
+
+    video_qa = run_video_qa(
+        video_path=final_video_path,
+        subtitle_path=combined_vtt_path,
+        expected_duration_ms=total_duration_ms,
+    )
+    if not video_qa.passed:
+        failed = [item["message"] for item in video_qa.checks if not item["passed"]]
+        raise AssemblyError(
+            "Final lesson video QA failed: " + "; ".join(failed)
+        )
+
     for sr in scene_results:
         global_warnings.extend(f"{sr.scene_id}: {w}" for w in sr.warnings)
 
@@ -493,6 +588,9 @@ def assemble_lesson_media(
         total_duration_ms=total_duration_ms,
         assembled_audio_key=combined_audio_key if combined_audio_ok else None,
         assembled_subtitle_key=combined_vtt_key,
+        assembled_video_key=final_video_key,
+        assembled_srt_key=combined_srt_key,
+        video_qa=video_qa.to_dict(),
         scenes=scene_results,
         warnings=global_warnings,
     )

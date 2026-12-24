@@ -1,0 +1,127 @@
+{
+  "scene_id": "scene_009",
+  "sequence_index": 9,
+  "lesson_key": "gen_18f44481_05",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "f4df9b0834bd3879fe406291ae323f01",
+  "duration_ms": 13825,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Diagram",
+      "start_ms": 0,
+      "end_ms": 740
+    },
+    {
+      "word": "slash",
+      "start_ms": 740,
+      "end_ms": 1140
+    },
+    {
+      "word": "flowchart",
+      "start_ms": 1140,
+      "end_ms": 1700
+    },
+    {
+      "word": "volume",
+      "start_ms": 1700,
+      "end_ms": 2100
+    },
+    {
+      "word": "velocity",
+      "start_ms": 2100,
+      "end_ms": 2700
+    },
+    {
+      "word": "variety.",
+      "start_ms": 2700,
+      "end_ms": 3220
+    },
+    {
+      "word": "How",
+      "start_ms": 3640,
+      "end_ms": 3700
+    },
+    {
+      "word": "much?",
+      "start_ms": 3700,
+      "end_ms": 3980
+    },
+    {
+      "word": "How",
+      "start_ms": 4120,
+      "end_ms": 4220
+    },
+    {
+      "word": "fast?",
+      "start_ms": 4220,
+      "end_ms": 4520
+    },
+    {
+      "word": "What",
+      "start_ms": 5040,
+      "end_ms": 5200
+    },
+    {
+      "word": "types?",
+      "start_ms": 5200,
+      "end_ms": 5520
+    },
+    {
+      "word": "VVV++++++",
+      "start_ms": 7480,
+      "end_ms": 8340
+    },
+    {
+      "word": "HDFS.",
+      "start_ms": 8340,
+      "end_ms": 9200
+    },
+    {
+      "word": "Spark",
+      "start_ms": 9620,
+      "end_ms": 9940
+    },
+    {
+      "word": "no",
+      "start_ms": 9940,
+      "end_ms": 10380
+    },
+    {
+      "word": "-sql",
+      "start_ms": 10380,
+      "end_ms": 10820
+    },
+    {
+      "word": "slash",
+      "start_ms": 10820,
+      "end_ms": 11340
+    },
+    {
+      "word": "storage",
+      "start_ms": 11340,
+      "end_ms": 11780
+    },
+    {
+      "word": "streaming",
+      "start_ms": 11780,
+      "end_ms": 12500
+    },
+    {
+      "word": "data",
+      "start_ms": 12500,
+      "end_ms": 12940
+    },
+    {
+      "word": "lake.",
+      "start_ms": 12940,
+      "end_ms": 13825
+    }
+  ]
+}

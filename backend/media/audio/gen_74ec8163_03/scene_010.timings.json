@@ -1,0 +1,157 @@
+{
+  "scene_id": "scene_010",
+  "sequence_index": 10,
+  "lesson_key": "gen_74ec8163_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "98734bf1566ab558ae7742100fd88370",
+  "duration_ms": 11275,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Level",
+      "start_ms": 0,
+      "end_ms": 480
+    },
+    {
+      "word": "include",
+      "start_ms": 480,
+      "end_ms": 960
+    },
+    {
+      "word": "Move's",
+      "start_ms": 960,
+      "end_ms": 1500
+    },
+    {
+      "word": "Detail",
+      "start_ms": 1500,
+      "end_ms": 1780
+    },
+    {
+      "word": "Finer,",
+      "start_ms": 1780,
+      "end_ms": 2100
+    },
+    {
+      "word": "exclude",
+      "start_ms": 2520,
+      "end_ms": 2800
+    },
+    {
+      "word": "Moves",
+      "start_ms": 2800,
+      "end_ms": 3180
+    },
+    {
+      "word": "at",
+      "start_ms": 3180,
+      "end_ms": 3260
+    },
+    {
+      "word": "Courser,",
+      "start_ms": 3260,
+      "end_ms": 3680
+    },
+    {
+      "word": "and",
+      "start_ms": 3940,
+      "end_ms": 4180
+    },
+    {
+      "word": "Fixed",
+      "start_ms": 4180,
+      "end_ms": 4680
+    },
+    {
+      "word": "Stays",
+      "start_ms": 4680,
+      "end_ms": 4840
+    },
+    {
+      "word": "at",
+      "start_ms": 4840,
+      "end_ms": 5040
+    },
+    {
+      "word": "the",
+      "start_ms": 5040,
+      "end_ms": 5160
+    },
+    {
+      "word": "level",
+      "start_ms": 5160,
+      "end_ms": 5360
+    },
+    {
+      "word": "you",
+      "start_ms": 5360,
+      "end_ms": 5580
+    },
+    {
+      "word": "name.",
+      "start_ms": 5580,
+      "end_ms": 5880
+    },
+    {
+      "word": "Big",
+      "start_ms": 6600,
+      "end_ms": 6740
+    },
+    {
+      "word": "Data",
+      "start_ms": 6740,
+      "end_ms": 7080
+    },
+    {
+      "word": "and",
+      "start_ms": 7080,
+      "end_ms": 7280
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 7280,
+      "end_ms": 7640
+    },
+    {
+      "word": "section",
+      "start_ms": 7640,
+      "end_ms": 8140
+    },
+    {
+      "word": "be",
+      "start_ms": 8140,
+      "end_ms": 8440
+    },
+    {
+      "word": "notes,",
+      "start_ms": 8440,
+      "end_ms": 8660
+    },
+    {
+      "word": "page",
+      "start_ms": 9180,
+      "end_ms": 9360
+    },
+    {
+      "word": "15",
+      "start_ms": 9360,
+      "end_ms": 9880
+    },
+    {
+      "word": "of",
+      "start_ms": 9880,
+      "end_ms": 10140
+    },
+    {
+      "word": "38.",
+      "start_ms": 10140,
+      "end_ms": 11275
+    }
+  ]
+}

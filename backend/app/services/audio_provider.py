@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import io
 import math
 import re
 import struct
@@ -8,6 +9,8 @@ import wave
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
+
+import httpx
 
 from app.config import settings
 
@@ -229,6 +232,140 @@ class KokoroAudioProvider(AudioProvider):
         )
 
 
+def get_groq_api_settings() -> tuple[str, str]:
+    """Return Groq API settings without requiring a second key for the same account."""
+    key = (settings.AI_VOICE_API_KEY or "").strip()
+    base_url = (settings.AI_VOICE_API_BASE_URL or "").strip()
+    text_base_url = (settings.AI_TEXT_API_BASE_URL or "").strip()
+    if not key and "api.groq.com" in text_base_url.lower():
+        key = (settings.AI_TEXT_API_KEY or "").strip()
+        base_url = base_url or text_base_url
+    if not base_url:
+        base_url = "https://api.groq.com/openai/v1"
+    if not key:
+        raise AudioProviderError("Groq speech requires a configured Groq API key.")
+    if "api.groq.com" not in base_url.lower():
+        raise AudioProviderError("Groq speech must use the Groq OpenAI-compatible API base URL.")
+    return key, base_url.rstrip("/")
+
+
+def _split_orpheus_input(text: str, max_chars: int = 180) -> list[str]:
+    """Split narration at word boundaries under Groq Orpheus's 200-character cap."""
+    chunks: list[str] = []
+    current = ""
+    for word in re.findall(r"\S+", text):
+        if len(word) > max_chars:
+            raise AudioProviderError("A single narration token exceeds the speech provider limit.")
+        candidate = f"{current} {word}".strip()
+        if current and len(candidate) > max_chars:
+            chunks.append(current)
+            current = word
+        else:
+            current = candidate
+        if re.search(r"[.!?;:]$", current) and len(current) >= max_chars // 2:
+            chunks.append(current)
+            current = ""
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+class GroqOrpheusAudioProvider(AudioProvider):
+    """Low-latency hosted English TTS using Groq's Orpheus speech endpoint."""
+
+    name = "groq_orpheus"
+
+    def __init__(self) -> None:
+        self.model = settings.GROQ_TTS_MODEL
+
+    def synthesize_scene(
+        self,
+        *,
+        narration_text: str,
+        voice_profile: str,
+        target_duration_ms: int | None = None,
+        speed: float = 1.0,
+        master_wav_path: Path | None = None,
+    ) -> VoiceSynthesisResult:
+        text = " ".join((narration_text or "").split())
+        if not text:
+            raise AudioProviderError("Narration text cannot be empty.")
+        if master_wav_path is None:
+            raise AudioProviderError("GroqOrpheusAudioProvider requires master_wav_path.")
+
+        api_key, base_url = get_groq_api_settings()
+        voice = (
+            voice_profile.strip().lower()
+            if voice_profile.strip().lower() in {"autumn", "diana", "hannah", "austin", "daniel", "troy"}
+            else settings.GROQ_TTS_VOICE
+        )
+        chunks = _split_orpheus_input(text)
+        wave_frames: list[bytes] = []
+        wave_params: tuple[int, int, int, str, str] | None = None
+        total_frames = 0
+        byte_size = 0
+        try:
+            with httpx.Client(timeout=settings.AI_VOICE_TIMEOUT_SECONDS) as client:
+                for chunk in chunks:
+                    response = client.post(
+                        f"{base_url}/audio/speech",
+                        headers={"Authorization": f"Bearer {api_key}"},
+                        json={
+                            "model": self.model,
+                            "input": chunk,
+                            "voice": voice,
+                            "response_format": "wav",
+                        },
+                    )
+                    response.raise_for_status()
+                    byte_size += len(response.content)
+                    with wave.open(io.BytesIO(response.content), "rb") as wav:
+                        params = wav.getparams()
+                        current_params = (
+                            params.nchannels,
+                            params.sampwidth,
+                            params.framerate,
+                            params.comptype,
+                            params.compname,
+                        )
+                        if wave_params is None:
+                            wave_params = current_params
+                        elif current_params[:5] != wave_params[:5]:
+                            raise AudioProviderError("Groq returned inconsistent WAV formats between speech chunks.")
+                        frames = wav.readframes(params.nframes)
+                        wave_frames.append(frames)
+                        total_frames += params.nframes
+        except (httpx.HTTPError, OSError, wave.Error) as exc:
+            raise AudioProviderError("Groq Orpheus speech request failed.") from exc
+
+        if wave_params is None or not wave_frames:
+            raise AudioProviderError("Groq Orpheus returned no audio chunks.")
+        channels, sample_width, sample_rate, compression, compression_name = wave_params
+        if compression != "NONE":
+            raise AudioProviderError("Groq Orpheus returned a compressed WAV format that is not supported.")
+
+        master_wav_path.parent.mkdir(parents=True, exist_ok=True)
+        silence = b"\x00" * (int(sample_rate * 0.06) * channels * sample_width)
+        with wave.open(str(master_wav_path), "wb") as output:
+            output.setnchannels(channels)
+            output.setsampwidth(sample_width)
+            output.setframerate(sample_rate)
+            output.setcomptype(compression, compression_name)
+            output.writeframes(silence.join(wave_frames))
+
+        duration_ms = int(round(total_frames * 1000 / sample_rate)) + max(0, len(wave_frames) - 1) * 60
+        return VoiceSynthesisResult(
+            provider=self.name,
+            model=self.model,
+            duration_ms=duration_ms,
+            sample_rate=sample_rate,
+            channels=channels,
+            word_timings=[],
+            estimated_cost_usd=None,
+            raw_metadata={"voice": voice, "chunks": len(chunks), "byte_size": byte_size},
+        )
+
+
 class HostedTtsAudioProvider(AudioProvider):
     """Adapter slot for hosted TTS providers (selected via AI_VOICE_PROVIDER + AI_VOICE_API_KEY)."""
 
@@ -261,6 +398,8 @@ def get_audio_provider(provider_name: str | None = None) -> AudioProvider:
         return LocalSynthAudioProvider()
     if chosen in {"kokoro", "kokoro_tts"}:
         return KokoroAudioProvider()
+    if chosen in {"groq_orpheus", "orpheus", "groq_tts"}:
+        return GroqOrpheusAudioProvider()
     if chosen in {"hosted_tts", "hosted", "tts"}:
         return HostedTtsAudioProvider()
     raise AudioProviderError(f"Unknown AI_VOICE_PROVIDER '{chosen}'.")

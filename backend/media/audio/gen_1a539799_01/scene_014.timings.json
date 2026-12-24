@@ -1,0 +1,102 @@
+{
+  "scene_id": "scene_014",
+  "sequence_index": 14,
+  "lesson_key": "gen_1a539799_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "3fb682b5051c208ac50ab9ff526d0d89",
+  "duration_ms": 8575,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "B1",
+      "start_ms": 340,
+      "end_ms": 760
+    },
+    {
+      "word": "Module",
+      "start_ms": 760,
+      "end_ms": 1040
+    },
+    {
+      "word": "2,",
+      "start_ms": 1040,
+      "end_ms": 1580
+    },
+    {
+      "word": "Big",
+      "start_ms": 1580,
+      "end_ms": 2020
+    },
+    {
+      "word": "Data",
+      "start_ms": 2020,
+      "end_ms": 2300
+    },
+    {
+      "word": "Technologies,",
+      "start_ms": 2300,
+      "end_ms": 3000
+    },
+    {
+      "word": "Full",
+      "start_ms": 3000,
+      "end_ms": 3240
+    },
+    {
+      "word": "Question",
+      "start_ms": 3240,
+      "end_ms": 3680
+    },
+    {
+      "word": "B1.",
+      "start_ms": 3680,
+      "end_ms": 4340
+    },
+    {
+      "word": "Describe",
+      "start_ms": 4760,
+      "end_ms": 5300
+    },
+    {
+      "word": "big",
+      "start_ms": 5300,
+      "end_ms": 5540
+    },
+    {
+      "word": "data",
+      "start_ms": 5540,
+      "end_ms": 5880
+    },
+    {
+      "word": "and",
+      "start_ms": 5880,
+      "end_ms": 6160
+    },
+    {
+      "word": "identify",
+      "start_ms": 6160,
+      "end_ms": 6640
+    },
+    {
+      "word": "its",
+      "start_ms": 6640,
+      "end_ms": 6920
+    },
+    {
+      "word": "main",
+      "start_ms": 6920,
+      "end_ms": 7180
+    },
+    {
+      "word": "characteristics.",
+      "start_ms": 7180,
+      "end_ms": 8575
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "scene_id": "scene_050",
+  "sequence_index": 50,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "92b9861998c630c5d2f5d8443ff13c22",
+  "duration_ms": 13450,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "ingestion,",
+      "start_ms": 320,
+      "end_ms": 1200
+    },
+    {
+      "word": "escoup,",
+      "start_ms": 1200,
+      "end_ms": 2080
+    },
+    {
+      "word": "flume",
+      "start_ms": 2080,
+      "end_ms": 2300
+    },
+    {
+      "word": "plus",
+      "start_ms": 2300,
+      "end_ms": 2560
+    },
+    {
+      "word": "plus",
+      "start_ms": 2560,
+      "end_ms": 2780
+    },
+    {
+      "word": "layers",
+      "start_ms": 2780,
+      "end_ms": 3200
+    },
+    {
+      "word": "stack",
+      "start_ms": 3200,
+      "end_ms": 3580
+    },
+    {
+      "word": "from",
+      "start_ms": 3580,
+      "end_ms": 3780
+    },
+    {
+      "word": "ingestion",
+      "start_ms": 3780,
+      "end_ms": 4360
+    },
+    {
+      "word": "and",
+      "start_ms": 4360,
+      "end_ms": 4540
+    },
+    {
+      "word": "storage",
+      "start_ms": 4540,
+      "end_ms": 4840
+    },
+    {
+      "word": "at",
+      "start_ms": 4840,
+      "end_ms": 5080
+    },
+    {
+      "word": "the",
+      "start_ms": 5080,
+      "end_ms": 5140
+    },
+    {
+      "word": "bottom",
+      "start_ms": 5140,
+      "end_ms": 5420
+    },
+    {
+      "word": "to",
+      "start_ms": 5420,
+      "end_ms": 6000
+    },
+    {
+      "word": "querying",
+      "start_ms": 6000,
+      "end_ms": 6480
+    },
+    {
+      "word": "and",
+      "start_ms": 6480,
+      "end_ms": 6700
+    },
+    {
+      "word": "workflow",
+      "start_ms": 6700,
+      "end_ms": 7020
+    },
+    {
+      "word": "control",
+      "start_ms": 7020,
+      "end_ms": 7500
+    },
+    {
+      "word": "at",
+      "start_ms": 7500,
+      "end_ms": 7700
+    },
+    {
+      "word": "the",
+      "start_ms": 7700,
+      "end_ms": 7800
+    },
+    {
+      "word": "top.",
+      "start_ms": 7800,
+      "end_ms": 8280
+    },
+    {
+      "word": "Big",
+      "start_ms": 8700,
+      "end_ms": 8960
+    },
+    {
+      "word": "Data",
+      "start_ms": 8960,
+      "end_ms": 9240
+    },
+    {
+      "word": "and",
+      "start_ms": 9240,
+      "end_ms": 9520
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 9520,
+      "end_ms": 9920
+    },
+    {
+      "word": "section",
+      "start_ms": 9920,
+      "end_ms": 10380
+    },
+    {
+      "word": "B",
+      "start_ms": 10380,
+      "end_ms": 10880
+    },
+    {
+      "word": "notes",
+      "start_ms": 10880,
+      "end_ms": 11320
+    },
+    {
+      "word": "page",
+      "start_ms": 11320,
+      "end_ms": 11720
+    },
+    {
+      "word": "7",
+      "start_ms": 11720,
+      "end_ms": 12120
+    },
+    {
+      "word": "of",
+      "start_ms": 12120,
+      "end_ms": 12320
+    },
+    {
+      "word": "38.",
+      "start_ms": 12320,
+      "end_ms": 13450
+    }
+  ]
+}

@@ -256,6 +256,12 @@ def test_stage4_pipeline_end_to_end_and_regenerate_scene_audio():
     assert job_detail["telemetry"]["scene_count"] >= 1
     assert job_detail["telemetry"]["audio_qa_passed"] is True
     assert job_detail["telemetry"]["assembly_passed"] is True
+    assert job_detail["telemetry"]["stage_seconds"]["planning"] >= 0
+    assert job_detail["telemetry"]["stage_seconds"]["voice"] >= 0
+    assert job_detail["telemetry"]["stage_seconds"]["visual"] >= 0
+    assert job_detail["telemetry"]["stage_seconds"]["assembly"] >= 0
+    assert job_detail["telemetry"]["generation_total_seconds"] > 0
+    assert job_detail["telemetry"]["object_storage_uploads"] == 0
 
     course_id = job_detail["job"]["course_id"]
     assert course_id
@@ -265,16 +271,34 @@ def test_stage4_pipeline_end_to_end_and_regenerate_scene_audio():
     ).json()
     lesson = preview["modules"][0]["lessons"][0]
     scene = lesson["scenes"][0]
+    assert lesson["video_asset_key"].endswith("/lesson.mp4")
+    assert lesson["video_url"] and "token=" in lesson["video_url"]
+    assert lesson["subtitle_url"] and "token=" in lesson["subtitle_url"]
+    assert scene["video_url"] and "token=" in scene["video_url"]
+    assert scene["subtitle_url"] and "token=" in scene["subtitle_url"]
+    assert job_detail["assembly"]["lessons"]
+    lesson_assembly = next(iter(job_detail["assembly"]["lessons"].values()))
+    assert lesson_assembly["assembled_video_key"].endswith("/lesson.mp4")
+    assert lesson_assembly["video_qa"]["passed"] is True
     assert scene["audio_provider"] in {"kokoro", "local_synth"}
     assert scene["audio_cache_key"]
     assert len(scene["audio_qa"]) >= 1
     assert all(item["passed"] for item in scene["audio_qa"])
 
+    visual_resp = client.post(
+        f"/developer/scenes/{scene['id']}/regenerate-visual",
+        headers=op_headers,
+    )
+    assert visual_resp.status_code == 200, visual_resp.text
+    visual_data = visual_resp.json()
+    assert visual_data["scene_id"] == scene["scene_id"]
+    assert visual_data["video_url"] and "token=" in visual_data["video_url"]
+    assert visual_data["checksum_sha256"]
+
     # If real TTS (kokoro) is active, verify Whisper alignment produced real timings
     if scene["audio_provider"] == "kokoro":
         import json
-        from pathlib import Path
-        media_root = Path("media")
+        media_root = get_media_root()
         timings_path = media_root / scene["word_timings_key"]
         assert timings_path.is_file(), "Kokoro scene must have timings JSON"
         tdata = json.loads(timings_path.read_text(encoding="utf-8"))
@@ -307,3 +331,48 @@ def test_stage4_pipeline_end_to_end_and_regenerate_scene_audio():
     assert "Updated Stage 4 narration" in patched["narration_text"]
     assert patched["duration_ms"] > 0
     assert all(item["passed"] for item in patched["audio_qa"])
+
+    course_id = job_detail["job"]["course_id"]
+    approval = client.post(
+        f"/developer/courses/{course_id}/review",
+        headers=op_headers,
+        json={"decision": "approved", "notes": "Stage 5 end-to-end verification."},
+    )
+    assert approval.status_code == 200, approval.text
+    publish = client.post(
+        f"/developer/courses/{course_id}/publish",
+        headers=op_headers,
+    )
+    assert publish.status_code == 200, publish.text
+
+    student_login = client.post(
+        "/auth/login",
+        json={"email": "student1@arcova.edu", "password": "ArcovaPass123!"},
+    )
+    assert student_login.status_code == 200, student_login.text
+    student_headers = auth_headers(student_login.json()["access_token"])
+    enroll = client.post(
+        f"/developer/courses/{course_id}/enroll-student",
+        headers=op_headers,
+        json={"student_email": "student1@arcova.edu"},
+    )
+    assert enroll.status_code == 200, enroll.text
+    student_courses = client.get("/student/courses", headers=student_headers)
+    assert student_courses.status_code == 200, student_courses.text
+    published_course = next(
+        course for course in student_courses.json() if course["id"] == course_id
+    )
+    student_detail = client.get(
+        f"/student/courses/{published_course['id']}",
+        headers=student_headers,
+    )
+    assert student_detail.status_code == 200, student_detail.text
+    student_lesson_summary = student_detail.json()["modules"][0]["lessons"][0]
+    student_lesson_response = client.get(
+        f"/student/lessons/{student_lesson_summary['id']}",
+        headers=student_headers,
+    )
+    assert student_lesson_response.status_code == 200, student_lesson_response.text
+    student_lesson = student_lesson_response.json()
+    assert student_lesson["video_url"] and "token=" in student_lesson["video_url"]
+    assert student_lesson["subtitle_url"] and "token=" in student_lesson["subtitle_url"]

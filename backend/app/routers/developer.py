@@ -75,6 +75,7 @@ from app.schemas.developer import (
     ProcessStuckResponse,
     PublishActionResponse,
     RegenerateSceneAudioResponse,
+    RegenerateSceneVisualResponse,
     ReviewDecisionRequest,
     ReviewDecisionResponse,
     SourceDocumentSummary,
@@ -96,6 +97,11 @@ from app.services.generation_pipeline import (
 )
 from app.services.media import get_media_root
 from app.services.source_storage import SourceStorageError, save_source_file
+from app.services.visual_engine import (
+    VisualEngineError,
+    fallback_visual_spec,
+    render_scene_visual,
+)
 
 router = APIRouter(prefix="/developer", tags=["developer"])
 
@@ -304,6 +310,8 @@ def _serialize_scene(scene: LessonScene) -> DeveloperSceneItem:
         audio_model=model,
         audio_cache_key=cache_key,
         audio_url=_scene_audio_url(scene),
+        video_url=build_signed_media_url(scene.visual_asset_key),
+        subtitle_url=build_signed_media_url(scene.subtitle_asset_key),
         audio_qa=qa_items,
     )
 
@@ -367,6 +375,8 @@ def _serialize_lesson(db: Session, lesson: Lesson) -> DeveloperLessonItem:
         audio_asset_key=lesson.audio_asset_key,
         video_asset_key=lesson.video_asset_key,
         subtitle_asset_key=lesson.subtitle_asset_key,
+        video_url=build_signed_media_url(lesson.video_asset_key),
+        subtitle_url=build_signed_media_url(lesson.subtitle_asset_key),
         scenes=[_serialize_scene(s) for s in scenes],
         assessments=assessment_items,
     )
@@ -463,6 +473,11 @@ def _reassemble_lesson_media(db: Session, lesson_id: uuid.UUID) -> dict[str, Any
     ]
     try:
         res = assemble_lesson_media(lesson_key=lesson_key, scenes=scene_dicts)
+        if res.assembled_video_key:
+            lesson.video_asset_key = res.assembled_video_key
+        if res.assembled_audio_key:
+            lesson.audio_asset_key = res.assembled_audio_key
+        lesson.subtitle_asset_key = res.assembled_subtitle_key
         return res.to_dict()
     except AssemblyError:
         return None
@@ -1061,6 +1076,89 @@ def regenerate_scene_audio_endpoint(
         audio_cache_key=cache_key,
         audio_qa=_to_schema_audio_qa(qa_items),
         message="Scene audio regenerated and lesson media reassembled.",
+    )
+
+
+@router.post(
+    "/scenes/{scene_row_id}/regenerate-visual",
+    response_model=RegenerateSceneVisualResponse,
+)
+def regenerate_scene_visual_endpoint(
+    scene_row_id: uuid.UUID,
+    current_user: User = Depends(require_roles(*DEV_ROLES)),
+    db: Session = Depends(get_db),
+) -> RegenerateSceneVisualResponse:
+    scene = db.get(LessonScene, scene_row_id)
+    if scene is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Scene not found",
+        )
+
+    metadata = scene.director_metadata_json or {}
+    visual_spec = metadata.get("visual_spec") if isinstance(metadata, dict) else None
+    if not isinstance(visual_spec, dict):
+        visual_spec = fallback_visual_spec(scene.narration_text)
+    duration_ms = int(scene.duration_ms or scene.target_duration_ms or 0)
+    if duration_ms <= 0:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Scene audio duration is required before rendering a visual.",
+        )
+
+    lesson = db.get(Lesson, scene.lesson_id)
+    if lesson is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Parent lesson not found",
+        )
+    voice_parts = scene.voice_asset_key.split("/") if scene.voice_asset_key else []
+    lesson_key = (
+        voice_parts[1]
+        if len(voice_parts) > 1
+        else f"lesson_{lesson.id.hex[:8]}"
+    )
+
+    try:
+        rendered = render_scene_visual(
+            lesson_key=lesson_key,
+            scene_id=scene.scene_id,
+            visual_spec=visual_spec,
+            duration_ms=duration_ms,
+        )
+    except VisualEngineError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(exc),
+        ) from exc
+
+    scene.visual_asset_key = rendered.asset_key
+    result = _reassemble_lesson_media(db, scene.lesson_id)
+    if result is None:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Scene visual rendered, but lesson video assembly failed.",
+        )
+
+    record_audit(
+        db,
+        action="scene_visual_regenerated",
+        entity_type="lesson_scene",
+        entity_id=scene.id,
+        actor_id=current_user.id,
+        metadata={"scene_id": scene.scene_id, "cached": rendered.cached},
+    )
+    db.commit()
+    db.refresh(scene)
+    return RegenerateSceneVisualResponse(
+        scene_row_id=scene.id,
+        scene_id=scene.scene_id,
+        visual_asset_key=rendered.asset_key,
+        video_url=build_signed_media_url(rendered.asset_key),
+        duration_ms=rendered.duration_ms,
+        checksum_sha256=rendered.checksum_sha256,
+        cached=rendered.cached,
+        message="Scene visual regenerated and final lesson video reassembled.",
     )
 
 

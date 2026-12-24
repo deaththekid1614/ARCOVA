@@ -1,0 +1,192 @@
+{
+  "scene_id": "scene_008",
+  "sequence_index": 8,
+  "lesson_key": "gen_1a539799_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "cdacdfdd21b334a2b6581d5be10f9557",
+  "duration_ms": 18100,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Module",
+      "start_ms": 340,
+      "end_ms": 580
+    },
+    {
+      "word": "3b9",
+      "start_ms": 580,
+      "end_ms": 1300
+    },
+    {
+      "word": "analyze",
+      "start_ms": 1300,
+      "end_ms": 2040
+    },
+    {
+      "word": "the",
+      "start_ms": 2040,
+      "end_ms": 2320
+    },
+    {
+      "word": "challenges",
+      "start_ms": 2320,
+      "end_ms": 2760
+    },
+    {
+      "word": "associated",
+      "start_ms": 2760,
+      "end_ms": 3460
+    },
+    {
+      "word": "with",
+      "start_ms": 3460,
+      "end_ms": 3760
+    },
+    {
+      "word": "combining",
+      "start_ms": 3760,
+      "end_ms": 4220
+    },
+    {
+      "word": "data",
+      "start_ms": 4220,
+      "end_ms": 4600
+    },
+    {
+      "word": "from",
+      "start_ms": 4600,
+      "end_ms": 4900
+    },
+    {
+      "word": "heterogeneous",
+      "start_ms": 4900,
+      "end_ms": 5580
+    },
+    {
+      "word": "sources",
+      "start_ms": 5580,
+      "end_ms": 6040
+    },
+    {
+      "word": "and",
+      "start_ms": 6040,
+      "end_ms": 6740
+    },
+    {
+      "word": "discuss",
+      "start_ms": 6740,
+      "end_ms": 7120
+    },
+    {
+      "word": "how",
+      "start_ms": 7120,
+      "end_ms": 7400
+    },
+    {
+      "word": "Tableau",
+      "start_ms": 7400,
+      "end_ms": 7900
+    },
+    {
+      "word": "addresses",
+      "start_ms": 7900,
+      "end_ms": 8440
+    },
+    {
+      "word": "them.",
+      "start_ms": 8440,
+      "end_ms": 8880
+    },
+    {
+      "word": "Module",
+      "start_ms": 9240,
+      "end_ms": 9880
+    },
+    {
+      "word": "3b10",
+      "start_ms": 9880,
+      "end_ms": 10700
+    },
+    {
+      "word": "examine",
+      "start_ms": 10700,
+      "end_ms": 11600
+    },
+    {
+      "word": "the",
+      "start_ms": 11600,
+      "end_ms": 11760
+    },
+    {
+      "word": "role",
+      "start_ms": 11760,
+      "end_ms": 12020
+    },
+    {
+      "word": "of",
+      "start_ms": 12020,
+      "end_ms": 12280
+    },
+    {
+      "word": "visual",
+      "start_ms": 12280,
+      "end_ms": 12520
+    },
+    {
+      "word": "analytics",
+      "start_ms": 12520,
+      "end_ms": 13080
+    },
+    {
+      "word": "in",
+      "start_ms": 13080,
+      "end_ms": 13560
+    },
+    {
+      "word": "identifying",
+      "start_ms": 13560,
+      "end_ms": 14100
+    },
+    {
+      "word": "trends,",
+      "start_ms": 14100,
+      "end_ms": 14920
+    },
+    {
+      "word": "patterns,",
+      "start_ms": 14920,
+      "end_ms": 15700
+    },
+    {
+      "word": "and",
+      "start_ms": 15700,
+      "end_ms": 15900
+    },
+    {
+      "word": "anomalies",
+      "start_ms": 15900,
+      "end_ms": 16380
+    },
+    {
+      "word": "within",
+      "start_ms": 16380,
+      "end_ms": 16720
+    },
+    {
+      "word": "business",
+      "start_ms": 16720,
+      "end_ms": 17140
+    },
+    {
+      "word": "data.",
+      "start_ms": 17140,
+      "end_ms": 18100
+    }
+  ]
+}

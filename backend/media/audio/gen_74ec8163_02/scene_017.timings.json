@@ -1,0 +1,247 @@
+{
+  "scene_id": "scene_017",
+  "sequence_index": 17,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "aff5c57b11cb4175e61f6ac8d323c44d",
+  "duration_ms": 23475,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Important",
+      "start_ms": 0,
+      "end_ms": 700
+    },
+    {
+      "word": "exam",
+      "start_ms": 700,
+      "end_ms": 1100
+    },
+    {
+      "word": "keywords",
+      "start_ms": 1100,
+      "end_ms": 1560
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 1560,
+      "end_ms": 2420
+    },
+    {
+      "word": "distributed",
+      "start_ms": 2420,
+      "end_ms": 2980
+    },
+    {
+      "word": "block,",
+      "start_ms": 2980,
+      "end_ms": 3320
+    },
+    {
+      "word": "size",
+      "start_ms": 3820,
+      "end_ms": 3980
+    },
+    {
+      "word": "replication",
+      "start_ms": 3980,
+      "end_ms": 4500
+    },
+    {
+      "word": "horizontal",
+      "start_ms": 4500,
+      "end_ms": 5200
+    },
+    {
+      "word": "scaling",
+      "start_ms": 5200,
+      "end_ms": 5760
+    },
+    {
+      "word": "commodity",
+      "start_ms": 5760,
+      "end_ms": 6240
+    },
+    {
+      "word": "hardware",
+      "start_ms": 6240,
+      "end_ms": 6640
+    },
+    {
+      "word": "name",
+      "start_ms": 6640,
+      "end_ms": 6960
+    },
+    {
+      "word": "node",
+      "start_ms": 6960,
+      "end_ms": 7200
+    },
+    {
+      "word": "right",
+      "start_ms": 7200,
+      "end_ms": 7480
+    },
+    {
+      "word": "when",
+      "start_ms": 7480,
+      "end_ms": 7620
+    },
+    {
+      "word": "street",
+      "start_ms": 7620,
+      "end_ms": 7800
+    },
+    {
+      "word": "many",
+      "start_ms": 7800,
+      "end_ms": 8100
+    },
+    {
+      "word": "fault",
+      "start_ms": 8100,
+      "end_ms": 8400
+    },
+    {
+      "word": "tolerance",
+      "start_ms": 8400,
+      "end_ms": 8860
+    },
+    {
+      "word": "data",
+      "start_ms": 8860,
+      "end_ms": 9200
+    },
+    {
+      "word": "locality",
+      "start_ms": 9200,
+      "end_ms": 9800
+    },
+    {
+      "word": "quick",
+      "start_ms": 9800,
+      "end_ms": 10060
+    },
+    {
+      "word": "memory",
+      "start_ms": 10060,
+      "end_ms": 10340
+    },
+    {
+      "word": "trick,",
+      "start_ms": 10340,
+      "end_ms": 10860
+    },
+    {
+      "word": "DSF",
+      "start_ms": 11280,
+      "end_ms": 11680
+    },
+    {
+      "word": "BHA,",
+      "start_ms": 11680,
+      "end_ms": 12160
+    },
+    {
+      "word": "distributed,",
+      "start_ms": 12780,
+      "end_ms": 13260
+    },
+    {
+      "word": "scalable,",
+      "start_ms": 13680,
+      "end_ms": 14020
+    },
+    {
+      "word": "fault",
+      "start_ms": 14360,
+      "end_ms": 14560
+    },
+    {
+      "word": "tolerant,",
+      "start_ms": 14560,
+      "end_ms": 15000
+    },
+    {
+      "word": "big",
+      "start_ms": 15240,
+      "end_ms": 15460
+    },
+    {
+      "word": "blocks",
+      "start_ms": 15460,
+      "end_ms": 15720
+    },
+    {
+      "word": "hardware",
+      "start_ms": 15720,
+      "end_ms": 16280
+    },
+    {
+      "word": "cheap",
+      "start_ms": 16280,
+      "end_ms": 16640
+    },
+    {
+      "word": "access",
+      "start_ms": 16640,
+      "end_ms": 17160
+    },
+    {
+      "word": "streaming.",
+      "start_ms": 17160,
+      "end_ms": 17640
+    },
+    {
+      "word": "Final",
+      "start_ms": 18300,
+      "end_ms": 18680
+    },
+    {
+      "word": "revision",
+      "start_ms": 18680,
+      "end_ms": 19100
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 19100,
+      "end_ms": 20000
+    },
+    {
+      "word": "equals",
+      "start_ms": 20000,
+      "end_ms": 20420
+    },
+    {
+      "word": "many",
+      "start_ms": 20420,
+      "end_ms": 20740
+    },
+    {
+      "word": "machines,",
+      "start_ms": 20740,
+      "end_ms": 21220
+    },
+    {
+      "word": "big",
+      "start_ms": 21600,
+      "end_ms": 21720
+    },
+    {
+      "word": "blocks",
+      "start_ms": 21720,
+      "end_ms": 22000
+    },
+    {
+      "word": "replication.",
+      "start_ms": 22000,
+      "end_ms": 23475
+    }
+  ]
+}

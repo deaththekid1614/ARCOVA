@@ -1,0 +1,212 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_18f44481_05",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "6dd6ae9bec49cff103311aad527166ce",
+  "duration_ms": 15925,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Each",
+      "start_ms": 0,
+      "end_ms": 560
+    },
+    {
+      "word": "one",
+      "start_ms": 560,
+      "end_ms": 740
+    },
+    {
+      "word": "creates",
+      "start_ms": 740,
+      "end_ms": 1120
+    },
+    {
+      "word": "a",
+      "start_ms": 1120,
+      "end_ms": 1320
+    },
+    {
+      "word": "different",
+      "start_ms": 1320,
+      "end_ms": 1540
+    },
+    {
+      "word": "problem,",
+      "start_ms": 1540,
+      "end_ms": 1980
+    },
+    {
+      "word": "and",
+      "start_ms": 2220,
+      "end_ms": 2520
+    },
+    {
+      "word": "each",
+      "start_ms": 2520,
+      "end_ms": 2740
+    },
+    {
+      "word": "problem",
+      "start_ms": 2740,
+      "end_ms": 3140
+    },
+    {
+      "word": "needs",
+      "start_ms": 3140,
+      "end_ms": 3400
+    },
+    {
+      "word": "a",
+      "start_ms": 3400,
+      "end_ms": 3580
+    },
+    {
+      "word": "different",
+      "start_ms": 3580,
+      "end_ms": 3840
+    },
+    {
+      "word": "technology.",
+      "start_ms": 3840,
+      "end_ms": 4500
+    },
+    {
+      "word": "Explanation",
+      "start_ms": 5280,
+      "end_ms": 5920
+    },
+    {
+      "word": "from",
+      "start_ms": 5920,
+      "end_ms": 6140
+    },
+    {
+      "word": "zero",
+      "start_ms": 6140,
+      "end_ms": 6460
+    },
+    {
+      "word": "volume",
+      "start_ms": 6460,
+      "end_ms": 6980
+    },
+    {
+      "word": "equals",
+      "start_ms": 6980,
+      "end_ms": 7460
+    },
+    {
+      "word": "how",
+      "start_ms": 7460,
+      "end_ms": 7740
+    },
+    {
+      "word": "much",
+      "start_ms": 7740,
+      "end_ms": 7960
+    },
+    {
+      "word": "data.",
+      "start_ms": 7960,
+      "end_ms": 8240
+    },
+    {
+      "word": "Problem,",
+      "start_ms": 8840,
+      "end_ms": 9280
+    },
+    {
+      "word": "it",
+      "start_ms": 9620,
+      "end_ms": 9820
+    },
+    {
+      "word": "does",
+      "start_ms": 9820,
+      "end_ms": 9940
+    },
+    {
+      "word": "not",
+      "start_ms": 9940,
+      "end_ms": 10140
+    },
+    {
+      "word": "fit",
+      "start_ms": 10140,
+      "end_ms": 10360
+    },
+    {
+      "word": "on",
+      "start_ms": 10360,
+      "end_ms": 10520
+    },
+    {
+      "word": "one",
+      "start_ms": 10520,
+      "end_ms": 10700
+    },
+    {
+      "word": "machine.",
+      "start_ms": 10700,
+      "end_ms": 11040
+    },
+    {
+      "word": "Velocity",
+      "start_ms": 11760,
+      "end_ms": 12260
+    },
+    {
+      "word": "equals",
+      "start_ms": 12260,
+      "end_ms": 12620
+    },
+    {
+      "word": "how",
+      "start_ms": 12620,
+      "end_ms": 12860
+    },
+    {
+      "word": "fast",
+      "start_ms": 12860,
+      "end_ms": 13220
+    },
+    {
+      "word": "data",
+      "start_ms": 13220,
+      "end_ms": 13580
+    },
+    {
+      "word": "arrives",
+      "start_ms": 13580,
+      "end_ms": 14060
+    },
+    {
+      "word": "and",
+      "start_ms": 14060,
+      "end_ms": 14380
+    },
+    {
+      "word": "must",
+      "start_ms": 14380,
+      "end_ms": 14580
+    },
+    {
+      "word": "be",
+      "start_ms": 14580,
+      "end_ms": 14800
+    },
+    {
+      "word": "processed.",
+      "start_ms": 14800,
+      "end_ms": 15925
+    }
+  ]
+}

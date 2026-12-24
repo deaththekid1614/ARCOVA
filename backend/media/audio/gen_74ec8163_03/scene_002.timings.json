@@ -1,0 +1,172 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_74ec8163_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "d8c518df6b39aba01c546bede61d766c",
+  "duration_ms": 13425,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "9",
+      "start_ms": 0,
+      "end_ms": 540
+    },
+    {
+      "word": "marks,",
+      "start_ms": 540,
+      "end_ms": 920
+    },
+    {
+      "word": "simple",
+      "start_ms": 1300,
+      "end_ms": 1640
+    },
+    {
+      "word": "introduction,",
+      "start_ms": 1640,
+      "end_ms": 2200
+    },
+    {
+      "word": "LOD,",
+      "start_ms": 2460,
+      "end_ms": 2840
+    },
+    {
+      "word": "level",
+      "start_ms": 3240,
+      "end_ms": 3440
+    },
+    {
+      "word": "of",
+      "start_ms": 3440,
+      "end_ms": 3640
+    },
+    {
+      "word": "detail,",
+      "start_ms": 3640,
+      "end_ms": 4020
+    },
+    {
+      "word": "expressions",
+      "start_ms": 4520,
+      "end_ms": 5040
+    },
+    {
+      "word": "let",
+      "start_ms": 5040,
+      "end_ms": 5420
+    },
+    {
+      "word": "Tableau",
+      "start_ms": 5420,
+      "end_ms": 5920
+    },
+    {
+      "word": "calculate",
+      "start_ms": 5920,
+      "end_ms": 6440
+    },
+    {
+      "word": "totals",
+      "start_ms": 6440,
+      "end_ms": 7000
+    },
+    {
+      "word": "at",
+      "start_ms": 7000,
+      "end_ms": 7120
+    },
+    {
+      "word": "a",
+      "start_ms": 7120,
+      "end_ms": 7200
+    },
+    {
+      "word": "level",
+      "start_ms": 7200,
+      "end_ms": 7420
+    },
+    {
+      "word": "different",
+      "start_ms": 7420,
+      "end_ms": 7720
+    },
+    {
+      "word": "from",
+      "start_ms": 7720,
+      "end_ms": 7980
+    },
+    {
+      "word": "what",
+      "start_ms": 7980,
+      "end_ms": 8140
+    },
+    {
+      "word": "is",
+      "start_ms": 8140,
+      "end_ms": 8260
+    },
+    {
+      "word": "shown",
+      "start_ms": 8260,
+      "end_ms": 8580
+    },
+    {
+      "word": "in",
+      "start_ms": 8580,
+      "end_ms": 8820
+    },
+    {
+      "word": "the",
+      "start_ms": 8820,
+      "end_ms": 8920
+    },
+    {
+      "word": "chart.",
+      "start_ms": 8920,
+      "end_ms": 9180
+    },
+    {
+      "word": "Fixed,",
+      "start_ms": 9860,
+      "end_ms": 10400
+    },
+    {
+      "word": "include",
+      "start_ms": 10540,
+      "end_ms": 11000
+    },
+    {
+      "word": "and",
+      "start_ms": 11000,
+      "end_ms": 11280
+    },
+    {
+      "word": "exclude,",
+      "start_ms": 11280,
+      "end_ms": 11680
+    },
+    {
+      "word": "decide",
+      "start_ms": 11960,
+      "end_ms": 12200
+    },
+    {
+      "word": "that",
+      "start_ms": 12200,
+      "end_ms": 12500
+    },
+    {
+      "word": "level.",
+      "start_ms": 12500,
+      "end_ms": 13425
+    }
+  ]
+}

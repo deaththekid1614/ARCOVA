@@ -1,0 +1,172 @@
+{
+  "scene_id": "scene_015",
+  "sequence_index": 15,
+  "lesson_key": "gen_1a539799_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "545eaa51c115e426fd7c8f7956f26e6f",
+  "duration_ms": 12875,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "9",
+      "start_ms": 320,
+      "end_ms": 500
+    },
+    {
+      "word": "marks,",
+      "start_ms": 500,
+      "end_ms": 1140
+    },
+    {
+      "word": "simple",
+      "start_ms": 1140,
+      "end_ms": 1620
+    },
+    {
+      "word": "introduction",
+      "start_ms": 1620,
+      "end_ms": 2200
+    },
+    {
+      "word": "big",
+      "start_ms": 2200,
+      "end_ms": 2500
+    },
+    {
+      "word": "data",
+      "start_ms": 2500,
+      "end_ms": 2840
+    },
+    {
+      "word": "means",
+      "start_ms": 2840,
+      "end_ms": 3140
+    },
+    {
+      "word": "data",
+      "start_ms": 3140,
+      "end_ms": 3480
+    },
+    {
+      "word": "that",
+      "start_ms": 3480,
+      "end_ms": 3740
+    },
+    {
+      "word": "is",
+      "start_ms": 3740,
+      "end_ms": 3860
+    },
+    {
+      "word": "so",
+      "start_ms": 3860,
+      "end_ms": 4120
+    },
+    {
+      "word": "big,",
+      "start_ms": 4120,
+      "end_ms": 4940
+    },
+    {
+      "word": "fast,",
+      "start_ms": 4940,
+      "end_ms": 5440
+    },
+    {
+      "word": "and",
+      "start_ms": 5440,
+      "end_ms": 5580
+    },
+    {
+      "word": "varied",
+      "start_ms": 5580,
+      "end_ms": 5940
+    },
+    {
+      "word": "that",
+      "start_ms": 5940,
+      "end_ms": 6180
+    },
+    {
+      "word": "normal",
+      "start_ms": 6180,
+      "end_ms": 6500
+    },
+    {
+      "word": "tools,",
+      "start_ms": 6500,
+      "end_ms": 7180
+    },
+    {
+      "word": "like",
+      "start_ms": 7180,
+      "end_ms": 7660
+    },
+    {
+      "word": "a",
+      "start_ms": 7660,
+      "end_ms": 7780
+    },
+    {
+      "word": "single",
+      "start_ms": 7780,
+      "end_ms": 8080
+    },
+    {
+      "word": "database",
+      "start_ms": 8080,
+      "end_ms": 8520
+    },
+    {
+      "word": "on",
+      "start_ms": 8520,
+      "end_ms": 8900
+    },
+    {
+      "word": "one",
+      "start_ms": 8900,
+      "end_ms": 9120
+    },
+    {
+      "word": "computer,",
+      "start_ms": 9120,
+      "end_ms": 10160
+    },
+    {
+      "word": "cannot",
+      "start_ms": 10160,
+      "end_ms": 10400
+    },
+    {
+      "word": "store",
+      "start_ms": 10400,
+      "end_ms": 10900
+    },
+    {
+      "word": "or",
+      "start_ms": 10900,
+      "end_ms": 11160
+    },
+    {
+      "word": "process",
+      "start_ms": 11160,
+      "end_ms": 11560
+    },
+    {
+      "word": "it",
+      "start_ms": 11560,
+      "end_ms": 11800
+    },
+    {
+      "word": "properly.",
+      "start_ms": 11800,
+      "end_ms": 12875
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "scene_id": "scene_008",
+  "sequence_index": 8,
+  "lesson_key": "gen_3d84bd6f_06",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "ddb709c59d7acf6d8fcf61965b0803aa",
+  "duration_ms": 7600,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Data",
+      "start_ms": 0,
+      "end_ms": 520
+    },
+    {
+      "word": "flow",
+      "start_ms": 520,
+      "end_ms": 820
+    },
+    {
+      "word": "approach",
+      "start_ms": 820,
+      "end_ms": 1340
+    },
+    {
+      "word": "developer",
+      "start_ms": 1340,
+      "end_ms": 1740
+    },
+    {
+      "word": "friendly",
+      "start_ms": 1740,
+      "end_ms": 2200
+    },
+    {
+      "word": "common",
+      "start_ms": 2200,
+      "end_ms": 2600
+    },
+    {
+      "word": "goal,",
+      "start_ms": 2600,
+      "end_ms": 2940
+    },
+    {
+      "word": "simplify",
+      "start_ms": 3240,
+      "end_ms": 3820
+    },
+    {
+      "word": "HADUT",
+      "start_ms": 3820,
+      "end_ms": 4300
+    },
+    {
+      "word": "processing,",
+      "start_ms": 4300,
+      "end_ms": 4760
+    },
+    {
+      "word": "big",
+      "start_ms": 5340,
+      "end_ms": 5580
+    },
+    {
+      "word": "data",
+      "start_ms": 5580,
+      "end_ms": 5860
+    },
+    {
+      "word": "technologies",
+      "start_ms": 5860,
+      "end_ms": 6400
+    },
+    {
+      "word": "30.",
+      "start_ms": 6400,
+      "end_ms": 7600
+    }
+  ]
+}

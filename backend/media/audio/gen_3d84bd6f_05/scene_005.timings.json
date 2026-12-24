@@ -1,0 +1,62 @@
+{
+  "scene_id": "scene_005",
+  "sequence_index": 5,
+  "lesson_key": "gen_3d84bd6f_05",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "c0cecfc7626aca5573763e37bf04d7e0",
+  "duration_ms": 5825,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Advantage",
+      "start_ms": 0,
+      "end_ms": 740
+    },
+    {
+      "word": "of",
+      "start_ms": 740,
+      "end_ms": 1040
+    },
+    {
+      "word": "MapReduce",
+      "start_ms": 1040,
+      "end_ms": 1620
+    },
+    {
+      "word": "Parallel",
+      "start_ms": 1620,
+      "end_ms": 2140
+    },
+    {
+      "word": "Processing",
+      "start_ms": 2140,
+      "end_ms": 2720
+    },
+    {
+      "word": "Scalability,",
+      "start_ms": 2720,
+      "end_ms": 3340
+    },
+    {
+      "word": "Fault",
+      "start_ms": 3920,
+      "end_ms": 4120
+    },
+    {
+      "word": "Tolerance",
+      "start_ms": 4120,
+      "end_ms": 4660
+    },
+    {
+      "word": "Automatic.",
+      "start_ms": 4660,
+      "end_ms": 5825
+    }
+  ]
+}

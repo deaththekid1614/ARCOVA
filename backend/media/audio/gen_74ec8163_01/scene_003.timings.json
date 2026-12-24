@@ -1,0 +1,167 @@
+{
+  "scene_id": "scene_003",
+  "sequence_index": 3,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "a4c920a4cb76fbf7a36734a6da94d37c",
+  "duration_ms": 11775,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Draw",
+      "start_ms": 300,
+      "end_ms": 460
+    },
+    {
+      "word": "the",
+      "start_ms": 460,
+      "end_ms": 660
+    },
+    {
+      "word": "diagram,",
+      "start_ms": 660,
+      "end_ms": 1400
+    },
+    {
+      "word": "add",
+      "start_ms": 1400,
+      "end_ms": 1700
+    },
+    {
+      "word": "the",
+      "start_ms": 1700,
+      "end_ms": 1860
+    },
+    {
+      "word": "keywords,",
+      "start_ms": 1860,
+      "end_ms": 2440
+    },
+    {
+      "word": "and",
+      "start_ms": 2440,
+      "end_ms": 2720
+    },
+    {
+      "word": "use",
+      "start_ms": 2720,
+      "end_ms": 2920
+    },
+    {
+      "word": "the",
+      "start_ms": 2920,
+      "end_ms": 3080
+    },
+    {
+      "word": "memory",
+      "start_ms": 3080,
+      "end_ms": 3340
+    },
+    {
+      "word": "trick.",
+      "start_ms": 3340,
+      "end_ms": 3760
+    },
+    {
+      "word": "4.",
+      "start_ms": 4300,
+      "end_ms": 4740
+    },
+    {
+      "word": "Finish",
+      "start_ms": 4740,
+      "end_ms": 4900
+    },
+    {
+      "word": "with",
+      "start_ms": 4900,
+      "end_ms": 5180
+    },
+    {
+      "word": "final",
+      "start_ms": 5180,
+      "end_ms": 5560
+    },
+    {
+      "word": "revision",
+      "start_ms": 5560,
+      "end_ms": 5980
+    },
+    {
+      "word": "the",
+      "start_ms": 5980,
+      "end_ms": 6220
+    },
+    {
+      "word": "night",
+      "start_ms": 6220,
+      "end_ms": 6340
+    },
+    {
+      "word": "before.",
+      "start_ms": 6340,
+      "end_ms": 6980
+    },
+    {
+      "word": "Big",
+      "start_ms": 7440,
+      "end_ms": 7640
+    },
+    {
+      "word": "Data",
+      "start_ms": 7640,
+      "end_ms": 7980
+    },
+    {
+      "word": "and",
+      "start_ms": 7980,
+      "end_ms": 8220
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 8220,
+      "end_ms": 8620
+    },
+    {
+      "word": "section",
+      "start_ms": 8620,
+      "end_ms": 9120
+    },
+    {
+      "word": "B",
+      "start_ms": 9120,
+      "end_ms": 9440
+    },
+    {
+      "word": "Notes,",
+      "start_ms": 9440,
+      "end_ms": 10140
+    },
+    {
+      "word": "page",
+      "start_ms": 10140,
+      "end_ms": 10280
+    },
+    {
+      "word": "1",
+      "start_ms": 10280,
+      "end_ms": 10520
+    },
+    {
+      "word": "of",
+      "start_ms": 10520,
+      "end_ms": 10660
+    },
+    {
+      "word": "38.",
+      "start_ms": 10660,
+      "end_ms": 11775
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "scene_id": "scene_003",
+  "sequence_index": 3,
+  "lesson_key": "gen_74ec8163_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "ab87da3f809ec759cef3c2c546e84050",
+  "duration_ms": 12000,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Explanation",
+      "start_ms": 0,
+      "end_ms": 980
+    },
+    {
+      "word": "from",
+      "start_ms": 980,
+      "end_ms": 1200
+    },
+    {
+      "word": "zero",
+      "start_ms": 1200,
+      "end_ms": 1520
+    },
+    {
+      "word": "-tablo.",
+      "start_ms": 1520,
+      "end_ms": 1980
+    },
+    {
+      "word": "A",
+      "start_ms": 2540,
+      "end_ms": 2600
+    },
+    {
+      "word": "tool",
+      "start_ms": 2600,
+      "end_ms": 2860
+    },
+    {
+      "word": "that",
+      "start_ms": 2860,
+      "end_ms": 3060
+    },
+    {
+      "word": "turns",
+      "start_ms": 3060,
+      "end_ms": 3320
+    },
+    {
+      "word": "data",
+      "start_ms": 3320,
+      "end_ms": 3640
+    },
+    {
+      "word": "into",
+      "start_ms": 3640,
+      "end_ms": 3880
+    },
+    {
+      "word": "charts",
+      "start_ms": 3880,
+      "end_ms": 4180
+    },
+    {
+      "word": "and",
+      "start_ms": 4180,
+      "end_ms": 4440
+    },
+    {
+      "word": "dashboards.",
+      "start_ms": 4440,
+      "end_ms": 5080
+    },
+    {
+      "word": "Aggregation.",
+      "start_ms": 5760,
+      "end_ms": 6280
+    },
+    {
+      "word": "Combining",
+      "start_ms": 6720,
+      "end_ms": 7080
+    },
+    {
+      "word": "many",
+      "start_ms": 7080,
+      "end_ms": 7360
+    },
+    {
+      "word": "rows",
+      "start_ms": 7360,
+      "end_ms": 7600
+    },
+    {
+      "word": "into",
+      "start_ms": 7600,
+      "end_ms": 7920
+    },
+    {
+      "word": "one",
+      "start_ms": 7920,
+      "end_ms": 8160
+    },
+    {
+      "word": "value,",
+      "start_ms": 8160,
+      "end_ms": 8540
+    },
+    {
+      "word": "e",
+      "start_ms": 8980,
+      "end_ms": 9080
+    },
+    {
+      "word": ".g.",
+      "start_ms": 9080,
+      "end_ms": 9280
+    },
+    {
+      "word": "sum,",
+      "start_ms": 9500,
+      "end_ms": 9680
+    },
+    {
+      "word": "a",
+      "start_ms": 10100,
+      "end_ms": 10180
+    },
+    {
+      "word": ".v",
+      "start_ms": 10180,
+      "end_ms": 10380
+    },
+    {
+      "word": ".g.",
+      "start_ms": 10380,
+      "end_ms": 10620
+    },
+    {
+      "word": "min",
+      "start_ms": 10820,
+      "end_ms": 10960
+    },
+    {
+      "word": "count.",
+      "start_ms": 10960,
+      "end_ms": 12000
+    }
+  ]
+}

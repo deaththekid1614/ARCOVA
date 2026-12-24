@@ -254,6 +254,29 @@ def validate_lesson_plan(
             )
         )
 
+    covered_source_refs = {
+        ref
+        for lesson in plan.lessons
+        for ref in lesson.source_refs
+    }
+    covered_source_refs.update(
+        ref
+        for lesson in plan.lessons
+        for scene in lesson.scenes
+        for ref in scene.source_refs
+    )
+    missing_source_refs = allowed_source_refs - covered_source_refs
+    if missing_source_refs:
+        issues.append(
+            SceneValidationIssue(
+                code="incomplete_source_coverage",
+                message=(
+                    f"The lesson plan omits {len(missing_source_refs)} "
+                    "extractable source section(s)."
+                ),
+            )
+        )
+
     for lesson in plan.lessons:
         _validate_lesson(
             lesson,

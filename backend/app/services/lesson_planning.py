@@ -85,6 +85,25 @@ _STOPWORDS = {
     "just", "like", "over", "under", "into", "onto", "upon", "between", "through",
 }
 
+_COVER_PAGE_MARKERS = re.compile(
+    r"\b(definition|defined as|overview|learning objective|example|"
+    r"key takeaways|conclusion|in summary|step\s+\d|question)\b",
+    re.IGNORECASE,
+)
+_CATEGORY_PREFIX = re.compile(
+    r"^(?:OVERVIEW|FOUNDATIONS|HISTORY|MOTIVATION|ARCHITECTURE|"
+    r"CORE\s+CONCEPT|INFRASTRUCTURE|HADOOP|STORAGE|"
+    r"RESOURCE\s+MANAGEMENT|PROCESSING|MAPREDUCE|HBASE|HIVE|PIG|"
+    r"COMPARISON|ECOSYSTEM\s+SUMMARY)\s+(?=[A-Z][a-z])",
+    re.IGNORECASE,
+)
+
+COVER_PAGE_PROMPT_TEXT = (
+    "Cover page reference only. Do not repeat the document or module title. "
+    "Attach this source reference to the opening teaching concept, using the "
+    "actual lesson content from the other pages."
+)
+
 
 def normalize_whitespace(text: str | None) -> str:
     return " ".join((text or "").split())
@@ -117,8 +136,14 @@ def _sections_from_extraction(extraction: DocumentExtraction) -> list[dict[str, 
     structure = extraction.structure_json or {}
     raw_sections = structure.get("sections")
     if isinstance(raw_sections, list) and raw_sections:
-        sections = [s for s in raw_sections if isinstance(s, dict)]
+        sections = [dict(s) for s in raw_sections if isinstance(s, dict)]
         if sections:
+            for section in sections:
+                section["_learning_text"] = clean_section_content(
+                    str(section.get("text") or "")
+                )
+            if sections and _is_cover_only_section(sections[0]):
+                sections[0]["_context_only"] = True
             return sections
 
     raw = (extraction.raw_text or "").strip()
@@ -136,13 +161,53 @@ def _sections_from_extraction(extraction: DocumentExtraction) -> list[dict[str, 
     ]
 
 
+def _is_cover_only_section(section: dict[str, Any]) -> bool:
+    """Recognize a sparse first page/slide that names a module but teaches nothing."""
+    ref_type = str(section.get("ref_type") or "").lower()
+    ref_label = str(section.get("ref_label") or "").lower()
+    sequence = section.get("sequence_index", 1)
+    if ref_type not in {"page", "slide"} or sequence != 1:
+        return False
+    if ref_label not in {"page:1", "slide:1"}:
+        return False
+    text = normalize_whitespace(str(section.get("text") or ""))
+    words = text.split()
+    return bool(
+        0 < len(words) <= 45
+        and len([line for line in str(section.get("text") or "").splitlines() if line.strip()]) <= 5
+        and not _COVER_PAGE_MARKERS.search(text)
+    )
+
+
+def clean_section_content(text: str) -> str:
+    """Remove a slide-category eyebrow while keeping the actual concept title."""
+    lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
+    if (
+        len(lines) > 1
+        and lines[0].isupper()
+        and len(lines[0].split()) <= 4
+        and not lines[1].isupper()
+    ):
+        lines = lines[1:]
+    elif lines:
+        lines[0] = _CATEGORY_PREFIX.sub("", lines[0], count=1)
+    return "\n".join(lines)
+
+
 def _title_for_section(section: dict[str, Any], index: int) -> str:
     explicit = normalize_whitespace(section.get("title") or "")
     if explicit:
         return explicit[:120]
-    text = normalize_whitespace(section.get("text") or "")
-    if text:
-        first_line = text.split(".")[0].strip()
+    raw_text = str(section.get("_learning_text") or section.get("text") or "")
+    lines = [normalize_whitespace(line) for line in raw_text.splitlines() if line.strip()]
+    if lines:
+        first_line = lines[0]
+        # Slide decks commonly put a category label such as OVERVIEW,
+        # ARCHITECTURE, or STORAGE above the actual concept title.
+        if first_line.isupper() and len(lines) > 1:
+            first_line = lines[1]
+        else:
+            first_line = first_line.split(".")[0].strip()
         if first_line:
             return first_line[:90]
     return f"Lesson {index}"
@@ -191,7 +256,9 @@ def _build_scenes_for_section(
     voice_profile: str,
 ) -> list[PlannedScene]:
     label = str(section.get("ref_label") or "page:1")
-    text = normalize_whitespace(section.get("text") or "")
+    text = normalize_whitespace(
+        section.get("_learning_text") or section.get("text") or ""
+    )
     chunks = _chunk_text_for_scenes(text, max_words=40)
 
     if not chunks:
@@ -286,46 +353,103 @@ def plan_lessons_from_extraction(
     warnings: list[PlanWarning] = []
     lessons: list[PlannedLesson] = []
 
-    for idx, section in enumerate(sections[:max_lessons], start=1):
-        label = str(section.get("ref_label") or f"page:{idx}")
-        raw_text = normalize_whitespace(section.get("text") or "")
-        title = _title_for_section(section, idx)
+    # Keep the lesson count bounded while covering every extracted page/slide.
+    # The previous fallback used sections[:max_lessons], silently dropping the
+    # rest of any multi-page document when AI planning failed validation.
+    lesson_count = max(1, min(int(max_lessons), len(sections)))
+    base_size, extra_sections = divmod(len(sections), lesson_count)
+    groups: list[list[dict[str, Any]]] = []
+    cursor = 0
+    for group_index in range(lesson_count):
+        group_size = base_size + (1 if group_index < extra_sections else 0)
+        groups.append(sections[cursor : cursor + group_size])
+        cursor += group_size
 
-        if len(raw_text) < 40:
-            warnings.append(
-                PlanWarning(
-                    code="section_too_short",
-                    message=f"Section '{label}' has very little text ({len(raw_text)} chars); scene narration is minimal.",
-                    ref_label=label,
+    for idx, group in enumerate(groups, start=1):
+        labels = [
+            str(section.get("ref_label") or f"page:{idx}")
+            for section in group
+        ]
+        content_group = [section for section in group if not section.get("_context_only")]
+        section_texts = [
+            normalize_whitespace(
+                section.get("_learning_text") or section.get("text") or ""
+            )
+            for section in content_group
+        ]
+        raw_text = "\n\n".join(text for text in section_texts if text)
+        first_title = (
+            _title_for_section(content_group[0], idx)
+            if content_group
+            else f"Introduction {idx}"
+        )
+        title = first_title
+
+        content_labels = [
+            str(section.get("ref_label") or f"page:{idx}")
+            for section in content_group
+        ]
+        for label, section_text in zip(content_labels, section_texts):
+            if len(section_text) < 40:
+                warnings.append(
+                    PlanWarning(
+                        code="section_too_short",
+                        message=f"Section '{label}' has very little text ({len(section_text)} chars); scene narration is minimal.",
+                        ref_label=label,
+                    )
                 )
+
+        scenes: list[PlannedScene] = []
+        for section in content_group:
+            for section_scene in _build_scenes_for_section(
+                section,
+                voice_profile=voice_profile,
+            ):
+                sequence_index = len(scenes) + 1
+                scenes.append(
+                    PlannedScene(
+                        scene_id=make_scene_id(sequence_index),
+                        sequence_index=sequence_index,
+                        narration_text=section_scene.narration_text,
+                        voice_profile=section_scene.voice_profile,
+                        source_refs=list(section_scene.source_refs),
+                    )
+                )
+
+        cover_labels = [
+            str(section.get("ref_label"))
+            for section in group
+            if section.get("_context_only") and section.get("ref_label")
+        ]
+        if cover_labels and scenes:
+            scenes[0].source_refs = list(
+                dict.fromkeys([*cover_labels, *scenes[0].source_refs])
             )
 
-        scenes = _build_scenes_for_section(section, voice_profile=voice_profile)
         keywords = extract_keywords(f"{title} {raw_text}")
-
         assessment, assess_warnings = _build_assessment_for_section(
             title=title,
             section_text=raw_text,
-            label=label,
+            label=labels[0],
             keywords=keywords,
         )
         warnings.extend(assess_warnings)
 
         primary_narration = scenes[0].narration_text if scenes else title
         recap_narration = scenes[-1].narration_text if scenes else title
-
-        lesson = PlannedLesson(
-            title=title,
-            summary=raw_text[:280] if raw_text else f"Lesson generated from {label}.",
-            learning_objective=f"Understand {title.lower()} using source {label}.",
-            worked_example=f"Source ({label}): {primary_narration}",
-            recap_text=recap_narration[:280],
-            xp_reward=xp_reward,
-            source_refs=[label],
-            scenes=scenes,
-            assessment=assessment,
+        lessons.append(
+            PlannedLesson(
+                title=title,
+                summary=raw_text[:280] if raw_text else f"Lesson generated from {labels[0]}.",
+                learning_objective=f"Understand {first_title.lower()} across {len(group)} source section(s).",
+                worked_example=f"Source ({labels[0]}): {primary_narration}",
+                recap_text=recap_narration[:280],
+                xp_reward=xp_reward,
+                source_refs=labels,
+                scenes=scenes,
+                assessment=assessment,
+            )
         )
-        lessons.append(lesson)
 
     if not lessons:
         raise LessonPlanningError("Lesson planning produced zero lessons.")

@@ -1,0 +1,197 @@
+{
+  "scene_id": "scene_039",
+  "sequence_index": 39,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "9ce894eec6d5470c96acc9020d5c565d",
+  "duration_ms": 19700,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Important",
+      "start_ms": 340,
+      "end_ms": 640
+    },
+    {
+      "word": "exam",
+      "start_ms": 640,
+      "end_ms": 1000
+    },
+    {
+      "word": "keywords",
+      "start_ms": 1000,
+      "end_ms": 1480
+    },
+    {
+      "word": "volume,",
+      "start_ms": 1480,
+      "end_ms": 2120
+    },
+    {
+      "word": "velocity,",
+      "start_ms": 2120,
+      "end_ms": 2640
+    },
+    {
+      "word": "variety,",
+      "start_ms": 2640,
+      "end_ms": 3180
+    },
+    {
+      "word": "horizontal",
+      "start_ms": 3180,
+      "end_ms": 3660
+    },
+    {
+      "word": "scaling,",
+      "start_ms": 3660,
+      "end_ms": 4360
+    },
+    {
+      "word": "HDFS,",
+      "start_ms": 4360,
+      "end_ms": 5920
+    },
+    {
+      "word": "Spark",
+      "start_ms": 5920,
+      "end_ms": 5960
+    },
+    {
+      "word": "streaming",
+      "start_ms": 5960,
+      "end_ms": 6360
+    },
+    {
+      "word": "real-time",
+      "start_ms": 6360,
+      "end_ms": 6960
+    },
+    {
+      "word": "NoSQL",
+      "start_ms": 6960,
+      "end_ms": 7360
+    },
+    {
+      "word": "data",
+      "start_ms": 7360,
+      "end_ms": 7820
+    },
+    {
+      "word": "like",
+      "start_ms": 7820,
+      "end_ms": 8100
+    },
+    {
+      "word": "structured",
+      "start_ms": 8100,
+      "end_ms": 8520
+    },
+    {
+      "word": "slash",
+      "start_ms": 8520,
+      "end_ms": 8860
+    },
+    {
+      "word": "unstructured",
+      "start_ms": 8860,
+      "end_ms": 9620
+    },
+    {
+      "word": "quick",
+      "start_ms": 9620,
+      "end_ms": 9920
+    },
+    {
+      "word": "memory",
+      "start_ms": 9920,
+      "end_ms": 10240
+    },
+    {
+      "word": "trick.",
+      "start_ms": 10240,
+      "end_ms": 10760
+    },
+    {
+      "word": "Big,",
+      "start_ms": 11260,
+      "end_ms": 11660
+    },
+    {
+      "word": "brisk,",
+      "start_ms": 11660,
+      "end_ms": 12420
+    },
+    {
+      "word": "broad.",
+      "start_ms": 12420,
+      "end_ms": 12920
+    },
+    {
+      "word": "Volume",
+      "start_ms": 12920,
+      "end_ms": 13700
+    },
+    {
+      "word": "equals",
+      "start_ms": 13700,
+      "end_ms": 14080
+    },
+    {
+      "word": "big,",
+      "start_ms": 14080,
+      "end_ms": 14660
+    },
+    {
+      "word": "velocity",
+      "start_ms": 14660,
+      "end_ms": 15200
+    },
+    {
+      "word": "equals",
+      "start_ms": 15200,
+      "end_ms": 15680
+    },
+    {
+      "word": "brisk,",
+      "start_ms": 15680,
+      "end_ms": 16320
+    },
+    {
+      "word": "fast.",
+      "start_ms": 16320,
+      "end_ms": 16860
+    },
+    {
+      "word": "Variety",
+      "start_ms": 16860,
+      "end_ms": 17600
+    },
+    {
+      "word": "equals",
+      "start_ms": 17600,
+      "end_ms": 18020
+    },
+    {
+      "word": "broad,",
+      "start_ms": 18020,
+      "end_ms": 18620
+    },
+    {
+      "word": "many",
+      "start_ms": 18620,
+      "end_ms": 18800
+    },
+    {
+      "word": "types.",
+      "start_ms": 18800,
+      "end_ms": 19700
+    }
+  ]
+}

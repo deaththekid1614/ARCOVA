@@ -1,0 +1,82 @@
+{
+  "scene_id": "scene_010",
+  "sequence_index": 10,
+  "lesson_key": "gen_2519b606_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "80326acfc06b8e92f0fd6a30b412408c",
+  "duration_ms": 5550,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Module",
+      "start_ms": 0,
+      "end_ms": 560
+    },
+    {
+      "word": "4",
+      "start_ms": 560,
+      "end_ms": 860
+    },
+    {
+      "word": "big",
+      "start_ms": 860,
+      "end_ms": 1100
+    },
+    {
+      "word": "data",
+      "start_ms": 1100,
+      "end_ms": 1440
+    },
+    {
+      "word": "and",
+      "start_ms": 1440,
+      "end_ms": 1600
+    },
+    {
+      "word": "analytics",
+      "start_ms": 1600,
+      "end_ms": 1960
+    },
+    {
+      "word": "section",
+      "start_ms": 1960,
+      "end_ms": 2480
+    },
+    {
+      "word": "B",
+      "start_ms": 2480,
+      "end_ms": 2760
+    },
+    {
+      "word": "notes,",
+      "start_ms": 2760,
+      "end_ms": 3020
+    },
+    {
+      "word": "page",
+      "start_ms": 3660,
+      "end_ms": 3800
+    },
+    {
+      "word": "2",
+      "start_ms": 3800,
+      "end_ms": 4160
+    },
+    {
+      "word": "of",
+      "start_ms": 4160,
+      "end_ms": 4440
+    },
+    {
+      "word": "38.",
+      "start_ms": 4440,
+      "end_ms": 5550
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "scene_id": "scene_004",
+  "sequence_index": 4,
+  "lesson_key": "gen_3d84bd6f_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "8a18d5990ed28bf6a87f000e40aff912",
+  "duration_ms": 16800,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Faster",
+      "start_ms": 300,
+      "end_ms": 580
+    },
+    {
+      "word": "processing",
+      "start_ms": 580,
+      "end_ms": 1080
+    },
+    {
+      "word": "tasks",
+      "start_ms": 1080,
+      "end_ms": 1600
+    },
+    {
+      "word": "split",
+      "start_ms": 1600,
+      "end_ms": 2040
+    },
+    {
+      "word": "and",
+      "start_ms": 2040,
+      "end_ms": 2340
+    },
+    {
+      "word": "run",
+      "start_ms": 2340,
+      "end_ms": 2660
+    },
+    {
+      "word": "in",
+      "start_ms": 2660,
+      "end_ms": 2840
+    },
+    {
+      "word": "parallel",
+      "start_ms": 2840,
+      "end_ms": 3240
+    },
+    {
+      "word": "resource",
+      "start_ms": 3240,
+      "end_ms": 3700
+    },
+    {
+      "word": "sharing,",
+      "start_ms": 3700,
+      "end_ms": 4280
+    },
+    {
+      "word": "combined",
+      "start_ms": 4280,
+      "end_ms": 4960
+    },
+    {
+      "word": "compute",
+      "start_ms": 4960,
+      "end_ms": 5420
+    },
+    {
+      "word": "and",
+      "start_ms": 5420,
+      "end_ms": 5680
+    },
+    {
+      "word": "storage",
+      "start_ms": 5680,
+      "end_ms": 6020
+    },
+    {
+      "word": "scalability",
+      "start_ms": 6020,
+      "end_ms": 6700
+    },
+    {
+      "word": "ad",
+      "start_ms": 6700,
+      "end_ms": 6980
+    },
+    {
+      "word": "machines,",
+      "start_ms": 6980,
+      "end_ms": 7440
+    },
+    {
+      "word": "as",
+      "start_ms": 7440,
+      "end_ms": 8020
+    },
+    {
+      "word": "demand",
+      "start_ms": 8020,
+      "end_ms": 8360
+    },
+    {
+      "word": "grows",
+      "start_ms": 8360,
+      "end_ms": 8740
+    },
+    {
+      "word": "reliability",
+      "start_ms": 8740,
+      "end_ms": 9220
+    },
+    {
+      "word": "system,",
+      "start_ms": 9220,
+      "end_ms": 10020
+    },
+    {
+      "word": "withstands",
+      "start_ms": 10020,
+      "end_ms": 11040
+    },
+    {
+      "word": "node",
+      "start_ms": 11040,
+      "end_ms": 11260
+    },
+    {
+      "word": "failures",
+      "start_ms": 11260,
+      "end_ms": 11720
+    },
+    {
+      "word": "cost",
+      "start_ms": 11720,
+      "end_ms": 12140
+    },
+    {
+      "word": "efficiency",
+      "start_ms": 12140,
+      "end_ms": 12600
+    },
+    {
+      "word": "commodity",
+      "start_ms": 12600,
+      "end_ms": 13060
+    },
+    {
+      "word": "hardware",
+      "start_ms": 13060,
+      "end_ms": 13540
+    },
+    {
+      "word": "at",
+      "start_ms": 13540,
+      "end_ms": 14160
+    },
+    {
+      "word": "scale",
+      "start_ms": 14160,
+      "end_ms": 14520
+    },
+    {
+      "word": "big",
+      "start_ms": 14520,
+      "end_ms": 14800
+    },
+    {
+      "word": "data",
+      "start_ms": 14800,
+      "end_ms": 15080
+    },
+    {
+      "word": "technologies",
+      "start_ms": 15080,
+      "end_ms": 15720
+    },
+    {
+      "word": "7.",
+      "start_ms": 15720,
+      "end_ms": 16800
+    }
+  ]
+}

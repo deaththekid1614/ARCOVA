@@ -1,0 +1,202 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_ef3ec362_05",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "9ca7683e7999905b692066fed5f0d6ad",
+  "duration_ms": 17275,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "B2",
+      "start_ms": 0,
+      "end_ms": 700
+    },
+    {
+      "word": "Module",
+      "start_ms": 700,
+      "end_ms": 960
+    },
+    {
+      "word": "2,",
+      "start_ms": 960,
+      "end_ms": 1360
+    },
+    {
+      "word": "Big",
+      "start_ms": 1820,
+      "end_ms": 1940
+    },
+    {
+      "word": "Data",
+      "start_ms": 1940,
+      "end_ms": 2180
+    },
+    {
+      "word": "Technologies",
+      "start_ms": 2180,
+      "end_ms": 2760
+    },
+    {
+      "word": "Full",
+      "start_ms": 2760,
+      "end_ms": 3160
+    },
+    {
+      "word": "Question",
+      "start_ms": 3160,
+      "end_ms": 3600
+    },
+    {
+      "word": "B2,",
+      "start_ms": 3600,
+      "end_ms": 4180
+    },
+    {
+      "word": "analyze",
+      "start_ms": 4760,
+      "end_ms": 5200
+    },
+    {
+      "word": "the",
+      "start_ms": 5200,
+      "end_ms": 5500
+    },
+    {
+      "word": "importance",
+      "start_ms": 5500,
+      "end_ms": 5960
+    },
+    {
+      "word": "of",
+      "start_ms": 5960,
+      "end_ms": 6240
+    },
+    {
+      "word": "volume,",
+      "start_ms": 6240,
+      "end_ms": 6680
+    },
+    {
+      "word": "velocity",
+      "start_ms": 7120,
+      "end_ms": 7580
+    },
+    {
+      "word": "and",
+      "start_ms": 7580,
+      "end_ms": 7920
+    },
+    {
+      "word": "variety",
+      "start_ms": 7920,
+      "end_ms": 8320
+    },
+    {
+      "word": "in",
+      "start_ms": 8320,
+      "end_ms": 8600
+    },
+    {
+      "word": "the",
+      "start_ms": 8600,
+      "end_ms": 8700
+    },
+    {
+      "word": "context",
+      "start_ms": 8700,
+      "end_ms": 9060
+    },
+    {
+      "word": "of",
+      "start_ms": 9060,
+      "end_ms": 9400
+    },
+    {
+      "word": "big",
+      "start_ms": 9400,
+      "end_ms": 9600
+    },
+    {
+      "word": "data.",
+      "start_ms": 9600,
+      "end_ms": 9960
+    },
+    {
+      "word": "Nine",
+      "start_ms": 10500,
+      "end_ms": 10960
+    },
+    {
+      "word": "marks,",
+      "start_ms": 10960,
+      "end_ms": 11320
+    },
+    {
+      "word": "simple",
+      "start_ms": 11780,
+      "end_ms": 12100
+    },
+    {
+      "word": "introduction",
+      "start_ms": 12100,
+      "end_ms": 12540
+    },
+    {
+      "word": "volume,",
+      "start_ms": 12540,
+      "end_ms": 13240
+    },
+    {
+      "word": "velocity",
+      "start_ms": 13700,
+      "end_ms": 14140
+    },
+    {
+      "word": "and",
+      "start_ms": 14140,
+      "end_ms": 14400
+    },
+    {
+      "word": "variety",
+      "start_ms": 14400,
+      "end_ms": 14780
+    },
+    {
+      "word": "are",
+      "start_ms": 14780,
+      "end_ms": 15140
+    },
+    {
+      "word": "the",
+      "start_ms": 15140,
+      "end_ms": 15260
+    },
+    {
+      "word": "three",
+      "start_ms": 15260,
+      "end_ms": 15600
+    },
+    {
+      "word": "most",
+      "start_ms": 15600,
+      "end_ms": 15920
+    },
+    {
+      "word": "famous",
+      "start_ms": 15920,
+      "end_ms": 16260
+    },
+    {
+      "word": "fees.",
+      "start_ms": 16260,
+      "end_ms": 17275
+    }
+  ]
+}

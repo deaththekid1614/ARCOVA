@@ -170,7 +170,16 @@ export default function LessonPlayer({
               playsInline
               preload="metadata"
               className="player-stage-video"
-            />
+            >
+              {(activeScene?.subtitle_url ?? lesson.subtitle_url) && (
+                <track
+                  kind="subtitles"
+                  src={activeScene?.subtitle_url ?? lesson.subtitle_url ?? undefined}
+                  label="Lesson captions"
+                  default={showCaptions}
+                />
+              )}
+            </video>
           ) : (
             <>
               <div className="player-owl" aria-hidden="true">

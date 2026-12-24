@@ -1,16 +1,23 @@
 from __future__ import annotations
 
 import base64
+import binascii
 import hashlib
 import hmac
 import json
 import time
 
 from fastapi import APIRouter, HTTPException, Query, status
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
+from starlette.background import BackgroundTask
 
 from app.config import settings
-from app.services.media import normalize_asset_key, resolve_media_file
+from app.services.asset_storage import AssetStorageError
+from app.services.media import (
+    normalize_asset_key,
+    open_remote_media_asset,
+    resolve_media_file,
+)
 
 router = APIRouter(prefix="/media", tags=["media"])
 
@@ -66,7 +73,7 @@ def verify_media_token(token: str) -> str | None:
 
     try:
         payload = json.loads(_b64url_decode(payload_b64).decode("utf-8"))
-    except Exception:
+    except (binascii.Error, UnicodeDecodeError, json.JSONDecodeError):
         return None
 
     exp = payload.get("exp")
@@ -122,10 +129,27 @@ def stream_media_file(
         )
 
     path, media_type = resolve_media_file(requested_key)
-    if path is None:
+    if path is not None:
+        return FileResponse(path=path, media_type=media_type)
+
+    try:
+        remote = open_remote_media_asset(requested_key)
+    except AssetStorageError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Media asset not found",
+        ) from exc
+    if remote is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Media asset not found",
         )
 
-    return FileResponse(path=path, media_type=media_type)
+    body, remote_media_type, content_length = remote
+    headers = {"Content-Length": str(content_length)} if content_length else None
+    return StreamingResponse(
+        body,
+        media_type=remote_media_type or media_type,
+        headers=headers,
+        background=BackgroundTask(body.close),
+    )

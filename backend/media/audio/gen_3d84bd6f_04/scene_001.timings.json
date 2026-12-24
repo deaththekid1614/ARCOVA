@@ -1,0 +1,82 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_3d84bd6f_04",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "111c39bcc68707cd671e8dee8d0423c7",
+  "duration_ms": 6575,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Hadoop",
+      "start_ms": 0,
+      "end_ms": 640
+    },
+    {
+      "word": "yarn",
+      "start_ms": 640,
+      "end_ms": 820
+    },
+    {
+      "word": "definition",
+      "start_ms": 820,
+      "end_ms": 1320
+    },
+    {
+      "word": "yet",
+      "start_ms": 1320,
+      "end_ms": 1880
+    },
+    {
+      "word": "another",
+      "start_ms": 1880,
+      "end_ms": 2260
+    },
+    {
+      "word": "resource",
+      "start_ms": 2260,
+      "end_ms": 2680
+    },
+    {
+      "word": "negotiator,",
+      "start_ms": 2680,
+      "end_ms": 3540
+    },
+    {
+      "word": "the",
+      "start_ms": 3820,
+      "end_ms": 4100
+    },
+    {
+      "word": "resource",
+      "start_ms": 4100,
+      "end_ms": 4420
+    },
+    {
+      "word": "management",
+      "start_ms": 4420,
+      "end_ms": 5020
+    },
+    {
+      "word": "layer",
+      "start_ms": 5020,
+      "end_ms": 5400
+    },
+    {
+      "word": "of",
+      "start_ms": 5400,
+      "end_ms": 5700
+    },
+    {
+      "word": "Hadoop.",
+      "start_ms": 5700,
+      "end_ms": 6575
+    }
+  ]
+}

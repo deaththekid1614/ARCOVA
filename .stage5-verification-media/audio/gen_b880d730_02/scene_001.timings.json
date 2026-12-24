@@ -1,0 +1,77 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_b880d730_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "8ea3478d15c5daf22e7ce4445fe571d4",
+  "duration_ms": 6375,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Lifecycle",
+      "start_ms": 0,
+      "end_ms": 820
+    },
+    {
+      "word": "collect",
+      "start_ms": 820,
+      "end_ms": 1140
+    },
+    {
+      "word": "data,",
+      "start_ms": 1140,
+      "end_ms": 1560
+    },
+    {
+      "word": "clean",
+      "start_ms": 1940,
+      "end_ms": 2120
+    },
+    {
+      "word": "it,",
+      "start_ms": 2120,
+      "end_ms": 2380
+    },
+    {
+      "word": "explore",
+      "start_ms": 2660,
+      "end_ms": 2980
+    },
+    {
+      "word": "patterns,",
+      "start_ms": 2980,
+      "end_ms": 3460
+    },
+    {
+      "word": "then",
+      "start_ms": 3860,
+      "end_ms": 4140
+    },
+    {
+      "word": "evaluate",
+      "start_ms": 4140,
+      "end_ms": 4540
+    },
+    {
+      "word": "models",
+      "start_ms": 4540,
+      "end_ms": 4980
+    },
+    {
+      "word": "and",
+      "start_ms": 4980,
+      "end_ms": 5240
+    },
+    {
+      "word": "communicate.",
+      "start_ms": 5240,
+      "end_ms": 6375
+    }
+  ]
+}

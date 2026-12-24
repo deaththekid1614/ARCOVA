@@ -1,0 +1,212 @@
+{
+  "scene_id": "scene_003",
+  "sequence_index": 3,
+  "lesson_key": "gen_3d84bd6f_06",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "dbd1cbac4f240d88f334b0634fd69036",
+  "duration_ms": 18275,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Hive",
+      "start_ms": 0,
+      "end_ms": 560
+    },
+    {
+      "word": "Architecture",
+      "start_ms": 560,
+      "end_ms": 1040
+    },
+    {
+      "word": "User",
+      "start_ms": 1040,
+      "end_ms": 1480
+    },
+    {
+      "word": "Interface,",
+      "start_ms": 1480,
+      "end_ms": 1980
+    },
+    {
+      "word": "where",
+      "start_ms": 2200,
+      "end_ms": 2360
+    },
+    {
+      "word": "queries",
+      "start_ms": 2360,
+      "end_ms": 2700
+    },
+    {
+      "word": "are",
+      "start_ms": 2700,
+      "end_ms": 2920
+    },
+    {
+      "word": "submitted",
+      "start_ms": 2920,
+      "end_ms": 3280
+    },
+    {
+      "word": "driver",
+      "start_ms": 3280,
+      "end_ms": 3700
+    },
+    {
+      "word": "manages",
+      "start_ms": 3700,
+      "end_ms": 4300
+    },
+    {
+      "word": "query",
+      "start_ms": 4300,
+      "end_ms": 4780
+    },
+    {
+      "word": "life",
+      "start_ms": 4780,
+      "end_ms": 5200
+    },
+    {
+      "word": "cycle",
+      "start_ms": 5200,
+      "end_ms": 5600
+    },
+    {
+      "word": "compiler",
+      "start_ms": 5600,
+      "end_ms": 6080
+    },
+    {
+      "word": "converts",
+      "start_ms": 6080,
+      "end_ms": 6700
+    },
+    {
+      "word": "Hive",
+      "start_ms": 6700,
+      "end_ms": 7100
+    },
+    {
+      "word": "QL",
+      "start_ms": 7100,
+      "end_ms": 7520
+    },
+    {
+      "word": "to",
+      "start_ms": 7520,
+      "end_ms": 8060
+    },
+    {
+      "word": "a",
+      "start_ms": 8060,
+      "end_ms": 8180
+    },
+    {
+      "word": "query",
+      "start_ms": 8180,
+      "end_ms": 8440
+    },
+    {
+      "word": "plan",
+      "start_ms": 8440,
+      "end_ms": 8880
+    },
+    {
+      "word": "metastore",
+      "start_ms": 8880,
+      "end_ms": 9540
+    },
+    {
+      "word": "stores",
+      "start_ms": 9540,
+      "end_ms": 10040
+    },
+    {
+      "word": "schema",
+      "start_ms": 10040,
+      "end_ms": 10420
+    },
+    {
+      "word": "and",
+      "start_ms": 10420,
+      "end_ms": 10720
+    },
+    {
+      "word": "metadata",
+      "start_ms": 10720,
+      "end_ms": 11040
+    },
+    {
+      "word": "execution.",
+      "start_ms": 11040,
+      "end_ms": 11800
+    },
+    {
+      "word": "Engine",
+      "start_ms": 12440,
+      "end_ms": 12720
+    },
+    {
+      "word": "runs",
+      "start_ms": 12720,
+      "end_ms": 13260
+    },
+    {
+      "word": "the",
+      "start_ms": 13260,
+      "end_ms": 13520
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 13520,
+      "end_ms": 13840
+    },
+    {
+      "word": "job",
+      "start_ms": 13840,
+      "end_ms": 14020
+    },
+    {
+      "word": "function.",
+      "start_ms": 14020,
+      "end_ms": 14540
+    },
+    {
+      "word": "Convert",
+      "start_ms": 15140,
+      "end_ms": 15540
+    },
+    {
+      "word": "SQLite",
+      "start_ms": 15540,
+      "end_ms": 16180
+    },
+    {
+      "word": "queries",
+      "start_ms": 16180,
+      "end_ms": 16560
+    },
+    {
+      "word": "into",
+      "start_ms": 16560,
+      "end_ms": 16860
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 16860,
+      "end_ms": 17300
+    },
+    {
+      "word": "jobs.",
+      "start_ms": 17300,
+      "end_ms": 18275
+    }
+  ]
+}

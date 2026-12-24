@@ -1,0 +1,177 @@
+{
+  "scene_id": "scene_023",
+  "sequence_index": 23,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "ef030041e388af3e4d1c401d48ebbb5f",
+  "duration_ms": 15550,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Diagram",
+      "start_ms": 340,
+      "end_ms": 820
+    },
+    {
+      "word": "slash",
+      "start_ms": 820,
+      "end_ms": 1160
+    },
+    {
+      "word": "flowchart",
+      "start_ms": 1160,
+      "end_ms": 1780
+    },
+    {
+      "word": "plus",
+      "start_ms": 1780,
+      "end_ms": 1960
+    },
+    {
+      "word": "plus",
+      "start_ms": 1960,
+      "end_ms": 2220
+    },
+    {
+      "word": "big",
+      "start_ms": 2220,
+      "end_ms": 2760
+    },
+    {
+      "word": "data",
+      "start_ms": 2760,
+      "end_ms": 3060
+    },
+    {
+      "word": "plus",
+      "start_ms": 3060,
+      "end_ms": 3440
+    },
+    {
+      "word": "plus",
+      "start_ms": 3440,
+      "end_ms": 3640
+    },
+    {
+      "word": "plus",
+      "start_ms": 3640,
+      "end_ms": 3900
+    },
+    {
+      "word": "plus",
+      "start_ms": 3900,
+      "end_ms": 4400
+    },
+    {
+      "word": "plus",
+      "start_ms": 4400,
+      "end_ms": 4820
+    },
+    {
+      "word": "plus",
+      "start_ms": 4820,
+      "end_ms": 5140
+    },
+    {
+      "word": "plus",
+      "start_ms": 5140,
+      "end_ms": 5320
+    },
+    {
+      "word": "plus",
+      "start_ms": 5320,
+      "end_ms": 6020
+    },
+    {
+      "word": "plus",
+      "start_ms": 6020,
+      "end_ms": 6100
+    },
+    {
+      "word": "plus",
+      "start_ms": 6100,
+      "end_ms": 6440
+    },
+    {
+      "word": "plus",
+      "start_ms": 6440,
+      "end_ms": 6720
+    },
+    {
+      "word": "plus",
+      "start_ms": 6720,
+      "end_ms": 7240
+    },
+    {
+      "word": "plus",
+      "start_ms": 7240,
+      "end_ms": 7300
+    },
+    {
+      "word": "plus",
+      "start_ms": 7300,
+      "end_ms": 8280
+    },
+    {
+      "word": "plus",
+      "start_ms": 8280,
+      "end_ms": 8300
+    },
+    {
+      "word": "plus",
+      "start_ms": 8300,
+      "end_ms": 8540
+    },
+    {
+      "word": "volume",
+      "start_ms": 8540,
+      "end_ms": 9260
+    },
+    {
+      "word": "velocity",
+      "start_ms": 9260,
+      "end_ms": 9880
+    },
+    {
+      "word": "variety",
+      "start_ms": 9880,
+      "end_ms": 10520
+    },
+    {
+      "word": "veracity",
+      "start_ms": 10520,
+      "end_ms": 11240
+    },
+    {
+      "word": "value",
+      "start_ms": 11240,
+      "end_ms": 11800
+    },
+    {
+      "word": "size",
+      "start_ms": 11800,
+      "end_ms": 12400
+    },
+    {
+      "word": "speed",
+      "start_ms": 12400,
+      "end_ms": 13360
+    },
+    {
+      "word": "types",
+      "start_ms": 13360,
+      "end_ms": 14080
+    },
+    {
+      "word": "trust.",
+      "start_ms": 14080,
+      "end_ms": 15550
+    }
+  ]
+}

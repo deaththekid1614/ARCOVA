@@ -1,0 +1,172 @@
+{
+  "scene_id": "scene_005",
+  "sequence_index": 5,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "188a0c20bc3c89bfe21d52e80c1b72a7",
+  "duration_ms": 14625,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "B4",
+      "start_ms": 320,
+      "end_ms": 800
+    },
+    {
+      "word": "Module",
+      "start_ms": 800,
+      "end_ms": 1080
+    },
+    {
+      "word": "2,",
+      "start_ms": 1080,
+      "end_ms": 1600
+    },
+    {
+      "word": "Big",
+      "start_ms": 1600,
+      "end_ms": 2000
+    },
+    {
+      "word": "Data",
+      "start_ms": 2000,
+      "end_ms": 2320
+    },
+    {
+      "word": "Technologies,",
+      "start_ms": 2320,
+      "end_ms": 3020
+    },
+    {
+      "word": "Full",
+      "start_ms": 3020,
+      "end_ms": 3280
+    },
+    {
+      "word": "Question",
+      "start_ms": 3280,
+      "end_ms": 3700
+    },
+    {
+      "word": "B4,",
+      "start_ms": 3700,
+      "end_ms": 4860
+    },
+    {
+      "word": "Compare",
+      "start_ms": 4900,
+      "end_ms": 5360
+    },
+    {
+      "word": "and",
+      "start_ms": 5360,
+      "end_ms": 5620
+    },
+    {
+      "word": "Contrast",
+      "start_ms": 5620,
+      "end_ms": 6160
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 6160,
+      "end_ms": 6980
+    },
+    {
+      "word": "and",
+      "start_ms": 6980,
+      "end_ms": 7340
+    },
+    {
+      "word": "Traditional",
+      "start_ms": 7340,
+      "end_ms": 7700
+    },
+    {
+      "word": "File",
+      "start_ms": 7700,
+      "end_ms": 8000
+    },
+    {
+      "word": "Systems.",
+      "start_ms": 8000,
+      "end_ms": 8700
+    },
+    {
+      "word": "9",
+      "start_ms": 9220,
+      "end_ms": 9540
+    },
+    {
+      "word": "marks,",
+      "start_ms": 9540,
+      "end_ms": 10100
+    },
+    {
+      "word": "Simple",
+      "start_ms": 10100,
+      "end_ms": 10580
+    },
+    {
+      "word": "Introduction",
+      "start_ms": 10580,
+      "end_ms": 11240
+    },
+    {
+      "word": "of",
+      "start_ms": 11240,
+      "end_ms": 11420
+    },
+    {
+      "word": "File",
+      "start_ms": 11420,
+      "end_ms": 11640
+    },
+    {
+      "word": "System",
+      "start_ms": 11640,
+      "end_ms": 11980
+    },
+    {
+      "word": "Decides",
+      "start_ms": 11980,
+      "end_ms": 12580
+    },
+    {
+      "word": "How",
+      "start_ms": 12580,
+      "end_ms": 12760
+    },
+    {
+      "word": "Files",
+      "start_ms": 12760,
+      "end_ms": 13160
+    },
+    {
+      "word": "are",
+      "start_ms": 13160,
+      "end_ms": 13320
+    },
+    {
+      "word": "Stored",
+      "start_ms": 13320,
+      "end_ms": 13540
+    },
+    {
+      "word": "on",
+      "start_ms": 13540,
+      "end_ms": 13720
+    },
+    {
+      "word": "Disk.",
+      "start_ms": 13720,
+      "end_ms": 14625
+    }
+  ]
+}

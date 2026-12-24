@@ -19,6 +19,11 @@ celery_app.conf.update(
     task_default_queue="arcova",
     task_track_started=True,
     worker_prefetch_multiplier=1,
+    worker_concurrency=max(1, settings.CELERY_WORKER_CONCURRENCY),
+    task_soft_time_limit=settings.CELERY_TASK_SOFT_TIME_LIMIT_SECONDS,
+    task_time_limit=settings.CELERY_TASK_TIME_LIMIT_SECONDS,
+    task_acks_late=True,
+    task_reject_on_worker_lost=True,
 )
 
 # Ensure tasks module is discovered when worker starts

@@ -1,0 +1,62 @@
+{
+  "scene_id": "scene_006",
+  "sequence_index": 6,
+  "lesson_key": "gen_3d84bd6f_05",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "7c78348b3860903117e3ce626a0b62c2",
+  "duration_ms": 5775,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Load",
+      "start_ms": 0,
+      "end_ms": 560
+    },
+    {
+      "word": "balancing",
+      "start_ms": 560,
+      "end_ms": 1060
+    },
+    {
+      "word": "efficient",
+      "start_ms": 1060,
+      "end_ms": 1520
+    },
+    {
+      "word": "resource",
+      "start_ms": 1520,
+      "end_ms": 1980
+    },
+    {
+      "word": "utilization,",
+      "start_ms": 1980,
+      "end_ms": 2740
+    },
+    {
+      "word": "big",
+      "start_ms": 3260,
+      "end_ms": 3400
+    },
+    {
+      "word": "data",
+      "start_ms": 3400,
+      "end_ms": 3700
+    },
+    {
+      "word": "technologies",
+      "start_ms": 3700,
+      "end_ms": 4280
+    },
+    {
+      "word": "23.",
+      "start_ms": 4280,
+      "end_ms": 5775
+    }
+  ]
+}

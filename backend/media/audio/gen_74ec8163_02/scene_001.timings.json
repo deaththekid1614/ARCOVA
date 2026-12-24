@@ -1,0 +1,147 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "f2ebf4c4eb94837000a85e2587c11c0b",
+  "duration_ms": 12375,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Real-life",
+      "start_ms": 320,
+      "end_ms": 800
+    },
+    {
+      "word": "example",
+      "start_ms": 800,
+      "end_ms": 1240
+    },
+    {
+      "word": "telecom",
+      "start_ms": 1240,
+      "end_ms": 1820
+    },
+    {
+      "word": "company.",
+      "start_ms": 1820,
+      "end_ms": 2440
+    },
+    {
+      "word": "Flume",
+      "start_ms": 2740,
+      "end_ms": 3140
+    },
+    {
+      "word": "collects",
+      "start_ms": 3140,
+      "end_ms": 3560
+    },
+    {
+      "word": "call",
+      "start_ms": 3560,
+      "end_ms": 3880
+    },
+    {
+      "word": "logs,",
+      "start_ms": 3880,
+      "end_ms": 4500
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 4500,
+      "end_ms": 5400
+    },
+    {
+      "word": "stores",
+      "start_ms": 5400,
+      "end_ms": 5700
+    },
+    {
+      "word": "them,",
+      "start_ms": 5700,
+      "end_ms": 6260
+    },
+    {
+      "word": "MapReduce",
+      "start_ms": 6260,
+      "end_ms": 6780
+    },
+    {
+      "word": "counts",
+      "start_ms": 6780,
+      "end_ms": 7060
+    },
+    {
+      "word": "usage,",
+      "start_ms": 7060,
+      "end_ms": 7700
+    },
+    {
+      "word": "Hive",
+      "start_ms": 7700,
+      "end_ms": 8060
+    },
+    {
+      "word": "lets",
+      "start_ms": 8060,
+      "end_ms": 8320
+    },
+    {
+      "word": "analysts",
+      "start_ms": 8320,
+      "end_ms": 8780
+    },
+    {
+      "word": "query",
+      "start_ms": 8780,
+      "end_ms": 9180
+    },
+    {
+      "word": "it",
+      "start_ms": 9180,
+      "end_ms": 9400
+    },
+    {
+      "word": "with",
+      "start_ms": 9400,
+      "end_ms": 9560
+    },
+    {
+      "word": "SQL.",
+      "start_ms": 9560,
+      "end_ms": 10100
+    },
+    {
+      "word": "Uzi",
+      "start_ms": 10340,
+      "end_ms": 10680
+    },
+    {
+      "word": "runs",
+      "start_ms": 10680,
+      "end_ms": 11040
+    },
+    {
+      "word": "it",
+      "start_ms": 11040,
+      "end_ms": 11220
+    },
+    {
+      "word": "every",
+      "start_ms": 11220,
+      "end_ms": 11500
+    },
+    {
+      "word": "night.",
+      "start_ms": 11500,
+      "end_ms": 12375
+    }
+  ]
+}

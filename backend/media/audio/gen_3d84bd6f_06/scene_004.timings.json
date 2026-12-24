@@ -1,0 +1,37 @@
+{
+  "scene_id": "scene_004",
+  "sequence_index": 4,
+  "lesson_key": "gen_3d84bd6f_06",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "65103fadbbad6c3e05fb3065d2f08f82",
+  "duration_ms": 2650,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Big",
+      "start_ms": 0,
+      "end_ms": 460
+    },
+    {
+      "word": "Data",
+      "start_ms": 460,
+      "end_ms": 760
+    },
+    {
+      "word": "Technologies",
+      "start_ms": 760,
+      "end_ms": 1320
+    },
+    {
+      "word": "28.",
+      "start_ms": 1320,
+      "end_ms": 2650
+    }
+  ]
+}

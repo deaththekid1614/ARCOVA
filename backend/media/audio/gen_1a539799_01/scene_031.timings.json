@@ -1,0 +1,182 @@
+{
+  "scene_id": "scene_031",
+  "sequence_index": 31,
+  "lesson_key": "gen_1a539799_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "78c5ae3e5cdadbab334540d272dc9594",
+  "duration_ms": 15175,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Images,",
+      "start_ms": 340,
+      "end_ms": 880
+    },
+    {
+      "word": "videos,",
+      "start_ms": 880,
+      "end_ms": 1440
+    },
+    {
+      "word": "posts.",
+      "start_ms": 1440,
+      "end_ms": 1980
+    },
+    {
+      "word": "Streaming",
+      "start_ms": 2200,
+      "end_ms": 2920
+    },
+    {
+      "word": "equals",
+      "start_ms": 2920,
+      "end_ms": 3220
+    },
+    {
+      "word": "processing",
+      "start_ms": 3220,
+      "end_ms": 3840
+    },
+    {
+      "word": "data",
+      "start_ms": 3840,
+      "end_ms": 4200
+    },
+    {
+      "word": "the",
+      "start_ms": 4200,
+      "end_ms": 4340
+    },
+    {
+      "word": "moment",
+      "start_ms": 4340,
+      "end_ms": 4560
+    },
+    {
+      "word": "it",
+      "start_ms": 4560,
+      "end_ms": 4740
+    },
+    {
+      "word": "arrives.",
+      "start_ms": 4740,
+      "end_ms": 5320
+    },
+    {
+      "word": "Main",
+      "start_ms": 5760,
+      "end_ms": 6100
+    },
+    {
+      "word": "answer,",
+      "start_ms": 6100,
+      "end_ms": 6620
+    },
+    {
+      "word": "nine",
+      "start_ms": 6620,
+      "end_ms": 7040
+    },
+    {
+      "word": "marks,",
+      "start_ms": 7040,
+      "end_ms": 7400
+    },
+    {
+      "word": "write",
+      "start_ms": 7400,
+      "end_ms": 7620
+    },
+    {
+      "word": "this",
+      "start_ms": 7620,
+      "end_ms": 7860
+    },
+    {
+      "word": "in",
+      "start_ms": 7860,
+      "end_ms": 8040
+    },
+    {
+      "word": "the",
+      "start_ms": 8040,
+      "end_ms": 8120
+    },
+    {
+      "word": "exam,",
+      "start_ms": 8120,
+      "end_ms": 8740
+    },
+    {
+      "word": "126",
+      "start_ms": 8740,
+      "end_ms": 9860
+    },
+    {
+      "word": "words.",
+      "start_ms": 9860,
+      "end_ms": 10480
+    },
+    {
+      "word": "The",
+      "start_ms": 10480,
+      "end_ms": 10900
+    },
+    {
+      "word": "three",
+      "start_ms": 10900,
+      "end_ms": 11120
+    },
+    {
+      "word": "V's",
+      "start_ms": 11120,
+      "end_ms": 11380
+    },
+    {
+      "word": "decide",
+      "start_ms": 11380,
+      "end_ms": 11800
+    },
+    {
+      "word": "how",
+      "start_ms": 11800,
+      "end_ms": 11980
+    },
+    {
+      "word": "data",
+      "start_ms": 11980,
+      "end_ms": 12320
+    },
+    {
+      "word": "is",
+      "start_ms": 12320,
+      "end_ms": 12520
+    },
+    {
+      "word": "stored,",
+      "start_ms": 12520,
+      "end_ms": 13260
+    },
+    {
+      "word": "processed,",
+      "start_ms": 13260,
+      "end_ms": 14020
+    },
+    {
+      "word": "and",
+      "start_ms": 14020,
+      "end_ms": 14100
+    },
+    {
+      "word": "analyzed.",
+      "start_ms": 14100,
+      "end_ms": 15175
+    }
+  ]
+}

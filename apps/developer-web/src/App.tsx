@@ -28,6 +28,7 @@ import {
   processStuckJobs,
   publishCourse,
   regenerateSceneAudio,
+  regenerateSceneVisual,
   retryJob,
   reviewCourse,
   SourceDocumentSummary,
@@ -520,6 +521,19 @@ export default function App() {
       if (selectedCourseId) await openCourse(selectedCourseId, true);
     } catch (err) {
       showToast("error", err instanceof Error ? err.message : "Regenerate audio failed");
+    } finally {
+      setBusyKey(null);
+    }
+  }
+
+  async function handleRegenSceneVisual(scene: DeveloperSceneItem) {
+    setBusyKey(`scene-visual-${scene.id}`);
+    try {
+      const res = await regenerateSceneVisual(scene.id);
+      showToast("ok", res.message);
+      if (selectedCourseId) await openCourse(selectedCourseId, true);
+    } catch (err) {
+      showToast("error", err instanceof Error ? err.message : "Visual regeneration failed");
     } finally {
       setBusyKey(null);
     }
@@ -1266,12 +1280,33 @@ export default function App() {
                                       />
                                     </div>
 
+                                    {lesson.video_url && (
+                                      <div className="lesson-video-review">
+                                        <div className="muted" style={{ fontSize: 12, marginBottom: 6, fontWeight: 600 }}>
+                                          Complete lesson preview
+                                        </div>
+                                        <video controls preload="metadata" src={lesson.video_url}>
+                                          {lesson.subtitle_url && (
+                                            <track
+                                              kind="subtitles"
+                                              src={lesson.subtitle_url}
+                                              label="Lesson subtitles"
+                                              default
+                                            />
+                                          )}
+                                        </video>
+                                      </div>
+                                    )}
+
                                     <div>
-                                      <div className="muted" style={{ fontSize: 12, marginBottom: 6, fontWeight: 600 }}>Scenes & Audio ({lesson.scenes.length})</div>
+                                      <div className="muted" style={{ fontSize: 12, marginBottom: 6, fontWeight: 600 }}>Scenes, visuals & narration ({lesson.scenes.length})</div>
                                       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                                         {lesson.scenes.map((scene) => {
                                           const text = sceneDrafts[scene.id] ?? scene.narration_text;
                                           const failedQa = scene.audio_qa.filter((q) => !q.passed);
+                                          const visualSpec = scene.director_metadata?.visual_spec as
+                                            | { title?: unknown; description?: unknown; visual_type?: unknown }
+                                            | undefined;
                                           return (
                                             <div key={scene.id} className="scene-card">
                                               <div className="scene-head">
@@ -1287,8 +1322,40 @@ export default function App() {
                                                 onChange={(e) => setSceneDrafts((p) => ({ ...p, [scene.id]: e.target.value }))}
                                                 style={{ width: "100%" }}
                                               />
+                                              {((scene.source_refs?.length ?? 0) > 0 || typeof visualSpec?.description === "string") && (
+                                                <div className="scene-grounding">
+                                                  {Boolean(scene.source_refs?.length) && (
+                                                    <div>
+                                                      <strong>Sources:</strong>{" "}
+                                                      {scene.source_refs?.map((ref) => String(ref)).join(", ")}
+                                                    </div>
+                                                  )}
+                                                  {typeof visualSpec?.description === "string" && (
+                                                    <div>
+                                                      <strong>Visual plan:</strong>{" "}
+                                                      {typeof visualSpec.title === "string" ? `${visualSpec.title} — ` : ""}
+                                                      {visualSpec.description}
+                                                    </div>
+                                                  )}
+                                                </div>
+                                              )}
+                                              {scene.video_url && (
+                                                <video
+                                                  className="scene-video-preview"
+                                                  controls
+                                                  muted
+                                                  playsInline
+                                                  preload="metadata"
+                                                  src={scene.video_url}
+                                                />
+                                              )}
                                               {scene.audio_url && (
-                                                <audio className="audio-preview" controls preload="none" src={scene.audio_url} />
+                                                <audio className="audio-preview" controls preload="metadata" src={scene.audio_url} />
+                                              )}
+                                              {scene.audio_provider === "local_synth" && (
+                                                <div className="audio-placeholder-notice" role="status">
+                                                  This scene has a test tone instead of spoken narration. Use “Regenerate Audio” to create speech.
+                                                </div>
                                               )}
                                               <div className="list-meta">
                                                 <span className={failedQa.length === 0 ? "pill pill-ok" : "pill pill-danger"}>
@@ -1301,6 +1368,13 @@ export default function App() {
                                                 ))}
                                               </div>
                                               <div className="inline-row">
+                                                <button
+                                                  className="btn btn-sm"
+                                                  disabled={Boolean(busyKey)}
+                                                  onClick={() => handleRegenSceneVisual(scene)}
+                                                >
+                                                  {busyKey === `scene-visual-${scene.id}` ? <><span className="spinner" /> Regenerating...</> : "Regenerate Visual"}
+                                                </button>
                                                 <button
                                                   className="btn btn-sm"
                                                   disabled={Boolean(busyKey)}

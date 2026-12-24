@@ -1,0 +1,147 @@
+{
+  "scene_id": "scene_006",
+  "sequence_index": 6,
+  "lesson_key": "gen_3d84bd6f_06",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "6fc8dbd60924e574ba8ddaada0478dd1",
+  "duration_ms": 13550,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Advantages",
+      "start_ms": 340,
+      "end_ms": 920
+    },
+    {
+      "word": "simplified",
+      "start_ms": 920,
+      "end_ms": 1500
+    },
+    {
+      "word": "coding",
+      "start_ms": 1500,
+      "end_ms": 1940
+    },
+    {
+      "word": "less",
+      "start_ms": 1940,
+      "end_ms": 2280
+    },
+    {
+      "word": "code",
+      "start_ms": 2280,
+      "end_ms": 2720
+    },
+    {
+      "word": "than",
+      "start_ms": 2720,
+      "end_ms": 3240
+    },
+    {
+      "word": "raw",
+      "start_ms": 3240,
+      "end_ms": 3560
+    },
+    {
+      "word": "MapReduce",
+      "start_ms": 3560,
+      "end_ms": 4040
+    },
+    {
+      "word": "reduced",
+      "start_ms": 4040,
+      "end_ms": 4540
+    },
+    {
+      "word": "development",
+      "start_ms": 4540,
+      "end_ms": 5020
+    },
+    {
+      "word": "effort",
+      "start_ms": 5020,
+      "end_ms": 5400
+    },
+    {
+      "word": "faster",
+      "start_ms": 5400,
+      "end_ms": 5880
+    },
+    {
+      "word": "to",
+      "start_ms": 5880,
+      "end_ms": 6540
+    },
+    {
+      "word": "write",
+      "start_ms": 6540,
+      "end_ms": 6820
+    },
+    {
+      "word": "and",
+      "start_ms": 6820,
+      "end_ms": 7100
+    },
+    {
+      "word": "maintain",
+      "start_ms": 7100,
+      "end_ms": 7600
+    },
+    {
+      "word": "faster",
+      "start_ms": 7600,
+      "end_ms": 8060
+    },
+    {
+      "word": "implementation",
+      "start_ms": 8060,
+      "end_ms": 8660
+    },
+    {
+      "word": "quicker",
+      "start_ms": 8660,
+      "end_ms": 9220
+    },
+    {
+      "word": "time",
+      "start_ms": 9220,
+      "end_ms": 9620
+    },
+    {
+      "word": "to",
+      "start_ms": 9620,
+      "end_ms": 10220
+    },
+    {
+      "word": "results",
+      "start_ms": 10220,
+      "end_ms": 10640
+    },
+    {
+      "word": "big",
+      "start_ms": 10640,
+      "end_ms": 10880
+    },
+    {
+      "word": "data",
+      "start_ms": 10880,
+      "end_ms": 11200
+    },
+    {
+      "word": "technologies.",
+      "start_ms": 11200,
+      "end_ms": 12100
+    },
+    {
+      "word": "29.",
+      "start_ms": 12260,
+      "end_ms": 13550
+    }
+  ]
+}

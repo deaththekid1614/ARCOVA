@@ -1,0 +1,172 @@
+{
+  "scene_id": "scene_038",
+  "sequence_index": 38,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "7635fad43a1b7c8eb961a65e22fb440b",
+  "duration_ms": 11475,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Each",
+      "start_ms": 0,
+      "end_ms": 500
+    },
+    {
+      "word": "tool",
+      "start_ms": 500,
+      "end_ms": 780
+    },
+    {
+      "word": "has",
+      "start_ms": 780,
+      "end_ms": 1000
+    },
+    {
+      "word": "a",
+      "start_ms": 1000,
+      "end_ms": 1100
+    },
+    {
+      "word": "different",
+      "start_ms": 1100,
+      "end_ms": 1320
+    },
+    {
+      "word": "design,",
+      "start_ms": 1320,
+      "end_ms": 1660
+    },
+    {
+      "word": "data",
+      "start_ms": 2160,
+      "end_ms": 2360
+    },
+    {
+      "word": "format",
+      "start_ms": 2360,
+      "end_ms": 2740
+    },
+    {
+      "word": "and",
+      "start_ms": 2740,
+      "end_ms": 3020
+    },
+    {
+      "word": "skill",
+      "start_ms": 3020,
+      "end_ms": 3260
+    },
+    {
+      "word": "need,",
+      "start_ms": 3260,
+      "end_ms": 3580
+    },
+    {
+      "word": "so",
+      "start_ms": 4020,
+      "end_ms": 4100
+    },
+    {
+      "word": "mixing",
+      "start_ms": 4100,
+      "end_ms": 4420
+    },
+    {
+      "word": "them",
+      "start_ms": 4420,
+      "end_ms": 4640
+    },
+    {
+      "word": "creates",
+      "start_ms": 4640,
+      "end_ms": 5020
+    },
+    {
+      "word": "problems.",
+      "start_ms": 5020,
+      "end_ms": 5600
+    },
+    {
+      "word": "Governance",
+      "start_ms": 6400,
+      "end_ms": 7000
+    },
+    {
+      "word": "rules",
+      "start_ms": 7000,
+      "end_ms": 7600
+    },
+    {
+      "word": "for",
+      "start_ms": 7600,
+      "end_ms": 7880
+    },
+    {
+      "word": "who",
+      "start_ms": 7880,
+      "end_ms": 8040
+    },
+    {
+      "word": "can",
+      "start_ms": 8040,
+      "end_ms": 8220
+    },
+    {
+      "word": "use",
+      "start_ms": 8220,
+      "end_ms": 8420
+    },
+    {
+      "word": "data",
+      "start_ms": 8420,
+      "end_ms": 8720
+    },
+    {
+      "word": "and",
+      "start_ms": 8720,
+      "end_ms": 9060
+    },
+    {
+      "word": "how",
+      "start_ms": 9060,
+      "end_ms": 9240
+    },
+    {
+      "word": "it",
+      "start_ms": 9240,
+      "end_ms": 9400
+    },
+    {
+      "word": "is",
+      "start_ms": 9400,
+      "end_ms": 9500
+    },
+    {
+      "word": "kept",
+      "start_ms": 9500,
+      "end_ms": 9660
+    },
+    {
+      "word": "correct",
+      "start_ms": 9660,
+      "end_ms": 10080
+    },
+    {
+      "word": "and",
+      "start_ms": 10080,
+      "end_ms": 10440
+    },
+    {
+      "word": "secure.",
+      "start_ms": 10440,
+      "end_ms": 11475
+    }
+  ]
+}

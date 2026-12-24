@@ -1,0 +1,92 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_7161c79e_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "4d3db307e1145943585794bc08c8b1c0",
+  "duration_ms": 6725,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "From",
+      "start_ms": 0,
+      "end_ms": 440
+    },
+    {
+      "word": "evidence,",
+      "start_ms": 440,
+      "end_ms": 860
+    },
+    {
+      "word": "every",
+      "start_ms": 1380,
+      "end_ms": 1740
+    },
+    {
+      "word": "project",
+      "start_ms": 1740,
+      "end_ms": 2140
+    },
+    {
+      "word": "starts",
+      "start_ms": 2140,
+      "end_ms": 2560
+    },
+    {
+      "word": "by",
+      "start_ms": 2560,
+      "end_ms": 2800
+    },
+    {
+      "word": "framing",
+      "start_ms": 2800,
+      "end_ms": 3140
+    },
+    {
+      "word": "a",
+      "start_ms": 3140,
+      "end_ms": 3360
+    },
+    {
+      "word": "clear",
+      "start_ms": 3360,
+      "end_ms": 3600
+    },
+    {
+      "word": "problem",
+      "start_ms": 3600,
+      "end_ms": 4060
+    },
+    {
+      "word": "statement",
+      "start_ms": 4060,
+      "end_ms": 4540
+    },
+    {
+      "word": "before",
+      "start_ms": 4540,
+      "end_ms": 5040
+    },
+    {
+      "word": "collecting",
+      "start_ms": 5040,
+      "end_ms": 5540
+    },
+    {
+      "word": "any",
+      "start_ms": 5540,
+      "end_ms": 5840
+    },
+    {
+      "word": "data.",
+      "start_ms": 5840,
+      "end_ms": 6725
+    }
+  ]
+}

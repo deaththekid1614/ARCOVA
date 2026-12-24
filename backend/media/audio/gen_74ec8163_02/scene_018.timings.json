@@ -1,0 +1,147 @@
+{
+  "scene_id": "scene_018",
+  "sequence_index": 18,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "6deb51c37c283ada1592277209dc9479",
+  "duration_ms": 12975,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Traditional",
+      "start_ms": 0,
+      "end_ms": 680
+    },
+    {
+      "word": "equals",
+      "start_ms": 680,
+      "end_ms": 1080
+    },
+    {
+      "word": "one",
+      "start_ms": 1080,
+      "end_ms": 1400
+    },
+    {
+      "word": "machine,",
+      "start_ms": 1400,
+      "end_ms": 1740
+    },
+    {
+      "word": "small",
+      "start_ms": 2180,
+      "end_ms": 2400
+    },
+    {
+      "word": "blocks,",
+      "start_ms": 2400,
+      "end_ms": 2660
+    },
+    {
+      "word": "limited",
+      "start_ms": 3160,
+      "end_ms": 3360
+    },
+    {
+      "word": "fault",
+      "start_ms": 3360,
+      "end_ms": 3720
+    },
+    {
+      "word": "tolerance.",
+      "start_ms": 3720,
+      "end_ms": 4180
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 4880,
+      "end_ms": 5600
+    },
+    {
+      "word": "scales",
+      "start_ms": 5600,
+      "end_ms": 6020
+    },
+    {
+      "word": "horizontally",
+      "start_ms": 6020,
+      "end_ms": 6700
+    },
+    {
+      "word": "with",
+      "start_ms": 6700,
+      "end_ms": 7080
+    },
+    {
+      "word": "cheap",
+      "start_ms": 7080,
+      "end_ms": 7300
+    },
+    {
+      "word": "hardware.",
+      "start_ms": 7300,
+      "end_ms": 7740
+    },
+    {
+      "word": "Big",
+      "start_ms": 8400,
+      "end_ms": 8620
+    },
+    {
+      "word": "data",
+      "start_ms": 8620,
+      "end_ms": 8940
+    },
+    {
+      "word": "and",
+      "start_ms": 8940,
+      "end_ms": 9120
+    },
+    {
+      "word": "analytics",
+      "start_ms": 9120,
+      "end_ms": 9500
+    },
+    {
+      "word": "section",
+      "start_ms": 9500,
+      "end_ms": 10000
+    },
+    {
+      "word": "be",
+      "start_ms": 10000,
+      "end_ms": 10280
+    },
+    {
+      "word": "notes,",
+      "start_ms": 10280,
+      "end_ms": 10580
+    },
+    {
+      "word": "page",
+      "start_ms": 11080,
+      "end_ms": 11240
+    },
+    {
+      "word": "10",
+      "start_ms": 11240,
+      "end_ms": 11600
+    },
+    {
+      "word": "of",
+      "start_ms": 11600,
+      "end_ms": 11840
+    },
+    {
+      "word": "38.",
+      "start_ms": 11840,
+      "end_ms": 12975
+    }
+  ]
+}

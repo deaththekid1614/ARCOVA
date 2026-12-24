@@ -1,0 +1,212 @@
+{
+  "scene_id": "scene_026",
+  "sequence_index": 26,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "60a88a1e9c226d1361dc0adbb4f33e2a",
+  "duration_ms": 21225,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Important",
+      "start_ms": 360,
+      "end_ms": 660
+    },
+    {
+      "word": "exam",
+      "start_ms": 660,
+      "end_ms": 1080
+    },
+    {
+      "word": "keywords",
+      "start_ms": 1080,
+      "end_ms": 1560
+    },
+    {
+      "word": "Big",
+      "start_ms": 1560,
+      "end_ms": 1800
+    },
+    {
+      "word": "Data",
+      "start_ms": 1800,
+      "end_ms": 2080
+    },
+    {
+      "word": "5V's",
+      "start_ms": 2080,
+      "end_ms": 2940
+    },
+    {
+      "word": "Volume,",
+      "start_ms": 2940,
+      "end_ms": 3520
+    },
+    {
+      "word": "Velocity,",
+      "start_ms": 3520,
+      "end_ms": 4080
+    },
+    {
+      "word": "Variety,",
+      "start_ms": 4080,
+      "end_ms": 4560
+    },
+    {
+      "word": "Veracity,",
+      "start_ms": 4560,
+      "end_ms": 5160
+    },
+    {
+      "word": "Value",
+      "start_ms": 5160,
+      "end_ms": 5300
+    },
+    {
+      "word": "cluster.",
+      "start_ms": 5300,
+      "end_ms": 5860
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 6240,
+      "end_ms": 6600
+    },
+    {
+      "word": "Spark",
+      "start_ms": 6600,
+      "end_ms": 6920
+    },
+    {
+      "word": "Structured",
+      "start_ms": 6920,
+      "end_ms": 7360
+    },
+    {
+      "word": "Slash",
+      "start_ms": 7360,
+      "end_ms": 7900
+    },
+    {
+      "word": "Unstructured",
+      "start_ms": 7900,
+      "end_ms": 8500
+    },
+    {
+      "word": "Quick",
+      "start_ms": 8500,
+      "end_ms": 8800
+    },
+    {
+      "word": "Memory",
+      "start_ms": 8800,
+      "end_ms": 9100
+    },
+    {
+      "word": "trick.",
+      "start_ms": 9100,
+      "end_ms": 9620
+    },
+    {
+      "word": "Vs",
+      "start_ms": 9860,
+      "end_ms": 10160
+    },
+    {
+      "word": "equals",
+      "start_ms": 10160,
+      "end_ms": 10520
+    },
+    {
+      "word": "Very",
+      "start_ms": 10520,
+      "end_ms": 11220
+    },
+    {
+      "word": "Valuable",
+      "start_ms": 11220,
+      "end_ms": 11700
+    },
+    {
+      "word": "Vast",
+      "start_ms": 11700,
+      "end_ms": 12260
+    },
+    {
+      "word": "Variety",
+      "start_ms": 12260,
+      "end_ms": 12720
+    },
+    {
+      "word": "Velocity.",
+      "start_ms": 12720,
+      "end_ms": 13460
+    },
+    {
+      "word": "Count",
+      "start_ms": 14120,
+      "end_ms": 14320
+    },
+    {
+      "word": "them",
+      "start_ms": 14320,
+      "end_ms": 14440
+    },
+    {
+      "word": "on",
+      "start_ms": 14440,
+      "end_ms": 14600
+    },
+    {
+      "word": "one",
+      "start_ms": 14600,
+      "end_ms": 14760
+    },
+    {
+      "word": "hand.",
+      "start_ms": 14760,
+      "end_ms": 15200
+    },
+    {
+      "word": "VoVivaViva",
+      "start_ms": 15580,
+      "end_ms": 16480
+    },
+    {
+      "word": "equals",
+      "start_ms": 16480,
+      "end_ms": 16880
+    },
+    {
+      "word": "Volume,",
+      "start_ms": 16880,
+      "end_ms": 17680
+    },
+    {
+      "word": "Velocity,",
+      "start_ms": 17680,
+      "end_ms": 18580
+    },
+    {
+      "word": "Variety,",
+      "start_ms": 18580,
+      "end_ms": 19540
+    },
+    {
+      "word": "Veracity,",
+      "start_ms": 19540,
+      "end_ms": 20300
+    },
+    {
+      "word": "Value.",
+      "start_ms": 20300,
+      "end_ms": 21225
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "scene_id": "scene_003",
+  "sequence_index": 3,
+  "lesson_key": "gen_18f44481_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "f4c56b7f877dfd4a8d085b5d3dc04b44",
+  "duration_ms": 18850,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Module",
+      "start_ms": 0,
+      "end_ms": 540
+    },
+    {
+      "word": "2,",
+      "start_ms": 540,
+      "end_ms": 900
+    },
+    {
+      "word": "B5",
+      "start_ms": 1340,
+      "end_ms": 1700
+    },
+    {
+      "word": "examine",
+      "start_ms": 1700,
+      "end_ms": 2260
+    },
+    {
+      "word": "the",
+      "start_ms": 2260,
+      "end_ms": 2520
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 2520,
+      "end_ms": 2800
+    },
+    {
+      "word": "architecture",
+      "start_ms": 2800,
+      "end_ms": 3380
+    },
+    {
+      "word": "and",
+      "start_ms": 3380,
+      "end_ms": 3620
+    },
+    {
+      "word": "analyze",
+      "start_ms": 3620,
+      "end_ms": 4020
+    },
+    {
+      "word": "how",
+      "start_ms": 4020,
+      "end_ms": 4660
+    },
+    {
+      "word": "name",
+      "start_ms": 4660,
+      "end_ms": 4920
+    },
+    {
+      "word": "node",
+      "start_ms": 4920,
+      "end_ms": 5260
+    },
+    {
+      "word": "and",
+      "start_ms": 5260,
+      "end_ms": 5560
+    },
+    {
+      "word": "date",
+      "start_ms": 5560,
+      "end_ms": 5780
+    },
+    {
+      "word": "node",
+      "start_ms": 5780,
+      "end_ms": 6040
+    },
+    {
+      "word": "collaborate",
+      "start_ms": 6040,
+      "end_ms": 6600
+    },
+    {
+      "word": "to",
+      "start_ms": 6600,
+      "end_ms": 6920
+    },
+    {
+      "word": "manage",
+      "start_ms": 6920,
+      "end_ms": 7240
+    },
+    {
+      "word": "distributed",
+      "start_ms": 7240,
+      "end_ms": 8000
+    },
+    {
+      "word": "data",
+      "start_ms": 8000,
+      "end_ms": 8320
+    },
+    {
+      "word": "storage.",
+      "start_ms": 8320,
+      "end_ms": 8760
+    },
+    {
+      "word": "Module",
+      "start_ms": 9520,
+      "end_ms": 9940
+    },
+    {
+      "word": "2,",
+      "start_ms": 9940,
+      "end_ms": 10220
+    },
+    {
+      "word": "B6,",
+      "start_ms": 10440,
+      "end_ms": 10880
+    },
+    {
+      "word": "evaluate",
+      "start_ms": 11320,
+      "end_ms": 11760
+    },
+    {
+      "word": "the",
+      "start_ms": 11760,
+      "end_ms": 11960
+    },
+    {
+      "word": "challenges",
+      "start_ms": 11960,
+      "end_ms": 12400
+    },
+    {
+      "word": "involved",
+      "start_ms": 12400,
+      "end_ms": 12940
+    },
+    {
+      "word": "in",
+      "start_ms": 12940,
+      "end_ms": 13240
+    },
+    {
+      "word": "integrating",
+      "start_ms": 13240,
+      "end_ms": 13700
+    },
+    {
+      "word": "Hadoop,",
+      "start_ms": 13700,
+      "end_ms": 14320
+    },
+    {
+      "word": "Spark,",
+      "start_ms": 14800,
+      "end_ms": 15000
+    },
+    {
+      "word": "and",
+      "start_ms": 15480,
+      "end_ms": 15580
+    },
+    {
+      "word": "no",
+      "start_ms": 15580,
+      "end_ms": 15740
+    },
+    {
+      "word": "SQL",
+      "start_ms": 15740,
+      "end_ms": 16060
+    },
+    {
+      "word": "databases",
+      "start_ms": 16060,
+      "end_ms": 16500
+    },
+    {
+      "word": "in",
+      "start_ms": 16500,
+      "end_ms": 17000
+    },
+    {
+      "word": "an",
+      "start_ms": 17000,
+      "end_ms": 17140
+    },
+    {
+      "word": "enterprise",
+      "start_ms": 17140,
+      "end_ms": 17500
+    },
+    {
+      "word": "environment.",
+      "start_ms": 17500,
+      "end_ms": 18850
+    }
+  ]
+}

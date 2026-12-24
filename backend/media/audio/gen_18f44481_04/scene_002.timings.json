@@ -1,0 +1,212 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_18f44481_04",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "589a66482ef1b7dac8c339204e18d848",
+  "duration_ms": 21225,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Important",
+      "start_ms": 0,
+      "end_ms": 680
+    },
+    {
+      "word": "exam",
+      "start_ms": 680,
+      "end_ms": 1020
+    },
+    {
+      "word": "keywords,",
+      "start_ms": 1020,
+      "end_ms": 1460
+    },
+    {
+      "word": "big",
+      "start_ms": 1740,
+      "end_ms": 1800
+    },
+    {
+      "word": "data,",
+      "start_ms": 1800,
+      "end_ms": 2080
+    },
+    {
+      "word": "5V's",
+      "start_ms": 2300,
+      "end_ms": 2980
+    },
+    {
+      "word": "volume",
+      "start_ms": 2980,
+      "end_ms": 3340
+    },
+    {
+      "word": "velocity",
+      "start_ms": 3340,
+      "end_ms": 3940
+    },
+    {
+      "word": "variety",
+      "start_ms": 3940,
+      "end_ms": 4460
+    },
+    {
+      "word": "velocity",
+      "start_ms": 4460,
+      "end_ms": 4960
+    },
+    {
+      "word": "value",
+      "start_ms": 4960,
+      "end_ms": 5340
+    },
+    {
+      "word": "cluster.",
+      "start_ms": 5340,
+      "end_ms": 5760
+    },
+    {
+      "word": "Hadoup",
+      "start_ms": 6320,
+      "end_ms": 6600
+    },
+    {
+      "word": "Spark",
+      "start_ms": 6600,
+      "end_ms": 6880
+    },
+    {
+      "word": "structured",
+      "start_ms": 6880,
+      "end_ms": 7360
+    },
+    {
+      "word": "slash",
+      "start_ms": 7360,
+      "end_ms": 7760
+    },
+    {
+      "word": "unstructured",
+      "start_ms": 7760,
+      "end_ms": 8480
+    },
+    {
+      "word": "quick",
+      "start_ms": 8480,
+      "end_ms": 8800
+    },
+    {
+      "word": "memory",
+      "start_ms": 8800,
+      "end_ms": 9060
+    },
+    {
+      "word": "trick.",
+      "start_ms": 9060,
+      "end_ms": 9500
+    },
+    {
+      "word": "V's",
+      "start_ms": 9940,
+      "end_ms": 10160
+    },
+    {
+      "word": "equals",
+      "start_ms": 10160,
+      "end_ms": 10480
+    },
+    {
+      "word": "very",
+      "start_ms": 10480,
+      "end_ms": 11180
+    },
+    {
+      "word": "valuable",
+      "start_ms": 11180,
+      "end_ms": 11740
+    },
+    {
+      "word": "vast",
+      "start_ms": 11740,
+      "end_ms": 12140
+    },
+    {
+      "word": "variety",
+      "start_ms": 12140,
+      "end_ms": 12680
+    },
+    {
+      "word": "velocity.",
+      "start_ms": 12680,
+      "end_ms": 13220
+    },
+    {
+      "word": "Count",
+      "start_ms": 14080,
+      "end_ms": 14300
+    },
+    {
+      "word": "them",
+      "start_ms": 14300,
+      "end_ms": 14460
+    },
+    {
+      "word": "on",
+      "start_ms": 14460,
+      "end_ms": 14540
+    },
+    {
+      "word": "one",
+      "start_ms": 14540,
+      "end_ms": 14700
+    },
+    {
+      "word": "hand.",
+      "start_ms": 14700,
+      "end_ms": 15080
+    },
+    {
+      "word": "Vovivavivah",
+      "start_ms": 15700,
+      "end_ms": 16520
+    },
+    {
+      "word": "equals",
+      "start_ms": 16520,
+      "end_ms": 16900
+    },
+    {
+      "word": "volume,",
+      "start_ms": 16900,
+      "end_ms": 17420
+    },
+    {
+      "word": "velocity,",
+      "start_ms": 17880,
+      "end_ms": 18320
+    },
+    {
+      "word": "variety,",
+      "start_ms": 18800,
+      "end_ms": 19160
+    },
+    {
+      "word": "veracity,",
+      "start_ms": 19580,
+      "end_ms": 20040
+    },
+    {
+      "word": "value.",
+      "start_ms": 20340,
+      "end_ms": 21225
+    }
+  ]
+}

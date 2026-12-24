@@ -1,0 +1,147 @@
+{
+  "scene_id": "scene_008",
+  "sequence_index": 8,
+  "lesson_key": "gen_3d84bd6f_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "5745f884e7e02df645c424f0103cd139",
+  "duration_ms": 17575,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Core",
+      "start_ms": 260,
+      "end_ms": 460
+    },
+    {
+      "word": "Components",
+      "start_ms": 460,
+      "end_ms": 980
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 980,
+      "end_ms": 2000
+    },
+    {
+      "word": "Yarn",
+      "start_ms": 5120,
+      "end_ms": 5480
+    },
+    {
+      "word": "Resource",
+      "start_ms": 5480,
+      "end_ms": 5960
+    },
+    {
+      "word": "Management",
+      "start_ms": 5960,
+      "end_ms": 6440
+    },
+    {
+      "word": "Features",
+      "start_ms": 6640,
+      "end_ms": 7340
+    },
+    {
+      "word": "scalability",
+      "start_ms": 7340,
+      "end_ms": 8020
+    },
+    {
+      "word": "grows",
+      "start_ms": 8020,
+      "end_ms": 8400
+    },
+    {
+      "word": "with",
+      "start_ms": 8400,
+      "end_ms": 8640
+    },
+    {
+      "word": "your",
+      "start_ms": 8640,
+      "end_ms": 8780
+    },
+    {
+      "word": "data",
+      "start_ms": 8780,
+      "end_ms": 9020
+    },
+    {
+      "word": "reliability",
+      "start_ms": 9020,
+      "end_ms": 9620
+    },
+    {
+      "word": "consistent.",
+      "start_ms": 9620,
+      "end_ms": 10700
+    },
+    {
+      "word": "Dependable",
+      "start_ms": 10840,
+      "end_ms": 11500
+    },
+    {
+      "word": "operation",
+      "start_ms": 11500,
+      "end_ms": 12080
+    },
+    {
+      "word": "Fault",
+      "start_ms": 12080,
+      "end_ms": 12420
+    },
+    {
+      "word": "Tolerance",
+      "start_ms": 12420,
+      "end_ms": 13000
+    },
+    {
+      "word": "recovers",
+      "start_ms": 13000,
+      "end_ms": 13700
+    },
+    {
+      "word": "automatically",
+      "start_ms": 13700,
+      "end_ms": 14320
+    },
+    {
+      "word": "from",
+      "start_ms": 14320,
+      "end_ms": 14760
+    },
+    {
+      "word": "Failure's",
+      "start_ms": 14760,
+      "end_ms": 15420
+    },
+    {
+      "word": "Big",
+      "start_ms": 15420,
+      "end_ms": 15580
+    },
+    {
+      "word": "Data",
+      "start_ms": 15580,
+      "end_ms": 15860
+    },
+    {
+      "word": "Technologies",
+      "start_ms": 15860,
+      "end_ms": 16480
+    },
+    {
+      "word": "9.",
+      "start_ms": 16480,
+      "end_ms": 17575
+    }
+  ]
+}

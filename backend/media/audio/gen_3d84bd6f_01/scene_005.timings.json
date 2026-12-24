@@ -1,0 +1,247 @@
+{
+  "scene_id": "scene_005",
+  "sequence_index": 5,
+  "lesson_key": "gen_3d84bd6f_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "4495dcb61806ee9c3504f9bb2aefaeef",
+  "duration_ms": 22450,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Evolution",
+      "start_ms": 0,
+      "end_ms": 740
+    },
+    {
+      "word": "of",
+      "start_ms": 740,
+      "end_ms": 1000
+    },
+    {
+      "word": "data",
+      "start_ms": 1000,
+      "end_ms": 1200
+    },
+    {
+      "word": "processing",
+      "start_ms": 1200,
+      "end_ms": 1740
+    },
+    {
+      "word": "one",
+      "start_ms": 1740,
+      "end_ms": 2100
+    },
+    {
+      "word": "file",
+      "start_ms": 2100,
+      "end_ms": 2520
+    },
+    {
+      "word": "processing",
+      "start_ms": 2520,
+      "end_ms": 3040
+    },
+    {
+      "word": "systems,",
+      "start_ms": 3040,
+      "end_ms": 3660
+    },
+    {
+      "word": "write",
+      "start_ms": 4140,
+      "end_ms": 4220
+    },
+    {
+      "word": "arrow",
+      "start_ms": 4220,
+      "end_ms": 4480
+    },
+    {
+      "word": "two",
+      "start_ms": 4480,
+      "end_ms": 4780
+    },
+    {
+      "word": "database",
+      "start_ms": 4780,
+      "end_ms": 5280
+    },
+    {
+      "word": "management",
+      "start_ms": 5280,
+      "end_ms": 5820
+    },
+    {
+      "word": "systems,",
+      "start_ms": 5820,
+      "end_ms": 6400
+    },
+    {
+      "word": "write",
+      "start_ms": 6900,
+      "end_ms": 7000
+    },
+    {
+      "word": "arrow",
+      "start_ms": 7000,
+      "end_ms": 7260
+    },
+    {
+      "word": "three",
+      "start_ms": 7260,
+      "end_ms": 7520
+    },
+    {
+      "word": "data",
+      "start_ms": 7520,
+      "end_ms": 7840
+    },
+    {
+      "word": "warehouses,",
+      "start_ms": 7840,
+      "end_ms": 8420
+    },
+    {
+      "word": "write",
+      "start_ms": 9020,
+      "end_ms": 9100
+    },
+    {
+      "word": "arrow",
+      "start_ms": 9100,
+      "end_ms": 9400
+    },
+    {
+      "word": "four",
+      "start_ms": 9400,
+      "end_ms": 9740
+    },
+    {
+      "word": "distributed",
+      "start_ms": 9740,
+      "end_ms": 10460
+    },
+    {
+      "word": "computing",
+      "start_ms": 10460,
+      "end_ms": 10860
+    },
+    {
+      "word": "systems,",
+      "start_ms": 10860,
+      "end_ms": 11480
+    },
+    {
+      "word": "write",
+      "start_ms": 12020,
+      "end_ms": 12160
+    },
+    {
+      "word": "arrow",
+      "start_ms": 12160,
+      "end_ms": 12480
+    },
+    {
+      "word": "five",
+      "start_ms": 12480,
+      "end_ms": 12840
+    },
+    {
+      "word": "big",
+      "start_ms": 12840,
+      "end_ms": 13360
+    },
+    {
+      "word": "data",
+      "start_ms": 13360,
+      "end_ms": 13640
+    },
+    {
+      "word": "platforms,",
+      "start_ms": 13640,
+      "end_ms": 14260
+    },
+    {
+      "word": "write",
+      "start_ms": 14840,
+      "end_ms": 14920
+    },
+    {
+      "word": "arrow",
+      "start_ms": 14920,
+      "end_ms": 15260
+    },
+    {
+      "word": "six",
+      "start_ms": 15260,
+      "end_ms": 15560
+    },
+    {
+      "word": "AI",
+      "start_ms": 15560,
+      "end_ms": 16260
+    },
+    {
+      "word": "driven",
+      "start_ms": 16260,
+      "end_ms": 16620
+    },
+    {
+      "word": "analytics",
+      "start_ms": 16620,
+      "end_ms": 17060
+    },
+    {
+      "word": "platforms",
+      "start_ms": 17060,
+      "end_ms": 17720
+    },
+    {
+      "word": "key",
+      "start_ms": 17720,
+      "end_ms": 18080
+    },
+    {
+      "word": "observation",
+      "start_ms": 18080,
+      "end_ms": 18600
+    },
+    {
+      "word": "data",
+      "start_ms": 18600,
+      "end_ms": 19140
+    },
+    {
+      "word": "management",
+      "start_ms": 19140,
+      "end_ms": 19680
+    },
+    {
+      "word": "evolved",
+      "start_ms": 19680,
+      "end_ms": 20360
+    },
+    {
+      "word": "to",
+      "start_ms": 20360,
+      "end_ms": 20740
+    },
+    {
+      "word": "address",
+      "start_ms": 20740,
+      "end_ms": 21040
+    },
+    {
+      "word": "increasing.",
+      "start_ms": 21040,
+      "end_ms": 22450
+    }
+  ]
+}

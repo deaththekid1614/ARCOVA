@@ -1,0 +1,107 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_3d84bd6f_05",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "c5d4f85cf03526c443cf38e08242595d",
+  "duration_ms": 8850,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "GRUPD",
+      "start_ms": 0,
+      "end_ms": 1160
+    },
+    {
+      "word": "input",
+      "start_ms": 1160,
+      "end_ms": 1500
+    },
+    {
+      "word": "big,",
+      "start_ms": 1500,
+      "end_ms": 1840
+    },
+    {
+      "word": "one",
+      "start_ms": 2220,
+      "end_ms": 2480
+    },
+    {
+      "word": "one",
+      "start_ms": 2480,
+      "end_ms": 2680
+    },
+    {
+      "word": "data,",
+      "start_ms": 2680,
+      "end_ms": 3040
+    },
+    {
+      "word": "one",
+      "start_ms": 3620,
+      "end_ms": 3740
+    },
+    {
+      "word": "down",
+      "start_ms": 3740,
+      "end_ms": 3980
+    },
+    {
+      "word": "arrow",
+      "start_ms": 3980,
+      "end_ms": 4220
+    },
+    {
+      "word": "output,",
+      "start_ms": 4220,
+      "end_ms": 4600
+    },
+    {
+      "word": "big",
+      "start_ms": 4960,
+      "end_ms": 5060
+    },
+    {
+      "word": "two",
+      "start_ms": 5060,
+      "end_ms": 5340
+    },
+    {
+      "word": "data,",
+      "start_ms": 5340,
+      "end_ms": 5920
+    },
+    {
+      "word": "one",
+      "start_ms": 6360,
+      "end_ms": 6500
+    },
+    {
+      "word": "big",
+      "start_ms": 6500,
+      "end_ms": 6780
+    },
+    {
+      "word": "data",
+      "start_ms": 6780,
+      "end_ms": 7020
+    },
+    {
+      "word": "technology's",
+      "start_ms": 7020,
+      "end_ms": 7820
+    },
+    {
+      "word": "21.",
+      "start_ms": 7820,
+      "end_ms": 8850
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "scene_id": "scene_026",
+  "sequence_index": 26,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "111cdfb885d593d758e156443d415409",
+  "duration_ms": 13450,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Read,",
+      "start_ms": 0,
+      "end_ms": 500
+    },
+    {
+      "word": "client",
+      "start_ms": 860,
+      "end_ms": 1160
+    },
+    {
+      "word": "gets",
+      "start_ms": 1160,
+      "end_ms": 1420
+    },
+    {
+      "word": "block",
+      "start_ms": 1420,
+      "end_ms": 1700
+    },
+    {
+      "word": "locations",
+      "start_ms": 1700,
+      "end_ms": 2240
+    },
+    {
+      "word": "from",
+      "start_ms": 2240,
+      "end_ms": 2520
+    },
+    {
+      "word": "the",
+      "start_ms": 2520,
+      "end_ms": 2660
+    },
+    {
+      "word": "name",
+      "start_ms": 2660,
+      "end_ms": 2800
+    },
+    {
+      "word": "node,",
+      "start_ms": 2800,
+      "end_ms": 3060
+    },
+    {
+      "word": "then",
+      "start_ms": 3420,
+      "end_ms": 3680
+    },
+    {
+      "word": "reads",
+      "start_ms": 3680,
+      "end_ms": 3980
+    },
+    {
+      "word": "directly",
+      "start_ms": 3980,
+      "end_ms": 4440
+    },
+    {
+      "word": "from",
+      "start_ms": 4440,
+      "end_ms": 4820
+    },
+    {
+      "word": "data",
+      "start_ms": 4820,
+      "end_ms": 4980
+    },
+    {
+      "word": "nodes.",
+      "start_ms": 4980,
+      "end_ms": 5320
+    },
+    {
+      "word": "Three",
+      "start_ms": 5880,
+      "end_ms": 6200
+    },
+    {
+      "word": "heartbeats",
+      "start_ms": 6200,
+      "end_ms": 6800
+    },
+    {
+      "word": "and",
+      "start_ms": 6800,
+      "end_ms": 6920
+    },
+    {
+      "word": "block",
+      "start_ms": 6920,
+      "end_ms": 7140
+    },
+    {
+      "word": "reports.",
+      "start_ms": 7140,
+      "end_ms": 7540
+    },
+    {
+      "word": "Data",
+      "start_ms": 8180,
+      "end_ms": 8320
+    },
+    {
+      "word": "nodes",
+      "start_ms": 8320,
+      "end_ms": 8640
+    },
+    {
+      "word": "keep",
+      "start_ms": 8640,
+      "end_ms": 8920
+    },
+    {
+      "word": "informing",
+      "start_ms": 8920,
+      "end_ms": 9200
+    },
+    {
+      "word": "the",
+      "start_ms": 9200,
+      "end_ms": 9700
+    },
+    {
+      "word": "name",
+      "start_ms": 9700,
+      "end_ms": 9860
+    },
+    {
+      "word": "node",
+      "start_ms": 9860,
+      "end_ms": 10140
+    },
+    {
+      "word": "they",
+      "start_ms": 10140,
+      "end_ms": 10340
+    },
+    {
+      "word": "are",
+      "start_ms": 10340,
+      "end_ms": 10480
+    },
+    {
+      "word": "alive",
+      "start_ms": 10480,
+      "end_ms": 10820
+    },
+    {
+      "word": "and",
+      "start_ms": 10820,
+      "end_ms": 11180
+    },
+    {
+      "word": "what",
+      "start_ms": 11180,
+      "end_ms": 11340
+    },
+    {
+      "word": "they",
+      "start_ms": 11340,
+      "end_ms": 11500
+    },
+    {
+      "word": "store.",
+      "start_ms": 11500,
+      "end_ms": 11760
+    },
+    {
+      "word": "Four.",
+      "start_ms": 12420,
+      "end_ms": 13450
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_9c668498_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "2f94c79d3ea985cc5bd17f6111fca700",
+  "duration_ms": 6675,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Be",
+      "start_ms": 0,
+      "end_ms": 400
+    },
+    {
+      "word": "reassigned.",
+      "start_ms": 400,
+      "end_ms": 1060
+    },
+    {
+      "word": "Functions",
+      "start_ms": 1460,
+      "end_ms": 1980
+    },
+    {
+      "word": "group",
+      "start_ms": 1980,
+      "end_ms": 2300
+    },
+    {
+      "word": "reusable",
+      "start_ms": 2300,
+      "end_ms": 2860
+    },
+    {
+      "word": "logic.",
+      "start_ms": 2860,
+      "end_ms": 3420
+    },
+    {
+      "word": "Loops",
+      "start_ms": 3920,
+      "end_ms": 4140
+    },
+    {
+      "word": "repeat",
+      "start_ms": 4140,
+      "end_ms": 4400
+    },
+    {
+      "word": "work",
+      "start_ms": 4400,
+      "end_ms": 4740
+    },
+    {
+      "word": "until",
+      "start_ms": 4740,
+      "end_ms": 5020
+    },
+    {
+      "word": "a",
+      "start_ms": 5020,
+      "end_ms": 5160
+    },
+    {
+      "word": "condition",
+      "start_ms": 5160,
+      "end_ms": 5460
+    },
+    {
+      "word": "changes.",
+      "start_ms": 5460,
+      "end_ms": 6675
+    }
+  ]
+}

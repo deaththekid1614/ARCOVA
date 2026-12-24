@@ -1,0 +1,222 @@
+{
+  "scene_id": "scene_048",
+  "sequence_index": 48,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "6534ef1841fded860c84a1ee2af8c426",
+  "duration_ms": 22375,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Scripting",
+      "start_ms": 320,
+      "end_ms": 700
+    },
+    {
+      "word": "ingestion",
+      "start_ms": 700,
+      "end_ms": 1240
+    },
+    {
+      "word": "S-Coup,",
+      "start_ms": 1240,
+      "end_ms": 1840
+    },
+    {
+      "word": "Flume",
+      "start_ms": 1840,
+      "end_ms": 2340
+    },
+    {
+      "word": "import",
+      "start_ms": 2340,
+      "end_ms": 2780
+    },
+    {
+      "word": "data",
+      "start_ms": 2780,
+      "end_ms": 3080
+    },
+    {
+      "word": "from",
+      "start_ms": 3080,
+      "end_ms": 3280
+    },
+    {
+      "word": "databases.",
+      "start_ms": 3280,
+      "end_ms": 4200
+    },
+    {
+      "word": "Collect",
+      "start_ms": 4400,
+      "end_ms": 4900
+    },
+    {
+      "word": "logs",
+      "start_ms": 4900,
+      "end_ms": 5300
+    },
+    {
+      "word": "coordination",
+      "start_ms": 5300,
+      "end_ms": 5980
+    },
+    {
+      "word": "Zookeeper",
+      "start_ms": 5980,
+      "end_ms": 6500
+    },
+    {
+      "word": "cluster",
+      "start_ms": 6500,
+      "end_ms": 6940
+    },
+    {
+      "word": "coordination",
+      "start_ms": 6940,
+      "end_ms": 7640
+    },
+    {
+      "word": "and",
+      "start_ms": 7640,
+      "end_ms": 7960
+    },
+    {
+      "word": "synchronization",
+      "start_ms": 7960,
+      "end_ms": 8620
+    },
+    {
+      "word": "workflow",
+      "start_ms": 8620,
+      "end_ms": 9140
+    },
+    {
+      "word": "Uzi",
+      "start_ms": 9140,
+      "end_ms": 9560
+    },
+    {
+      "word": "schedules",
+      "start_ms": 9560,
+      "end_ms": 10040
+    },
+    {
+      "word": "and",
+      "start_ms": 10040,
+      "end_ms": 10300
+    },
+    {
+      "word": "chains",
+      "start_ms": 10300,
+      "end_ms": 10680
+    },
+    {
+      "word": "jobs",
+      "start_ms": 10680,
+      "end_ms": 11060
+    },
+    {
+      "word": "working.",
+      "start_ms": 11060,
+      "end_ms": 11660
+    },
+    {
+      "word": "Data",
+      "start_ms": 12180,
+      "end_ms": 12520
+    },
+    {
+      "word": "is",
+      "start_ms": 12520,
+      "end_ms": 12700
+    },
+    {
+      "word": "ingested",
+      "start_ms": 12700,
+      "end_ms": 13280
+    },
+    {
+      "word": "S-Coup",
+      "start_ms": 13280,
+      "end_ms": 13940
+    },
+    {
+      "word": "slash",
+      "start_ms": 13940,
+      "end_ms": 14300
+    },
+    {
+      "word": "Flume,",
+      "start_ms": 14300,
+      "end_ms": 15060
+    },
+    {
+      "word": "stored",
+      "start_ms": 15060,
+      "end_ms": 15640
+    },
+    {
+      "word": "HDFSH",
+      "start_ms": 15640,
+      "end_ms": 16520
+    },
+    {
+      "word": "base,",
+      "start_ms": 16520,
+      "end_ms": 17240
+    },
+    {
+      "word": "processed",
+      "start_ms": 17240,
+      "end_ms": 17880
+    },
+    {
+      "word": "MapReduce",
+      "start_ms": 17880,
+      "end_ms": 18420
+    },
+    {
+      "word": "on",
+      "start_ms": 18420,
+      "end_ms": 18620
+    },
+    {
+      "word": "Yarn,",
+      "start_ms": 18620,
+      "end_ms": 19240
+    },
+    {
+      "word": "queried",
+      "start_ms": 19340,
+      "end_ms": 19840
+    },
+    {
+      "word": "HivePig",
+      "start_ms": 19840,
+      "end_ms": 20540
+    },
+    {
+      "word": "and",
+      "start_ms": 20540,
+      "end_ms": 20800
+    },
+    {
+      "word": "scheduled",
+      "start_ms": 20800,
+      "end_ms": 21300
+    },
+    {
+      "word": "Uzi.",
+      "start_ms": 21300,
+      "end_ms": 22375
+    }
+  ]
+}

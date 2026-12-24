@@ -1,0 +1,192 @@
+{
+  "scene_id": "scene_021",
+  "sequence_index": 21,
+  "lesson_key": "gen_74ec8163_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "368a9d597414f6998ce0fb4cd282d046",
+  "duration_ms": 17925,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Combining",
+      "start_ms": 0,
+      "end_ms": 660
+    },
+    {
+      "word": "options,",
+      "start_ms": 660,
+      "end_ms": 1220
+    },
+    {
+      "word": "joins,",
+      "start_ms": 1680,
+      "end_ms": 1900
+    },
+    {
+      "word": "unions,",
+      "start_ms": 2260,
+      "end_ms": 2500
+    },
+    {
+      "word": "and",
+      "start_ms": 2740,
+      "end_ms": 2840
+    },
+    {
+      "word": "blending",
+      "start_ms": 2840,
+      "end_ms": 3100
+    },
+    {
+      "word": "merge",
+      "start_ms": 3100,
+      "end_ms": 3480
+    },
+    {
+      "word": "sources.",
+      "start_ms": 3480,
+      "end_ms": 3920
+    },
+    {
+      "word": "Five,",
+      "start_ms": 4520,
+      "end_ms": 4880
+    },
+    {
+      "word": "less",
+      "start_ms": 5420,
+      "end_ms": 5500
+    },
+    {
+      "word": "manual",
+      "start_ms": 5500,
+      "end_ms": 5880
+    },
+    {
+      "word": "work,",
+      "start_ms": 5880,
+      "end_ms": 6280
+    },
+    {
+      "word": "no",
+      "start_ms": 6580,
+      "end_ms": 6680
+    },
+    {
+      "word": "copying",
+      "start_ms": 6680,
+      "end_ms": 7080
+    },
+    {
+      "word": "data",
+      "start_ms": 7080,
+      "end_ms": 7420
+    },
+    {
+      "word": "between",
+      "start_ms": 7420,
+      "end_ms": 7740
+    },
+    {
+      "word": "tools.",
+      "start_ms": 7740,
+      "end_ms": 8160
+    },
+    {
+      "word": "Six,",
+      "start_ms": 8860,
+      "end_ms": 9080
+    },
+    {
+      "word": "better",
+      "start_ms": 9760,
+      "end_ms": 9920
+    },
+    {
+      "word": "decisions,",
+      "start_ms": 9920,
+      "end_ms": 10360
+    },
+    {
+      "word": "one",
+      "start_ms": 10920,
+      "end_ms": 11060
+    },
+    {
+      "word": "trusted",
+      "start_ms": 11060,
+      "end_ms": 11460
+    },
+    {
+      "word": "view",
+      "start_ms": 11460,
+      "end_ms": 11740
+    },
+    {
+      "word": "supports",
+      "start_ms": 11740,
+      "end_ms": 12200
+    },
+    {
+      "word": "business",
+      "start_ms": 12200,
+      "end_ms": 12700
+    },
+    {
+      "word": "intelligence.",
+      "start_ms": 12700,
+      "end_ms": 13260
+    },
+    {
+      "word": "Limitations",
+      "start_ms": 14040,
+      "end_ms": 14540
+    },
+    {
+      "word": "live",
+      "start_ms": 14540,
+      "end_ms": 14980
+    },
+    {
+      "word": "connections",
+      "start_ms": 14980,
+      "end_ms": 15540
+    },
+    {
+      "word": "can",
+      "start_ms": 15540,
+      "end_ms": 15880
+    },
+    {
+      "word": "be",
+      "start_ms": 15880,
+      "end_ms": 16020
+    },
+    {
+      "word": "slow",
+      "start_ms": 16020,
+      "end_ms": 16360
+    },
+    {
+      "word": "on",
+      "start_ms": 16360,
+      "end_ms": 16720
+    },
+    {
+      "word": "large",
+      "start_ms": 16720,
+      "end_ms": 16980
+    },
+    {
+      "word": "data.",
+      "start_ms": 16980,
+      "end_ms": 17925
+    }
+  ]
+}

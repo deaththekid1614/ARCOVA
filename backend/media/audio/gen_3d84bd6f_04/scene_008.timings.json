@@ -1,0 +1,97 @@
+{
+  "scene_id": "scene_008",
+  "sequence_index": 8,
+  "lesson_key": "gen_3d84bd6f_04",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "b7a7b132f8c03d7d8aca535151966a1b",
+  "duration_ms": 7750,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Big",
+      "start_ms": 0,
+      "end_ms": 440
+    },
+    {
+      "word": "Data",
+      "start_ms": 440,
+      "end_ms": 760
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 760,
+      "end_ms": 1180
+    },
+    {
+      "word": "Down",
+      "start_ms": 1180,
+      "end_ms": 1520
+    },
+    {
+      "word": "Arrow",
+      "start_ms": 1520,
+      "end_ms": 1820
+    },
+    {
+      "word": "Output",
+      "start_ms": 1820,
+      "end_ms": 2280
+    },
+    {
+      "word": "Big",
+      "start_ms": 2280,
+      "end_ms": 2680
+    },
+    {
+      "word": "One",
+      "start_ms": 2680,
+      "end_ms": 3140
+    },
+    {
+      "word": "Data",
+      "start_ms": 3140,
+      "end_ms": 3800
+    },
+    {
+      "word": "One",
+      "start_ms": 3800,
+      "end_ms": 4180
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 4180,
+      "end_ms": 4720
+    },
+    {
+      "word": "One",
+      "start_ms": 4720,
+      "end_ms": 5400
+    },
+    {
+      "word": "Big",
+      "start_ms": 5400,
+      "end_ms": 5720
+    },
+    {
+      "word": "Data",
+      "start_ms": 5720,
+      "end_ms": 6000
+    },
+    {
+      "word": "Technologies",
+      "start_ms": 6000,
+      "end_ms": 6540
+    },
+    {
+      "word": "19",
+      "start_ms": 6540,
+      "end_ms": 7750
+    }
+  ]
+}

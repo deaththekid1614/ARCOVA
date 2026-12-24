@@ -1,0 +1,197 @@
+{
+  "scene_id": "scene_020",
+  "sequence_index": 20,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "c4ab0033fb9c3c8288c0937ceb934752",
+  "duration_ms": 13400,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "The",
+      "start_ms": 0,
+      "end_ms": 360
+    },
+    {
+      "word": "name",
+      "start_ms": 360,
+      "end_ms": 540
+    },
+    {
+      "word": "node",
+      "start_ms": 540,
+      "end_ms": 840
+    },
+    {
+      "word": "is",
+      "start_ms": 840,
+      "end_ms": 1100
+    },
+    {
+      "word": "the",
+      "start_ms": 1100,
+      "end_ms": 1220
+    },
+    {
+      "word": "master,",
+      "start_ms": 1220,
+      "end_ms": 1580
+    },
+    {
+      "word": "the",
+      "start_ms": 1960,
+      "end_ms": 2020
+    },
+    {
+      "word": "manager,",
+      "start_ms": 2020,
+      "end_ms": 2420
+    },
+    {
+      "word": "and",
+      "start_ms": 2700,
+      "end_ms": 2800
+    },
+    {
+      "word": "the",
+      "start_ms": 2800,
+      "end_ms": 2920
+    },
+    {
+      "word": "data",
+      "start_ms": 2920,
+      "end_ms": 3120
+    },
+    {
+      "word": "nodes",
+      "start_ms": 3120,
+      "end_ms": 3440
+    },
+    {
+      "word": "are",
+      "start_ms": 3440,
+      "end_ms": 3640
+    },
+    {
+      "word": "the",
+      "start_ms": 3640,
+      "end_ms": 3760
+    },
+    {
+      "word": "workers,",
+      "start_ms": 3760,
+      "end_ms": 4140
+    },
+    {
+      "word": "the",
+      "start_ms": 4540,
+      "end_ms": 4600
+    },
+    {
+      "word": "storage.",
+      "start_ms": 4600,
+      "end_ms": 4940
+    },
+    {
+      "word": "They",
+      "start_ms": 5440,
+      "end_ms": 5680
+    },
+    {
+      "word": "work",
+      "start_ms": 5680,
+      "end_ms": 5820
+    },
+    {
+      "word": "together",
+      "start_ms": 5820,
+      "end_ms": 6180
+    },
+    {
+      "word": "to",
+      "start_ms": 6180,
+      "end_ms": 6440
+    },
+    {
+      "word": "store",
+      "start_ms": 6440,
+      "end_ms": 6680
+    },
+    {
+      "word": "big",
+      "start_ms": 6680,
+      "end_ms": 6900
+    },
+    {
+      "word": "files",
+      "start_ms": 6900,
+      "end_ms": 7300
+    },
+    {
+      "word": "safely.",
+      "start_ms": 7300,
+      "end_ms": 7820
+    },
+    {
+      "word": "Explanation",
+      "start_ms": 8640,
+      "end_ms": 9200
+    },
+    {
+      "word": "from",
+      "start_ms": 9200,
+      "end_ms": 9420
+    },
+    {
+      "word": "zero",
+      "start_ms": 9420,
+      "end_ms": 9760
+    },
+    {
+      "word": "master,",
+      "start_ms": 9760,
+      "end_ms": 10260
+    },
+    {
+      "word": "the",
+      "start_ms": 10540,
+      "end_ms": 10760
+    },
+    {
+      "word": "machine",
+      "start_ms": 10760,
+      "end_ms": 11020
+    },
+    {
+      "word": "that",
+      "start_ms": 11020,
+      "end_ms": 11240
+    },
+    {
+      "word": "controls",
+      "start_ms": 11240,
+      "end_ms": 11720
+    },
+    {
+      "word": "and",
+      "start_ms": 11720,
+      "end_ms": 12060
+    },
+    {
+      "word": "keeps",
+      "start_ms": 12060,
+      "end_ms": 12280
+    },
+    {
+      "word": "records.",
+      "start_ms": 12280,
+      "end_ms": 13400
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "scene_id": "scene_038",
+  "sequence_index": 38,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "c5a721516dc81c9f99613305bfe7bdb6",
+  "duration_ms": 10825,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Real",
+      "start_ms": 320,
+      "end_ms": 500
+    },
+    {
+      "word": "life",
+      "start_ms": 500,
+      "end_ms": 760
+    },
+    {
+      "word": "example",
+      "start_ms": 760,
+      "end_ms": 1200
+    },
+    {
+      "word": "online",
+      "start_ms": 1200,
+      "end_ms": 1720
+    },
+    {
+      "word": "shopping",
+      "start_ms": 1720,
+      "end_ms": 2180
+    },
+    {
+      "word": "site.",
+      "start_ms": 2180,
+      "end_ms": 2620
+    },
+    {
+      "word": "Millions",
+      "start_ms": 2800,
+      "end_ms": 3440
+    },
+    {
+      "word": "of",
+      "start_ms": 3440,
+      "end_ms": 3600
+    },
+    {
+      "word": "orders,",
+      "start_ms": 3600,
+      "end_ms": 4040
+    },
+    {
+      "word": "volume,",
+      "start_ms": 4040,
+      "end_ms": 4760
+    },
+    {
+      "word": "live",
+      "start_ms": 4760,
+      "end_ms": 5300
+    },
+    {
+      "word": "clicks",
+      "start_ms": 5300,
+      "end_ms": 5660
+    },
+    {
+      "word": "and",
+      "start_ms": 5660,
+      "end_ms": 5860
+    },
+    {
+      "word": "payments,",
+      "start_ms": 5860,
+      "end_ms": 6420
+    },
+    {
+      "word": "velocity,",
+      "start_ms": 6420,
+      "end_ms": 7360
+    },
+    {
+      "word": "plus",
+      "start_ms": 7360,
+      "end_ms": 7500
+    },
+    {
+      "word": "product",
+      "start_ms": 7500,
+      "end_ms": 7900
+    },
+    {
+      "word": "photos,",
+      "start_ms": 7900,
+      "end_ms": 8500
+    },
+    {
+      "word": "reviews",
+      "start_ms": 8500,
+      "end_ms": 8960
+    },
+    {
+      "word": "and",
+      "start_ms": 8960,
+      "end_ms": 9200
+    },
+    {
+      "word": "logs,",
+      "start_ms": 9200,
+      "end_ms": 9720
+    },
+    {
+      "word": "variety.",
+      "start_ms": 9720,
+      "end_ms": 10825
+    }
+  ]
+}

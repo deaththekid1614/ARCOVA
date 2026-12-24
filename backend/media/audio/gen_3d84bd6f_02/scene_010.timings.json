@@ -1,0 +1,182 @@
+{
+  "scene_id": "scene_010",
+  "sequence_index": 10,
+  "lesson_key": "gen_3d84bd6f_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "facd017a5d31fa2cdc6769595fb3dad7",
+  "duration_ms": 17250,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "HDFS",
+      "start_ms": 0,
+      "end_ms": 1040
+    },
+    {
+      "word": "distributed",
+      "start_ms": 1040,
+      "end_ms": 1680
+    },
+    {
+      "word": "storage",
+      "start_ms": 1680,
+      "end_ms": 2120
+    },
+    {
+      "word": "yarn",
+      "start_ms": 2120,
+      "end_ms": 2400
+    },
+    {
+      "word": "resource",
+      "start_ms": 2400,
+      "end_ms": 2780
+    },
+    {
+      "word": "management,",
+      "start_ms": 2780,
+      "end_ms": 3400
+    },
+    {
+      "word": "MapReduce",
+      "start_ms": 3680,
+      "end_ms": 4240
+    },
+    {
+      "word": "batch",
+      "start_ms": 4240,
+      "end_ms": 4620
+    },
+    {
+      "word": "processing,",
+      "start_ms": 4620,
+      "end_ms": 5200
+    },
+    {
+      "word": "Hive",
+      "start_ms": 5580,
+      "end_ms": 5760
+    },
+    {
+      "word": "SQLite",
+      "start_ms": 5760,
+      "end_ms": 6300
+    },
+    {
+      "word": "querying",
+      "start_ms": 6300,
+      "end_ms": 6780
+    },
+    {
+      "word": "pig",
+      "start_ms": 6780,
+      "end_ms": 7000
+    },
+    {
+      "word": "data,",
+      "start_ms": 7000,
+      "end_ms": 7340
+    },
+    {
+      "word": "Flow",
+      "start_ms": 7620,
+      "end_ms": 7780
+    },
+    {
+      "word": "scripting",
+      "start_ms": 7780,
+      "end_ms": 8400
+    },
+    {
+      "word": "HBase",
+      "start_ms": 8400,
+      "end_ms": 8920
+    },
+    {
+      "word": "no",
+      "start_ms": 8920,
+      "end_ms": 9100
+    },
+    {
+      "word": "SQL",
+      "start_ms": 9100,
+      "end_ms": 9420
+    },
+    {
+      "word": "database,",
+      "start_ms": 9420,
+      "end_ms": 9820
+    },
+    {
+      "word": "Escoop,",
+      "start_ms": 10160,
+      "end_ms": 10640
+    },
+    {
+      "word": "RDBMS",
+      "start_ms": 11120,
+      "end_ms": 11800
+    },
+    {
+      "word": "data",
+      "start_ms": 11800,
+      "end_ms": 12140
+    },
+    {
+      "word": "transfer,",
+      "start_ms": 12140,
+      "end_ms": 12620
+    },
+    {
+      "word": "Flume",
+      "start_ms": 12880,
+      "end_ms": 13120
+    },
+    {
+      "word": "log",
+      "start_ms": 13120,
+      "end_ms": 13340
+    },
+    {
+      "word": "and",
+      "start_ms": 13340,
+      "end_ms": 13620
+    },
+    {
+      "word": "event,",
+      "start_ms": 13620,
+      "end_ms": 13920
+    },
+    {
+      "word": "ingestion",
+      "start_ms": 14340,
+      "end_ms": 14800
+    },
+    {
+      "word": "big",
+      "start_ms": 14800,
+      "end_ms": 15160
+    },
+    {
+      "word": "data",
+      "start_ms": 15160,
+      "end_ms": 15460
+    },
+    {
+      "word": "technologies",
+      "start_ms": 15460,
+      "end_ms": 16020
+    },
+    {
+      "word": "10.",
+      "start_ms": 16020,
+      "end_ms": 17250
+    }
+  ]
+}

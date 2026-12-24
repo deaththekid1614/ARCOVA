@@ -1,0 +1,197 @@
+{
+  "scene_id": "scene_008",
+  "sequence_index": 8,
+  "lesson_key": "gen_2519b606_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "240ae81fe4128c03f932b76b110ed26c",
+  "duration_ms": 16750,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Varacity,",
+      "start_ms": 0,
+      "end_ms": 840
+    },
+    {
+      "word": "accuracy",
+      "start_ms": 1200,
+      "end_ms": 1420
+    },
+    {
+      "word": "and",
+      "start_ms": 1420,
+      "end_ms": 1820
+    },
+    {
+      "word": "trustworthiness",
+      "start_ms": 1820,
+      "end_ms": 2480
+    },
+    {
+      "word": "of",
+      "start_ms": 2480,
+      "end_ms": 2680
+    },
+    {
+      "word": "data,",
+      "start_ms": 2680,
+      "end_ms": 2980
+    },
+    {
+      "word": "noise,",
+      "start_ms": 3280,
+      "end_ms": 3500
+    },
+    {
+      "word": "errors,",
+      "start_ms": 3880,
+      "end_ms": 4100
+    },
+    {
+      "word": "missing",
+      "start_ms": 4380,
+      "end_ms": 4560
+    },
+    {
+      "word": "values.",
+      "start_ms": 4560,
+      "end_ms": 5020
+    },
+    {
+      "word": "Five",
+      "start_ms": 5620,
+      "end_ms": 6040
+    },
+    {
+      "word": "value",
+      "start_ms": 6040,
+      "end_ms": 6500
+    },
+    {
+      "word": "useful",
+      "start_ms": 6500,
+      "end_ms": 7000
+    },
+    {
+      "word": "insight",
+      "start_ms": 7000,
+      "end_ms": 7460
+    },
+    {
+      "word": "the",
+      "start_ms": 7460,
+      "end_ms": 7620
+    },
+    {
+      "word": "business",
+      "start_ms": 7620,
+      "end_ms": 7880
+    },
+    {
+      "word": "gains",
+      "start_ms": 7880,
+      "end_ms": 8220
+    },
+    {
+      "word": "from",
+      "start_ms": 8220,
+      "end_ms": 8480
+    },
+    {
+      "word": "data.",
+      "start_ms": 8480,
+      "end_ms": 8780
+    },
+    {
+      "word": "Why",
+      "start_ms": 9460,
+      "end_ms": 9680
+    },
+    {
+      "word": "new",
+      "start_ms": 9680,
+      "end_ms": 9860
+    },
+    {
+      "word": "tools",
+      "start_ms": 9860,
+      "end_ms": 10160
+    },
+    {
+      "word": "are",
+      "start_ms": 10160,
+      "end_ms": 10340
+    },
+    {
+      "word": "needed",
+      "start_ms": 10340,
+      "end_ms": 10580
+    },
+    {
+      "word": "one",
+      "start_ms": 10580,
+      "end_ms": 10840
+    },
+    {
+      "word": "machine",
+      "start_ms": 10840,
+      "end_ms": 11200
+    },
+    {
+      "word": "cannot",
+      "start_ms": 11200,
+      "end_ms": 11540
+    },
+    {
+      "word": "scale,",
+      "start_ms": 11540,
+      "end_ms": 12020
+    },
+    {
+      "word": "so",
+      "start_ms": 12380,
+      "end_ms": 12540
+    },
+    {
+      "word": "big",
+      "start_ms": 12540,
+      "end_ms": 12780
+    },
+    {
+      "word": "data",
+      "start_ms": 12780,
+      "end_ms": 13040
+    },
+    {
+      "word": "uses",
+      "start_ms": 13040,
+      "end_ms": 13360
+    },
+    {
+      "word": "clusters,",
+      "start_ms": 13360,
+      "end_ms": 13820
+    },
+    {
+      "word": "Hadoop,",
+      "start_ms": 14460,
+      "end_ms": 14760
+    },
+    {
+      "word": "Spark,",
+      "start_ms": 15140,
+      "end_ms": 15360
+    },
+    {
+      "word": "NoSQL.",
+      "start_ms": 15620,
+      "end_ms": 16750
+    }
+  ]
+}

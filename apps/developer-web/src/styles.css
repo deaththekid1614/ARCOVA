@@ -421,6 +421,14 @@ button, input, select, textarea { font-family: inherit; }
   height: 36px;
   border-radius: 6px;
 }
+.audio-placeholder-notice {
+  border: 1px solid #b7791f;
+  border-radius: 8px;
+  background: rgba(183, 121, 31, 0.12);
+  color: #f6c66b;
+  padding: 9px 11px;
+  font-size: 13px;
+}
 .inline-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
 /* Upload */
@@ -475,5 +483,27 @@ button, input, select, textarea { font-family: inherit; }
   border: 1px dashed var(--border-soft);
   border-radius: 10px;
 }
+.lesson-video-review,
+.scene-video-preview {
+  width: 100%;
+  max-width: 900px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #080b12;
+}
+.scene-video-preview {
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.scene-grounding {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.scene-grounding strong { color: var(--text); }
 .muted { color: var(--muted); }
 .mono { font-family: var(--font-mono); }

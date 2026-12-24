@@ -1,0 +1,122 @@
+{
+  "scene_id": "scene_008",
+  "sequence_index": 8,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "fe255c87d5a73651cd8d652ea485d95c",
+  "duration_ms": 9950,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Commodity",
+      "start_ms": 0,
+      "end_ms": 740
+    },
+    {
+      "word": "hardware,",
+      "start_ms": 740,
+      "end_ms": 1160
+    },
+    {
+      "word": "cheap",
+      "start_ms": 1560,
+      "end_ms": 1740
+    },
+    {
+      "word": "normal",
+      "start_ms": 1740,
+      "end_ms": 2080
+    },
+    {
+      "word": "computers.",
+      "start_ms": 2080,
+      "end_ms": 2620
+    },
+    {
+      "word": "Right",
+      "start_ms": 3220,
+      "end_ms": 3580
+    },
+    {
+      "word": "-winds",
+      "start_ms": 3580,
+      "end_ms": 3900
+    },
+    {
+      "word": "read",
+      "start_ms": 3900,
+      "end_ms": 4020
+    },
+    {
+      "word": "many,",
+      "start_ms": 4020,
+      "end_ms": 4300
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 4840,
+      "end_ms": 5460
+    },
+    {
+      "word": "files",
+      "start_ms": 5460,
+      "end_ms": 5880
+    },
+    {
+      "word": "are",
+      "start_ms": 5880,
+      "end_ms": 6140
+    },
+    {
+      "word": "written",
+      "start_ms": 6140,
+      "end_ms": 6380
+    },
+    {
+      "word": "once",
+      "start_ms": 6380,
+      "end_ms": 6640
+    },
+    {
+      "word": "and",
+      "start_ms": 6640,
+      "end_ms": 6900
+    },
+    {
+      "word": "read",
+      "start_ms": 6900,
+      "end_ms": 7060
+    },
+    {
+      "word": "many",
+      "start_ms": 7060,
+      "end_ms": 7340
+    },
+    {
+      "word": "times,",
+      "start_ms": 7340,
+      "end_ms": 7820
+    },
+    {
+      "word": "not",
+      "start_ms": 8100,
+      "end_ms": 8340
+    },
+    {
+      "word": "edited",
+      "start_ms": 8340,
+      "end_ms": 8700
+    },
+    {
+      "word": "randomly.",
+      "start_ms": 8700,
+      "end_ms": 9950
+    }
+  ]
+}

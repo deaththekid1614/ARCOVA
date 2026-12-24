@@ -1,0 +1,187 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "57efac4c0449f70287e166a81332c087",
+  "duration_ms": 17050,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Big",
+      "start_ms": 280,
+      "end_ms": 400
+    },
+    {
+      "word": "Data",
+      "start_ms": 400,
+      "end_ms": 760
+    },
+    {
+      "word": "and",
+      "start_ms": 760,
+      "end_ms": 980
+    },
+    {
+      "word": "Analytics",
+      "start_ms": 980,
+      "end_ms": 1400
+    },
+    {
+      "word": "Section",
+      "start_ms": 1400,
+      "end_ms": 1740
+    },
+    {
+      "word": "B,",
+      "start_ms": 1740,
+      "end_ms": 2280
+    },
+    {
+      "word": "9",
+      "start_ms": 2280,
+      "end_ms": 2700
+    },
+    {
+      "word": "Mark",
+      "start_ms": 2700,
+      "end_ms": 2980
+    },
+    {
+      "word": "Questions",
+      "start_ms": 2980,
+      "end_ms": 3420
+    },
+    {
+      "word": "Beginner-Friendly,",
+      "start_ms": 3420,
+      "end_ms": 4500
+    },
+    {
+      "word": "Exam-Oriented",
+      "start_ms": 4500,
+      "end_ms": 5360
+    },
+    {
+      "word": "Notes",
+      "start_ms": 5360,
+      "end_ms": 5660
+    },
+    {
+      "word": "for",
+      "start_ms": 5660,
+      "end_ms": 5920
+    },
+    {
+      "word": "All",
+      "start_ms": 5920,
+      "end_ms": 6080
+    },
+    {
+      "word": "18",
+      "start_ms": 6080,
+      "end_ms": 6440
+    },
+    {
+      "word": "Questions,",
+      "start_ms": 6440,
+      "end_ms": 7260
+    },
+    {
+      "word": "Module",
+      "start_ms": 7260,
+      "end_ms": 7640
+    },
+    {
+      "word": "2.",
+      "start_ms": 7640,
+      "end_ms": 8120
+    },
+    {
+      "word": "B1,",
+      "start_ms": 8620,
+      "end_ms": 9160
+    },
+    {
+      "word": "B6,",
+      "start_ms": 9160,
+      "end_ms": 9660
+    },
+    {
+      "word": "Module",
+      "start_ms": 9660,
+      "end_ms": 9900
+    },
+    {
+      "word": "3.",
+      "start_ms": 9900,
+      "end_ms": 10400
+    },
+    {
+      "word": "B7,",
+      "start_ms": 10840,
+      "end_ms": 11560
+    },
+    {
+      "word": "B12,",
+      "start_ms": 11560,
+      "end_ms": 12040
+    },
+    {
+      "word": "Module",
+      "start_ms": 12040,
+      "end_ms": 12260
+    },
+    {
+      "word": "4.",
+      "start_ms": 12260,
+      "end_ms": 12800
+    },
+    {
+      "word": "B13,",
+      "start_ms": 13120,
+      "end_ms": 14020
+    },
+    {
+      "word": "B18,",
+      "start_ms": 14020,
+      "end_ms": 15000
+    },
+    {
+      "word": "How",
+      "start_ms": 15000,
+      "end_ms": 15320
+    },
+    {
+      "word": "to",
+      "start_ms": 15320,
+      "end_ms": 15480
+    },
+    {
+      "word": "Use",
+      "start_ms": 15480,
+      "end_ms": 15620
+    },
+    {
+      "word": "These",
+      "start_ms": 15620,
+      "end_ms": 15840
+    },
+    {
+      "word": "Notes",
+      "start_ms": 15840,
+      "end_ms": 16140
+    },
+    {
+      "word": "1.",
+      "start_ms": 16140,
+      "end_ms": 17050
+    }
+  ]
+}

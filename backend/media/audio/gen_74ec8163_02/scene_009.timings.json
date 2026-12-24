@@ -1,0 +1,157 @@
+{
+  "scene_id": "scene_009",
+  "sequence_index": 9,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "c018c8b60135d0641c443e9b3c2c3f97",
+  "duration_ms": 12475,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Main",
+      "start_ms": 0,
+      "end_ms": 520
+    },
+    {
+      "word": "answer,",
+      "start_ms": 520,
+      "end_ms": 960
+    },
+    {
+      "word": "9",
+      "start_ms": 1260,
+      "end_ms": 1440
+    },
+    {
+      "word": "marks",
+      "start_ms": 1440,
+      "end_ms": 1760
+    },
+    {
+      "word": "write",
+      "start_ms": 1760,
+      "end_ms": 2040
+    },
+    {
+      "word": "this",
+      "start_ms": 2040,
+      "end_ms": 2260
+    },
+    {
+      "word": "in",
+      "start_ms": 2260,
+      "end_ms": 2440
+    },
+    {
+      "word": "the",
+      "start_ms": 2440,
+      "end_ms": 2540
+    },
+    {
+      "word": "exam,",
+      "start_ms": 2540,
+      "end_ms": 2900
+    },
+    {
+      "word": "106",
+      "start_ms": 3480,
+      "end_ms": 4100
+    },
+    {
+      "word": "words.",
+      "start_ms": 4100,
+      "end_ms": 4520
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 5040,
+      "end_ms": 5660
+    },
+    {
+      "word": "stores",
+      "start_ms": 5660,
+      "end_ms": 5980
+    },
+    {
+      "word": "huge",
+      "start_ms": 5980,
+      "end_ms": 6540
+    },
+    {
+      "word": "files",
+      "start_ms": 6540,
+      "end_ms": 7040
+    },
+    {
+      "word": "across",
+      "start_ms": 7040,
+      "end_ms": 7420
+    },
+    {
+      "word": "a",
+      "start_ms": 7420,
+      "end_ms": 7640
+    },
+    {
+      "word": "cluster.",
+      "start_ms": 7640,
+      "end_ms": 7960
+    },
+    {
+      "word": "A",
+      "start_ms": 8600,
+      "end_ms": 8720
+    },
+    {
+      "word": "traditional",
+      "start_ms": 8720,
+      "end_ms": 9120
+    },
+    {
+      "word": "file",
+      "start_ms": 9120,
+      "end_ms": 9440
+    },
+    {
+      "word": "system",
+      "start_ms": 9440,
+      "end_ms": 9860
+    },
+    {
+      "word": "stores",
+      "start_ms": 9860,
+      "end_ms": 10280
+    },
+    {
+      "word": "files",
+      "start_ms": 10280,
+      "end_ms": 10740
+    },
+    {
+      "word": "on",
+      "start_ms": 10740,
+      "end_ms": 11040
+    },
+    {
+      "word": "a",
+      "start_ms": 11040,
+      "end_ms": 11140
+    },
+    {
+      "word": "single",
+      "start_ms": 11140,
+      "end_ms": 11420
+    },
+    {
+      "word": "machine.",
+      "start_ms": 11420,
+      "end_ms": 12475
+    }
+  ]
+}

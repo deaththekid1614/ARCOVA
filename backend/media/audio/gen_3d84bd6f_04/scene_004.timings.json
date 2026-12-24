@@ -1,0 +1,107 @@
+{
+  "scene_id": "scene_004",
+  "sequence_index": 4,
+  "lesson_key": "gen_3d84bd6f_04",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "f614fea021f968859af8bddb6d29d0b3",
+  "duration_ms": 12350,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Single",
+      "start_ms": 320,
+      "end_ms": 580
+    },
+    {
+      "word": "Applications",
+      "start_ms": 580,
+      "end_ms": 1380
+    },
+    {
+      "word": "Execution",
+      "start_ms": 1380,
+      "end_ms": 2100
+    },
+    {
+      "word": "Containers",
+      "start_ms": 2280,
+      "end_ms": 3240
+    },
+    {
+      "word": "Execution",
+      "start_ms": 3240,
+      "end_ms": 3880
+    },
+    {
+      "word": "Units",
+      "start_ms": 3880,
+      "end_ms": 4200
+    },
+    {
+      "word": "Holding",
+      "start_ms": 4200,
+      "end_ms": 4520
+    },
+    {
+      "word": "Allocated",
+      "start_ms": 4520,
+      "end_ms": 5200
+    },
+    {
+      "word": "Resources",
+      "start_ms": 5200,
+      "end_ms": 5660
+    },
+    {
+      "word": "Efficient",
+      "start_ms": 6460,
+      "end_ms": 7660
+    },
+    {
+      "word": "Utilization",
+      "start_ms": 7660,
+      "end_ms": 8340
+    },
+    {
+      "word": "of",
+      "start_ms": 8340,
+      "end_ms": 8580
+    },
+    {
+      "word": "Cluster",
+      "start_ms": 8580,
+      "end_ms": 8920
+    },
+    {
+      "word": "Resources",
+      "start_ms": 8920,
+      "end_ms": 9460
+    },
+    {
+      "word": "Big",
+      "start_ms": 10200,
+      "end_ms": 10360
+    },
+    {
+      "word": "Data",
+      "start_ms": 10360,
+      "end_ms": 10640
+    },
+    {
+      "word": "Technologies",
+      "start_ms": 10640,
+      "end_ms": 11320
+    },
+    {
+      "word": "17",
+      "start_ms": 11320,
+      "end_ms": 12350
+    }
+  ]
+}

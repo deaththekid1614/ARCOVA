@@ -1,0 +1,82 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_3d84bd6f_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "1145462db62fceeef7a50e2019270283",
+  "duration_ms": 7400,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Storage",
+      "start_ms": 0,
+      "end_ms": 640
+    },
+    {
+      "word": "distributed",
+      "start_ms": 640,
+      "end_ms": 1240
+    },
+    {
+      "word": "processing,",
+      "start_ms": 1240,
+      "end_ms": 1860
+    },
+    {
+      "word": "flexible",
+      "start_ms": 2160,
+      "end_ms": 2400
+    },
+    {
+      "word": "data",
+      "start_ms": 2400,
+      "end_ms": 2820
+    },
+    {
+      "word": "formats,",
+      "start_ms": 2820,
+      "end_ms": 3300
+    },
+    {
+      "word": "high",
+      "start_ms": 3800,
+      "end_ms": 3940
+    },
+    {
+      "word": "-scale",
+      "start_ms": 3940,
+      "end_ms": 4240
+    },
+    {
+      "word": "ability",
+      "start_ms": 4240,
+      "end_ms": 4720
+    },
+    {
+      "word": "big",
+      "start_ms": 4720,
+      "end_ms": 4980
+    },
+    {
+      "word": "data",
+      "start_ms": 4980,
+      "end_ms": 5260
+    },
+    {
+      "word": "technologies.",
+      "start_ms": 5260,
+      "end_ms": 5860
+    },
+    {
+      "word": "11.",
+      "start_ms": 6300,
+      "end_ms": 7400
+    }
+  ]
+}

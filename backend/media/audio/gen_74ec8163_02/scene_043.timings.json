@@ -1,0 +1,212 @@
+{
+  "scene_id": "scene_043",
+  "sequence_index": 43,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "e1cde55ef7e91fa0a497c83e493521f4",
+  "duration_ms": 17275,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Diagram",
+      "start_ms": 0,
+      "end_ms": 740
+    },
+    {
+      "word": "slash",
+      "start_ms": 740,
+      "end_ms": 1140
+    },
+    {
+      "word": "flowchart",
+      "start_ms": 1140,
+      "end_ms": 1680
+    },
+    {
+      "word": "sources",
+      "start_ms": 1680,
+      "end_ms": 2100
+    },
+    {
+      "word": "plus",
+      "start_ms": 2100,
+      "end_ms": 2480
+    },
+    {
+      "word": "plus",
+      "start_ms": 2480,
+      "end_ms": 2740
+    },
+    {
+      "word": "plus",
+      "start_ms": 2740,
+      "end_ms": 3120
+    },
+    {
+      "word": "plus",
+      "start_ms": 3120,
+      "end_ms": 3400
+    },
+    {
+      "word": "plus",
+      "start_ms": 3400,
+      "end_ms": 3680
+    },
+    {
+      "word": "plus",
+      "start_ms": 3680,
+      "end_ms": 3860
+    },
+    {
+      "word": "apps",
+      "start_ms": 3860,
+      "end_ms": 4300
+    },
+    {
+      "word": "logs",
+      "start_ms": 4300,
+      "end_ms": 5140
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 5140,
+      "end_ms": 6720
+    },
+    {
+      "word": "Spark",
+      "start_ms": 6720,
+      "end_ms": 7620
+    },
+    {
+      "word": "no",
+      "start_ms": 7620,
+      "end_ms": 8180
+    },
+    {
+      "word": "-SQL",
+      "start_ms": 8180,
+      "end_ms": 8540
+    },
+    {
+      "word": "DB",
+      "start_ms": 8540,
+      "end_ms": 8860
+    },
+    {
+      "word": "storage",
+      "start_ms": 8860,
+      "end_ms": 9480
+    },
+    {
+      "word": "process",
+      "start_ms": 9480,
+      "end_ms": 10180
+    },
+    {
+      "word": "serving",
+      "start_ms": 10180,
+      "end_ms": 11000
+    },
+    {
+      "word": "plus",
+      "start_ms": 11000,
+      "end_ms": 11340
+    },
+    {
+      "word": "plus",
+      "start_ms": 11340,
+      "end_ms": 11600
+    },
+    {
+      "word": "plus",
+      "start_ms": 11600,
+      "end_ms": 11880
+    },
+    {
+      "word": "plus",
+      "start_ms": 11880,
+      "end_ms": 12240
+    },
+    {
+      "word": "plus",
+      "start_ms": 12240,
+      "end_ms": 12620
+    },
+    {
+      "word": "plus",
+      "start_ms": 12620,
+      "end_ms": 12860
+    },
+    {
+      "word": "plus",
+      "start_ms": 12860,
+      "end_ms": 13000
+    },
+    {
+      "word": "plus",
+      "start_ms": 13000,
+      "end_ms": 13180
+    },
+    {
+      "word": "plus",
+      "start_ms": 13180,
+      "end_ms": 13220
+    },
+    {
+      "word": "plus",
+      "start_ms": 13220,
+      "end_ms": 13380
+    },
+    {
+      "word": "plus",
+      "start_ms": 13380,
+      "end_ms": 13400
+    },
+    {
+      "word": "plus",
+      "start_ms": 13400,
+      "end_ms": 13460
+    },
+    {
+      "word": "plus",
+      "start_ms": 13460,
+      "end_ms": 13520
+    },
+    {
+      "word": "Backslash",
+      "start_ms": 13520,
+      "end_ms": 14100
+    },
+    {
+      "word": "yarn",
+      "start_ms": 14100,
+      "end_ms": 14320
+    },
+    {
+      "word": "shares",
+      "start_ms": 14320,
+      "end_ms": 14940
+    },
+    {
+      "word": "resources",
+      "start_ms": 14940,
+      "end_ms": 15500
+    },
+    {
+      "word": "slash",
+      "start_ms": 15500,
+      "end_ms": 16000
+    },
+    {
+      "word": "challenges",
+      "start_ms": 16000,
+      "end_ms": 17275
+    }
+  ]
+}

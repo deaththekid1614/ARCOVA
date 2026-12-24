@@ -1,0 +1,167 @@
+{
+  "scene_id": "scene_003",
+  "sequence_index": 3,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "61014a8ae5b9b32cc1da6b561966c3ce",
+  "duration_ms": 17300,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Final",
+      "start_ms": 300,
+      "end_ms": 580
+    },
+    {
+      "word": "Revision",
+      "start_ms": 580,
+      "end_ms": 1000
+    },
+    {
+      "word": "Core",
+      "start_ms": 1000,
+      "end_ms": 1260
+    },
+    {
+      "word": "3",
+      "start_ms": 1260,
+      "end_ms": 1580
+    },
+    {
+      "word": "HDFS,",
+      "start_ms": 1580,
+      "end_ms": 2900
+    },
+    {
+      "word": "Store,",
+      "start_ms": 2900,
+      "end_ms": 3660
+    },
+    {
+      "word": "Yarn,",
+      "start_ms": 3660,
+      "end_ms": 4040
+    },
+    {
+      "word": "Resources,",
+      "start_ms": 4040,
+      "end_ms": 4900
+    },
+    {
+      "word": "MapReduce,",
+      "start_ms": 4900,
+      "end_ms": 5380
+    },
+    {
+      "word": "Process.",
+      "start_ms": 5380,
+      "end_ms": 6000
+    },
+    {
+      "word": "Hive",
+      "start_ms": 6220,
+      "end_ms": 6680
+    },
+    {
+      "word": "equals",
+      "start_ms": 6680,
+      "end_ms": 6900
+    },
+    {
+      "word": "SQL,",
+      "start_ms": 6900,
+      "end_ms": 7580
+    },
+    {
+      "word": "Pig",
+      "start_ms": 7580,
+      "end_ms": 7700
+    },
+    {
+      "word": "equals",
+      "start_ms": 7700,
+      "end_ms": 8020
+    },
+    {
+      "word": "Scripts,",
+      "start_ms": 8020,
+      "end_ms": 8840
+    },
+    {
+      "word": "HBase",
+      "start_ms": 8840,
+      "end_ms": 9220
+    },
+    {
+      "word": "equals",
+      "start_ms": 9220,
+      "end_ms": 9620
+    },
+    {
+      "word": "NoSQL.",
+      "start_ms": 9620,
+      "end_ms": 10320
+    },
+    {
+      "word": "S-Coup",
+      "start_ms": 10620,
+      "end_ms": 11280
+    },
+    {
+      "word": "slash",
+      "start_ms": 11280,
+      "end_ms": 11720
+    },
+    {
+      "word": "Flume",
+      "start_ms": 11720,
+      "end_ms": 12080
+    },
+    {
+      "word": "equals",
+      "start_ms": 12080,
+      "end_ms": 12520
+    },
+    {
+      "word": "Ingestion,",
+      "start_ms": 12520,
+      "end_ms": 13560
+    },
+    {
+      "word": "Zookeeper",
+      "start_ms": 13560,
+      "end_ms": 13860
+    },
+    {
+      "word": "equals",
+      "start_ms": 13860,
+      "end_ms": 14340
+    },
+    {
+      "word": "Coordination,",
+      "start_ms": 14340,
+      "end_ms": 15500
+    },
+    {
+      "word": "Uzi",
+      "start_ms": 15500,
+      "end_ms": 15780
+    },
+    {
+      "word": "equals",
+      "start_ms": 15780,
+      "end_ms": 16160
+    },
+    {
+      "word": "Scheduling.",
+      "start_ms": 16160,
+      "end_ms": 17300
+    }
+  ]
+}

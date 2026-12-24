@@ -1,0 +1,232 @@
+{
+  "scene_id": "scene_031",
+  "sequence_index": 31,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "b9d3dc37689b614749324952d9c2a4da",
+  "duration_ms": 15750,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "1",
+      "start_ms": 0,
+      "end_ms": 420
+    },
+    {
+      "word": "-2",
+      "start_ms": 420,
+      "end_ms": 700
+    },
+    {
+      "word": "then",
+      "start_ms": 700,
+      "end_ms": 940
+    },
+    {
+      "word": "talk",
+      "start_ms": 940,
+      "end_ms": 1100
+    },
+    {
+      "word": "straight",
+      "start_ms": 1100,
+      "end_ms": 1440
+    },
+    {
+      "word": "to",
+      "start_ms": 1440,
+      "end_ms": 1620
+    },
+    {
+      "word": "data",
+      "start_ms": 1620,
+      "end_ms": 1760
+    },
+    {
+      "word": "nodes,",
+      "start_ms": 1760,
+      "end_ms": 2100
+    },
+    {
+      "word": "step",
+      "start_ms": 2380,
+      "end_ms": 2520
+    },
+    {
+      "word": "3.",
+      "start_ms": 2520,
+      "end_ms": 2900
+    },
+    {
+      "word": "Data",
+      "start_ms": 3580,
+      "end_ms": 3740
+    },
+    {
+      "word": "nodes",
+      "start_ms": 3740,
+      "end_ms": 4040
+    },
+    {
+      "word": "keep",
+      "start_ms": 4040,
+      "end_ms": 4300
+    },
+    {
+      "word": "sending",
+      "start_ms": 4300,
+      "end_ms": 4680
+    },
+    {
+      "word": "heartbeats",
+      "start_ms": 4680,
+      "end_ms": 5240
+    },
+    {
+      "word": "to",
+      "start_ms": 5240,
+      "end_ms": 5360
+    },
+    {
+      "word": "the",
+      "start_ms": 5360,
+      "end_ms": 5460
+    },
+    {
+      "word": "name",
+      "start_ms": 5460,
+      "end_ms": 5600
+    },
+    {
+      "word": "node.",
+      "start_ms": 5600,
+      "end_ms": 5900
+    },
+    {
+      "word": "Real",
+      "start_ms": 6460,
+      "end_ms": 6800
+    },
+    {
+      "word": "-life",
+      "start_ms": 6800,
+      "end_ms": 7080
+    },
+    {
+      "word": "example",
+      "start_ms": 7080,
+      "end_ms": 7520
+    },
+    {
+      "word": "school",
+      "start_ms": 7520,
+      "end_ms": 7880
+    },
+    {
+      "word": "library,",
+      "start_ms": 7880,
+      "end_ms": 8340
+    },
+    {
+      "word": "the",
+      "start_ms": 8720,
+      "end_ms": 8940
+    },
+    {
+      "word": "librarian's",
+      "start_ms": 8940,
+      "end_ms": 9640
+    },
+    {
+      "word": "register,",
+      "start_ms": 9640,
+      "end_ms": 10040
+    },
+    {
+      "word": "name",
+      "start_ms": 10380,
+      "end_ms": 10480
+    },
+    {
+      "word": "node,",
+      "start_ms": 10480,
+      "end_ms": 10880
+    },
+    {
+      "word": "tells",
+      "start_ms": 11020,
+      "end_ms": 11440
+    },
+    {
+      "word": "you",
+      "start_ms": 11440,
+      "end_ms": 11640
+    },
+    {
+      "word": "which",
+      "start_ms": 11640,
+      "end_ms": 11860
+    },
+    {
+      "word": "shelf",
+      "start_ms": 11860,
+      "end_ms": 12100
+    },
+    {
+      "word": "has",
+      "start_ms": 12100,
+      "end_ms": 12400
+    },
+    {
+      "word": "your",
+      "start_ms": 12400,
+      "end_ms": 12540
+    },
+    {
+      "word": "book.",
+      "start_ms": 12540,
+      "end_ms": 12780
+    },
+    {
+      "word": "The",
+      "start_ms": 13200,
+      "end_ms": 13280
+    },
+    {
+      "word": "shelves,",
+      "start_ms": 13280,
+      "end_ms": 13640
+    },
+    {
+      "word": "data",
+      "start_ms": 13900,
+      "end_ms": 14040
+    },
+    {
+      "word": "nodes,",
+      "start_ms": 14040,
+      "end_ms": 14400
+    },
+    {
+      "word": "hold",
+      "start_ms": 14400,
+      "end_ms": 14760
+    },
+    {
+      "word": "the",
+      "start_ms": 14760,
+      "end_ms": 14920
+    },
+    {
+      "word": "books.",
+      "start_ms": 14920,
+      "end_ms": 15750
+    }
+  ]
+}

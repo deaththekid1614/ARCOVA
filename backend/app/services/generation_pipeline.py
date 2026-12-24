@@ -1,12 +1,9 @@
 
 from __future__ import annotations
 
-import json
-import shutil
-import subprocess
+import time
 import uuid
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Any
 
 from sqlalchemy import select
@@ -30,9 +27,9 @@ from app.models import (
     utcnow,
 )
 from app.services.assembly import AssemblyError, AssemblyResult, assemble_lesson_media
+from app.services.asset_storage import AssetStorageError, get_asset_storage
 from app.services.audio_qa import AudioQaItem, run_audio_qa_for_scenes
 from app.services.document_extraction import (
-    DocumentExtractionError,
     ExtractedDocument,
     extract_document_from_storage,
 )
@@ -42,13 +39,16 @@ from app.services.lesson_planning_payload import (
     LessonPlanningPayload,
     build_lesson_planning_payload,
 )
-from app.services.media import get_media_root
-from app.services.source_storage import SourceStorageError
+from app.services.media import get_media_root, upload_media_asset
+from app.services.visual_engine import (
+    VisualEngineError,
+    fallback_visual_spec,
+    render_scene_visual,
+)
 from app.services.voice_engine import (
     VoiceEngineError,
     synthesize_scene_voice,
 )
-
 
 ACTIVE_JOB_STATUSES = {
     "received",
@@ -87,6 +87,7 @@ class BuildDraftResult:
     course: Course
     plan_warnings: list[PlanWarning] = field(default_factory=list)
     audio_qa_items: list[AudioQaItem] = field(default_factory=list)
+    voice_qa_issues: list[str] = field(default_factory=list)
     assembly_by_lesson: dict[str, dict[str, Any]] = field(default_factory=dict)
     assembly_all_passed: bool = True
     assembly_warnings: list[str] = field(default_factory=list)
@@ -94,6 +95,67 @@ class BuildDraftResult:
 
     # Stage 5B metadata, stored separately from the legacy lesson plan.
     lesson_director_metadata: dict[str, Any] = field(default_factory=dict)
+
+
+def _persist_generated_media_to_object_storage(
+    db: Session,
+    *,
+    course: Course,
+    assembly_by_lesson: dict[str, dict[str, Any]],
+) -> int:
+    """Upload QA-passed draft assets when durable S3 storage is enabled."""
+    storage = get_asset_storage()
+    if storage is None:
+        return 0
+
+    assets: set[str] = set()
+    lessons = list(
+        db.scalars(select(Lesson).where(Lesson.course_id == course.id)).all()
+    )
+    for lesson in lessons:
+        for key in (
+            lesson.audio_asset_key,
+            lesson.video_asset_key,
+            lesson.subtitle_asset_key,
+        ):
+            if key:
+                assets.add(key)
+        scenes = list(
+            db.scalars(
+                select(LessonScene).where(LessonScene.lesson_id == lesson.id)
+            ).all()
+        )
+        for scene in scenes:
+            for key in (
+                scene.voice_asset_key,
+                scene.visual_asset_key,
+                scene.subtitle_asset_key,
+                scene.word_timings_key,
+            ):
+                if key:
+                    assets.add(key)
+            if scene.voice_asset_key and scene.voice_asset_key.lower().endswith(".wav"):
+                assets.add(scene.voice_asset_key[:-4] + ".mp3")
+
+    for assembly in assembly_by_lesson.values():
+        for key in (
+            assembly.get("assembled_audio_key"),
+            assembly.get("assembled_video_key"),
+            assembly.get("assembled_subtitle_key"),
+            assembly.get("assembled_srt_key"),
+        ):
+            if key:
+                assets.add(str(key))
+        for scene_result in assembly.get("scenes", []):
+            key = scene_result.get("assembled_video_key")
+            if key:
+                assets.add(str(key))
+
+    uploaded = 0
+    for key in sorted(assets):
+        if upload_media_asset(key):
+            uploaded += 1
+    return uploaded
 
 
 def _get_scene_director_metadata(
@@ -243,44 +305,6 @@ def create_generation_job(
     return job
 
 
-def _write_placeholder_mp4(path: Path, duration_sec: float) -> bool:
-    ffmpeg = shutil.which("ffmpeg")
-
-    if not ffmpeg:
-        return False
-
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-    if path.is_file() and path.stat().st_size > 0:
-        return True
-
-    cmd = [
-        ffmpeg,
-        "-y",
-        "-f",
-        "lavfi",
-        "-i",
-        f"color=c=0x141927:s=640x360:d={max(0.5, duration_sec):.2f}:r=24",
-        "-c:v",
-        "libx264",
-        "-pix_fmt",
-        "yuv420p",
-        str(path),
-    ]
-
-    proc = subprocess.run(
-        cmd,
-        capture_output=True,
-        text=True,
-    )
-
-    return (
-        proc.returncode == 0
-        and path.is_file()
-        and path.stat().st_size > 0
-    )
-
-
 def run_quality_checks(
     db: Session,
     *,
@@ -344,6 +368,7 @@ def run_quality_checks(
     )
 
     missing_audio: list[str] = []
+    missing_visuals: list[str] = []
     missing_subtitles: list[str] = []
     missing_timings: list[str] = []
     missing_narration: list[str] = []
@@ -373,6 +398,15 @@ def run_quality_checks(
                     missing_audio.append(scene.voice_asset_key)
             else:
                 missing_audio.append(
+                    f"{lesson.title}/{scene.scene_id}:missing_key"
+                )
+
+            if scene.visual_asset_key:
+                visual_path = media_root / scene.visual_asset_key
+                if not visual_path.is_file() or visual_path.stat().st_size <= 0:
+                    missing_visuals.append(scene.visual_asset_key)
+            else:
+                missing_visuals.append(
                     f"{lesson.title}/{scene.scene_id}:missing_key"
                 )
 
@@ -422,6 +456,18 @@ def run_quality_checks(
                 "All audio assets exist."
                 if not missing_audio
                 else f"Missing audio: {missing_audio[:3]}"
+            ),
+        )
+    )
+
+    checks.append(
+        QualityCheckResult(
+            code="scene_visual_assets",
+            passed=len(missing_visuals) == 0,
+            message=(
+                "All scene visual assets exist."
+                if not missing_visuals
+                else f"Missing scene visuals: {missing_visuals[:3]}"
             ),
         )
     )
@@ -592,6 +638,7 @@ def _build_draft_course(
     source: SourceDocument,
     extraction: DocumentExtraction,
 ) -> BuildDraftResult:
+    pipeline_started = time.perf_counter()
     institution = _resolve_institution(db, source)
 
     course: Course | None = (
@@ -639,6 +686,7 @@ def _build_draft_course(
     # STAGE 5B: AI LESSON PLANNING
     # ---------------------------------------------------------
 
+    planning_started = time.perf_counter()
     planning_outcome = plan_lessons(
         extraction,
         max_lessons=6,
@@ -657,6 +705,7 @@ def _build_draft_course(
     lesson_director_metadata = (
         planning_payload.metadata_as_dict()
     )
+    planning_seconds = time.perf_counter() - planning_started
 
     # ---------------------------------------------------------
     # EXISTING COURSE GENERATION
@@ -687,6 +736,12 @@ def _build_draft_course(
     total_audio_ms = 0
     scene_count = 0
     estimated_cost_total = 0.0
+    voice_qa_issues: list[str] = []
+    visual_cache_hits = 0
+    visual_cache_misses = 0
+    voice_seconds = 0.0
+    visual_seconds = 0.0
+    assembly_seconds = 0.0
 
     for l_idx, planned in enumerate(
         plan.lessons,
@@ -721,6 +776,7 @@ def _build_draft_course(
             planned.scenes,
             start=1,
         ):
+            voice_started = time.perf_counter()
             try:
                 voice_res = synthesize_scene_voice(
                     lesson_key=lesson_key,
@@ -736,6 +792,7 @@ def _build_draft_course(
                     f"Voice synthesis failed for "
                     f"{lesson_key}/{planned_scene.scene_id}: {exc}"
                 ) from exc
+            voice_seconds += time.perf_counter() - voice_started
 
             if voice_res.cached:
                 cache_hits += 1
@@ -746,14 +803,15 @@ def _build_draft_course(
                 voice_res.estimated_cost_usd or 0.0
             )
 
-            visual_key = (
-                f"video/{lesson_key}/{planned_scene.scene_id}.mp4"
-            )
-
-            visual_ok = _write_placeholder_mp4(
-                media_root / visual_key,
-                duration_sec=voice_res.duration_ms / 1000.0,
-            )
+            if voice_res.provider == "local_synth":
+                voice_qa_issues.append(
+                    f"{lesson_key}/{planned_scene.scene_id}: tone-only local_synth is not lesson narration"
+                )
+            if voice_res.qa_flags:
+                voice_qa_issues.extend(
+                    f"{lesson_key}/{planned_scene.scene_id}: {flag}"
+                    for flag in voice_res.qa_flags
+                )
 
             # Stage 5B: match metadata to the original planned lesson
             # and scene before persisting the LessonScene database row.
@@ -766,6 +824,62 @@ def _build_draft_course(
                 )
             )
 
+            visual_spec = (
+                scene_director_metadata.get("visual_spec")
+                if isinstance(scene_director_metadata, dict)
+                else None
+            )
+            if not isinstance(visual_spec, dict):
+                visual_spec = fallback_visual_spec(
+                    planned_scene.narration_text
+                )
+
+            visual_key = (
+                f"video/{lesson_key}/{planned_scene.scene_id}.mp4"
+            )
+            visual_started = time.perf_counter()
+            try:
+                visual_result = render_scene_visual(
+                    lesson_key=lesson_key,
+                    scene_id=planned_scene.scene_id,
+                    visual_spec=visual_spec,
+                    duration_ms=voice_res.duration_ms,
+                    asset_key=visual_key,
+                )
+            except VisualEngineError as exc:
+                raise GenerationPipelineError(
+                    f"Visual rendering failed for "
+                    f"{lesson_key}/{planned_scene.scene_id}: {exc}"
+                ) from exc
+            visual_seconds += time.perf_counter() - visual_started
+
+            if visual_result.cached:
+                visual_cache_hits += 1
+            else:
+                visual_cache_misses += 1
+
+            persisted_scene_metadata = (
+                dict(scene_director_metadata)
+                if isinstance(scene_director_metadata, dict)
+                else {}
+            )
+            persisted_scene_metadata["visual_spec"] = visual_spec
+            persisted_scene_metadata["visual_render"] = {
+                "renderer": visual_result.renderer,
+                "checksum_sha256": visual_result.checksum_sha256,
+                "cached": visual_result.cached,
+                "origin": (
+                    "lesson_director"
+                    if isinstance(
+                        scene_director_metadata.get("visual_spec")
+                        if isinstance(scene_director_metadata, dict)
+                        else None,
+                        dict,
+                    )
+                    else "narration_fallback"
+                ),
+            }
+
             scene_row = LessonScene(
                 lesson_id=lesson.id,
                 scene_id=planned_scene.scene_id,
@@ -774,13 +888,11 @@ def _build_draft_course(
                 target_duration_ms=voice_res.duration_ms,
                 duration_ms=voice_res.duration_ms,
                 voice_asset_key=voice_res.voice_asset_key,
-                visual_asset_key=(
-                    visual_key if visual_ok else None
-                ),
+                visual_asset_key=visual_result.asset_key,
                 subtitle_asset_key=voice_res.subtitle_asset_key,
                 word_timings_key=voice_res.word_timings_key,
                 source_refs_json=planned_scene.source_refs,
-                director_metadata_json=scene_director_metadata,
+                director_metadata_json=persisted_scene_metadata,
             )
 
             db.add(scene_row)
@@ -805,9 +917,7 @@ def _build_draft_course(
                     "scene_id": planned_scene.scene_id,
                     "sequence_index": s_idx,
                     "voice_asset_key": voice_res.voice_asset_key,
-                    "visual_asset_key": (
-                        visual_key if visual_ok else None
-                    ),
+                    "visual_asset_key": visual_result.asset_key,
                     "subtitle_asset_key": voice_res.subtitle_asset_key,
                     "duration_ms": voice_res.duration_ms,
                 }
@@ -820,9 +930,7 @@ def _build_draft_course(
                 lesson.subtitle_asset_key = (
                     voice_res.subtitle_asset_key
                 )
-                lesson.video_asset_key = (
-                    visual_key if visual_ok else None
-                )
+                lesson.video_asset_key = visual_result.asset_key
 
         lesson.target_duration_ms = lesson_total_ms
         db.flush()
@@ -836,11 +944,25 @@ def _build_draft_course(
 
         all_audio_qa.extend(qa_report.items)
 
+        assembly_started = time.perf_counter()
         try:
             assembly_result: AssemblyResult = assemble_lesson_media(
                 lesson_key=lesson_key,
                 scenes=assembly_scene_dicts,
             )
+
+            if assembly_result.assembled_video_key:
+                lesson.video_asset_key = (
+                    assembly_result.assembled_video_key
+                )
+            if assembly_result.assembled_audio_key:
+                lesson.audio_asset_key = (
+                    assembly_result.assembled_audio_key
+                )
+            if assembly_result.assembled_subtitle_key:
+                lesson.subtitle_asset_key = (
+                    assembly_result.assembled_subtitle_key
+                )
 
             assembly_by_lesson[lesson_key] = (
                 assembly_result.to_dict()
@@ -862,6 +984,8 @@ def _build_draft_course(
             assembly_warnings.append(
                 f"{lesson_key}: {exc}"
             )
+        finally:
+            assembly_seconds += time.perf_counter() - assembly_started
 
         if planned.assessment is not None:
             assessment = Assessment(
@@ -896,6 +1020,8 @@ def _build_draft_course(
 
     if not audio_qa_all_passed:
         assembly_all_passed = False
+    if voice_qa_issues:
+        assembly_all_passed = False
 
     telemetry = {
         "provider": settings.AI_VOICE_PROVIDER,
@@ -904,6 +1030,8 @@ def _build_draft_course(
         "total_audio_ms": total_audio_ms,
         "cache_hits": cache_hits,
         "cache_misses": cache_misses,
+        "visual_cache_hits": visual_cache_hits,
+        "visual_cache_misses": visual_cache_misses,
         "estimated_cost_usd": round(
             estimated_cost_total,
             6,
@@ -911,6 +1039,14 @@ def _build_draft_course(
         "plan_warning_count": len(plan.warnings),
         "audio_qa_passed": audio_qa_all_passed,
         "assembly_passed": assembly_all_passed,
+        "voice_qa_issue_count": len(voice_qa_issues),
+        "stage_seconds": {
+            "planning": round(planning_seconds, 3),
+            "voice": round(voice_seconds, 3),
+            "visual": round(visual_seconds, 3),
+            "assembly": round(assembly_seconds, 3),
+            "pipeline_build": round(time.perf_counter() - pipeline_started, 3),
+        },
 
         # Stage 5B planning diagnostics.
         "lesson_director_used_ai": planning_payload.used_ai,
@@ -929,6 +1065,7 @@ def _build_draft_course(
         course=course,
         plan_warnings=plan.warnings,
         audio_qa_items=all_audio_qa,
+        voice_qa_issues=voice_qa_issues,
         assembly_by_lesson=assembly_by_lesson,
         assembly_all_passed=assembly_all_passed,
         assembly_warnings=assembly_warnings,
@@ -943,6 +1080,22 @@ def run_generation_job_in_session(
     *,
     actor_id: uuid.UUID | None = None,
 ) -> GenerationJob:
+    generation_started = time.perf_counter()
+
+    # A job can be reached from the upload request, the manual "process
+    # stuck" action, Celery, or startup recovery. Claim it in PostgreSQL so
+    # only one caller can synthesize the same scenes at a time. skip_locked
+    # makes duplicate callers return immediately instead of waiting while
+    # each one consumes CPU generating the same lesson.
+    claimed_job = db.scalar(
+        select(GenerationJob)
+        .where(GenerationJob.id == job.id)
+        .with_for_update(skip_locked=True)
+    )
+    if claimed_job is None:
+        return job
+    job = claimed_job
+
     if job.status in TERMINAL_STATUSES:
         raise GenerationPipelineError(
             f"Job is already terminal: {job.status}"
@@ -1116,6 +1269,11 @@ def run_generation_job_in_session(
             source=source,
             extraction=extraction,
         )
+        if job.created_at and job.started_at:
+            build_result.telemetry["queue_wait_seconds"] = max(
+                0.0,
+                round((job.started_at - job.created_at).total_seconds(), 3),
+            )
 
         course = build_result.course
 
@@ -1153,6 +1311,19 @@ def run_generation_job_in_session(
 
         checks.append(
             QualityCheckResult(
+                code="real_speech_and_aligned_subtitles",
+                passed=len(build_result.voice_qa_issues) == 0,
+                message=(
+                    "Real narration and non-estimated word timing are present."
+                    if not build_result.voice_qa_issues
+                    else "Voice/subtitle readiness issues: "
+                    + "; ".join(build_result.voice_qa_issues[:3])
+                ),
+            )
+        )
+
+        checks.append(
+            QualityCheckResult(
                 code="assembly_passed",
                 passed=build_result.assembly_all_passed,
                 message=(
@@ -1171,6 +1342,29 @@ def run_generation_job_in_session(
             if not check.passed
         ]
 
+        object_storage_uploads = 0
+        if not failed_checks:
+            try:
+                object_storage_uploads = _persist_generated_media_to_object_storage(
+                    db,
+                    course=course,
+                    assembly_by_lesson=build_result.assembly_by_lesson,
+                )
+            except AssetStorageError as exc:
+                storage_check = QualityCheckResult(
+                    code="durable_media_storage",
+                    passed=False,
+                    message="Generated media could not be stored durably.",
+                )
+                checks.append(storage_check)
+                failed_checks.append(storage_check)
+                build_result.telemetry["object_storage_error"] = str(exc)
+        build_result.telemetry["object_storage_uploads"] = object_storage_uploads
+        build_result.telemetry["generation_total_seconds"] = round(
+            time.perf_counter() - generation_started,
+            3,
+        )
+
         meta = dict(job.metadata_json or {})
 
         meta["quality_checks"] = [
@@ -1186,6 +1380,10 @@ def run_generation_job_in_session(
             item.to_dict()
             for item in build_result.audio_qa_items
         ]
+
+        meta["voice_qa_issues"] = list(
+            build_result.voice_qa_issues
+        )
 
         meta["assembly"] = {
             "policy": settings.ASSEMBLY_SYNC_POLICY,
@@ -1470,17 +1668,23 @@ def regenerate_scene_audio_in_session(
         force_regenerate=True,
     )
 
-    media_root = get_media_root()
-
-    visual_key = (
-        scene.visual_asset_key
-        or f"video/{lesson_key}/{scene.scene_id}.mp4"
-    )
-
-    visual_ok = _write_placeholder_mp4(
-        media_root / visual_key,
-        duration_sec=voice_res.duration_ms / 1000.0,
-    )
+    visual_key = scene.visual_asset_key
+    if not visual_key:
+        visual_key = f"video/{lesson_key}/{scene.scene_id}.mp4"
+        try:
+            visual_result = render_scene_visual(
+                lesson_key=lesson_key,
+                scene_id=scene.scene_id,
+                visual_spec=fallback_visual_spec(scene.narration_text),
+                duration_ms=voice_res.duration_ms,
+                asset_key=visual_key,
+            )
+        except VisualEngineError as exc:
+            raise GenerationPipelineError(
+                f"Visual rendering failed for "
+                f"{lesson_key}/{scene.scene_id}: {exc}"
+            ) from exc
+        visual_key = visual_result.asset_key
 
     scene.duration_ms = voice_res.duration_ms
     scene.target_duration_ms = voice_res.duration_ms
@@ -1488,8 +1692,7 @@ def regenerate_scene_audio_in_session(
     scene.subtitle_asset_key = voice_res.subtitle_asset_key
     scene.word_timings_key = voice_res.word_timings_key
 
-    if visual_ok:
-        scene.visual_asset_key = visual_key
+    scene.visual_asset_key = visual_key
 
     all_scenes = list(
         db.scalars(

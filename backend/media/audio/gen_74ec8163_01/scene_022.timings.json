@@ -1,0 +1,57 @@
+{
+  "scene_id": "scene_022",
+  "sequence_index": 22,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "9723eb0da06652a0d583fda46159517e",
+  "duration_ms": 5925,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Applications",
+      "start_ms": 340,
+      "end_ms": 980
+    },
+    {
+      "word": "Fraud",
+      "start_ms": 980,
+      "end_ms": 1280
+    },
+    {
+      "word": "Detection,",
+      "start_ms": 1280,
+      "end_ms": 1940
+    },
+    {
+      "word": "Recommendation",
+      "start_ms": 1940,
+      "end_ms": 2880
+    },
+    {
+      "word": "Systems,",
+      "start_ms": 2880,
+      "end_ms": 3660
+    },
+    {
+      "word": "Healthcare,",
+      "start_ms": 3660,
+      "end_ms": 4280
+    },
+    {
+      "word": "IoT",
+      "start_ms": 4280,
+      "end_ms": 4700
+    },
+    {
+      "word": "Monitoring",
+      "start_ms": 4700,
+      "end_ms": 5925
+    }
+  ]
+}

@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 from app.config import settings
+from app.services.asset_storage import AssetStorageError, get_asset_storage
 
 ALLOWED_EXTENSIONS = {".pdf": "pdf", ".docx": "docx", ".pptx": "pptx"}
 
@@ -120,6 +121,26 @@ def save_source_file(
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
 
+    try:
+        storage = get_asset_storage()
+        if storage is not None:
+            storage.upload_file(
+                storage_key,
+                target,
+                "application/" + file_type
+                if file_type == "pdf"
+                else (
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    if file_type == "docx"
+                    else "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                ),
+            )
+    except AssetStorageError as exc:
+        target.unlink(missing_ok=True)
+        raise SourceStorageError(
+            "Source document could not be stored durably."
+        ) from exc
+
     return StoredSource(
         file_type=file_type,
         file_size_bytes=len(data),
@@ -145,14 +166,33 @@ def resolve_source_path(storage_key: str | None) -> Path | None:
 
 def read_source_file(storage_key: str) -> bytes:
     path = resolve_source_path(storage_key)
-    if path is None or not path.is_file():
+    if path is None:
         raise SourceStorageError("Stored source file not found.")
-    return path.read_bytes()
+    if path.is_file():
+        return path.read_bytes()
+    try:
+        storage = get_asset_storage()
+        if storage is not None:
+            data = storage.read_bytes(storage_key)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            return data
+    except AssetStorageError as exc:
+        raise SourceStorageError("Stored source file not found.") from exc
+    raise SourceStorageError("Stored source file not found.")
 
 
 def delete_source_file(storage_key: str | None) -> bool:
     path = resolve_source_path(storage_key)
+    deleted = False
     if path is not None and path.is_file():
         path.unlink()
-        return True
-    return False
+        deleted = True
+    storage = get_asset_storage()
+    if storage is not None and storage_key:
+        try:
+            storage.delete(storage_key)
+            deleted = True
+        except AssetStorageError:
+            pass
+    return deleted

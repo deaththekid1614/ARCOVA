@@ -1,0 +1,212 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_3a349b77_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "99d58e124d72c4befed281ac84e35a82",
+  "duration_ms": 20250,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Introduction",
+      "start_ms": 300,
+      "end_ms": 840
+    },
+    {
+      "word": "to",
+      "start_ms": 840,
+      "end_ms": 1060
+    },
+    {
+      "word": "big",
+      "start_ms": 1060,
+      "end_ms": 1240
+    },
+    {
+      "word": "data",
+      "start_ms": 1240,
+      "end_ms": 1560
+    },
+    {
+      "word": "technologies,",
+      "start_ms": 1560,
+      "end_ms": 2400
+    },
+    {
+      "word": "data",
+      "start_ms": 2400,
+      "end_ms": 2800
+    },
+    {
+      "word": "pours",
+      "start_ms": 2800,
+      "end_ms": 3260
+    },
+    {
+      "word": "in",
+      "start_ms": 3260,
+      "end_ms": 3420
+    },
+    {
+      "word": "constantly",
+      "start_ms": 3420,
+      "end_ms": 4040
+    },
+    {
+      "word": "from",
+      "start_ms": 4040,
+      "end_ms": 4320
+    },
+    {
+      "word": "every",
+      "start_ms": 4320,
+      "end_ms": 4640
+    },
+    {
+      "word": "direction,",
+      "start_ms": 4640,
+      "end_ms": 5380
+    },
+    {
+      "word": "and",
+      "start_ms": 5380,
+      "end_ms": 5980
+    },
+    {
+      "word": "traditional",
+      "start_ms": 5980,
+      "end_ms": 6380
+    },
+    {
+      "word": "systems",
+      "start_ms": 6380,
+      "end_ms": 6940
+    },
+    {
+      "word": "can",
+      "start_ms": 6940,
+      "end_ms": 7400
+    },
+    {
+      "word": "no",
+      "start_ms": 7400,
+      "end_ms": 7580
+    },
+    {
+      "word": "longer",
+      "start_ms": 7580,
+      "end_ms": 7900
+    },
+    {
+      "word": "keep",
+      "start_ms": 7900,
+      "end_ms": 8160
+    },
+    {
+      "word": "up.",
+      "start_ms": 8160,
+      "end_ms": 8540
+    },
+    {
+      "word": "Business",
+      "start_ms": 9060,
+      "end_ms": 9440
+    },
+    {
+      "word": "transactions,",
+      "start_ms": 9440,
+      "end_ms": 10360
+    },
+    {
+      "word": "social",
+      "start_ms": 10360,
+      "end_ms": 10880
+    },
+    {
+      "word": "media",
+      "start_ms": 10880,
+      "end_ms": 11300
+    },
+    {
+      "word": "IoT,",
+      "start_ms": 11300,
+      "end_ms": 12040
+    },
+    {
+      "word": "devices",
+      "start_ms": 12040,
+      "end_ms": 12700
+    },
+    {
+      "word": "mobile",
+      "start_ms": 12700,
+      "end_ms": 13120
+    },
+    {
+      "word": "applications,",
+      "start_ms": 13120,
+      "end_ms": 14200
+    },
+    {
+      "word": "sensors",
+      "start_ms": 14200,
+      "end_ms": 14900
+    },
+    {
+      "word": "the",
+      "start_ms": 14900,
+      "end_ms": 15120
+    },
+    {
+      "word": "challenge",
+      "start_ms": 15120,
+      "end_ms": 15540
+    },
+    {
+      "word": "traditional",
+      "start_ms": 15540,
+      "end_ms": 16040
+    },
+    {
+      "word": "databases",
+      "start_ms": 16040,
+      "end_ms": 16700
+    },
+    {
+      "word": "struggle",
+      "start_ms": 16700,
+      "end_ms": 17440
+    },
+    {
+      "word": "to",
+      "start_ms": 17440,
+      "end_ms": 17640
+    },
+    {
+      "word": "process",
+      "start_ms": 17640,
+      "end_ms": 18060
+    },
+    {
+      "word": "rapidly",
+      "start_ms": 18060,
+      "end_ms": 18580
+    },
+    {
+      "word": "growing",
+      "start_ms": 18580,
+      "end_ms": 18980
+    },
+    {
+      "word": "datasets.",
+      "start_ms": 18980,
+      "end_ms": 20250
+    }
+  ]
+}

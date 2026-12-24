@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     OBJECT_STORAGE_BUCKET: str | None = None
     OBJECT_STORAGE_ACCESS_KEY: str | None = None
     OBJECT_STORAGE_SECRET_KEY: str | None = None
+    ASSET_STORAGE_BACKEND: str = "local"
+    OBJECT_STORAGE_REGION: str = "us-east-1"
+    OBJECT_STORAGE_KEY_PREFIX: str = ""
 
     # AI text generation — Stage 5B
     AI_TEXT_PROVIDER: str | None = None
@@ -23,18 +26,28 @@ class Settings(BaseSettings):
     AI_TEXT_MAX_RETRIES: int = 2
     AI_TEXT_MAX_OUTPUT_TOKENS: int = 4096
     AI_TEXT_REPAIR_ATTEMPTS: int = 1
+    AI_TEXT_TOKENS_PER_MINUTE: int = 8000
 
     # AI voice generation
-    AI_VOICE_PROVIDER: str = "local_synth"
+    AI_VOICE_PROVIDER: str = "kokoro"
     AI_VOICE_API_KEY: str | None = None
+    AI_VOICE_API_BASE_URL: str = "https://api.groq.com/openai/v1"
+    AI_VOICE_TIMEOUT_SECONDS: int = 60
+    AI_VOICE_ALIGNMENT_PROVIDER: str = "auto"
+    GROQ_TTS_MODEL: str = "canopylabs/orpheus-v1-english"
+    GROQ_TTS_VOICE: str = "daniel"
+    GROQ_STT_MODEL: str = "whisper-large-v3-turbo"
 
     # AI video generation
     AI_VIDEO_PROVIDER: str | None = None
     AI_VIDEO_API_KEY: str | None = None
 
     # Engine selection flags (anti-clash contract)
-    VISUAL_ENGINE: str = "placeholder_2d"
-    VIDEO_ENGINE: str = "placeholder"
+    VISUAL_ENGINE: str = "pillow_ffmpeg"
+    VIDEO_ENGINE: str = "ffmpeg"
+    VISUAL_RENDER_WIDTH: int = 1280
+    VISUAL_RENDER_HEIGHT: int = 720
+    VISUAL_RENDER_TIMEOUT_SECONDS: int = 120
 
     # Stage 2 — local media + gamification defaults
     MEDIA_DIR: str = "media"
@@ -47,6 +60,9 @@ class Settings(BaseSettings):
     SOURCE_STORAGE_DIR: str = "storage/sources"
     MAX_UPLOAD_MB: int = 20
     USE_CELERY_WORKER: bool = False
+    CELERY_WORKER_CONCURRENCY: int = 2
+    CELERY_TASK_SOFT_TIME_LIMIT_SECONDS: int = 3300
+    CELERY_TASK_TIME_LIMIT_SECONDS: int = 3600
     MFA_ISSUER: str = "ARCOVA"
     MFA_TOTP_VALID_WINDOW: int = 1
 

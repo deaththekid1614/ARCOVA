@@ -1,0 +1,182 @@
+{
+  "scene_id": "scene_007",
+  "sequence_index": 7,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "326978762c6a206d8088a21a9cf26b42",
+  "duration_ms": 16675,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Block",
+      "start_ms": 320,
+      "end_ms": 500
+    },
+    {
+      "word": "size",
+      "start_ms": 500,
+      "end_ms": 880
+    },
+    {
+      "word": "is",
+      "start_ms": 880,
+      "end_ms": 1080
+    },
+    {
+      "word": "small,",
+      "start_ms": 1080,
+      "end_ms": 1600
+    },
+    {
+      "word": "a",
+      "start_ms": 1600,
+      "end_ms": 1720
+    },
+    {
+      "word": "few",
+      "start_ms": 1720,
+      "end_ms": 1880
+    },
+    {
+      "word": "KB.",
+      "start_ms": 1880,
+      "end_ms": 2460
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 2900,
+      "end_ms": 3780
+    },
+    {
+      "word": "splits",
+      "start_ms": 3780,
+      "end_ms": 6440
+    },
+    {
+      "word": "a",
+      "start_ms": 6440,
+      "end_ms": 6680
+    },
+    {
+      "word": "big",
+      "start_ms": 6680,
+      "end_ms": 6860
+    },
+    {
+      "word": "file",
+      "start_ms": 6860,
+      "end_ms": 7240
+    },
+    {
+      "word": "into",
+      "start_ms": 7240,
+      "end_ms": 7500
+    },
+    {
+      "word": "large",
+      "start_ms": 7500,
+      "end_ms": 7820
+    },
+    {
+      "word": "blocks",
+      "start_ms": 7820,
+      "end_ms": 8260
+    },
+    {
+      "word": "and",
+      "start_ms": 8260,
+      "end_ms": 8480
+    },
+    {
+      "word": "spreads",
+      "start_ms": 8480,
+      "end_ms": 8820
+    },
+    {
+      "word": "them",
+      "start_ms": 8820,
+      "end_ms": 9000
+    },
+    {
+      "word": "over",
+      "start_ms": 9000,
+      "end_ms": 9260
+    },
+    {
+      "word": "many",
+      "start_ms": 9260,
+      "end_ms": 9460
+    },
+    {
+      "word": "machines.",
+      "start_ms": 9460,
+      "end_ms": 10160
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 10660,
+      "end_ms": 12640
+    },
+    {
+      "word": "keeps",
+      "start_ms": 12640,
+      "end_ms": 12980
+    },
+    {
+      "word": "several",
+      "start_ms": 12980,
+      "end_ms": 13280
+    },
+    {
+      "word": "copies",
+      "start_ms": 13280,
+      "end_ms": 13720
+    },
+    {
+      "word": "of",
+      "start_ms": 13720,
+      "end_ms": 13920
+    },
+    {
+      "word": "each",
+      "start_ms": 13920,
+      "end_ms": 14060
+    },
+    {
+      "word": "block,",
+      "start_ms": 14060,
+      "end_ms": 14600
+    },
+    {
+      "word": "so",
+      "start_ms": 14600,
+      "end_ms": 14840
+    },
+    {
+      "word": "a",
+      "start_ms": 14840,
+      "end_ms": 14960
+    },
+    {
+      "word": "crash",
+      "start_ms": 14960,
+      "end_ms": 15340
+    },
+    {
+      "word": "loses",
+      "start_ms": 15340,
+      "end_ms": 15700
+    },
+    {
+      "word": "nothing.",
+      "start_ms": 15700,
+      "end_ms": 16675
+    }
+  ]
+}

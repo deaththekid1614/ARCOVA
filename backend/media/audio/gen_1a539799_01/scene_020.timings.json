@@ -1,0 +1,167 @@
+{
+  "scene_id": "scene_020",
+  "sequence_index": 20,
+  "lesson_key": "gen_1a539799_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "abd9ef043d127d9786cc40cfeb9847ff",
+  "duration_ms": 16150,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "volume",
+      "start_ms": 340,
+      "end_ms": 720
+    },
+    {
+      "word": "huge",
+      "start_ms": 720,
+      "end_ms": 1160
+    },
+    {
+      "word": "size",
+      "start_ms": 1160,
+      "end_ms": 1560
+    },
+    {
+      "word": "terabytes",
+      "start_ms": 1560,
+      "end_ms": 2040
+    },
+    {
+      "word": "to",
+      "start_ms": 2040,
+      "end_ms": 2260
+    },
+    {
+      "word": "petabytes,",
+      "start_ms": 2260,
+      "end_ms": 2880
+    },
+    {
+      "word": "e.g.",
+      "start_ms": 2880,
+      "end_ms": 3440
+    },
+    {
+      "word": "social",
+      "start_ms": 3440,
+      "end_ms": 3780
+    },
+    {
+      "word": "media",
+      "start_ms": 3780,
+      "end_ms": 4140
+    },
+    {
+      "word": "posts,",
+      "start_ms": 4140,
+      "end_ms": 5280
+    },
+    {
+      "word": "two",
+      "start_ms": 5280,
+      "end_ms": 5440
+    },
+    {
+      "word": "velocity",
+      "start_ms": 5440,
+      "end_ms": 6060
+    },
+    {
+      "word": "speed",
+      "start_ms": 6060,
+      "end_ms": 6500
+    },
+    {
+      "word": "of",
+      "start_ms": 6500,
+      "end_ms": 6660
+    },
+    {
+      "word": "data",
+      "start_ms": 6660,
+      "end_ms": 6880
+    },
+    {
+      "word": "creation",
+      "start_ms": 6880,
+      "end_ms": 7340
+    },
+    {
+      "word": "and",
+      "start_ms": 7340,
+      "end_ms": 7540
+    },
+    {
+      "word": "processing,",
+      "start_ms": 7540,
+      "end_ms": 8300
+    },
+    {
+      "word": "e.g.",
+      "start_ms": 8300,
+      "end_ms": 8780
+    },
+    {
+      "word": "live",
+      "start_ms": 8780,
+      "end_ms": 9020
+    },
+    {
+      "word": "sensor",
+      "start_ms": 9020,
+      "end_ms": 9360
+    },
+    {
+      "word": "streams,",
+      "start_ms": 9360,
+      "end_ms": 10100
+    },
+    {
+      "word": "three",
+      "start_ms": 10100,
+      "end_ms": 10600
+    },
+    {
+      "word": "variety",
+      "start_ms": 10600,
+      "end_ms": 11120
+    },
+    {
+      "word": "many",
+      "start_ms": 11120,
+      "end_ms": 11460
+    },
+    {
+      "word": "forms,",
+      "start_ms": 11460,
+      "end_ms": 12040
+    },
+    {
+      "word": "structured,",
+      "start_ms": 12040,
+      "end_ms": 13000
+    },
+    {
+      "word": "semi-structured,",
+      "start_ms": 13000,
+      "end_ms": 14000
+    },
+    {
+      "word": "unstructured.",
+      "start_ms": 14000,
+      "end_ms": 14840
+    },
+    {
+      "word": "Four.",
+      "start_ms": 14980,
+      "end_ms": 16150
+    }
+  ]
+}

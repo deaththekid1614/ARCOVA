@@ -1,0 +1,202 @@
+{
+  "scene_id": "scene_014",
+  "sequence_index": 14,
+  "lesson_key": "gen_74ec8163_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "016d560ce986cec561da1204de50a68c",
+  "duration_ms": 17350,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "In",
+      "start_ms": 0,
+      "end_ms": 420
+    },
+    {
+      "word": "ads,",
+      "start_ms": 420,
+      "end_ms": 700
+    },
+    {
+      "word": "X",
+      "start_ms": 1000,
+      "end_ms": 1180
+    },
+    {
+      "word": "removes.",
+      "start_ms": 1180,
+      "end_ms": 1520
+    },
+    {
+      "word": "Final",
+      "start_ms": 2260,
+      "end_ms": 2620
+    },
+    {
+      "word": "revision,",
+      "start_ms": 2620,
+      "end_ms": 3020
+    },
+    {
+      "word": "LOD,",
+      "start_ms": 3240,
+      "end_ms": 3600
+    },
+    {
+      "word": "equals",
+      "start_ms": 3980,
+      "end_ms": 4060
+    },
+    {
+      "word": "aggregate",
+      "start_ms": 4060,
+      "end_ms": 4480
+    },
+    {
+      "word": "at",
+      "start_ms": 4480,
+      "end_ms": 4780
+    },
+    {
+      "word": "a",
+      "start_ms": 4780,
+      "end_ms": 4840
+    },
+    {
+      "word": "level",
+      "start_ms": 4840,
+      "end_ms": 5060
+    },
+    {
+      "word": "different",
+      "start_ms": 5060,
+      "end_ms": 5400
+    },
+    {
+      "word": "from",
+      "start_ms": 5400,
+      "end_ms": 5680
+    },
+    {
+      "word": "the",
+      "start_ms": 5680,
+      "end_ms": 5800
+    },
+    {
+      "word": "view.",
+      "start_ms": 5800,
+      "end_ms": 6020
+    },
+    {
+      "word": "Fixed",
+      "start_ms": 6620,
+      "end_ms": 6980
+    },
+    {
+      "word": "stated",
+      "start_ms": 6980,
+      "end_ms": 7380
+    },
+    {
+      "word": "dimensions",
+      "start_ms": 7380,
+      "end_ms": 7760
+    },
+    {
+      "word": "only.",
+      "start_ms": 7760,
+      "end_ms": 8340
+    },
+    {
+      "word": "Include",
+      "start_ms": 8880,
+      "end_ms": 9260
+    },
+    {
+      "word": "equals",
+      "start_ms": 9260,
+      "end_ms": 9660
+    },
+    {
+      "word": "finer.",
+      "start_ms": 9660,
+      "end_ms": 9980
+    },
+    {
+      "word": "Exclude",
+      "start_ms": 10560,
+      "end_ms": 10940
+    },
+    {
+      "word": "equals",
+      "start_ms": 10940,
+      "end_ms": 11320
+    },
+    {
+      "word": "coarser.",
+      "start_ms": 11320,
+      "end_ms": 11860
+    },
+    {
+      "word": "Big",
+      "start_ms": 12540,
+      "end_ms": 12660
+    },
+    {
+      "word": "data",
+      "start_ms": 12660,
+      "end_ms": 13040
+    },
+    {
+      "word": "and",
+      "start_ms": 13040,
+      "end_ms": 13220
+    },
+    {
+      "word": "analytics",
+      "start_ms": 13220,
+      "end_ms": 13600
+    },
+    {
+      "word": "section",
+      "start_ms": 13600,
+      "end_ms": 14120
+    },
+    {
+      "word": "be",
+      "start_ms": 14120,
+      "end_ms": 14460
+    },
+    {
+      "word": "notes",
+      "start_ms": 14460,
+      "end_ms": 14700
+    },
+    {
+      "word": "page",
+      "start_ms": 14700,
+      "end_ms": 15320
+    },
+    {
+      "word": "16",
+      "start_ms": 15320,
+      "end_ms": 15880
+    },
+    {
+      "word": "of",
+      "start_ms": 15880,
+      "end_ms": 16200
+    },
+    {
+      "word": "38.",
+      "start_ms": 16200,
+      "end_ms": 17350
+    }
+  ]
+}

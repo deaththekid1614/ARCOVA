@@ -1,0 +1,77 @@
+{
+  "scene_id": "scene_032",
+  "sequence_index": 32,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "5b34d99e482fd46dd6ce06a0f3d75b9d",
+  "duration_ms": 3675,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Spare",
+      "start_ms": 0,
+      "end_ms": 540
+    },
+    {
+      "word": "copies",
+      "start_ms": 540,
+      "end_ms": 860
+    },
+    {
+      "word": "in",
+      "start_ms": 860,
+      "end_ms": 1040
+    },
+    {
+      "word": "other",
+      "start_ms": 1040,
+      "end_ms": 1220
+    },
+    {
+      "word": "rooms",
+      "start_ms": 1220,
+      "end_ms": 1500
+    },
+    {
+      "word": "save",
+      "start_ms": 1500,
+      "end_ms": 1800
+    },
+    {
+      "word": "you",
+      "start_ms": 1800,
+      "end_ms": 2020
+    },
+    {
+      "word": "if",
+      "start_ms": 2020,
+      "end_ms": 2200
+    },
+    {
+      "word": "one",
+      "start_ms": 2200,
+      "end_ms": 2380
+    },
+    {
+      "word": "room",
+      "start_ms": 2380,
+      "end_ms": 2580
+    },
+    {
+      "word": "is",
+      "start_ms": 2580,
+      "end_ms": 2760
+    },
+    {
+      "word": "locked.",
+      "start_ms": 2760,
+      "end_ms": 3675
+    }
+  ]
+}

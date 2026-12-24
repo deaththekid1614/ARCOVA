@@ -1,0 +1,177 @@
+{
+  "scene_id": "scene_047",
+  "sequence_index": 47,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "4bbbde563e94eba1e1430a49a58a4afa",
+  "duration_ms": 17925,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Important",
+      "start_ms": 0,
+      "end_ms": 720
+    },
+    {
+      "word": "exam",
+      "start_ms": 720,
+      "end_ms": 1120
+    },
+    {
+      "word": "keywords",
+      "start_ms": 1120,
+      "end_ms": 1560
+    },
+    {
+      "word": "integration",
+      "start_ms": 1560,
+      "end_ms": 2240
+    },
+    {
+      "word": "had",
+      "start_ms": 2240,
+      "end_ms": 2600
+    },
+    {
+      "word": "to",
+      "start_ms": 2600,
+      "end_ms": 2740
+    },
+    {
+      "word": "spark",
+      "start_ms": 2740,
+      "end_ms": 3040
+    },
+    {
+      "word": "no",
+      "start_ms": 3040,
+      "end_ms": 3300
+    },
+    {
+      "word": "sequel",
+      "start_ms": 3300,
+      "end_ms": 3640
+    },
+    {
+      "word": "complexity",
+      "start_ms": 3640,
+      "end_ms": 4180
+    },
+    {
+      "word": "data",
+      "start_ms": 4180,
+      "end_ms": 4660
+    },
+    {
+      "word": "consistency,",
+      "start_ms": 4660,
+      "end_ms": 5340
+    },
+    {
+      "word": "eventual",
+      "start_ms": 5640,
+      "end_ms": 6220
+    },
+    {
+      "word": "consistency",
+      "start_ms": 6220,
+      "end_ms": 6760
+    },
+    {
+      "word": "skills,",
+      "start_ms": 6760,
+      "end_ms": 7360
+    },
+    {
+      "word": "gap",
+      "start_ms": 7680,
+      "end_ms": 7800
+    },
+    {
+      "word": "yarn",
+      "start_ms": 7800,
+      "end_ms": 8000
+    },
+    {
+      "word": "security",
+      "start_ms": 8000,
+      "end_ms": 8440
+    },
+    {
+      "word": "governance",
+      "start_ms": 8440,
+      "end_ms": 8880
+    },
+    {
+      "word": "cost",
+      "start_ms": 8880,
+      "end_ms": 9240
+    },
+    {
+      "word": "quick",
+      "start_ms": 9240,
+      "end_ms": 9600
+    },
+    {
+      "word": "memory",
+      "start_ms": 9600,
+      "end_ms": 9880
+    },
+    {
+      "word": "trick.",
+      "start_ms": 9880,
+      "end_ms": 10380
+    },
+    {
+      "word": "CFSRS",
+      "start_ms": 10940,
+      "end_ms": 11720
+    },
+    {
+      "word": "PC.",
+      "start_ms": 11720,
+      "end_ms": 12140
+    },
+    {
+      "word": "Complexity,",
+      "start_ms": 12840,
+      "end_ms": 13380
+    },
+    {
+      "word": "formats,",
+      "start_ms": 13700,
+      "end_ms": 14020
+    },
+    {
+      "word": "skills,",
+      "start_ms": 14540,
+      "end_ms": 14840
+    },
+    {
+      "word": "resources,",
+      "start_ms": 15080,
+      "end_ms": 15480
+    },
+    {
+      "word": "security,",
+      "start_ms": 15860,
+      "end_ms": 16220
+    },
+    {
+      "word": "performance",
+      "start_ms": 16540,
+      "end_ms": 16780
+    },
+    {
+      "word": "cost.",
+      "start_ms": 16780,
+      "end_ms": 17925
+    }
+  ]
+}

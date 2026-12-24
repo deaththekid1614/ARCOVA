@@ -1,0 +1,97 @@
+{
+  "scene_id": "scene_010",
+  "sequence_index": 10,
+  "lesson_key": "gen_3d84bd6f_06",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "faf681b59892f74ecbe2e19e67fa22ad",
+  "duration_ms": 8475,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Ecosystem",
+      "start_ms": 0,
+      "end_ms": 880
+    },
+    {
+      "word": "provides",
+      "start_ms": 880,
+      "end_ms": 1340
+    },
+    {
+      "word": "a",
+      "start_ms": 1340,
+      "end_ms": 1560
+    },
+    {
+      "word": "complete",
+      "start_ms": 1560,
+      "end_ms": 1880
+    },
+    {
+      "word": "framework",
+      "start_ms": 1880,
+      "end_ms": 2320
+    },
+    {
+      "word": "for",
+      "start_ms": 2320,
+      "end_ms": 2580
+    },
+    {
+      "word": "storing,",
+      "start_ms": 2580,
+      "end_ms": 2960
+    },
+    {
+      "word": "processing,",
+      "start_ms": 3440,
+      "end_ms": 4000
+    },
+    {
+      "word": "and",
+      "start_ms": 4500,
+      "end_ms": 4740
+    },
+    {
+      "word": "analyzing",
+      "start_ms": 4740,
+      "end_ms": 5240
+    },
+    {
+      "word": "large",
+      "start_ms": 5240,
+      "end_ms": 5640
+    },
+    {
+      "word": "-scale",
+      "start_ms": 5640,
+      "end_ms": 5960
+    },
+    {
+      "word": "distributed",
+      "start_ms": 5960,
+      "end_ms": 6580
+    },
+    {
+      "word": "data",
+      "start_ms": 6580,
+      "end_ms": 6860
+    },
+    {
+      "word": "sets",
+      "start_ms": 6860,
+      "end_ms": 7220
+    },
+    {
+      "word": "efficiently.",
+      "start_ms": 7220,
+      "end_ms": 8475
+    }
+  ]
+}

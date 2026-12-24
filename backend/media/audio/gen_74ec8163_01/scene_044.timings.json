@@ -1,0 +1,192 @@
+{
+  "scene_id": "scene_044",
+  "sequence_index": 44,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "8a47959e3dbd2c90902b5f133cb55f4a",
+  "duration_ms": 17125,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Hive",
+      "start_ms": 340,
+      "end_ms": 640
+    },
+    {
+      "word": "lets",
+      "start_ms": 640,
+      "end_ms": 900
+    },
+    {
+      "word": "you",
+      "start_ms": 900,
+      "end_ms": 1040
+    },
+    {
+      "word": "query",
+      "start_ms": 1040,
+      "end_ms": 1340
+    },
+    {
+      "word": "data",
+      "start_ms": 1340,
+      "end_ms": 1660
+    },
+    {
+      "word": "with",
+      "start_ms": 1660,
+      "end_ms": 1880
+    },
+    {
+      "word": "SQL-like",
+      "start_ms": 1880,
+      "end_ms": 2400
+    },
+    {
+      "word": "commands.",
+      "start_ms": 2400,
+      "end_ms": 3100
+    },
+    {
+      "word": "PIG,",
+      "start_ms": 3340,
+      "end_ms": 3860
+    },
+    {
+      "word": "simple",
+      "start_ms": 3860,
+      "end_ms": 4360
+    },
+    {
+      "word": "scripting",
+      "start_ms": 4360,
+      "end_ms": 4820
+    },
+    {
+      "word": "for",
+      "start_ms": 4820,
+      "end_ms": 4980
+    },
+    {
+      "word": "data",
+      "start_ms": 4980,
+      "end_ms": 5180
+    },
+    {
+      "word": "processing.",
+      "start_ms": 5180,
+      "end_ms": 6020
+    },
+    {
+      "word": "HBase,",
+      "start_ms": 6340,
+      "end_ms": 7020
+    },
+    {
+      "word": "a",
+      "start_ms": 7020,
+      "end_ms": 7320
+    },
+    {
+      "word": "NoSQL",
+      "start_ms": 7320,
+      "end_ms": 7720
+    },
+    {
+      "word": "database",
+      "start_ms": 7720,
+      "end_ms": 8260
+    },
+    {
+      "word": "on",
+      "start_ms": 8260,
+      "end_ms": 8520
+    },
+    {
+      "word": "top",
+      "start_ms": 8520,
+      "end_ms": 8700
+    },
+    {
+      "word": "of",
+      "start_ms": 8700,
+      "end_ms": 8860
+    },
+    {
+      "word": "HDFS.",
+      "start_ms": 8860,
+      "end_ms": 9880
+    },
+    {
+      "word": "S-Scoop,",
+      "start_ms": 10220,
+      "end_ms": 10960
+    },
+    {
+      "word": "moves",
+      "start_ms": 10960,
+      "end_ms": 11420
+    },
+    {
+      "word": "data",
+      "start_ms": 11420,
+      "end_ms": 11720
+    },
+    {
+      "word": "between",
+      "start_ms": 11720,
+      "end_ms": 12020
+    },
+    {
+      "word": "relational",
+      "start_ms": 12020,
+      "end_ms": 12560
+    },
+    {
+      "word": "databases",
+      "start_ms": 12560,
+      "end_ms": 13240
+    },
+    {
+      "word": "and",
+      "start_ms": 13240,
+      "end_ms": 13540
+    },
+    {
+      "word": "Hadoop.",
+      "start_ms": 13540,
+      "end_ms": 14100
+    },
+    {
+      "word": "Flume,",
+      "start_ms": 14280,
+      "end_ms": 15080
+    },
+    {
+      "word": "collects",
+      "start_ms": 15080,
+      "end_ms": 15560
+    },
+    {
+      "word": "streaming",
+      "start_ms": 15560,
+      "end_ms": 15920
+    },
+    {
+      "word": "log",
+      "start_ms": 15920,
+      "end_ms": 16240
+    },
+    {
+      "word": "data.",
+      "start_ms": 16240,
+      "end_ms": 17125
+    }
+  ]
+}

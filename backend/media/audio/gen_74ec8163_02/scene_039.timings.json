@@ -1,0 +1,212 @@
+{
+  "scene_id": "scene_039",
+  "sequence_index": 39,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "9b2f4e1d2363b92108e295170f302a85",
+  "duration_ms": 18950,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Main",
+      "start_ms": 0,
+      "end_ms": 520
+    },
+    {
+      "word": "answer",
+      "start_ms": 520,
+      "end_ms": 980
+    },
+    {
+      "word": "9",
+      "start_ms": 980,
+      "end_ms": 1300
+    },
+    {
+      "word": "marks",
+      "start_ms": 1300,
+      "end_ms": 1600
+    },
+    {
+      "word": "write",
+      "start_ms": 1600,
+      "end_ms": 1880
+    },
+    {
+      "word": "this",
+      "start_ms": 1880,
+      "end_ms": 2100
+    },
+    {
+      "word": "in",
+      "start_ms": 2100,
+      "end_ms": 2280
+    },
+    {
+      "word": "the",
+      "start_ms": 2280,
+      "end_ms": 2400
+    },
+    {
+      "word": "exam,",
+      "start_ms": 2400,
+      "end_ms": 2760
+    },
+    {
+      "word": "126",
+      "start_ms": 3180,
+      "end_ms": 3960
+    },
+    {
+      "word": "words.",
+      "start_ms": 3960,
+      "end_ms": 4340
+    },
+    {
+      "word": "Integration",
+      "start_ms": 4860,
+      "end_ms": 5220
+    },
+    {
+      "word": "means",
+      "start_ms": 5220,
+      "end_ms": 5640
+    },
+    {
+      "word": "making",
+      "start_ms": 5640,
+      "end_ms": 6040
+    },
+    {
+      "word": "Hadoop,",
+      "start_ms": 6040,
+      "end_ms": 6540
+    },
+    {
+      "word": "Spark,",
+      "start_ms": 6900,
+      "end_ms": 7040
+    },
+    {
+      "word": "and",
+      "start_ms": 7300,
+      "end_ms": 7310
+    },
+    {
+      "word": "NoSQL",
+      "start_ms": 7310,
+      "end_ms": 7760
+    },
+    {
+      "word": "work",
+      "start_ms": 7760,
+      "end_ms": 8080
+    },
+    {
+      "word": "as",
+      "start_ms": 8080,
+      "end_ms": 8280
+    },
+    {
+      "word": "one",
+      "start_ms": 8280,
+      "end_ms": 8500
+    },
+    {
+      "word": "data",
+      "start_ms": 8500,
+      "end_ms": 8780
+    },
+    {
+      "word": "platform.",
+      "start_ms": 8780,
+      "end_ms": 9320
+    },
+    {
+      "word": "Main",
+      "start_ms": 10140,
+      "end_ms": 10260
+    },
+    {
+      "word": "challenges.",
+      "start_ms": 10260,
+      "end_ms": 10740
+    },
+    {
+      "word": "One,",
+      "start_ms": 11440,
+      "end_ms": 11680
+    },
+    {
+      "word": "complexity,",
+      "start_ms": 12460,
+      "end_ms": 12720
+    },
+    {
+      "word": "many",
+      "start_ms": 13220,
+      "end_ms": 13380
+    },
+    {
+      "word": "tools,",
+      "start_ms": 13380,
+      "end_ms": 13760
+    },
+    {
+      "word": "versions",
+      "start_ms": 14180,
+      "end_ms": 14440
+    },
+    {
+      "word": "and",
+      "start_ms": 14440,
+      "end_ms": 14740
+    },
+    {
+      "word": "settings",
+      "start_ms": 14740,
+      "end_ms": 15060
+    },
+    {
+      "word": "must",
+      "start_ms": 15060,
+      "end_ms": 15380
+    },
+    {
+      "word": "be",
+      "start_ms": 15380,
+      "end_ms": 15620
+    },
+    {
+      "word": "compatible",
+      "start_ms": 15620,
+      "end_ms": 16080
+    },
+    {
+      "word": "and",
+      "start_ms": 16080,
+      "end_ms": 16460
+    },
+    {
+      "word": "configured",
+      "start_ms": 16460,
+      "end_ms": 16900
+    },
+    {
+      "word": "together.",
+      "start_ms": 16900,
+      "end_ms": 17320
+    },
+    {
+      "word": "Two.",
+      "start_ms": 17940,
+      "end_ms": 18950
+    }
+  ]
+}

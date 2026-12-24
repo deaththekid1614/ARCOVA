@@ -1,0 +1,157 @@
+{
+  "scene_id": "scene_032",
+  "sequence_index": 32,
+  "lesson_key": "gen_74ec8163_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "5780132757fd3d805313263bf8efbde1",
+  "duration_ms": 14300,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "V-meaning",
+      "start_ms": 320,
+      "end_ms": 720
+    },
+    {
+      "word": "importance",
+      "start_ms": 720,
+      "end_ms": 1240
+    },
+    {
+      "word": "technology",
+      "start_ms": 1240,
+      "end_ms": 1880
+    },
+    {
+      "word": "used",
+      "start_ms": 1880,
+      "end_ms": 2420
+    },
+    {
+      "word": "volume",
+      "start_ms": 2420,
+      "end_ms": 2900
+    },
+    {
+      "word": "huge",
+      "start_ms": 2900,
+      "end_ms": 3320
+    },
+    {
+      "word": "size",
+      "start_ms": 3320,
+      "end_ms": 3680
+    },
+    {
+      "word": "of",
+      "start_ms": 3680,
+      "end_ms": 3780
+    },
+    {
+      "word": "data",
+      "start_ms": 3780,
+      "end_ms": 4040
+    },
+    {
+      "word": "needs",
+      "start_ms": 4040,
+      "end_ms": 4360
+    },
+    {
+      "word": "scalable",
+      "start_ms": 4360,
+      "end_ms": 4760
+    },
+    {
+      "word": "storage.",
+      "start_ms": 4760,
+      "end_ms": 5620
+    },
+    {
+      "word": "More",
+      "start_ms": 5920,
+      "end_ms": 6200
+    },
+    {
+      "word": "data",
+      "start_ms": 6200,
+      "end_ms": 6520
+    },
+    {
+      "word": "gives",
+      "start_ms": 6520,
+      "end_ms": 6820
+    },
+    {
+      "word": "better",
+      "start_ms": 6820,
+      "end_ms": 7120
+    },
+    {
+      "word": "insight",
+      "start_ms": 7120,
+      "end_ms": 7580
+    },
+    {
+      "word": "HDFS,",
+      "start_ms": 7580,
+      "end_ms": 8700
+    },
+    {
+      "word": "horizontal",
+      "start_ms": 8700,
+      "end_ms": 9520
+    },
+    {
+      "word": "scaling",
+      "start_ms": 9520,
+      "end_ms": 9980
+    },
+    {
+      "word": "velocity",
+      "start_ms": 9980,
+      "end_ms": 10500
+    },
+    {
+      "word": "speed",
+      "start_ms": 10500,
+      "end_ms": 10860
+    },
+    {
+      "word": "of",
+      "start_ms": 10860,
+      "end_ms": 11020
+    },
+    {
+      "word": "data,",
+      "start_ms": 11020,
+      "end_ms": 11560
+    },
+    {
+      "word": "flow",
+      "start_ms": 11560,
+      "end_ms": 11780
+    },
+    {
+      "word": "fast",
+      "start_ms": 11780,
+      "end_ms": 12220
+    },
+    {
+      "word": "decisions,",
+      "start_ms": 12220,
+      "end_ms": 13200
+    },
+    {
+      "word": "e.g.",
+      "start_ms": 13200,
+      "end_ms": 14300
+    }
+  ]
+}

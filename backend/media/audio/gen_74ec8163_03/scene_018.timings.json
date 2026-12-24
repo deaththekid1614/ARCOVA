@@ -1,0 +1,182 @@
+{
+  "scene_id": "scene_018",
+  "sequence_index": 18,
+  "lesson_key": "gen_74ec8163_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "0a25a7cf58e37c44904fc914fd304cd9",
+  "duration_ms": 15375,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Extract",
+      "start_ms": 0,
+      "end_ms": 720
+    },
+    {
+      "word": "a",
+      "start_ms": 720,
+      "end_ms": 1020
+    },
+    {
+      "word": "saved",
+      "start_ms": 1020,
+      "end_ms": 1420
+    },
+    {
+      "word": "snapshot",
+      "start_ms": 1420,
+      "end_ms": 1860
+    },
+    {
+      "word": "of",
+      "start_ms": 1860,
+      "end_ms": 2100
+    },
+    {
+      "word": "data",
+      "start_ms": 2100,
+      "end_ms": 2320
+    },
+    {
+      "word": "inside",
+      "start_ms": 2320,
+      "end_ms": 2680
+    },
+    {
+      "word": "Tableau,",
+      "start_ms": 2680,
+      "end_ms": 3320
+    },
+    {
+      "word": "often",
+      "start_ms": 3640,
+      "end_ms": 3960
+    },
+    {
+      "word": "faster.",
+      "start_ms": 3960,
+      "end_ms": 4460
+    },
+    {
+      "word": "Join",
+      "start_ms": 5280,
+      "end_ms": 5480
+    },
+    {
+      "word": "slash",
+      "start_ms": 5480,
+      "end_ms": 5860
+    },
+    {
+      "word": "union",
+      "start_ms": 5860,
+      "end_ms": 6260
+    },
+    {
+      "word": "slash",
+      "start_ms": 6260,
+      "end_ms": 6660
+    },
+    {
+      "word": "blend,",
+      "start_ms": 6660,
+      "end_ms": 7120
+    },
+    {
+      "word": "ways",
+      "start_ms": 7680,
+      "end_ms": 7840
+    },
+    {
+      "word": "to",
+      "start_ms": 7840,
+      "end_ms": 8060
+    },
+    {
+      "word": "combine",
+      "start_ms": 8060,
+      "end_ms": 8320
+    },
+    {
+      "word": "data,",
+      "start_ms": 8320,
+      "end_ms": 8780
+    },
+    {
+      "word": "join",
+      "start_ms": 9140,
+      "end_ms": 9300
+    },
+    {
+      "word": "equals",
+      "start_ms": 9300,
+      "end_ms": 9680
+    },
+    {
+      "word": "match",
+      "start_ms": 9680,
+      "end_ms": 9980
+    },
+    {
+      "word": "columns,",
+      "start_ms": 9980,
+      "end_ms": 10400
+    },
+    {
+      "word": "union",
+      "start_ms": 10980,
+      "end_ms": 11160
+    },
+    {
+      "word": "equals",
+      "start_ms": 11160,
+      "end_ms": 11620
+    },
+    {
+      "word": "stack",
+      "start_ms": 11620,
+      "end_ms": 11940
+    },
+    {
+      "word": "rows,",
+      "start_ms": 11940,
+      "end_ms": 12340
+    },
+    {
+      "word": "blend",
+      "start_ms": 12860,
+      "end_ms": 12980
+    },
+    {
+      "word": "equals",
+      "start_ms": 12980,
+      "end_ms": 13400
+    },
+    {
+      "word": "combine",
+      "start_ms": 13400,
+      "end_ms": 13840
+    },
+    {
+      "word": "at",
+      "start_ms": 13840,
+      "end_ms": 14060
+    },
+    {
+      "word": "worksheet",
+      "start_ms": 14060,
+      "end_ms": 14360
+    },
+    {
+      "word": "level.",
+      "start_ms": 14360,
+      "end_ms": 15375
+    }
+  ]
+}

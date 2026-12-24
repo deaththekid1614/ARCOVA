@@ -1,0 +1,222 @@
+{
+  "scene_id": "scene_024",
+  "sequence_index": 24,
+  "lesson_key": "gen_74ec8163_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "a173d054a484c0400d73a03a50e91c70",
+  "duration_ms": 22000,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Main",
+      "start_ms": 0,
+      "end_ms": 520
+    },
+    {
+      "word": "answer",
+      "start_ms": 520,
+      "end_ms": 960
+    },
+    {
+      "word": "9",
+      "start_ms": 960,
+      "end_ms": 1300
+    },
+    {
+      "word": "marks",
+      "start_ms": 1300,
+      "end_ms": 1660
+    },
+    {
+      "word": "write",
+      "start_ms": 1660,
+      "end_ms": 1860
+    },
+    {
+      "word": "this",
+      "start_ms": 1860,
+      "end_ms": 2080
+    },
+    {
+      "word": "in",
+      "start_ms": 2080,
+      "end_ms": 2260
+    },
+    {
+      "word": "the",
+      "start_ms": 2260,
+      "end_ms": 2360
+    },
+    {
+      "word": "exam",
+      "start_ms": 2360,
+      "end_ms": 2660
+    },
+    {
+      "word": "119",
+      "start_ms": 2660,
+      "end_ms": 3720
+    },
+    {
+      "word": "words,",
+      "start_ms": 3720,
+      "end_ms": 4260
+    },
+    {
+      "word": "Hadoop",
+      "start_ms": 4380,
+      "end_ms": 4960
+    },
+    {
+      "word": "Architecture",
+      "start_ms": 4960,
+      "end_ms": 5460
+    },
+    {
+      "word": "core",
+      "start_ms": 5460,
+      "end_ms": 5740
+    },
+    {
+      "word": "parts,",
+      "start_ms": 5740,
+      "end_ms": 6140
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 6640,
+      "end_ms": 7300
+    },
+    {
+      "word": "storage,",
+      "start_ms": 7300,
+      "end_ms": 7840
+    },
+    {
+      "word": "Yarn",
+      "start_ms": 8380,
+      "end_ms": 8580
+    },
+    {
+      "word": "Resource",
+      "start_ms": 8580,
+      "end_ms": 8960
+    },
+    {
+      "word": "Management,",
+      "start_ms": 8960,
+      "end_ms": 9520
+    },
+    {
+      "word": "MapReduce",
+      "start_ms": 9960,
+      "end_ms": 10240
+    },
+    {
+      "word": "Processing,",
+      "start_ms": 10240,
+      "end_ms": 11160
+    },
+    {
+      "word": "HDFS",
+      "start_ms": 11620,
+      "end_ms": 12300
+    },
+    {
+      "word": "follows",
+      "start_ms": 12300,
+      "end_ms": 12620
+    },
+    {
+      "word": "masterworker",
+      "start_ms": 12620,
+      "end_ms": 13300
+    },
+    {
+      "word": "design,",
+      "start_ms": 13300,
+      "end_ms": 13660
+    },
+    {
+      "word": "roles",
+      "start_ms": 14380,
+      "end_ms": 14520
+    },
+    {
+      "word": "1,",
+      "start_ms": 14520,
+      "end_ms": 14900
+    },
+    {
+      "word": "Name",
+      "start_ms": 15640,
+      "end_ms": 15740
+    },
+    {
+      "word": "node",
+      "start_ms": 15740,
+      "end_ms": 16060
+    },
+    {
+      "word": "master,",
+      "start_ms": 16060,
+      "end_ms": 16600
+    },
+    {
+      "word": "keeps",
+      "start_ms": 17020,
+      "end_ms": 17180
+    },
+    {
+      "word": "metadata",
+      "start_ms": 17180,
+      "end_ms": 17580
+    },
+    {
+      "word": "and",
+      "start_ms": 17580,
+      "end_ms": 17920
+    },
+    {
+      "word": "file",
+      "start_ms": 17920,
+      "end_ms": 18140
+    },
+    {
+      "word": "system",
+      "start_ms": 18140,
+      "end_ms": 18500
+    },
+    {
+      "word": "structure,",
+      "start_ms": 18500,
+      "end_ms": 19020
+    },
+    {
+      "word": "decides",
+      "start_ms": 19340,
+      "end_ms": 19580
+    },
+    {
+      "word": "block",
+      "start_ms": 19580,
+      "end_ms": 20000
+    },
+    {
+      "word": "placement,",
+      "start_ms": 20000,
+      "end_ms": 20420
+    },
+    {
+      "word": "2.",
+      "start_ms": 20980,
+      "end_ms": 22000
+    }
+  ]
+}

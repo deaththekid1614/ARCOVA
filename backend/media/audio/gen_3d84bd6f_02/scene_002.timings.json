@@ -1,0 +1,92 @@
+{
+  "scene_id": "scene_002",
+  "sequence_index": 2,
+  "lesson_key": "gen_3d84bd6f_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "b799a39ba4ed97f06196e339dd5828d3",
+  "duration_ms": 8650,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Analytics",
+      "start_ms": 360,
+      "end_ms": 800
+    },
+    {
+      "word": "layer",
+      "start_ms": 800,
+      "end_ms": 1200
+    },
+    {
+      "word": "visualization,",
+      "start_ms": 1200,
+      "end_ms": 2120
+    },
+    {
+      "word": "layer",
+      "start_ms": 2120,
+      "end_ms": 2680
+    },
+    {
+      "word": "objective",
+      "start_ms": 2680,
+      "end_ms": 3220
+    },
+    {
+      "word": "convert",
+      "start_ms": 3220,
+      "end_ms": 3760
+    },
+    {
+      "word": "raw",
+      "start_ms": 3760,
+      "end_ms": 4060
+    },
+    {
+      "word": "data",
+      "start_ms": 4060,
+      "end_ms": 4380
+    },
+    {
+      "word": "into",
+      "start_ms": 4380,
+      "end_ms": 4700
+    },
+    {
+      "word": "actionable",
+      "start_ms": 4700,
+      "end_ms": 5160
+    },
+    {
+      "word": "insights.",
+      "start_ms": 5160,
+      "end_ms": 5880
+    },
+    {
+      "word": "Big",
+      "start_ms": 6260,
+      "end_ms": 6700
+    },
+    {
+      "word": "Data",
+      "start_ms": 6700,
+      "end_ms": 6940
+    },
+    {
+      "word": "Technologies",
+      "start_ms": 6940,
+      "end_ms": 7640
+    },
+    {
+      "word": "6.",
+      "start_ms": 7640,
+      "end_ms": 8650
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "scene_id": "scene_013",
+  "sequence_index": 13,
+  "lesson_key": "gen_74ec8163_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "ef32c28bbe2843c3b14219c157bd835e",
+  "duration_ms": 18925,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Important",
+      "start_ms": 0,
+      "end_ms": 740
+    },
+    {
+      "word": "exam",
+      "start_ms": 740,
+      "end_ms": 1140
+    },
+    {
+      "word": "keywords,",
+      "start_ms": 1140,
+      "end_ms": 1640
+    },
+    {
+      "word": "LOD",
+      "start_ms": 1940,
+      "end_ms": 2300
+    },
+    {
+      "word": "expression,",
+      "start_ms": 2300,
+      "end_ms": 2860
+    },
+    {
+      "word": "fixed",
+      "start_ms": 3360,
+      "end_ms": 3820
+    },
+    {
+      "word": "include",
+      "start_ms": 3820,
+      "end_ms": 4360
+    },
+    {
+      "word": "exclude",
+      "start_ms": 4360,
+      "end_ms": 4820
+    },
+    {
+      "word": "level",
+      "start_ms": 4820,
+      "end_ms": 5180
+    },
+    {
+      "word": "of",
+      "start_ms": 5180,
+      "end_ms": 5400
+    },
+    {
+      "word": "aggregation",
+      "start_ms": 5400,
+      "end_ms": 6080
+    },
+    {
+      "word": "granularity",
+      "start_ms": 6080,
+      "end_ms": 6960
+    },
+    {
+      "word": "dimension",
+      "start_ms": 6960,
+      "end_ms": 7240
+    },
+    {
+      "word": "measure,",
+      "start_ms": 7240,
+      "end_ms": 7740
+    },
+    {
+      "word": "view",
+      "start_ms": 8240,
+      "end_ms": 8360
+    },
+    {
+      "word": "level",
+      "start_ms": 8360,
+      "end_ms": 8660
+    },
+    {
+      "word": "customer",
+      "start_ms": 8660,
+      "end_ms": 9100
+    },
+    {
+      "word": "level",
+      "start_ms": 9100,
+      "end_ms": 9540
+    },
+    {
+      "word": "metric",
+      "start_ms": 9540,
+      "end_ms": 9900
+    },
+    {
+      "word": "percentage",
+      "start_ms": 9900,
+      "end_ms": 10460
+    },
+    {
+      "word": "of",
+      "start_ms": 10460,
+      "end_ms": 10800
+    },
+    {
+      "word": "total",
+      "start_ms": 10800,
+      "end_ms": 11140
+    },
+    {
+      "word": "quick",
+      "start_ms": 11140,
+      "end_ms": 11480
+    },
+    {
+      "word": "memory",
+      "start_ms": 11480,
+      "end_ms": 11760
+    },
+    {
+      "word": "trick.",
+      "start_ms": 11760,
+      "end_ms": 12240
+    },
+    {
+      "word": "Fix",
+      "start_ms": 12700,
+      "end_ms": 12980
+    },
+    {
+      "word": "equals",
+      "start_ms": 12980,
+      "end_ms": 13420
+    },
+    {
+      "word": "fixed,",
+      "start_ms": 13420,
+      "end_ms": 13900
+    },
+    {
+      "word": "in",
+      "start_ms": 14420,
+      "end_ms": 14500
+    },
+    {
+      "word": "equals",
+      "start_ms": 14500,
+      "end_ms": 14780
+    },
+    {
+      "word": "more",
+      "start_ms": 14780,
+      "end_ms": 15060
+    },
+    {
+      "word": "detail",
+      "start_ms": 15060,
+      "end_ms": 15420
+    },
+    {
+      "word": "finer,",
+      "start_ms": 15420,
+      "end_ms": 15940
+    },
+    {
+      "word": "X",
+      "start_ms": 16600,
+      "end_ms": 16800
+    },
+    {
+      "word": "equals",
+      "start_ms": 16800,
+      "end_ms": 17120
+    },
+    {
+      "word": "less",
+      "start_ms": 17120,
+      "end_ms": 17380
+    },
+    {
+      "word": "detail",
+      "start_ms": 17380,
+      "end_ms": 17740
+    },
+    {
+      "word": "coarser.",
+      "start_ms": 17740,
+      "end_ms": 18925
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "scene_id": "scene_005",
+  "sequence_index": 5,
+  "lesson_key": "gen_3d84bd6f_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "a98d9030e2549f818e91aab2d6edb2fd",
+  "duration_ms": 6975,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Cluster",
+      "start_ms": 0,
+      "end_ms": 600
+    },
+    {
+      "word": "Computing",
+      "start_ms": 600,
+      "end_ms": 1260
+    },
+    {
+      "word": "Architecture",
+      "start_ms": 1260,
+      "end_ms": 1720
+    },
+    {
+      "word": "Components,",
+      "start_ms": 1720,
+      "end_ms": 2340
+    },
+    {
+      "word": "Master",
+      "start_ms": 2880,
+      "end_ms": 3160
+    },
+    {
+      "word": "Node",
+      "start_ms": 3160,
+      "end_ms": 3360
+    },
+    {
+      "word": "Worker",
+      "start_ms": 3360,
+      "end_ms": 3780
+    },
+    {
+      "word": "Nodes,",
+      "start_ms": 3780,
+      "end_ms": 4140
+    },
+    {
+      "word": "Distributed",
+      "start_ms": 4600,
+      "end_ms": 5140
+    },
+    {
+      "word": "Storage",
+      "start_ms": 5140,
+      "end_ms": 5520
+    },
+    {
+      "word": "Communication.",
+      "start_ms": 5520,
+      "end_ms": 6975
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "scene_id": "scene_005",
+  "sequence_index": 5,
+  "lesson_key": "gen_3d84bd6f_03",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "16cfa2faaf444003ce7a78c2ff01c6bf",
+  "duration_ms": 8950,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "HDFS",
+      "start_ms": 0,
+      "end_ms": 1000
+    },
+    {
+      "word": "architecture,",
+      "start_ms": 1000,
+      "end_ms": 1680
+    },
+    {
+      "word": "name",
+      "start_ms": 2080,
+      "end_ms": 2180
+    },
+    {
+      "word": "node",
+      "start_ms": 2180,
+      "end_ms": 2420
+    },
+    {
+      "word": "stores",
+      "start_ms": 2420,
+      "end_ms": 2820
+    },
+    {
+      "word": "metadata,",
+      "start_ms": 2820,
+      "end_ms": 3180
+    },
+    {
+      "word": "and",
+      "start_ms": 3820,
+      "end_ms": 3880
+    },
+    {
+      "word": "maintains",
+      "start_ms": 3880,
+      "end_ms": 4300
+    },
+    {
+      "word": "the",
+      "start_ms": 4300,
+      "end_ms": 4580
+    },
+    {
+      "word": "file",
+      "start_ms": 4580,
+      "end_ms": 4860
+    },
+    {
+      "word": "system",
+      "start_ms": 4860,
+      "end_ms": 5180
+    },
+    {
+      "word": "structure.",
+      "start_ms": 5180,
+      "end_ms": 5680
+    },
+    {
+      "word": "Data",
+      "start_ms": 6340,
+      "end_ms": 6620
+    },
+    {
+      "word": "node",
+      "start_ms": 6620,
+      "end_ms": 6880
+    },
+    {
+      "word": "stores",
+      "start_ms": 6880,
+      "end_ms": 7180
+    },
+    {
+      "word": "actual",
+      "start_ms": 7180,
+      "end_ms": 7740
+    },
+    {
+      "word": "data",
+      "start_ms": 7740,
+      "end_ms": 8000
+    },
+    {
+      "word": "blocks.",
+      "start_ms": 8000,
+      "end_ms": 8950
+    }
+  ]
+}
