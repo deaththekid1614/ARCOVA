@@ -9,6 +9,17 @@
 **Repository root:** `E:\IDE\ARCOVA`\
 **Backend virtual environment:** `E:\IDE\ARCOVA\backend\.venv`
 
+**Repository handoff refresh:** 24 December 2026
+
+> Current repository check: Stage 5A is integrated into the generation
+> pipeline. The backend configuration default and the root `.env` both select
+> Kokoro. A recent 30-page Module 2 pipeline run generated speech, subtitles,
+> word timings, and assembled lesson videos for all 58 scenes across 6
+> lessons. Audio QA recorded 522 checks with zero failures. The overall job
+> used the deterministic lesson-planning fallback; this does not change the
+> Stage 5A audio result, but it means this run does not verify AI Lesson
+> Director planning.
+
 ------------------------------------------------------------------------
 
 ## 1. Stage 5A objective
@@ -354,7 +365,7 @@ The configuration values observed in the project include:
 
   Setting                   Observed default/value
   ------------------------- ------------------------
-  `AI_VOICE_PROVIDER`       `local_synth`
+  `AI_VOICE_PROVIDER`       `kokoro`
   `VOICE_DEFAULT_MODEL`     `local-synth-v1`
   `VOICE_DEFAULT_PROFILE`   `alby_default`
   `AUDIO_SAMPLE_RATE`       `24000`
@@ -371,13 +382,29 @@ The configuration values observed in the project include:
   `WHISPER_DEVICE`          `cpu`
   `WHISPER_COMPUTE_TYPE`    `int8`
 
-**Configuration caution:** The observed project default for
-`AI_VOICE_PROVIDER` is `local_synth`, while the successful manual
-integration test explicitly used `kokoro`. Do not assume that every
-normal application request currently selects Kokoro. The runtime
-configuration used by the actual application must be checked before
-claiming that portal-generated lessons use Kokoro by default. Do not
-change the project's defaults as part of this handoff.
+**Current configuration:** `backend/app/config.py` defaults
+`AI_VOICE_PROVIDER` to `kokoro`. The repository root `.env` also sets it to
+`kokoro`. The current Kokoro settings are model `hexgrad/Kokoro-82M`, voice
+`af_heart`, language code `a`, speed `1.0`, and CPU device. Do not include or
+copy secret values from `.env` into handoff files.
+
+### 8.1 Latest full-pipeline confirmation
+
+The latest local Module 2 generation run recorded the following Stage 5A
+results in the job's persisted metadata:
+
+- Provider: `kokoro`.
+- Six lessons and 58 scenes were generated.
+- Total narration duration: 615,175 ms.
+- Audio QA: 522 checks, zero failed checks.
+- Every scene had audio, visual, subtitle, and word-timing assets; all six
+  lessons assembled successfully.
+- The pipeline's `real_speech_and_aligned_subtitles` quality check passed.
+
+This confirms Stage 5A works in a complete module generation run for this
+sample. It does not establish quality for every subject, language, or upload.
+The planning method is tracked separately: this specific run used the
+deterministic fallback rather than a successful AI Lesson Director plan.
 
 ## 9. What Stage 5A proves, and what it does not prove
 
@@ -501,9 +528,9 @@ The end-to-end manual test passed with:
 -   QA flags: `[]`
 -   Cache hit on second run: `True`
 
-**Next action:** Continue with Stage 5B by inspecting the existing
-lesson planner and implementing the AI Lesson Director in a way that
-matches ARCOVA's current scene contract.
+**Next action:** Stage 5B is present in the repository. Continue Stage 5B
+work from its own handoff and verify its AI provider behavior separately;
+keep the Stage 5A Kokoro and word-alignment path intact.
 
 ------------------------------------------------------------------------
 
