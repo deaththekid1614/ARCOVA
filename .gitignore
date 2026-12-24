@@ -9,6 +9,10 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
 
 # Node
 node_modules/
@@ -24,6 +28,12 @@ dist/
 *.srt
 generated/
 uploads/
+
+# ARCOVA runtime data and generated media
+backend/media/
+backend/storage/sources/
+.runlogs/
+.stage5-verification-media/
 
 # OS / IDE
 .DS_Store
