@@ -64,6 +64,56 @@ Remotion as a later alternative if the React-based renderer is worth its
 licensing and deployment requirements. Do not build three renderer backends
 for the MVP.
 
+### Orchestration: two roles, same model/key first
+
+Separate the responsibilities into two **roles** so the visual work has its
+own focused instructions and output schema:
+
+1. **AI Lesson Director:** understands the uploaded source, selects concepts
+   and teaching order, writes grounded narration, and carries page/slide refs.
+2. **Visual Director:** receives the validated lesson plan and decides the
+   module's subject-fit style, beat layouts, and typed animation actions.
+
+These roles can call the **same configured LLM through the existing provider
+and API key**. “Two roles” does not mean two model vendors or two API keys.
+Use a second model/provider only if a benchmark later shows a concrete quality
+gain that justifies its key, quota, cost, and operations.
+
+The Visual Director returns a validated storyboard, not rendered video or
+executable animation code. The trusted renderer turns that storyboard into
+motion graphics. This separation may make visual planning clearer, but the
+extra model call can add latency; benchmark it against one combined call. To
+keep MVP latency bounded, call the Visual Director once per lesson or bounded
+lesson group—not once per visual beat—and use deterministic code for schema
+checks, layout, rendering, and QA.
+
+LangGraph can coordinate model-driven and deterministic nodes, retain shared
+workflow state, and checkpoint long-running work. It does not itself improve
+visual quality or make inference faster. ARCOVA already has generation-job
+states, retries, and pipeline orchestration, so adding LangGraph on top may
+duplicate those controls. Do not add it just to route one prompt through
+multiple named nodes.
+
+Use LangGraph only if a focused prototype shows that checkpoints/resume or
+clear per-step state materially help the long-running generation job. If
+adopted, keep the graph small:
+
+```text
+existing extraction
+       -> Lesson Director LLM call + deterministic source validation
+       -> Visual Director LLM call + deterministic storyboard validation
+       -> (optional one bounded repair) or truthful fallback
+       -> audio and visual render tasks
+       -> existing FFmpeg assembly and QA
+       -> existing Developer review state
+```
+
+Keep renderer work in trusted code. The models return validated declarative
+lesson/storyboard data, never code. Keep style and beat planning together in
+the Visual Director call instead of calling the LLM separately for subject,
+style, each beat, transitions, and animation instructions. [LangGraph
+overview](https://langchain-ai.github.io/langgraph/)
+
 ### Keep Manim optional
 
 Manim is useful for precise math, geometry, and graph demonstrations, but it
@@ -89,7 +139,8 @@ setup, cost, and waiting time. [LTX quick start](https://docs.ltx.io/open-source
 [Wan 2.2 model card](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B)
 
 No Hugging Face token or video-generation API key is needed for the vector
-MVP. Consider one image model only after vector visuals work and a specific
+MVP. LangGraph also does not require a new model API key; it uses the
+configured model client. Consider one image model only after vector visuals work and a specific
 concept benefits from an illustration. Never rely on generated pixels for
 exact labels, equations, numeric plots, or diagram connections.
 
@@ -276,9 +327,11 @@ without guaranteeing better teaching.
 - Do not claim universal accuracy from one PDF. Flag unreadable or unsupported
   source material instead of inventing content.
 
-**Recommended MVP:** a validated multi-beat storyboard plus a small trusted
-vector animation library, tested on PCA and one non-math concept. Keep Manim
-as a possible math specialist. Defer LTX/Wan and Hugging Face inference until
-the MVP demonstrates a concrete need. This is the shortest route to more
-useful, accurate, genuinely changing 2D visuals without adding a large model
-or more credentials to the current setup.
+**Recommended MVP:** a validated Lesson Director plan followed by a Visual
+Director storyboard call, initially using the same configured model/key, plus
+a small trusted vector animation library. Test on PCA and one non-math
+concept. Keep Manim as a possible math specialist. Defer LTX/Wan and Hugging
+Face inference until the MVP demonstrates a concrete need. This separates
+content accuracy from visual direction without adding another provider key or
+a large local video model; the second planning call must still be measured for
+latency.
