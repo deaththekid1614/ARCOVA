@@ -1,0 +1,87 @@
+{
+  "scene_id": "scene_001",
+  "sequence_index": 1,
+  "lesson_key": "gen_3a349b77_02",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "25d7c73c4ebd8b08ea2705419bdee80f",
+  "duration_ms": 7575,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "Big",
+      "start_ms": 0,
+      "end_ms": 460
+    },
+    {
+      "word": "data",
+      "start_ms": 460,
+      "end_ms": 700
+    },
+    {
+      "word": "technology",
+      "start_ms": 700,
+      "end_ms": 1280
+    },
+    {
+      "word": "architecture,",
+      "start_ms": 1280,
+      "end_ms": 2000
+    },
+    {
+      "word": "data",
+      "start_ms": 2400,
+      "end_ms": 2700
+    },
+    {
+      "word": "sources",
+      "start_ms": 2700,
+      "end_ms": 3120
+    },
+    {
+      "word": "layer",
+      "start_ms": 3120,
+      "end_ms": 3460
+    },
+    {
+      "word": "data,",
+      "start_ms": 3460,
+      "end_ms": 3880
+    },
+    {
+      "word": "ingestion,",
+      "start_ms": 4080,
+      "end_ms": 4520
+    },
+    {
+      "word": "layer",
+      "start_ms": 5000,
+      "end_ms": 5160
+    },
+    {
+      "word": "storage,",
+      "start_ms": 5160,
+      "end_ms": 5600
+    },
+    {
+      "word": "layer",
+      "start_ms": 5840,
+      "end_ms": 5980
+    },
+    {
+      "word": "processing",
+      "start_ms": 5980,
+      "end_ms": 6500
+    },
+    {
+      "word": "layer.",
+      "start_ms": 6500,
+      "end_ms": 7575
+    }
+  ]
+}

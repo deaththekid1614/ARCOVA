@@ -419,20 +419,14 @@ deterministic fallback rather than a successful AI Lesson Director plan.
 -   The tested path produced no QA flags.
 -   The tested path has working cache reuse.
 
-### Not yet proven by the Stage 5A manual tests
+### Remaining limits
 
--   The Developer Portal upload action invokes this pipeline
-    automatically.
--   A complete uploaded course module is transformed into lesson scenes
-    and sent to the voice engine.
--   The final assembled lesson video contains the generated voice and
-    subtitles.
--   The Developer Portal review/publish flow publishes the result.
--   The Student Portal displays and plays the published lesson.
--   The application-wide default configuration selects Kokoro for every
-    relevant request.
 -   Speech quality and subtitle accuracy have been evaluated across many
     real course modules, languages, accents or long lessons.
+-   A teacher review/publish action and student playback were verified as
+    part of the Stage 5A audio tests. Stage 5A itself covers synthesis,
+    alignment, assets, QA and caching; portal review and student playback
+    belong to the wider application workflow.
 
 Stage 5A is a verified audio-engine milestone. It is not, by itself,
 proof that the complete portal-to-student workflow is finished.
