@@ -1,0 +1,8 @@
+
+> arcova-teacher-web@0.1.0 dev
+> vite --port 5174 --host 127.0.0.1 --port 5174
+
+
+  VITE v5.4.21  ready in 1819 ms
+
+  ➜  Local:   http://127.0.0.1:5174/

@@ -1,0 +1,162 @@
+{
+  "scene_id": "scene_004",
+  "sequence_index": 4,
+  "lesson_key": "gen_3a349b77_01",
+  "language": "en",
+  "voice_profile": "alby_default",
+  "provider": "kokoro",
+  "model": "kokoro-82M",
+  "cache_key": "cb23cd7ec20d21998114599be0b729f7",
+  "duration_ms": 15450,
+  "sample_rate": 24000,
+  "channels": 1,
+  "estimated_cost_usd": 0.0,
+  "qa_flags": [],
+  "words": [
+    {
+      "word": "The",
+      "start_ms": 0,
+      "end_ms": 360
+    },
+    {
+      "word": "5VS",
+      "start_ms": 360,
+      "end_ms": 1260
+    },
+    {
+      "word": "volume",
+      "start_ms": 1260,
+      "end_ms": 1640
+    },
+    {
+      "word": "massive",
+      "start_ms": 1640,
+      "end_ms": 2220
+    },
+    {
+      "word": "scale",
+      "start_ms": 2220,
+      "end_ms": 2680
+    },
+    {
+      "word": "of",
+      "start_ms": 2680,
+      "end_ms": 3080
+    },
+    {
+      "word": "data",
+      "start_ms": 3080,
+      "end_ms": 3320
+    },
+    {
+      "word": "velocity",
+      "start_ms": 3320,
+      "end_ms": 3920
+    },
+    {
+      "word": "speed",
+      "start_ms": 3920,
+      "end_ms": 4320
+    },
+    {
+      "word": "of",
+      "start_ms": 4320,
+      "end_ms": 4560
+    },
+    {
+      "word": "generation",
+      "start_ms": 4560,
+      "end_ms": 4900
+    },
+    {
+      "word": "and",
+      "start_ms": 4900,
+      "end_ms": 5380
+    },
+    {
+      "word": "processing",
+      "start_ms": 5380,
+      "end_ms": 5860
+    },
+    {
+      "word": "variety",
+      "start_ms": 5860,
+      "end_ms": 6500
+    },
+    {
+      "word": "structured",
+      "start_ms": 6500,
+      "end_ms": 7400
+    },
+    {
+      "word": "unstructured",
+      "start_ms": 7400,
+      "end_ms": 8180
+    },
+    {
+      "word": "veracity",
+      "start_ms": 8180,
+      "end_ms": 8940
+    },
+    {
+      "word": "trustworthiness",
+      "start_ms": 8940,
+      "end_ms": 9740
+    },
+    {
+      "word": "of",
+      "start_ms": 9740,
+      "end_ms": 10240
+    },
+    {
+      "word": "data",
+      "start_ms": 10240,
+      "end_ms": 10460
+    },
+    {
+      "word": "value",
+      "start_ms": 10460,
+      "end_ms": 10920
+    },
+    {
+      "word": "Insight",
+      "start_ms": 10920,
+      "end_ms": 11880
+    },
+    {
+      "word": "extracted",
+      "start_ms": 11880,
+      "end_ms": 12540
+    },
+    {
+      "word": "from",
+      "start_ms": 12540,
+      "end_ms": 12760
+    },
+    {
+      "word": "data",
+      "start_ms": 12760,
+      "end_ms": 13080
+    },
+    {
+      "word": "big",
+      "start_ms": 13080,
+      "end_ms": 13380
+    },
+    {
+      "word": "data",
+      "start_ms": 13380,
+      "end_ms": 13660
+    },
+    {
+      "word": "technologies",
+      "start_ms": 13660,
+      "end_ms": 14200
+    },
+    {
+      "word": "3.",
+      "start_ms": 14200,
+      "end_ms": 15450
+    }
+  ]
+}
