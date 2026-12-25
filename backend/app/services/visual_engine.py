@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import hashlib
 import itertools
@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import textwrap
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -83,6 +84,91 @@ def _wrapped_lines(text: str, width: int, font: ImageFont.ImageFont) -> list[str
     return lines or [""]
 
 
+def _clean_visual_text(text: str) -> str:
+    value = unicodedata.normalize("NFKC", str(text or ""))
+    for codepoint in (0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2212):
+        value = value.replace(chr(codepoint), "-")
+    value = value.replace(chr(0x2192), " to ").replace(chr(0x21D2), " to ")
+    value = value.replace(chr(0x2022), " ")
+    value = value.replace(chr(0x200B), "").replace(chr(0xFEFF), "")
+    value = value.replace(chr(0xFFFD), "-")
+    value = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", value)
+    value = re.sub(r"[_/]+", " ", value)
+    return " ".join(value.split()).strip()
+
+
+_PRESENTATION_LABELS: dict[str, tuple[str, str]] = {
+    "volume": ("Volume", "how much data"),
+    "velocity": ("Velocity", "how fast it arrives"),
+    "variety": ("Variety", "different data types"),
+    "veracity": ("Veracity", "how reliable it is"),
+    "value": ("Value", "useful insight from data"),
+    "social media": ("Social media", "posts, messages, and activity"),
+    "iot sensor": ("IoT sensors", "live readings from devices"),
+    "legacy db": ("Traditional database", "struggles as data grows"),
+    "overload": ("System overload", "queries become slow"),
+    "file system": ("File processing", "store records in files"),
+    "dbms": ("Relational database", "organize data in tables"),
+    "data warehouse": ("Data warehouse", "combine data for analysis"),
+    "distributed": ("Distributed computing", "share work across machines"),
+    "volume up": ("More data", "larger datasets to process"),
+    "complexity up": ("More complexity", "more formats and relationships"),
+    "hadoop icon": ("Hadoop", "distributed storage and processing"),
+    "hdfs": ("HDFS", "stores data across cluster nodes"),
+    "mapreduce": ("MapReduce", "processes data in parallel"),
+    "map reduce": ("MapReduce", "processes data in parallel"),
+    "yarn": ("YARN", "allocates cluster resources"),
+    "namenode": ("NameNode", "tracks files and block locations"),
+    "name node": ("NameNode", "tracks files and block locations"),
+    "data node": ("DataNode", "stores the data blocks"),
+    "map": ("Map", "creates key-value pairs"),
+    "shuffle sort": ("Shuffle and sort", "groups matching keys"),
+    "reduce": ("Reduce", "combines values into results"),
+    "input record": ("Input record", "one piece of source data"),
+    "key value": ("Key-value pair", "a key linked to its value"),
+    "word": ("Word", "the item being counted"),
+    "count": ("Count", "number of times it appears"),
+    "hive": ("Hive", "query data with HiveQL"),
+    "pig": ("Pig", "write data flows with Pig Latin"),
+    "sql query": ("SQL query", "describe the data request"),
+    "mapreduce job": ("MapReduce job", "runs the request in parallel"),
+    "map reduce job": ("MapReduce job", "runs the request in parallel"),
+    "pig script": ("Pig Latin script", "describe each processing step"),
+    "job": ("Processing job", "runs across the cluster"),
+    "hbase": ("HBase", "access large tables by row key"),
+    "h base": ("HBase", "access large tables by row key"),
+    "hive ql": ("HiveQL", "query and summarize data"),
+    "table": ("Table", "rows grouped by a key"),
+    "column family": ("Column family", "related columns stored together"),
+    "recommendation": ("Recommendation", "suggest an item to a user"),
+    "pipeline": ("Data pipeline", "storage, processing, and analysis"),
+    "insight": ("Insight", "a useful finding in the data"),
+    "master node": ("Master node", "coordinates cluster work"),
+    "worker nodes": ("Worker nodes", "process assigned data"),
+    "coordination": ("Coordination", "assign, process, report"),
+    "scale": ("Scalability", "add nodes as data grows"),
+    "cost": ("Cost", "share resources efficiently"),
+    "open source": ("Open source", "code can be inspected and improved"),
+    "fault tolerance": ("Fault tolerance", "recover when a node fails"),
+    "cost effective": ("Cost effective", "use groups of standard machines"),
+    "flexible formats": ("Flexible formats", "handle varied source data"),
+    "high scalability": ("High scalability", "grow storage and processing"),
+    "block": ("Data block", "a chunk stored in HDFS"),
+    "replica": ("Replica", "a backup copy on another node"),
+    "node failure": ("Node failure", "one machine becomes unavailable"),
+    "recovery": ("Recovery", "another copy keeps data available"),
+    "uptime": ("Continuous operation", "the cluster keeps serving work"),
+}
+
+
+def _presentation_label(text: str) -> str:
+    cleaned = _clean_visual_text(text)
+    key = re.sub(r"[^a-z0-9 ]+", " ", cleaned.casefold())
+    key = " ".join(key.split())
+    heading, detail = _PRESENTATION_LABELS.get(key, (cleaned, ""))
+    return f"{heading}|{detail}" if detail else heading
+
+
 def _draw_text_block(
     draw: ImageDraw.ImageDraw,
     text: str,
@@ -94,7 +180,7 @@ def _draw_text_block(
     max_lines: int = 5,
 ) -> int:
     left, top, right, bottom = box
-    lines = _wrapped_lines(text, right - left, font)[:max_lines]
+    lines = _wrapped_lines(_clean_visual_text(text), right - left, font)[:max_lines]
     y = top
     line_height = max(1, font.getbbox("Ag")[3] - font.getbbox("Ag")[1])
     for line in lines:
@@ -105,18 +191,93 @@ def _draw_text_block(
     return y
 
 
-def _render_frame(
-    spec: VisualSpecification,
-    output: Path,
-    width: int,
-    height: int,
+def _draw_centered_text_block(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    box: tuple[int, int, int, int],
     *,
-    visible_element_count: int | None = None,
-    step_index: int = 0,
-    step_count: int = 1,
-    style_id: str | None = None,
+    font: ImageFont.ImageFont,
+    fill: str,
+    line_gap: int = 7,
+    max_lines: int = 3,
+) -> int:
+    left, top, right, bottom = box
+    lines = _wrapped_lines(_clean_visual_text(text), right - left, font)[:max_lines]
+    line_height = max(1, font.getbbox("Ag")[3] - font.getbbox("Ag")[1])
+    block_height = len(lines) * line_height + max(0, len(lines) - 1) * line_gap
+    y = top + max(0, (bottom - top - block_height) // 2)
+    for line in lines:
+        x = left + max(0, round((right - left - font.getlength(line)) / 2))
+        draw.text((x, y), line, font=font, fill=fill)
+        y += line_height + line_gap
+    return y
+
+
+def _draw_card_label(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    box: tuple[int, int, int, int],
+    *,
+    font: ImageFont.ImageFont,
+    fill: str,
+    max_lines: int = 4,
+    align: str = "center",
+    show_explanation: bool = True,
 ) -> None:
-    palettes = {
+    value = _presentation_label(text)
+    if "|" not in value:
+        if align == "center":
+            _draw_centered_text_block(draw, value, box, font=font, fill=fill, max_lines=max_lines)
+        else:
+            left, top, right, bottom = box
+            lines = _wrapped_lines(value, right - left, font)[:max_lines]
+            line_height = font.getbbox("Ag")[3] - font.getbbox("Ag")[1]
+            y = top + max(0, (bottom - top - len(lines) * (line_height + 5)) // 2)
+            for line in lines:
+                draw.text((left, y), line, font=font, fill=fill)
+                y += line_height + 5
+        return
+    heading, detail = value.split("|", 1)
+    if not show_explanation:
+        value = heading
+        if align == "center":
+            _draw_centered_text_block(draw, value, box, font=font, fill=fill, max_lines=2)
+        else:
+            left, top, right, bottom = box
+            lines = _wrapped_lines(value, right - left, font)[:2]
+            line_height = font.getbbox("Ag")[3] - font.getbbox("Ag")[1]
+            y = top + max(0, (bottom - top - len(lines) * line_height) // 2)
+            for line in lines:
+                draw.text((left, y), line, font=font, fill=fill)
+                y += line_height + 4
+        return
+    left, top, right, bottom = box
+    heading_font = _font(max(23, getattr(font, "size", 19)), bold=True)
+    detail_font = _font(max(17, min(22, getattr(font, "size", 19))))
+    heading_lines = _wrapped_lines(heading, right - left, heading_font)[:2]
+    detail_lines = _wrapped_lines(detail, right - left, detail_font)[:max(1, max_lines - len(heading_lines))]
+    hline = heading_font.getbbox("Ag")[3] - heading_font.getbbox("Ag")[1]
+    dline = detail_font.getbbox("Ag")[3] - detail_font.getbbox("Ag")[1]
+    total_h = len(heading_lines) * hline + 10 + len(detail_lines) * dline + max(0, len(detail_lines) - 1) * 5
+    y = top + max(0, (bottom - top - total_h) // 2)
+    for line in heading_lines:
+        x = (left if align != "center" else
+             left + max(0, round((right - left - heading_font.getlength(line)) / 2)))
+        draw.text((x, y), line, font=heading_font, fill=fill)
+        y += hline + 3
+    y += 7
+    for line in detail_lines:
+        x = (left if align != "center" else
+             left + max(0, round((right - left - detail_font.getlength(line)) / 2)))
+        draw.text((x, y), line, font=detail_font, fill=fill)
+        y += dline + 5
+
+
+def _resolve_palette(
+    style_id: str | None,
+    palette: dict[str, str] | None,
+) -> tuple[str, str, str, str, str]:
+    presets = {
         "scientific_light": ("#edf4fa", "#ffffff", "#18324a", "#2674c8", "#19a88a"),
         "illustrated_warm": ("#fff3e5", "#fffaf1", "#49352c", "#d7774d", "#498b76"),
         "historical_paper": ("#efe2c5", "#faf1dc", "#392d20", "#9c5a32", "#c08b38"),
@@ -124,9 +285,52 @@ def _render_frame(
         "map_ink": ("#f2eee2", "#fffdf6", "#343b35", "#328c8c", "#d08942"),
         "clean_educational": ("#f4f7fb", "#ffffff", "#17243a", "#536dfe", "#16a085"),
     }
-    background, panel_fill, ink, accent_a, accent_b = palettes.get(
-        style_id or "clean_educational", palettes["clean_educational"]
-    )
+    if palette is None:
+        return presets.get(style_id or "clean_educational", presets["clean_educational"])
+    required = ("background", "panel", "ink", "accent_a", "accent_b")
+    if set(palette) != set(required) or any(
+        not re.fullmatch(r"#[0-9a-fA-F]{6}", str(palette.get(key, "")))
+        for key in required
+    ):
+        raise VisualEngineError("Scene palette failed color validation.")
+    colors = {key: str(value).lower() for key, value in palette.items()}
+
+    def luminance(color: str) -> float:
+        values = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+        linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in values]
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+    def contrast(first: str, second: str) -> float:
+        light, dark = sorted((luminance(first), luminance(second)), reverse=True)
+        return (light + 0.05) / (dark + 0.05)
+
+    surfaces = (colors["background"], colors["panel"])
+    if min(contrast(colors["ink"], surface) for surface in surfaces) < 4.5:
+        options = ("#f4f7fb", "#17243a")
+        colors["ink"] = max(
+            options,
+            key=lambda candidate: min(contrast(candidate, surface) for surface in surfaces),
+        )
+    if contrast(colors["accent_b"], colors["background"]) < 4.5:
+        colors["accent_b"] = colors["ink"]
+    return tuple(colors[key] for key in required)  # type: ignore[return-value]
+
+
+def _render_frame(
+    spec: VisualSpecification,
+    output: Path,
+    width: int,
+    height: int,
+    *,
+    visible_element_count: int | None = None,
+    layout_element_count: int | None = None,
+    show_explanation: bool = True,
+    step_index: int = 0,
+    step_count: int = 1,
+    style_id: str | None = None,
+    palette: dict[str, str] | None = None,
+) -> None:
+    background, panel_fill, ink, accent_a, accent_b = _resolve_palette(style_id, palette)
     image = Image.new("RGB", (width, height), background)
     draw = ImageDraw.Draw(image)
     title_font = _font(max(28, width // 31), bold=True)
@@ -134,18 +338,40 @@ def _render_frame(
     small_font = _font(max(15, width // 72))
     margin = max(42, width // 18)
 
-    draw.rounded_rectangle(
-        (margin, 30, width - margin, height - 30),
-        radius=24,
-        fill=panel_fill,
-        outline="#dce5f0",
-        width=2,
-    )
-    draw.rounded_rectangle(
-        (margin, 30, width - margin, 44),
-        radius=7,
-        fill=accent_a,
-    )
+    # Each visual style changes the canvas treatment as well as its palette.
+    # Keep the decorative marks quiet so they support the lesson content.
+    if style_id == "technical_blue":
+        for x in range(margin, width - margin, 44):
+            draw.line((x, 28, x, height - 30), fill=panel_fill, width=1)
+        for yy in range(28, height - 30, 44):
+            draw.line((margin, yy, width - margin, yy), fill=panel_fill, width=1)
+        draw.line((margin, 42, margin, height - 42), fill=accent_a, width=4)
+    elif style_id == "illustrated_warm":
+        draw.ellipse((width - 245, -95, width - 25, 125), fill=panel_fill)
+        draw.ellipse((margin - 85, height - 215, margin + 95, height - 35), fill=panel_fill)
+        for idx in range(7):
+            x = margin + 20 + idx * 28
+            draw.ellipse((x, 48, x + 5, 53), fill=accent_b)
+    elif style_id == "historical_paper":
+        draw.rectangle((margin, 28, width - margin, height - 28), outline=accent_b, width=2)
+        draw.line((margin + 10, 45, width - margin - 10, 45), fill=accent_a, width=3)
+        for idx in range(18):
+            x = margin + 18 + (idx * 73) % max(1, width - 2 * margin - 36)
+            yy = 65 + (idx * 47) % max(1, height - 130)
+            draw.ellipse((x, yy, x + 2, yy + 2), fill=accent_b)
+    elif style_id == "map_ink":
+        for radius in range(90, max(width, height), 72):
+            draw.arc((width - radius, -radius // 2, width + radius, radius * 2), 35, 230, fill=panel_fill, width=2)
+        draw.line((margin, height - 55, width - margin, height - 55), fill=accent_b, width=2)
+    else:
+        draw.rounded_rectangle(
+            (margin, 30, width - margin, height - 30),
+            radius=24,
+            fill=panel_fill,
+            outline=accent_b,
+            width=2,
+        )
+        draw.rounded_rectangle((margin, 30, width - margin, 44), radius=7, fill=accent_a)
 
     title = (spec.title or "Lesson concept").strip()
     y = _draw_text_block(
@@ -171,6 +397,78 @@ def _render_frame(
     elif visible_element_count is not None:
         elements = elements[: max(0, min(len(elements), visible_element_count))]
 
+    visual_type = spec.visual_type.value
+    if visual_type in {"bullet_list", "heading", "text"}:
+        row_top = max(258, y + 24)
+        row_gap = 14
+        row_height = max(76, min(128, (height - row_top - 112 - row_gap * max(0, len(elements) - 1)) // max(1, len(elements))))
+        left = margin + 40
+        right = width - margin - 40
+        for idx, element in enumerate(elements):
+            card_top = row_top + idx * (row_height + row_gap)
+            card_bottom = card_top + row_height
+            accent = accent_a if idx % 2 == 0 else accent_b
+            if style_id == "historical_paper":
+                draw.rectangle((left, card_top, right, card_bottom), fill=panel_fill, outline=accent, width=2)
+            else:
+                draw.rounded_rectangle((left, card_top, right, card_bottom), radius=22,
+                                       fill=panel_fill, outline=accent, width=2)
+            center_y = card_top + row_height // 2
+            radius = 11 if visual_type == "bullet_list" else 7
+            draw.ellipse((left + 24, center_y - radius, left + 24 + radius * 2, center_y + radius), fill=accent)
+            _draw_card_label(draw, element.content,
+                             (left + 62, card_top + 8, right - 24, card_bottom - 8),
+                             font=body_font if visual_type == "heading" or element.emphasis else small_font,
+                             fill=ink, max_lines=3, align="left",
+                             show_explanation=show_explanation)
+            if idx < len(elements) - 1:
+                next_y = card_bottom + row_gap // 2
+                draw.ellipse((left + 34, next_y - 3, left + 40, next_y + 3), fill=accent_b)
+        image.save(output, format="PNG", optimize=True)
+        return
+
+    if visual_type == "formula":
+        formula = ("     " + chr(0x00B7) + "     ").join(_clean_visual_text(element.content) for element in elements[:4])
+        formula_font = _font(max(28, width // 34), bold=True)
+        _draw_text_block(
+            draw,
+            formula,
+            (margin + 48, max(300, y + 45), width - margin - 48, height - 150),
+            font=formula_font,
+            fill=ink,
+            line_gap=28,
+            max_lines=4,
+        )
+        image.save(output, format="PNG", optimize=True)
+        return
+
+    if visual_type == "table":
+        table_left, table_top = margin + 46, max(290, y + 34)
+        table_right, table_bottom = width - margin - 46, height - 128
+        columns_count = min(3, max(1, len(elements)))
+        cell_width = (table_right - table_left) // columns_count
+        if len(elements) == 1:
+            cell_width = min(cell_width, round(width * 0.54))
+            table_left = (width - cell_width) // 2
+            table_right = table_left + cell_width
+        cell_height = max(76, min(130, (table_bottom - table_top) // 2))
+        for idx, element in enumerate(elements[:6]):
+            row, col = divmod(idx, columns_count)
+            left = table_left + col * cell_width
+            cell_top = table_top + row * cell_height
+            box = (left, cell_top, left + cell_width, cell_top + cell_height)
+            draw.rectangle(box, fill=panel_fill, outline=accent_a if row == 0 else accent_b, width=2)
+            _draw_text_block(
+                draw,
+                element.content,
+                (left + 16, cell_top + 14, box[2] - 12, box[3] - 10),
+                font=small_font,
+                fill=ink,
+                max_lines=3,
+            )
+        image.save(output, format="PNG", optimize=True)
+        return
+
     # The timeline marker makes the reveal progression visible even when a
     # scene has just one visual idea. It is a visual cue, not model supplied
     # geometry or executable content.
@@ -188,28 +486,81 @@ def _render_frame(
     draw.rounded_rectangle(
         (progress_left, progress_y, progress_end, progress_y + 5),
         radius=3,
-        fill="#536dfe",
+        fill=accent_a,
     )
 
-    top = max(280, y + 22)
-    bottom = height - 95
-    gap = 20
+    top = max(258, y + 20)
+    bottom = height - 130
+    gap = 18
     layout = (spec.layout or "centered").lower()
-    columns = 2 if len(elements) > 3 or layout in {"split", "left_to_right"} else 1
-    if layout == "timeline":
+    layout_count = max(len(elements), min(8, layout_element_count or len(elements)))
+    if layout in {"left_to_right", "timeline"}:
+        columns = min(5, max(1, layout_count))
+    elif layout == "radial":
         columns = 1
-    rows = max(1, (len(elements) + columns - 1) // columns)
+    elif spec.visual_type.value == "flowchart" and layout_count > 1:
+        columns = min(3, layout_count)
+    else:
+        columns = 2 if layout_count > 3 or layout == "split" else 1
+    rows = max(1, (layout_count + columns - 1) // columns)
     card_width = (width - 2 * (margin + 40) - gap * (columns - 1)) // columns
-    card_height = min(112, max(72, (bottom - top - gap * (rows - 1)) // rows))
+    card_height = (
+        min(292, max(252, bottom - top - 34)) if layout == "timeline"
+        else 142 if layout == "left_to_right"
+        else max(82, min(292, (bottom - top - gap * (rows - 1)) // rows))
+    )
+    if layout_count == 1 and layout not in {"radial", "timeline"}:
+        card_width = min(card_width, round(width * 0.56))
+        card_height = min(292, max(230, bottom - top - 34))
+        top += max(0, (bottom - top - card_height) // 2)
     boxes: list[tuple[int, int, int, int]] = []
-    for idx, _element in enumerate(elements):
-        row, col = divmod(idx, columns)
-        left = margin + 40 + col * (card_width + gap)
-        card_top = top + row * (card_height + gap)
-        boxes.append((left, card_top, left + card_width, card_top + card_height))
+    if layout == "radial" and layout_count:
+        center_x, center_y = width // 2, (top + bottom) // 2
+        radial_x, radial_y = width * 0.27, (bottom - top) * 0.34
+        radial_width, radial_height = min(300, width // 4), 108
+        boxes.append((center_x - radial_width // 2, center_y - radial_height // 2,
+                      center_x + radial_width // 2, center_y + radial_height // 2))
+        for idx in range(1, layout_count):
+            angle = -math.pi / 2 + 2 * math.pi * (idx - 1) / max(1, layout_count - 1)
+            cx = round(center_x + radial_x * math.cos(angle))
+            cy = round(center_y + radial_y * math.sin(angle))
+            boxes.append((cx - radial_width // 2, cy - radial_height // 2,
+                          cx + radial_width // 2, cy + radial_height // 2))
+    else:
+        for idx in range(layout_count):
+            row, col = divmod(idx, columns)
+            left = (
+                (width - card_width) // 2
+                if layout_count == 1
+                else margin + 40 + col * (card_width + gap)
+            )
+            card_top = top + row * (card_height + gap)
+            boxes.append((left, card_top, left + card_width, card_top + card_height))
 
-    if spec.visual_type.value in {"diagram", "flowchart"} and len(boxes) > 1:
-        for first, second in itertools.pairwise(boxes):
+    if spec.visual_type.value == "comparison":
+        mid_x = width // 2
+        draw.line((mid_x, top - 14, mid_x, bottom + 6), fill=accent_b, width=3)
+
+    timeline_points: list[tuple[int, int]] = []
+    if (spec.visual_type.value == "timeline" or layout == "timeline") and boxes:
+        timeline_points = [
+            ((box[0] + box[2]) // 2, top + 40 + round(math.sin(idx * 0.85) * 18))
+            for idx, box in enumerate(boxes)
+        ]
+        if len(timeline_points) > 1:
+            draw.line(timeline_points, fill=panel_fill, width=7, joint="curve")
+            if len(elements) > 1:
+                draw.line(timeline_points[:len(elements)], fill=accent_b, width=7, joint="curve")
+
+    visible_boxes = boxes[:len(elements)]
+    if layout == "radial" and len(visible_boxes) > 1:
+        origin = ((visible_boxes[0][0] + visible_boxes[0][2]) // 2,
+                  (visible_boxes[0][1] + visible_boxes[0][3]) // 2)
+        for target in visible_boxes[1:]:
+            destination = ((target[0] + target[2]) // 2, (target[1] + target[3]) // 2)
+            draw.line((*origin, *destination), fill=accent_a, width=4)
+    if spec.visual_type.value in {"diagram", "flowchart"} and layout != "timeline" and len(visible_boxes) > 1:
+        for first, second in itertools.pairwise(visible_boxes):
             x1, y1 = (first[0] + first[2]) / 2, (first[1] + first[3]) / 2
             x2, y2 = (second[0] + second[2]) / 2, (second[1] + second[3]) / 2
             dx, dy = x2 - x1, y2 - y1
@@ -243,23 +594,82 @@ def _render_frame(
         box = boxes[idx]
         left, card_top = box[0], box[1]
         accent = accent_a if idx % 2 == 0 else accent_b
-        card_fill = "#17324a" if style_id == "technical_blue" else "#f8faff"
-        card_ink = "#f3f8ff" if style_id == "technical_blue" else ink
-        draw.rounded_rectangle(box, radius=16, fill=card_fill, outline=accent, width=2)
-        draw.rounded_rectangle((left, card_top, left + 9, card_top + card_height), radius=4, fill=accent)
+        card_fill = panel_fill
+        card_ink = ink
         content = element.content.strip()
-        _draw_text_block(
-            draw,
-            content,
-            (left + 26, card_top + 19, box[2] - 20, box[3] - 13),
-            font=body_font if element.emphasis else small_font,
-            fill=card_ink if element.emphasis else ("#c2d8ec" if style_id == "technical_blue" else "#34445b"),
-            max_lines=3,
-        )
+        if spec.visual_type.value == "timeline" or layout == "timeline":
+            center_x = (box[0] + box[2]) // 2
+            node_y = box[1] + 24
+            node_radius = 8 if style_id in {"illustrated_warm", "map_ink"} else 7
+            if style_id == "historical_paper":
+                draw.rectangle(box, fill=panel_fill, outline=accent, width=3)
+            elif style_id == "map_ink":
+                draw.ellipse(box, fill=panel_fill, outline=accent, width=3)
+            else:
+                draw.rounded_rectangle(box, radius=28 if style_id == "illustrated_warm" else 18,
+                                       fill=panel_fill, outline=accent, width=3)
+            draw.ellipse((center_x - node_radius, node_y - node_radius,
+                          center_x + node_radius, node_y + node_radius), fill=accent)
+            _draw_card_label(
+                draw,
+                content,
+                (left + 14, node_y + 22, box[2] - 14, box[3] - 12),
+                font=body_font,
+                fill=card_ink,
+                max_lines=4,
+                show_explanation=show_explanation,
+            )
+            continue
+        if spec.visual_type.value == "flowchart" and layout_count > 1:
+            center_x = (box[0] + box[2]) // 2
+            center_y = (box[1] + box[3]) // 2
+            draw.polygon(
+                [(center_x, box[1]), (box[2], center_y), (center_x, box[3]), (box[0], center_y)],
+                fill=card_fill,
+                outline=accent,
+            )
+        elif layout == "radial":
+            draw.ellipse(box, fill=card_fill, outline=accent, width=3)
+        elif spec.visual_type.value == "comparison":
+            draw.rounded_rectangle(box, radius=24, fill=card_fill, outline=accent, width=3)
+        else:
+            if style_id == "historical_paper":
+                draw.rectangle(box, fill=card_fill, outline=accent, width=2)
+                draw.line((left + 12, card_top + 8, left + 12, box[3] - 8), fill=accent, width=3)
+            elif style_id == "technical_blue":
+                draw.rounded_rectangle(box, radius=8, fill=background, outline=accent, width=2)
+            elif style_id == "map_ink":
+                draw.ellipse(box, fill=card_fill, outline=accent, width=2)
+            elif style_id == "illustrated_warm":
+                draw.rounded_rectangle(box, radius=32, fill=card_fill, outline=accent, width=2)
+            else:
+                draw.rounded_rectangle(box, radius=18, fill=card_fill, outline=accent, width=2)
+                draw.rounded_rectangle((left, card_top, left + 8, card_top + card_height), radius=4, fill=accent)
+        text_box = (left + 24, card_top + 18, box[2] - 20, box[3] - 13)
+        if len(elements) == 1:
+            _draw_card_label(
+                draw,
+                content,
+                text_box,
+                font=body_font if element.emphasis else small_font,
+                fill=card_ink,
+                max_lines=3,
+                show_explanation=show_explanation,
+            )
+        else:
+            _draw_card_label(
+                draw,
+                content,
+                text_box,
+                font=body_font if element.emphasis else small_font,
+                fill=card_ink,
+                max_lines=3,
+                show_explanation=show_explanation,
+            )
 
     draw.text(
         (margin + 38, height - 72),
-        "ARCOVA  •  LEARN THE IDEA",
+        "ARCOVA  " + chr(0x2022) + "  LEARN THE IDEA",
         font=small_font,
         fill=accent_b,
     )
@@ -312,6 +722,7 @@ def render_scene_visual(
     visual_spec: VisualSpecification | dict[str, Any],
     visual_timeline: list[dict[str, Any]] | None = None,
     style_id: str | None = None,
+    palette: dict[str, str] | None = None,
     duration_ms: int,
     asset_key: str | None = None,
 ) -> VisualRenderResult:
@@ -331,7 +742,8 @@ def render_scene_visual(
 
     # The timeline is data only. Each beat is converted to the renderer's
     # existing allowlisted schema before it can affect a frame.
-    beats: list[tuple[VisualSpecification, int, str]] = []
+    _resolve_palette(style_id, palette)
+    beats: list[tuple[VisualSpecification, int, str, str]] = []
     for item in (visual_timeline or [])[:6]:
         if not isinstance(item, dict):
             continue
@@ -345,11 +757,11 @@ def render_scene_visual(
                     position="center" if index == 0 else "bottom",
                     emphasis=index == 0,
                 )
-                for index, content in enumerate(item.get("elements", [])[:4])
+                for index, content in enumerate(item.get("elements", [])[:5])
                 if str(content).strip()
             ]
             if not elements:
-                elements = spec.elements[:4]
+                elements = spec.elements[:5]
             beat_spec = VisualSpecification(
                 visual_type=visual_type,
                 title=str(item.get("title") or spec.title)[:120],
@@ -359,7 +771,10 @@ def render_scene_visual(
             )
             span = str(item.get("narration_span", ""))
             action = str(item.get("action", "reveal"))
-            beats.append((beat_spec, max(1, len(span.split())), action))
+            transition = str(item.get("transition", "crossfade"))
+            if transition not in {"cut", "crossfade", "slide", "transform"}:
+                transition = "crossfade"
+            beats.append((beat_spec, max(1, len(span.split())), action, transition))
         except (ValidationError, TypeError, ValueError):
             continue
     if not beats:
@@ -381,7 +796,7 @@ def render_scene_visual(
                 elements=selected[:4],
                 layout=layouts[index],
             ), max(1, len(" ".join(e.content for e in selected).split())),
-                ("reveal", "draw_path", "highlight")[index]))
+                ("reveal", "draw_path", "highlight")[index], "crossfade"))
 
     width = int(getattr(settings, "VISUAL_RENDER_WIDTH", 1280))
     height = int(getattr(settings, "VISUAL_RENDER_HEIGHT", 720))
@@ -403,16 +818,22 @@ def render_scene_visual(
             {
                 "spec": spec_data,
                 "timeline": [
-                    {"spec": beat.model_dump(mode="json"), "action": action, "weight": weight}
-                    for beat, weight, action in beats
+                    {
+                        "spec": beat.model_dump(mode="json"),
+                        "action": action,
+                        "transition": transition,
+                        "weight": weight,
+                    }
+                    for beat, weight, action, transition in beats
                 ],
                 "style_id": style_id,
+                "palette": palette,
                 "duration_ms": duration_ms,
                 "width": width,
                 "height": height,
                 "fps": fps,
                 "renderer": engine,
-                "renderer_version": "storyboard-2d-v3",
+                "renderer_version": "storyboard-2d-v12-fixed-slots-content",
             },
             ensure_ascii=False,
             sort_keys=True,
@@ -433,7 +854,7 @@ def render_scene_visual(
                     width=probe["width"],
                     height=probe["height"],
                     duration_ms=probe["duration_ms"],
-                    renderer="pillow-ffmpeg-storyboard-v1",
+                    renderer="pillow-ffmpeg-storyboard-fluid-v2",
                     checksum_sha256=hashlib.sha256(output_path.read_bytes()).hexdigest(),
                     cached=True,
                 )
@@ -456,9 +877,9 @@ def render_scene_visual(
         beat_durations = [duration_ms * value / total_weight for value in weights]
         # Render two reveal states for each beat, giving each concept a
         # visible entrance and a held explanatory view.
-        frame_specs: list[tuple[VisualSpecification, int, int, int, int]] = []
+        frame_specs: list[tuple[VisualSpecification, int, int, int, int, str]] = []
         extra_reveals = max(0, frame_count - len(beats))
-        for beat_index, ((beat_spec, _weight, action), beat_ms) in enumerate(zip(beats, beat_durations)):
+        for beat_index, ((beat_spec, _weight, _action, transition), _beat_ms) in enumerate(zip(beats, beat_durations)):
             count = 2 if beat_index < extra_reveals else 1
             for reveal_index in range(count):
                 frame_specs.append((
@@ -467,19 +888,23 @@ def render_scene_visual(
                     beat_index,
                     len(beats),
                     reveal_index,
+                    "crossfade" if reveal_index else transition,
                 ))
         reveal_counts = [2 if index < extra_reveals else 1 for index in range(len(beats))]
         for index, (frame_path, frame_data) in enumerate(zip(frame_paths, frame_specs)):
-            beat_spec, visible, beat_index, beat_total, reveal_index = frame_data
+            beat_spec, visible, beat_index, beat_total, _reveal_index, _transition = frame_data
             _render_frame(
                 beat_spec,
                 frame_path,
                 width,
                 height,
                 visible_element_count=visible,
+                layout_element_count=len(beat_spec.elements),
+                show_explanation=_reveal_index == reveal_counts[beat_index] - 1,
                 step_index=beat_index,
                 step_count=beat_total,
                 style_id=style_id,
+                palette=palette,
             )
         frame_durations = [
             beat_durations[frame_data[2]] / reveal_counts[frame_data[2]] / 1000
@@ -492,11 +917,42 @@ def render_scene_visual(
                 "-t", f"{frame_seconds:.6f}",
                 "-i", str(frame_path),
             ])
-        video_inputs = "".join(f"[{index}:v]" for index in range(len(frame_paths)))
-        filter_graph = (
-            f"{video_inputs}concat=n={len(frame_paths)}:v=1:a=0,"
-            f"fps={fps},format=yuv420p[outv]"
-        )
+        filters = [
+            f"[{index}:v]settb=AVTB,setpts=PTS-STARTPTS,fps={fps},"
+            f"format=yuv420p[frame{index}]"
+            for index in range(len(frame_paths))
+        ]
+        current_label = "frame0"
+        elapsed_seconds = frame_durations[0]
+        transition_names = {
+            # A wipe keeps labels crisp at the transition boundary; a true
+            # alpha dissolve doubles both sets of text for several frames.
+            "crossfade": "wipeleft",
+            "slide": "smoothleft",
+            "transform": "dissolve",
+        }
+        for index in range(1, len(frame_paths)):
+            transition = frame_specs[index][5]
+            output_label = f"joined{index}"
+            if transition == "cut":
+                filters.append(
+                    f"[{current_label}][frame{index}]concat=n=2:v=1:a=0[{output_label}]"
+                )
+            else:
+                fade_seconds = min(0.35, frame_durations[index - 1], frame_durations[index])
+                held_label = f"held{index}"
+                xfade_name = transition_names.get(transition, "fade")
+                filters.append(
+                    f"[{current_label}]tpad=stop_mode=clone:"
+                    f"stop_duration={fade_seconds:.6f}[{held_label}]"
+                )
+                filters.append(
+                    f"[{held_label}][frame{index}]xfade=transition={xfade_name}:"
+                    f"duration={fade_seconds:.6f}:offset={elapsed_seconds:.6f}[{output_label}]"
+                )
+            current_label = output_label
+            elapsed_seconds += frame_durations[index]
+        filter_graph = ";".join([*filters, f"[{current_label}]format=yuv420p[outv]"])
         command.extend([
             "-filter_complex", filter_graph,
             "-map", "[outv]",
@@ -533,7 +989,7 @@ def render_scene_visual(
             width=probe["width"],
             height=probe["height"],
             duration_ms=probe["duration_ms"],
-            renderer="pillow-ffmpeg-storyboard-v1",
+            renderer="pillow-ffmpeg-storyboard-fluid-v2",
             checksum_sha256=checksum,
             cached=False,
         )
@@ -551,7 +1007,7 @@ def fallback_visual_spec(narration_text: str) -> dict[str, Any]:
     if not cleaned:
         raise VisualEngineError("Cannot create a fallback visual without narration.")
     cleaned = " ".join(clean_section_content(cleaned).split())
-    title = textwrap.shorten(cleaned, width=90, placeholder="…")
+    title = textwrap.shorten(cleaned, width=90, placeholder=chr(0x2026))
     sentences = split_visual_beats(cleaned)
     if len(sentences) < 2:
         words = cleaned.split()

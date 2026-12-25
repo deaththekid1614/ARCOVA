@@ -1,6 +1,194 @@
 {
   "title": "Fundamentals of Big Data Technologies and the Hadoop Ecosystem",
   "style_id": "technical_blue",
+  "scene_styles": [
+    "technical_blue",
+    "illustrated_warm",
+    "historical_paper",
+    "map_ink",
+    "clean_educational",
+    "illustrated_warm",
+    "historical_paper",
+    "technical_blue",
+    "map_ink",
+    "clean_educational"
+  ],
+  "scene_palettes": [
+    {
+      "background": "#091726",
+      "panel": "#10253a",
+      "ink": "#e0f4ff",
+      "accent_a": "#00b7d8",
+      "accent_b": "#63d471"
+    },
+    {
+      "background": "#fff4e6",
+      "panel": "#ffd8a8",
+      "ink": "#2b1b0c",
+      "accent_a": "#e65100",
+      "accent_b": "#ffb74d"
+    },
+    {
+      "background": "#fdf6e3",
+      "panel": "#eee8d5",
+      "ink": "#657b83",
+      "accent_a": "#b58900",
+      "accent_b": "#268bd2"
+    },
+    {
+      "background": "#0a0f1a",
+      "panel": "#1b263b",
+      "ink": "#cbd5e1",
+      "accent_a": "#ff6b6b",
+      "accent_b": "#4ecdc4"
+    },
+    {
+      "background": "#ffffff",
+      "panel": "#f0f4f8",
+      "ink": "#212529",
+      "accent_a": "#0069d9",
+      "accent_b": "#28a745"
+    },
+    {
+      "background": "#fff8e1",
+      "panel": "#ffe0b2",
+      "ink": "#3e2723",
+      "accent_a": "#d84315",
+      "accent_b": "#ff8f00"
+    },
+    {
+      "background": "#fafafa",
+      "panel": "#e0e0e0",
+      "ink": "#4a4a4a",
+      "accent_a": "#ff5722",
+      "accent_b": "#009688"
+    },
+    {
+      "background": "#0d1b2a",
+      "panel": "#1b263b",
+      "ink": "#e0e1dd",
+      "accent_a": "#ff6e40",
+      "accent_b": "#00b4d8"
+    },
+    {
+      "background": "#020c1b",
+      "panel": "#112d4e",
+      "ink": "#d3d3d3",
+      "accent_a": "#ffb400",
+      "accent_b": "#00a8e8"
+    },
+    {
+      "background": "#f9fafb",
+      "panel": "#e5e7eb",
+      "ink": "#111827",
+      "accent_a": "#3b82f6",
+      "accent_b": "#ef4444"
+    }
+  ],
+  "scene_layouts": [
+    [
+      "timeline",
+      "timeline",
+      "timeline"
+    ],
+    [
+      "split",
+      "split",
+      "split"
+    ],
+    [
+      "radial",
+      "radial",
+      "radial"
+    ],
+    [
+      "centered",
+      "centered",
+      "centered"
+    ],
+    [
+      "stacked",
+      "stacked",
+      "stacked"
+    ],
+    [
+      "left_to_right",
+      "left_to_right",
+      "left_to_right"
+    ],
+    [
+      "radial",
+      "radial",
+      "radial"
+    ],
+    [
+      "stacked",
+      "stacked",
+      "stacked"
+    ],
+    [
+      "split",
+      "split",
+      "split"
+    ],
+    [
+      "centered",
+      "centered",
+      "centered"
+    ]
+  ],
+  "scene_transitions": [
+    [
+      "crossfade",
+      "crossfade",
+      "slide"
+    ],
+    [
+      "crossfade",
+      "crossfade",
+      "slide"
+    ],
+    [
+      "crossfade",
+      "crossfade",
+      "slide"
+    ],
+    [
+      "crossfade",
+      "crossfade",
+      "slide"
+    ],
+    [
+      "crossfade",
+      "crossfade",
+      "slide"
+    ],
+    [
+      "crossfade",
+      "crossfade",
+      "slide"
+    ],
+    [
+      "crossfade",
+      "crossfade",
+      "slide"
+    ],
+    [
+      "crossfade",
+      "crossfade",
+      "slide"
+    ],
+    [
+      "crossfade",
+      "crossfade",
+      "slide"
+    ],
+    [
+      "crossfade",
+      "crossfade",
+      "slide"
+    ]
+  ],
   "scene_count": 10,
   "beats_per_scene": [
     3,
@@ -28,39 +216,6 @@
     null
   ],
   "audio_provider": "kokoro",
-  "video_qa": {
-    "passed": true,
-    "checks": [
-      {
-        "code": "video_file",
-        "passed": true,
-        "message": "Video file exists and is non-empty."
-      },
-      {
-        "code": "video_stream",
-        "passed": true,
-        "message": "Valid video stream found."
-      },
-      {
-        "code": "audio_stream",
-        "passed": true,
-        "message": "Narration audio stream found."
-      },
-      {
-        "code": "video_duration",
-        "passed": true,
-        "message": "Output duration 208009 ms; expected 207925 ms (tolerance 4158 ms)."
-      },
-      {
-        "code": "subtitle_track",
-        "passed": true,
-        "message": "56 subtitle cue(s) fit the lesson duration."
-      }
-    ],
-    "duration_ms": 208009,
-    "width": 1280,
-    "height": 720
-  },
   "audio_qa": {
     "passed": true,
     "items": [
@@ -558,5 +713,42 @@
       "scene_009": 17850,
       "scene_010": 18000
     }
-  }
+  },
+  "video_qa": {
+    "passed": true,
+    "checks": [
+      {
+        "code": "video_file",
+        "passed": true,
+        "message": "Video file exists and is non-empty."
+      },
+      {
+        "code": "video_stream",
+        "passed": true,
+        "message": "Valid video stream found."
+      },
+      {
+        "code": "audio_stream",
+        "passed": true,
+        "message": "Narration audio stream found."
+      },
+      {
+        "code": "video_duration",
+        "passed": true,
+        "message": "Output duration 208145 ms; expected 208145 ms (tolerance 4163 ms)."
+      },
+      {
+        "code": "subtitle_track",
+        "passed": true,
+        "message": "56 subtitle cue(s) fit the lesson duration."
+      }
+    ],
+    "duration_ms": 208145,
+    "width": 1280,
+    "height": 720
+  },
+  "transition_style": "fixed-slot staged reveals, wipe/slide between beats, 450ms fade between scenes",
+  "duration_ms": 208145,
+  "alignment_cleanup": "Centered and wrapped labels; readable source terms; corrected glyphs; compact single-concept compositions.",
+  "presentation_content": "Each concept node carries a student-facing label and concise explanation."
 }

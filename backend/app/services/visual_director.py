@@ -30,7 +30,7 @@ class VisualBeat(BaseModel):
     focus: str = Field(min_length=1, max_length=240)
     visual_type: VisualType
     layout: str = Field(min_length=1, max_length=40)
-    elements: list[str] = Field(min_length=1, max_length=4)
+    elements: list[str] = Field(min_length=1, max_length=5)
     action: str = Field(min_length=1, max_length=24)
     transition: str = Field(default="crossfade", min_length=1, max_length=24)
 
@@ -63,7 +63,34 @@ class SceneStoryboard(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     sequence_index: int = Field(ge=1, le=100)
+    style_id: str | None = Field(default=None, min_length=1, max_length=40)
+    palette: dict[str, str] | None = None
     beats: list[VisualBeat] = Field(min_length=2, max_length=6)
+
+    @field_validator("style_id")
+    @classmethod
+    def validate_style(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        allowed = {
+            "scientific_light", "illustrated_warm", "historical_paper",
+            "technical_blue", "map_ink", "clean_educational",
+        }
+        if value not in allowed:
+            raise ValueError("Unsupported scene visual style.")
+        return value
+
+    @field_validator("palette")
+    @classmethod
+    def validate_palette(cls, value: dict[str, str] | None) -> dict[str, str] | None:
+        if value is None:
+            return None
+        expected = {"background", "panel", "ink", "accent_a", "accent_b"}
+        if set(value) != expected:
+            raise ValueError("A visual palette must define all five renderer colors.")
+        if any(not re.fullmatch(r"#[0-9a-fA-F]{6}", color) for color in value.values()):
+            raise ValueError("Visual palette colors must be six-digit hex values.")
+        return {key: color.lower() for key, color in value.items()}
 
     @field_validator("beats")
     @classmethod
@@ -155,6 +182,7 @@ def _fallback_scene(sequence_index: int, narration: str) -> dict[str, Any]:
     for index, chunk in enumerate(chunks, start=1):
         words = chunk.split()
         title = " ".join(words[:7]).rstrip(".,:;") or "Key idea"
+        detail = " ".join(words[7:18]).rstrip(".,:;") or chunk[:120]
         beats.append({
             "sequence_index": index,
             "narration_span": chunk[:240],
@@ -162,7 +190,7 @@ def _fallback_scene(sequence_index: int, narration: str) -> dict[str, Any]:
             "focus": chunk[:240],
             "visual_type": types[(index - 1) % len(types)],
             "layout": layouts[(index - 1) % len(layouts)],
-            "elements": [chunk[:180], "Key idea", "What changes next"],
+            "elements": [f"{title}|{detail}"[:180]],
             "action": actions[(index - 1) % len(actions)],
             "transition": "crossfade",
         })
@@ -189,16 +217,33 @@ def _lesson_payload(lesson: Any, index: int) -> dict[str, Any]:
 def _prompt(payload: dict[str, Any], subject: str | None = None) -> str:
     return (
         "You are ARCOVA's Visual Director. Create a concise, source-grounded "
-        "storyboard for each supplied scene. Select one consistent style for "
-        "the lesson from scientific_light, illustrated_warm, historical_paper, "
-        "technical_blue, map_ink, clean_educational. Give each scene 3 visual "
-        "beats with different compositions or meaningful object-state changes. "
+        "storyboard for each supplied scene. Art-direct every scene with a "
+        "subject-appropriate style_id from scientific_light, illustrated_warm, "
+        "historical_paper, technical_blue, map_ink, clean_educational and a "
+        "custom five-color palette. Keep one subtle visual thread across the "
+        "lesson, but vary palette, visual form and composition from scene to "
+        "scene. Avoid generic title-and-card layouts. Use a timeline for change, "
+        "a system map for components, a comparison for contrasts, a spatial "
+        "diagram for relationships, or an editorial composition for a definition. "
+        "Give each scene 3 visual beats with distinct compositions or meaningful "
+        "object-state changes. "
+        "Every element must be a student-facing label with a brief accurate "
+        "explanation using the format Label|why it matters (for example "
+        "'NameNode|tracks where file blocks live'). Use plain words, not "
+        "underscored variable names, icon placeholders, or vague tokens. "
+        "Keep labels short enough to fit inside their diagram shape; use a "
+        "meaningful second line instead of adding extra title text. "
+        "Preserve every named item in a concept (for example, all five V's of "
+        "Big Data); use up to five concise elements when the idea has five parts. "
         "Each narration_span must be copied verbatim from that scene's narration. "
         "Use only its supplied source refs. Return JSON only with shape: "
         '{"lesson_index":1,"style_id":"...","scenes":[{"sequence_index":1,'
+        '"style_id":"technical_blue","palette":{"background":"#091726",'
+        '"panel":"#10253a","ink":"#eef6ff","accent_a":"#00b7d8",'
+        '"accent_b":"#63d471"},'
         '"beats":[{"sequence_index":1,"narration_span":"...","title":"...",'
         '"focus":"...","visual_type":"diagram","layout":"left_to_right",'
-        '"elements":["...","..."],"action":"draw_path",'
+        '"elements":["Label|brief explanation","..."],"action":"draw_path",'
         '"transition":"crossfade"}]}]}. Allowed visual_type: text, heading, '
         "bullet_list, diagram, flowchart, table, code_example, formula, comparison, "
         "callout, image_description. Allowed layout: centered, left_to_right, "
@@ -212,6 +257,26 @@ def _prompt(payload: dict[str, Any], subject: str | None = None) -> str:
 
 def _validate_lesson_output(raw: str, lesson: Any, index: int) -> LessonStoryboard:
     data = json.loads(raw)
+    if isinstance(data, dict):
+        data.pop("palette", None)
+        for scene in data.get("scenes", []):
+            if not isinstance(scene, dict):
+                continue
+            for beat in scene.get("beats", []):
+                if not isinstance(beat, dict):
+                    continue
+                aliases = {
+                    "visual_type": {"timeline": "diagram", "list": "bullet_list"},
+                    "layout": {"right_to_left": "left_to_right"},
+                    "transition": {"fade": "crossfade", "zoom": "transform"},
+                }
+                for field_name, choices in aliases.items():
+                    value = beat.get(field_name)
+                    if isinstance(value, str) and value in choices:
+                        beat[field_name] = choices[value]
+                elements = beat.get("elements")
+                if isinstance(elements, list):
+                    beat["elements"] = elements[:5]
     plan = LessonStoryboard.model_validate(data)
     if plan.lesson_index != index or len(plan.scenes) != len(lesson.scenes):
         raise ValueError("Visual Director returned a different lesson/scene count.")

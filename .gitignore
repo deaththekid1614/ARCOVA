@@ -39,10 +39,15 @@ backend/storage/sources/
 # example deliverables below are intentional review artifacts.
 examples/.arcova_work_module_2_part_1*/
 !examples/Module 2 - 2D Animated Concept Explainer.mp4
+!examples/Module 2 - 2D Animated Concept Explainer.mp3
 !examples/Module 2 - 2D Animated Concept Explainer.vtt
 !examples/Module 2 - 2D Animated Concept Explainer.png
 !examples/Module 2 - 2D Animated Concept Explainer.json
 !examples/Module 2 - Narration.mp3
+
+# Temporary frame grabs used while visually reviewing generated examples.
+examples/.arcova_check_*.png
+examples/.arcova_inspect_*.png
 
 # OS / IDE
 .DS_Store

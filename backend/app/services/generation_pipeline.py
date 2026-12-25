@@ -216,11 +216,11 @@ def _get_visual_storyboard(
     *,
     lesson_index: int,
     sequence_index: int,
-) -> tuple[str | None, list[dict[str, Any]]]:
+) -> tuple[str | None, dict[str, str] | None, list[dict[str, Any]]]:
     director = metadata.get("visual_director", {})
     lessons = director.get("lessons", []) if isinstance(director, dict) else []
     if not isinstance(lessons, list):
-        return None, []
+        return None, None, []
     for lesson in lessons:
         if not isinstance(lesson, dict) or lesson.get("lesson_index") != lesson_index:
             continue
@@ -228,13 +228,19 @@ def _get_visual_storyboard(
         style_id = style if isinstance(style, str) else None
         scenes = lesson.get("scenes", [])
         if not isinstance(scenes, list):
-            return style_id, []
+            return style_id, None, []
         for scene in scenes:
             if isinstance(scene, dict) and scene.get("sequence_index") == sequence_index:
                 beats = scene.get("beats", [])
-                return style_id, beats if isinstance(beats, list) else []
-        return style_id, []
-    return None, []
+                scene_style = scene.get("style_id")
+                palette = scene.get("palette")
+                return (
+                    scene_style if isinstance(scene_style, str) else style_id,
+                    palette if isinstance(palette, dict) else None,
+                    beats if isinstance(beats, list) else [],
+                )
+        return style_id, None, []
+    return None, None, []
 
 
 def ensure_main_institution(db: Session) -> Institution:
@@ -867,7 +873,7 @@ def _build_draft_course(
                     planned_scene.narration_text
                 )
 
-            storyboard_style, visual_beats = _get_visual_storyboard(
+            storyboard_style, scene_palette, visual_beats = _get_visual_storyboard(
                 lesson_director_metadata,
                 lesson_index=l_idx,
                 sequence_index=s_idx,
@@ -884,6 +890,7 @@ def _build_draft_course(
                     visual_spec=visual_spec,
                     visual_timeline=visual_beats,
                     style_id=storyboard_style,
+                    palette=scene_palette,
                     duration_ms=voice_res.duration_ms,
                     asset_key=visual_key,
                 )
@@ -907,6 +914,7 @@ def _build_draft_course(
             persisted_scene_metadata["visual_spec"] = visual_spec
             persisted_scene_metadata["visual_timeline"] = visual_beats
             persisted_scene_metadata["visual_style_id"] = storyboard_style
+            persisted_scene_metadata["visual_palette"] = scene_palette
             persisted_scene_metadata["visual_render"] = {
                 "renderer": visual_result.renderer,
                 "checksum_sha256": visual_result.checksum_sha256,

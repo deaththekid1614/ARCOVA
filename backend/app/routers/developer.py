@@ -1124,6 +1124,17 @@ def regenerate_scene_visual_endpoint(
             lesson_key=lesson_key,
             scene_id=scene.scene_id,
             visual_spec=visual_spec,
+            visual_timeline=(
+                metadata.get("visual_timeline")
+                if isinstance(metadata.get("visual_timeline"), list)
+                else None
+            ),
+            style_id=metadata.get("visual_style_id"),
+            palette=(
+                metadata.get("visual_palette")
+                if isinstance(metadata.get("visual_palette"), dict)
+                else None
+            ),
             duration_ms=duration_ms,
         )
     except VisualEngineError as exc:

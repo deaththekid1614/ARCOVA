@@ -523,50 +523,70 @@ def assemble_lesson_media(
 
     final_video_key = f"video/assembled/{lesson_key}/lesson.mp4"
     final_video_path = media_root / final_video_key
-    concat_list = final_video_path.with_suffix(".concat.txt")
-    concat_list.parent.mkdir(parents=True, exist_ok=True)
-    concat_list.write_text(
-        "\n".join(
-            f"file '{(media_root / result.assembled_video_key).as_posix()}'"
-            for result in scene_results
-            if result.assembled_video_key
-        ),
-        encoding="utf-8",
-    )
-    try:
-        _run(
-            [
-                _ffmpeg(),
-                "-hide_banner",
-                "-loglevel",
-                "error",
-                "-y",
-                "-f",
-                "concat",
-                "-safe",
-                "0",
-                "-i",
-                str(concat_list),
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                "-crf",
-                "23",
-                "-pix_fmt",
-                "yuv420p",
-                "-c:a",
-                "aac",
-                "-b:a",
-                "128k",
-                "-movflags",
-                "+faststart",
-                str(final_video_path),
-            ],
-            "final lesson video concatenation",
+    final_video_path.parent.mkdir(parents=True, exist_ok=True)
+    if combined_audio_ok and combined_audio_path.is_file():
+        transition_ms = 450
+        filters = [
+            f"[{index}:v]settb=AVTB,setpts=PTS-STARTPTS,fps={fps},"
+            f"format=yuv420p[scene{index}]"
+            for index in range(len(scene_results))
+        ]
+        current_label = "scene0"
+        elapsed_ms = scene_results[0].audio_duration_ms
+        for index in range(1, len(scene_results)):
+            held_label = f"held{index}"
+            joined_label = f"joined{index}"
+            fade_seconds = min(transition_ms, scene_results[index - 1].audio_duration_ms // 3,
+                               scene_results[index].audio_duration_ms // 3) / 1000
+            filters.append(
+                f"[{current_label}]tpad=stop_mode=clone:"
+                f"stop_duration={fade_seconds:.6f}[{held_label}]"
+            )
+            filters.append(
+                f"[{held_label}][scene{index}]xfade=transition=fade:"
+                f"duration={fade_seconds:.6f}:offset={elapsed_ms / 1000:.6f}[{joined_label}]"
+            )
+            current_label = joined_label
+            elapsed_ms += scene_results[index].audio_duration_ms
+        audio_input_index = len(scene_results)
+        filters.append(f"[{current_label}]format=yuv420p[outv]")
+        filter_graph = ";".join(filters)
+        command = [
+            _ffmpeg(), "-hide_banner", "-loglevel", "error", "-y",
+            *[part for result in scene_results for part in ("-i", str(media_root / result.assembled_video_key))],
+            "-i", str(combined_audio_path),
+            "-filter_complex", filter_graph,
+            "-map", "[outv]",
+            "-map", f"{audio_input_index}:a:0",
+            "-t", f"{total_duration_ms / 1000:.3f}",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+            "-movflags", "+faststart", str(final_video_path),
+        ]
+        _run(command, "crossfaded lesson video assembly")
+    else:
+        concat_list = final_video_path.with_suffix(".concat.txt")
+        concat_list.write_text(
+            "\n".join(
+                f"file '{(media_root / result.assembled_video_key).as_posix()}'"
+                for result in scene_results
+                if result.assembled_video_key
+            ),
+            encoding="utf-8",
         )
-    finally:
-        concat_list.unlink(missing_ok=True)
+        try:
+            _run(
+                [
+                    _ffmpeg(), "-hide_banner", "-loglevel", "error", "-y",
+                    "-f", "concat", "-safe", "0", "-i", str(concat_list),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+                    "-movflags", "+faststart", str(final_video_path),
+                ],
+                "final lesson video concatenation",
+            )
+        finally:
+            concat_list.unlink(missing_ok=True)
 
     video_qa = run_video_qa(
         video_path=final_video_path,
