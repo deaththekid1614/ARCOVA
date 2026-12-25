@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, TypedDict
+
+from langgraph.graph import END, START, StateGraph
 
 from app.services.lesson_director import (
     AILessonDirector,
@@ -24,6 +26,7 @@ from app.services.scene_validation import (
     validate_lesson_plan,
 )
 from app.services.text_provider import TextProvider
+from app.services.visual_director import create_visual_storyboards
 
 
 @dataclass
@@ -37,6 +40,19 @@ class LessonPlanningOutcome:
     used_ai: bool = False
     used_fallback: bool = False
     warnings: list[str] = field(default_factory=list)
+    visual_storyboards: list[dict[str, Any]] = field(default_factory=list)
+    visual_director_used_ai: bool = False
+    visual_director_used_fallback: bool = False
+
+
+class _VideoPlanningState(TypedDict, total=False):
+    extraction: Any
+    context: Any
+    provider: TextProvider | None
+    max_lessons: int
+    voice_profile: str
+    xp_reward: int
+    outcome: LessonPlanningOutcome
 
 
 def plan_lessons(
@@ -148,3 +164,68 @@ def plan_lessons(
         used_fallback=False,
         warnings=warnings,
     )
+
+
+def plan_video_generation(
+    extraction: Any,
+    *,
+    context: LessonDirectorContext | dict[str, Any] | None = None,
+    provider: TextProvider | None = None,
+    max_lessons: int = 6,
+    voice_profile: str = "alby_default",
+    xp_reward: int = 10,
+) -> LessonPlanningOutcome:
+    """Run the lesson and visual director roles through a small LangGraph.
+
+    The existing generation pipeline remains the owner of media rendering,
+    database writes, job status, and retries. This graph coordinates only the
+    two planning roles and has no persistent checkpointer.
+    """
+
+    def lesson_director_node(state: _VideoPlanningState) -> dict[str, Any]:
+        outcome = plan_lessons(
+            state["extraction"],
+            context=state.get("context"),
+            provider=state.get("provider"),
+            max_lessons=state.get("max_lessons", 6),
+            voice_profile=state.get("voice_profile", "alby_default"),
+            xp_reward=state.get("xp_reward", 10),
+        )
+        return {"outcome": outcome}
+
+    def visual_director_node(state: _VideoPlanningState) -> dict[str, Any]:
+        outcome = state["outcome"]
+        normalized_context = state.get("context") or {}
+        if isinstance(normalized_context, LessonDirectorContext):
+            subject = normalized_context.subject
+        elif isinstance(normalized_context, dict):
+            subject = normalized_context.get("subject")
+        else:
+            subject = None
+        visual_result = create_visual_storyboards(
+            outcome.legacy_plan,
+            provider=state.get("provider"),
+            subject=subject,
+        )
+        outcome.visual_storyboards = visual_result.storyboards
+        outcome.visual_director_used_ai = visual_result.used_ai
+        outcome.visual_director_used_fallback = visual_result.used_fallback
+        outcome.warnings.extend(visual_result.warnings)
+        return {"outcome": outcome}
+
+    graph_builder = StateGraph(_VideoPlanningState)
+    graph_builder.add_node("lesson_director", lesson_director_node)
+    graph_builder.add_node("visual_director", visual_director_node)
+    graph_builder.add_edge(START, "lesson_director")
+    graph_builder.add_edge("lesson_director", "visual_director")
+    graph_builder.add_edge("visual_director", END)
+    graph = graph_builder.compile()
+    result = graph.invoke({
+        "extraction": extraction,
+        "context": context,
+        "provider": provider,
+        "max_lessons": max_lessons,
+        "voice_profile": voice_profile,
+        "xp_reward": xp_reward,
+    })
+    return result["outcome"]

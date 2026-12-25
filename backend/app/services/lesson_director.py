@@ -618,7 +618,7 @@ class AILessonDirector:
         token_budget = max(1000, int(settings.AI_TEXT_TOKENS_PER_MINUTE))
 
         output_budget = min(
-            2200,
+            4096,
             max(1000, int(settings.AI_TEXT_MAX_OUTPUT_TOKENS)),
         )
 
@@ -797,7 +797,7 @@ class AILessonDirector:
         try:
             provider = self.provider or OpenAICompatibleTextProvider(
                 max_output_tokens=min(
-                    2200,
+                    4096,
                     int(settings.AI_TEXT_MAX_OUTPUT_TOKENS),
                 )
             )

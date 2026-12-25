@@ -333,6 +333,17 @@ class OpenAICompatibleTextProvider:
                 "type": "json_object",
             }
 
+        # Groq's GPT-OSS models spend completion tokens on reasoning by
+        # default. In JSON mode that can exhaust the completion budget before
+        # a document is emitted, which Groq rejects with json_validate_failed.
+        # Hide reasoning and use low effort for ARCOVA's bounded schema tasks.
+        if (
+            "api.groq.com" in (self.base_url or "").lower()
+            and self.model.startswith("openai/gpt-oss-")
+        ):
+            payload["reasoning_format"] = "hidden"
+            payload["reasoning_effort"] = "low"
+
         return payload
 
     # -----------------------------------------------------------------------

@@ -1,0 +1,562 @@
+{
+  "title": "Fundamentals of Big Data Technologies and the Hadoop Ecosystem",
+  "style_id": "technical_blue",
+  "scene_count": 10,
+  "beats_per_scene": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "source_pages": 30,
+  "scene_titles": [
+    "The Five V's of Big Data",
+    "Evolution of Data Processing",
+    "Hadoop Core Components",
+    "MapReduce Workflow",
+    "Hive vs. Pig",
+    "HBase Data Model",
+    "Hadoop Ecosystem Overview",
+    null,
+    null,
+    null
+  ],
+  "audio_provider": "kokoro",
+  "video_qa": {
+    "passed": true,
+    "checks": [
+      {
+        "code": "video_file",
+        "passed": true,
+        "message": "Video file exists and is non-empty."
+      },
+      {
+        "code": "video_stream",
+        "passed": true,
+        "message": "Valid video stream found."
+      },
+      {
+        "code": "audio_stream",
+        "passed": true,
+        "message": "Narration audio stream found."
+      },
+      {
+        "code": "video_duration",
+        "passed": true,
+        "message": "Output duration 208009 ms; expected 207925 ms (tolerance 4158 ms)."
+      },
+      {
+        "code": "subtitle_track",
+        "passed": true,
+        "message": "56 subtitle cue(s) fit the lesson duration."
+      }
+    ],
+    "duration_ms": 208009,
+    "width": 1280,
+    "height": 720
+  },
+  "audio_qa": {
+    "passed": true,
+    "items": [
+      {
+        "code": "audio_readable",
+        "passed": true,
+        "message": "scene_001: 24200 ms @ 24000Hz, 1ch",
+        "scene_id": "scene_001"
+      },
+      {
+        "code": "audio_format",
+        "passed": true,
+        "message": "scene_001: 24000Hz 1ch",
+        "scene_id": "scene_001"
+      },
+      {
+        "code": "audio_not_clipping",
+        "passed": true,
+        "message": "scene_001: clipped 0.00% (peak 15389)",
+        "scene_id": "scene_001"
+      },
+      {
+        "code": "audio_not_silent",
+        "passed": true,
+        "message": "scene_001: rms 1682.6, peak 15389",
+        "scene_id": "scene_001"
+      },
+      {
+        "code": "audio_duration_match",
+        "passed": true,
+        "message": "scene_001: actual 24200ms vs expected 24200ms (diff 0ms)",
+        "scene_id": "scene_001"
+      },
+      {
+        "code": "word_timings_valid",
+        "passed": true,
+        "message": "scene_001: 49 words, last_end=24200ms, json_duration=24200ms",
+        "scene_id": "scene_001"
+      },
+      {
+        "code": "subtitle_valid",
+        "passed": true,
+        "message": "scene_001: WEBVTT=True, cues=7",
+        "scene_id": "scene_001"
+      },
+      {
+        "code": "playback_asset_ready",
+        "passed": true,
+        "message": "scene_001: playback audio/module2_bigdata_concepts/scene_001.mp3 OK",
+        "scene_id": "scene_001"
+      },
+      {
+        "code": "audio_readable",
+        "passed": true,
+        "message": "scene_002: 24450 ms @ 24000Hz, 1ch",
+        "scene_id": "scene_002"
+      },
+      {
+        "code": "audio_format",
+        "passed": true,
+        "message": "scene_002: 24000Hz 1ch",
+        "scene_id": "scene_002"
+      },
+      {
+        "code": "audio_not_clipping",
+        "passed": true,
+        "message": "scene_002: clipped 0.00% (peak 12882)",
+        "scene_id": "scene_002"
+      },
+      {
+        "code": "audio_not_silent",
+        "passed": true,
+        "message": "scene_002: rms 1690.0, peak 12882",
+        "scene_id": "scene_002"
+      },
+      {
+        "code": "audio_duration_match",
+        "passed": true,
+        "message": "scene_002: actual 24450ms vs expected 24450ms (diff 0ms)",
+        "scene_id": "scene_002"
+      },
+      {
+        "code": "word_timings_valid",
+        "passed": true,
+        "message": "scene_002: 45 words, last_end=24450ms, json_duration=24450ms",
+        "scene_id": "scene_002"
+      },
+      {
+        "code": "subtitle_valid",
+        "passed": true,
+        "message": "scene_002: WEBVTT=True, cues=6",
+        "scene_id": "scene_002"
+      },
+      {
+        "code": "playback_asset_ready",
+        "passed": true,
+        "message": "scene_002: playback audio/module2_bigdata_concepts/scene_002.mp3 OK",
+        "scene_id": "scene_002"
+      },
+      {
+        "code": "audio_readable",
+        "passed": true,
+        "message": "scene_003: 21075 ms @ 24000Hz, 1ch",
+        "scene_id": "scene_003"
+      },
+      {
+        "code": "audio_format",
+        "passed": true,
+        "message": "scene_003: 24000Hz 1ch",
+        "scene_id": "scene_003"
+      },
+      {
+        "code": "audio_not_clipping",
+        "passed": true,
+        "message": "scene_003: clipped 0.00% (peak 17225)",
+        "scene_id": "scene_003"
+      },
+      {
+        "code": "audio_not_silent",
+        "passed": true,
+        "message": "scene_003: rms 1684.5, peak 17225",
+        "scene_id": "scene_003"
+      },
+      {
+        "code": "audio_duration_match",
+        "passed": true,
+        "message": "scene_003: actual 21075ms vs expected 21075ms (diff 0ms)",
+        "scene_id": "scene_003"
+      },
+      {
+        "code": "word_timings_valid",
+        "passed": true,
+        "message": "scene_003: 46 words, last_end=21075ms, json_duration=21075ms",
+        "scene_id": "scene_003"
+      },
+      {
+        "code": "subtitle_valid",
+        "passed": true,
+        "message": "scene_003: WEBVTT=True, cues=6",
+        "scene_id": "scene_003"
+      },
+      {
+        "code": "playback_asset_ready",
+        "passed": true,
+        "message": "scene_003: playback audio/module2_bigdata_concepts/scene_003.mp3 OK",
+        "scene_id": "scene_003"
+      },
+      {
+        "code": "audio_readable",
+        "passed": true,
+        "message": "scene_004: 19525 ms @ 24000Hz, 1ch",
+        "scene_id": "scene_004"
+      },
+      {
+        "code": "audio_format",
+        "passed": true,
+        "message": "scene_004: 24000Hz 1ch",
+        "scene_id": "scene_004"
+      },
+      {
+        "code": "audio_not_clipping",
+        "passed": true,
+        "message": "scene_004: clipped 0.00% (peak 16185)",
+        "scene_id": "scene_004"
+      },
+      {
+        "code": "audio_not_silent",
+        "passed": true,
+        "message": "scene_004: rms 1706.4, peak 16185",
+        "scene_id": "scene_004"
+      },
+      {
+        "code": "audio_duration_match",
+        "passed": true,
+        "message": "scene_004: actual 19525ms vs expected 19525ms (diff 0ms)",
+        "scene_id": "scene_004"
+      },
+      {
+        "code": "word_timings_valid",
+        "passed": true,
+        "message": "scene_004: 46 words, last_end=19525ms, json_duration=19525ms",
+        "scene_id": "scene_004"
+      },
+      {
+        "code": "subtitle_valid",
+        "passed": true,
+        "message": "scene_004: WEBVTT=True, cues=6",
+        "scene_id": "scene_004"
+      },
+      {
+        "code": "playback_asset_ready",
+        "passed": true,
+        "message": "scene_004: playback audio/module2_bigdata_concepts/scene_004.mp3 OK",
+        "scene_id": "scene_004"
+      },
+      {
+        "code": "audio_readable",
+        "passed": true,
+        "message": "scene_005: 21375 ms @ 24000Hz, 1ch",
+        "scene_id": "scene_005"
+      },
+      {
+        "code": "audio_format",
+        "passed": true,
+        "message": "scene_005: 24000Hz 1ch",
+        "scene_id": "scene_005"
+      },
+      {
+        "code": "audio_not_clipping",
+        "passed": true,
+        "message": "scene_005: clipped 0.00% (peak 16900)",
+        "scene_id": "scene_005"
+      },
+      {
+        "code": "audio_not_silent",
+        "passed": true,
+        "message": "scene_005: rms 1685.6, peak 16900",
+        "scene_id": "scene_005"
+      },
+      {
+        "code": "audio_duration_match",
+        "passed": true,
+        "message": "scene_005: actual 21375ms vs expected 21375ms (diff 0ms)",
+        "scene_id": "scene_005"
+      },
+      {
+        "code": "word_timings_valid",
+        "passed": true,
+        "message": "scene_005: 46 words, last_end=21375ms, json_duration=21375ms",
+        "scene_id": "scene_005"
+      },
+      {
+        "code": "subtitle_valid",
+        "passed": true,
+        "message": "scene_005: WEBVTT=True, cues=6",
+        "scene_id": "scene_005"
+      },
+      {
+        "code": "playback_asset_ready",
+        "passed": true,
+        "message": "scene_005: playback audio/module2_bigdata_concepts/scene_005.mp3 OK",
+        "scene_id": "scene_005"
+      },
+      {
+        "code": "audio_readable",
+        "passed": true,
+        "message": "scene_006: 20900 ms @ 24000Hz, 1ch",
+        "scene_id": "scene_006"
+      },
+      {
+        "code": "audio_format",
+        "passed": true,
+        "message": "scene_006: 24000Hz 1ch",
+        "scene_id": "scene_006"
+      },
+      {
+        "code": "audio_not_clipping",
+        "passed": true,
+        "message": "scene_006: clipped 0.00% (peak 13294)",
+        "scene_id": "scene_006"
+      },
+      {
+        "code": "audio_not_silent",
+        "passed": true,
+        "message": "scene_006: rms 1681.1, peak 13294",
+        "scene_id": "scene_006"
+      },
+      {
+        "code": "audio_duration_match",
+        "passed": true,
+        "message": "scene_006: actual 20900ms vs expected 20900ms (diff 0ms)",
+        "scene_id": "scene_006"
+      },
+      {
+        "code": "word_timings_valid",
+        "passed": true,
+        "message": "scene_006: 40 words, last_end=20900ms, json_duration=20900ms",
+        "scene_id": "scene_006"
+      },
+      {
+        "code": "subtitle_valid",
+        "passed": true,
+        "message": "scene_006: WEBVTT=True, cues=5",
+        "scene_id": "scene_006"
+      },
+      {
+        "code": "playback_asset_ready",
+        "passed": true,
+        "message": "scene_006: playback audio/module2_bigdata_concepts/scene_006.mp3 OK",
+        "scene_id": "scene_006"
+      },
+      {
+        "code": "audio_readable",
+        "passed": true,
+        "message": "scene_007: 21850 ms @ 24000Hz, 1ch",
+        "scene_id": "scene_007"
+      },
+      {
+        "code": "audio_format",
+        "passed": true,
+        "message": "scene_007: 24000Hz 1ch",
+        "scene_id": "scene_007"
+      },
+      {
+        "code": "audio_not_clipping",
+        "passed": true,
+        "message": "scene_007: clipped 0.00% (peak 13391)",
+        "scene_id": "scene_007"
+      },
+      {
+        "code": "audio_not_silent",
+        "passed": true,
+        "message": "scene_007: rms 1686.5, peak 13391",
+        "scene_id": "scene_007"
+      },
+      {
+        "code": "audio_duration_match",
+        "passed": true,
+        "message": "scene_007: actual 21850ms vs expected 21850ms (diff 0ms)",
+        "scene_id": "scene_007"
+      },
+      {
+        "code": "word_timings_valid",
+        "passed": true,
+        "message": "scene_007: 40 words, last_end=21850ms, json_duration=21850ms",
+        "scene_id": "scene_007"
+      },
+      {
+        "code": "subtitle_valid",
+        "passed": true,
+        "message": "scene_007: WEBVTT=True, cues=5",
+        "scene_id": "scene_007"
+      },
+      {
+        "code": "playback_asset_ready",
+        "passed": true,
+        "message": "scene_007: playback audio/module2_bigdata_concepts/scene_007.mp3 OK",
+        "scene_id": "scene_007"
+      },
+      {
+        "code": "audio_readable",
+        "passed": true,
+        "message": "scene_008: 18700 ms @ 24000Hz, 1ch",
+        "scene_id": "scene_008"
+      },
+      {
+        "code": "audio_format",
+        "passed": true,
+        "message": "scene_008: 24000Hz 1ch",
+        "scene_id": "scene_008"
+      },
+      {
+        "code": "audio_not_clipping",
+        "passed": true,
+        "message": "scene_008: clipped 0.00% (peak 16537)",
+        "scene_id": "scene_008"
+      },
+      {
+        "code": "audio_not_silent",
+        "passed": true,
+        "message": "scene_008: rms 1737.2, peak 16537",
+        "scene_id": "scene_008"
+      },
+      {
+        "code": "audio_duration_match",
+        "passed": true,
+        "message": "scene_008: actual 18700ms vs expected 18700ms (diff 0ms)",
+        "scene_id": "scene_008"
+      },
+      {
+        "code": "word_timings_valid",
+        "passed": true,
+        "message": "scene_008: 37 words, last_end=18700ms, json_duration=18700ms",
+        "scene_id": "scene_008"
+      },
+      {
+        "code": "subtitle_valid",
+        "passed": true,
+        "message": "scene_008: WEBVTT=True, cues=5",
+        "scene_id": "scene_008"
+      },
+      {
+        "code": "playback_asset_ready",
+        "passed": true,
+        "message": "scene_008: playback audio/module2_bigdata_concepts/scene_008.mp3 OK",
+        "scene_id": "scene_008"
+      },
+      {
+        "code": "audio_readable",
+        "passed": true,
+        "message": "scene_009: 17850 ms @ 24000Hz, 1ch",
+        "scene_id": "scene_009"
+      },
+      {
+        "code": "audio_format",
+        "passed": true,
+        "message": "scene_009: 24000Hz 1ch",
+        "scene_id": "scene_009"
+      },
+      {
+        "code": "audio_not_clipping",
+        "passed": true,
+        "message": "scene_009: clipped 0.00% (peak 14079)",
+        "scene_id": "scene_009"
+      },
+      {
+        "code": "audio_not_silent",
+        "passed": true,
+        "message": "scene_009: rms 1695.9, peak 14079",
+        "scene_id": "scene_009"
+      },
+      {
+        "code": "audio_duration_match",
+        "passed": true,
+        "message": "scene_009: actual 17850ms vs expected 17850ms (diff 0ms)",
+        "scene_id": "scene_009"
+      },
+      {
+        "code": "word_timings_valid",
+        "passed": true,
+        "message": "scene_009: 33 words, last_end=17850ms, json_duration=17850ms",
+        "scene_id": "scene_009"
+      },
+      {
+        "code": "subtitle_valid",
+        "passed": true,
+        "message": "scene_009: WEBVTT=True, cues=5",
+        "scene_id": "scene_009"
+      },
+      {
+        "code": "playback_asset_ready",
+        "passed": true,
+        "message": "scene_009: playback audio/module2_bigdata_concepts/scene_009.mp3 OK",
+        "scene_id": "scene_009"
+      },
+      {
+        "code": "audio_readable",
+        "passed": true,
+        "message": "scene_010: 18000 ms @ 24000Hz, 1ch",
+        "scene_id": "scene_010"
+      },
+      {
+        "code": "audio_format",
+        "passed": true,
+        "message": "scene_010: 24000Hz 1ch",
+        "scene_id": "scene_010"
+      },
+      {
+        "code": "audio_not_clipping",
+        "passed": true,
+        "message": "scene_010: clipped 0.00% (peak 14691)",
+        "scene_id": "scene_010"
+      },
+      {
+        "code": "audio_not_silent",
+        "passed": true,
+        "message": "scene_010: rms 1672.3, peak 14691",
+        "scene_id": "scene_010"
+      },
+      {
+        "code": "audio_duration_match",
+        "passed": true,
+        "message": "scene_010: actual 18000ms vs expected 18000ms (diff 0ms)",
+        "scene_id": "scene_010"
+      },
+      {
+        "code": "word_timings_valid",
+        "passed": true,
+        "message": "scene_010: 37 words, last_end=18000ms, json_duration=18000ms",
+        "scene_id": "scene_010"
+      },
+      {
+        "code": "subtitle_valid",
+        "passed": true,
+        "message": "scene_010: WEBVTT=True, cues=5",
+        "scene_id": "scene_010"
+      },
+      {
+        "code": "playback_asset_ready",
+        "passed": true,
+        "message": "scene_010: playback audio/module2_bigdata_concepts/scene_010.mp3 OK",
+        "scene_id": "scene_010"
+      }
+    ],
+    "normalized_scenes": [],
+    "scene_durations": {
+      "scene_001": 24200,
+      "scene_002": 24450,
+      "scene_003": 21075,
+      "scene_004": 19525,
+      "scene_005": 21375,
+      "scene_006": 20900,
+      "scene_007": 21850,
+      "scene_008": 18700,
+      "scene_009": 17850,
+      "scene_010": 18000
+    }
+  }
+}

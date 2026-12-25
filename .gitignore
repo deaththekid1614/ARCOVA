@@ -35,6 +35,15 @@ backend/storage/sources/
 .runlogs/
 .stage5-verification-media/
 
+# Keep temporary module-render workspaces out of source control. The named
+# example deliverables below are intentional review artifacts.
+examples/.arcova_work_module_2_part_1*/
+!examples/Module 2 - 2D Animated Concept Explainer.mp4
+!examples/Module 2 - 2D Animated Concept Explainer.vtt
+!examples/Module 2 - 2D Animated Concept Explainer.png
+!examples/Module 2 - 2D Animated Concept Explainer.json
+!examples/Module 2 - Narration.mp3
+
 # OS / IDE
 .DS_Store
 Thumbs.db

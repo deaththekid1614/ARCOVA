@@ -103,6 +103,8 @@ def test_openai_compatible_provider_builds_groq_json_request():
     assert seen["authorization"] == "Bearer test-only-key"
     assert seen["payload"]["model"] == "openai/gpt-oss-120b"
     assert seen["payload"]["response_format"] == {"type": "json_object"}
+    assert seen["payload"]["reasoning_format"] == "hidden"
+    assert seen["payload"]["reasoning_effort"] == "low"
     assert result.content == '{"lessons": []}'
     assert result.usage == {"prompt_tokens": 5, "completion_tokens": 2}
     client.close()
@@ -145,4 +147,4 @@ def test_lesson_director_rejects_unknown_source_reference_and_falls_back():
 
     assert outcome.used_fallback is True
     assert outcome.fallback_plan is not None
-    assert any("deterministic planner" in warning.lower() for warning in outcome.warnings)
+    assert any("did not validate after repair" in warning.lower() for warning in outcome.warnings)

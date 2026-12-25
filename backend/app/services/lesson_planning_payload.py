@@ -7,6 +7,7 @@ diagnostics are exposed as separate, JSON-compatible fields.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from typing import Any
 
@@ -28,6 +29,8 @@ class LessonPlanningPayload:
     used_ai: bool
     used_fallback: bool
     warnings: tuple[str, ...]
+    visual_director_used_ai: bool = False
+    visual_director_used_fallback: bool = False
 
     @property
     def has_ai_metadata(self) -> bool:
@@ -35,8 +38,6 @@ class LessonPlanningPayload:
 
     def metadata_as_dict(self) -> dict[str, Any]:
         """Return metadata as a dictionary when metadata is available."""
-
-        import json
 
         if not self.ai_metadata_json:
             return {}
@@ -128,18 +129,35 @@ def build_lesson_planning_payload(
     warnings = _normalize_warnings(
         _read_attribute(outcome, "warnings", ())
     )
+    visual_storyboards = _read_attribute(outcome, "visual_storyboards", [])
+    visual_used_ai = bool(
+        _read_attribute(outcome, "visual_director_used_ai", False)
+    )
+    visual_used_fallback = bool(
+        _read_attribute(outcome, "visual_director_used_fallback", False)
+    )
 
-    ai_metadata_json = ""
+    metadata: dict[str, Any] = {}
 
     if ai_plan is not None:
         try:
-            ai_metadata_json = serialize_lesson_director_metadata(
-                ai_plan
-            )
+            metadata = json.loads(serialize_lesson_director_metadata(ai_plan))
         except Exception as exc:
             raise LessonPlanningPayloadError(
                 "Could not serialize Lesson Director metadata."
             ) from exc
+
+    if isinstance(visual_storyboards, list) and visual_storyboards:
+        metadata["visual_director"] = {
+            "used_ai": visual_used_ai,
+            "used_fallback": visual_used_fallback,
+            "lessons": visual_storyboards,
+        }
+
+    ai_metadata_json = (
+        json.dumps(metadata, ensure_ascii=False, separators=(",", ":"))
+        if metadata else ""
+    )
 
     return LessonPlanningPayload(
         legacy_plan=legacy_plan,
@@ -147,4 +165,6 @@ def build_lesson_planning_payload(
         used_ai=used_ai,
         used_fallback=used_fallback,
         warnings=warnings,
+        visual_director_used_ai=visual_used_ai,
+        visual_director_used_fallback=visual_used_fallback,
     )

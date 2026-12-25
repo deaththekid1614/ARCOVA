@@ -34,7 +34,7 @@ from app.services.document_extraction import (
     extract_document_from_storage,
 )
 from app.services.lesson_planning import PlanWarning
-from app.services.lesson_planning_orchestrator import plan_lessons
+from app.services.lesson_planning_orchestrator import plan_video_generation
 from app.services.lesson_planning_payload import (
     LessonPlanningPayload,
     build_lesson_planning_payload,
@@ -209,6 +209,32 @@ def _get_scene_director_metadata(
         return None
 
     return None
+
+
+def _get_visual_storyboard(
+    metadata: dict[str, Any],
+    *,
+    lesson_index: int,
+    sequence_index: int,
+) -> tuple[str | None, list[dict[str, Any]]]:
+    director = metadata.get("visual_director", {})
+    lessons = director.get("lessons", []) if isinstance(director, dict) else []
+    if not isinstance(lessons, list):
+        return None, []
+    for lesson in lessons:
+        if not isinstance(lesson, dict) or lesson.get("lesson_index") != lesson_index:
+            continue
+        style = lesson.get("style_id")
+        style_id = style if isinstance(style, str) else None
+        scenes = lesson.get("scenes", [])
+        if not isinstance(scenes, list):
+            return style_id, []
+        for scene in scenes:
+            if isinstance(scene, dict) and scene.get("sequence_index") == sequence_index:
+                beats = scene.get("beats", [])
+                return style_id, beats if isinstance(beats, list) else []
+        return style_id, []
+    return None, []
 
 
 def ensure_main_institution(db: Session) -> Institution:
@@ -687,8 +713,15 @@ def _build_draft_course(
     # ---------------------------------------------------------
 
     planning_started = time.perf_counter()
-    planning_outcome = plan_lessons(
+    planning_outcome = plan_video_generation(
         extraction,
+        context={
+            "course_title": course.title,
+            "module_title": source.module_title,
+            "subject": source.subject,
+            "language": source.language,
+            "target_student_level": source.target_student_level,
+        },
         max_lessons=6,
         voice_profile="alby_default",
         xp_reward=10,
@@ -834,6 +867,12 @@ def _build_draft_course(
                     planned_scene.narration_text
                 )
 
+            storyboard_style, visual_beats = _get_visual_storyboard(
+                lesson_director_metadata,
+                lesson_index=l_idx,
+                sequence_index=s_idx,
+            )
+
             visual_key = (
                 f"video/{lesson_key}/{planned_scene.scene_id}.mp4"
             )
@@ -843,6 +882,8 @@ def _build_draft_course(
                     lesson_key=lesson_key,
                     scene_id=planned_scene.scene_id,
                     visual_spec=visual_spec,
+                    visual_timeline=visual_beats,
+                    style_id=storyboard_style,
                     duration_ms=voice_res.duration_ms,
                     asset_key=visual_key,
                 )
@@ -864,6 +905,8 @@ def _build_draft_course(
                 else {}
             )
             persisted_scene_metadata["visual_spec"] = visual_spec
+            persisted_scene_metadata["visual_timeline"] = visual_beats
+            persisted_scene_metadata["visual_style_id"] = storyboard_style
             persisted_scene_metadata["visual_render"] = {
                 "renderer": visual_result.renderer,
                 "checksum_sha256": visual_result.checksum_sha256,
@@ -1058,6 +1101,12 @@ def _build_draft_course(
         ),
         "lesson_director_warning_count": len(
             planning_payload.warnings
+        ),
+        "visual_director_used_ai": planning_payload.visual_director_used_ai,
+        "visual_director_used_fallback": planning_payload.visual_director_used_fallback,
+        "visual_director_warning_count": sum(
+            1 for warning in planning_payload.warnings
+            if "Visual Director" in warning
         ),
     }
 
@@ -1430,6 +1479,15 @@ def run_generation_job_in_session(
                 False,
             ),
         }
+        visual_director = build_result.lesson_director_metadata.get(
+            "visual_director", {}
+        )
+        if isinstance(visual_director, dict):
+            meta["visual_director"] = {
+                "used_ai": bool(visual_director.get("used_ai")),
+                "used_fallback": bool(visual_director.get("used_fallback")),
+                "lessons": visual_director.get("lessons", []),
+            }
 
         job.metadata_json = meta
         db.flush()

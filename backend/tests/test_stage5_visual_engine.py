@@ -94,6 +94,24 @@ def test_fallback_visual_uses_scene_narration():
     )
 
 
+def test_scene_visual_preserves_long_storyboard_duration(isolated_media):
+    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+        pytest.skip("FFmpeg and ffprobe are required for this renderer check.")
+
+    visual = render_scene_visual(
+        lesson_key="test_lesson",
+        scene_id="long_storyboard",
+        visual_spec=fallback_visual_spec(
+            "Need for big data technologies, traditional database limitations, "
+            "limited scalability performance bottlenecks, high infrastructure "
+            "costs, and difficulty handling growing data."
+        ),
+        duration_ms=10_575,
+    )
+
+    assert abs(visual.duration_ms - 10_575) <= 100
+
+
 def test_multiscene_assembly_produces_mp4_and_cumulative_srt(isolated_media):
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         pytest.skip("FFmpeg and ffprobe are required for assembly checks.")
