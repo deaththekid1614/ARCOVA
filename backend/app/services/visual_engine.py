@@ -273,6 +273,72 @@ def _draw_card_label(
         y += dline + 5
 
 
+def _draw_code_panel(
+    draw: ImageDraw.ImageDraw,
+    elements: list[VisualElement],
+    *,
+    width: int,
+    height: int,
+    margin: int,
+    accent_a: str,
+    accent_b: str,
+    ink: str,
+) -> None:
+    """Render exact source lines in a roomy, line-numbered code window."""
+    left = margin + 40
+    right = width - margin - 40
+    lines = [str(element.content).replace("\t", "    ") for element in elements[:8]]
+    available_top, available_bottom = 248, height - 72
+    panel_height = min(
+        available_bottom - available_top,
+        max(190, 100 + len(lines) * 49),
+    )
+    top = (available_top + available_bottom - panel_height) // 2
+    bottom = top + panel_height
+    draw.rounded_rectangle(
+        (left, top, right, bottom), radius=18,
+        fill="#111827", outline=accent_a, width=3,
+    )
+    draw.rounded_rectangle((left, top, right, top + 42), radius=16, fill="#1f2937")
+    for index, color in enumerate(("#fb7185", "#fbbf24", "#34d399")):
+        x = left + 22 + index * 24
+        draw.ellipse((x, top + 15, x + 11, top + 26), fill=color)
+    draw.text((right - 134, top + 11), "PYTHON", font=_font(15, bold=True), fill=accent_b)
+
+    code_font_path = "C:/Windows/Fonts/consola.ttf"
+    try:
+        code_font = ImageFont.truetype(code_font_path, size=20)
+    except OSError:
+        code_font = _font(18)
+    number_font = _font(16)
+    inner_top = top + 54
+    row_height = min(50, max(37, (bottom - inner_top - 12) // max(1, len(lines))))
+    number_x = left + 24
+    code_x = left + 76
+    max_code_width = right - code_x - 24
+    for index, code in enumerate(lines):
+        y = inner_top + index * row_height
+        if index == len(lines) - 1:
+            draw.rounded_rectangle(
+                (left + 12, y - 3, right - 12, y + row_height - 1),
+                radius=8, fill="#263449",
+            )
+            draw.rounded_rectangle(
+                (left + 12, y - 3, left + 17, y + row_height - 1),
+                radius=2, fill=accent_a,
+            )
+        draw.text((number_x, y + 5), f"{index + 1:02d}", font=number_font, fill="#94a3b8")
+        color = accent_b if code.lstrip().startswith("#") else "#e5e7eb"
+        wrapped = textwrap.wrap(
+            code, width=max(20, int(max_code_width / max(1, code_font.getlength("0")))),
+            subsequent_indent="    ", replace_whitespace=False, drop_whitespace=False,
+        ) or [""]
+        line_y = y + 4
+        for part in wrapped[:2]:
+            draw.text((code_x, line_y), part, font=code_font, fill=color)
+            line_y += max(20, code_font.getbbox("Ag")[3] - code_font.getbbox("Ag")[1]) + 2
+
+
 def _resolve_palette(
     style_id: str | None,
     palette: dict[str, str] | None,
@@ -398,6 +464,20 @@ def _render_frame(
         elements = elements[: max(0, min(len(elements), visible_element_count))]
 
     visual_type = spec.visual_type.value
+    if visual_type == "code_example":
+        _draw_code_panel(
+            draw,
+            elements,
+            width=width,
+            height=height,
+            margin=margin,
+            accent_a=accent_a,
+            accent_b=accent_b,
+            ink=ink,
+        )
+        image.save(output, format="PNG", optimize=True)
+        return
+
     if visual_type in {"bullet_list", "heading", "text"}:
         row_top = max(258, y + 24)
         row_gap = 14
@@ -848,7 +928,7 @@ def render_scene_visual(
                 "height": height,
                 "fps": fps,
                 "renderer": engine,
-                "renderer_version": "storyboard-2d-v20-continuous-no-blink",
+                "renderer_version": "storyboard-2d-v22-compact-code-panels",
             },
             ensure_ascii=False,
             sort_keys=True,
@@ -904,9 +984,15 @@ def render_scene_visual(
         for beat_index, ((beat_spec, _weight, _action, transition), _beat_ms) in enumerate(zip(beats, beat_durations)):
             count = reveal_counts[beat_index]
             for reveal_index in range(count):
+                visible_count = len(beat_spec.elements)
+                if (
+                    beat_spec.visual_type == VisualType.CODE_EXAMPLE
+                    and reveal_index < count - 1
+                ):
+                    visible_count = max(1, (len(beat_spec.elements) + 1) // 2)
                 frame_specs.append((
                     beat_spec,
-                    len(beat_spec.elements),
+                    visible_count,
                     beat_index,
                     len(beats),
                     reveal_index,

@@ -1,0 +1,65 @@
+{
+  "title": "Sentiment Analysis with LSTM and Attention",
+  "source_file": "Deep Learning Lab Manual  exp-9.pdf",
+  "source_pages": 5,
+  "generation": "Source-grounded local storyboard; Kokoro-82M narration; 2D code panels with line numbers, sequential highlights and compact layouts for short snippets.",
+  "covers": [
+    "model architecture and tensor shapes",
+    "review examples and labels",
+    "tokenization and padding",
+    "embedding and LSTM",
+    "self-attention and sigmoid head",
+    "compile and training",
+    "inference preprocessing",
+    "thresholded predictions"
+  ],
+  "duration_ms": 161025,
+  "duration": "2:41",
+  "resolution": "1280x720",
+  "audio": "Kokoro-82M narration",
+  "captions_file": "Deep Learning Lab Experiment 9 - Code Walkthrough.vtt",
+  "poster_file": "Deep Learning Lab Experiment 9 - Code Walkthrough.png",
+  "qa": {
+    "passed": true,
+    "checks": [
+      {
+        "code": "video_file",
+        "passed": true,
+        "message": "Video file exists and is non-empty."
+      },
+      {
+        "code": "video_stream",
+        "passed": true,
+        "message": "Valid video stream found."
+      },
+      {
+        "code": "audio_stream",
+        "passed": true,
+        "message": "Narration audio stream found."
+      },
+      {
+        "code": "video_duration",
+        "passed": true,
+        "message": "Output duration 161025 ms; expected 161025 ms (tolerance 250 ms)."
+      },
+      {
+        "code": "stream_duration_sync",
+        "passed": true,
+        "message": "Video stream 160958 ms; audio stream 161025 ms; expected 161025 ms (tolerance 250 ms)."
+      },
+      {
+        "code": "subtitle_track",
+        "passed": true,
+        "message": "51 subtitle cue(s) fit the lesson duration."
+      }
+    ],
+    "duration_ms": 161025,
+    "width": 1280,
+    "height": 720
+  },
+  "notes": [
+    "Code is reflowed for screen readability while preserving identifiers, values, operations and examples from the manual.",
+    "The manual uses eight training examples; narration notes that this demonstrates code flow rather than real-world accuracy.",
+    "This local render is not published in the Student Portal."
+  ]
+}

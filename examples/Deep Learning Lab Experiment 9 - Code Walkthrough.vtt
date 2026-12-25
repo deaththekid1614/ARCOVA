@@ -1,0 +1,205 @@
+WEBVTT
+
+1
+00:00:00.360 --> 00:00:03.580
+Experiment 9 builds a small binary sentiment classifier.
+
+2
+00:00:03.580 --> 00:00:07.280
+It assigns positive or negative labels to sentences.
+
+3
+00:00:07.480 --> 00:00:11.420
+Six token IDs become 16 value embeddings. A
+
+4
+00:00:11.420 --> 00:00:16.080
+32-unit LSDM returns all six time steps. Self-attention
+
+5
+00:00:16.080 --> 00:00:19.480
+relates those steps. Global average pooling makes one
+
+6
+00:00:19.480 --> 00:00:22.880
+32 value vector, and a sigmoid layer estimates
+
+7
+00:00:22.880 --> 00:00:24.500
+positive sentiment.
+
+8
+00:00:24.760 --> 00:00:27.140
+The code starts with TensorFlow and the key
+
+9
+00:00:27.140 --> 00:00:30.820
+are as layers, model, and preprocessing tools. It
+
+10
+00:00:30.820 --> 00:00:33.820
+then defines eight short reviews with matching labels,
+
+11
+00:00:33.820 --> 00:00:37.020
+one for positive sentiment and zero for negative.
+
+12
+00:00:37.480 --> 00:00:40.760
+The dataset is intentionally tiny, so it demonstrates
+
+13
+00:00:40.760 --> 00:00:44.200
+the code flow rather than real-world accuracy.
+
+14
+00:00:44.460 --> 00:00:47.060
+The tokenizer learns a vocabulary from the training
+
+15
+00:00:47.060 --> 00:00:50.180
+sentences, then replaces each word with an integer
+
+16
+00:00:50.180 --> 00:00:53.940
+ID. Padding makes every sentence exactly six tokens
+
+17
+00:00:53.940 --> 00:00:57.100
+long. Post padding adds zeros at the end.
+
+18
+00:00:57.320 --> 00:01:00.060
+The labels become a numpy array, and the
+
+19
+00:01:00.060 --> 00:01:03.875
+vocabulary size includes the reserved zero index.
+
+20
+00:01:04.155 --> 00:01:06.455
+The input shape of 6 means 6 token
+
+21
+00:01:06.455 --> 00:01:09.655
+IDs per sentence. The embedding layer maps each
+
+22
+00:01:09.655 --> 00:01:12.595
+token to 16 learned values, giving a 6
+
+23
+00:01:12.595 --> 00:01:16.475
+by 16 sequence. The LSDM has 32 units
+
+24
+00:01:16.475 --> 00:01:19.735
+and returns every time step, so attention receives
+
+25
+00:01:19.735 --> 00:01:22.075
+a 6 by 32 sequence.
+
+26
+00:01:22.355 --> 00:01:24.455
+The KEYR as a tension layer receives the
+
+27
+00:01:24.455 --> 00:01:28.035
+LSDM sequence as both query and value. Its
+
+28
+00:01:28.035 --> 00:01:31.015
+KEY defaults to that same sequence. It creates
+
+29
+00:01:31.015 --> 00:01:34.675
+a context representation for each step. Global average
+
+30
+00:01:34.675 --> 00:01:38.395
+pooling reduces the sequence to 32 values. A
+
+31
+00:01:38.395 --> 00:01:41.435
+one-unit sigmoid layer turns that context into a
+
+32
+00:01:41.435 --> 00:01:42.675
+probability.
+
+33
+00:01:42.975 --> 00:01:45.235
+The model uses Atom to update its weights
+
+34
+00:01:45.235 --> 00:01:48.495
+and binary cross entropy to measure classification error.
+
+35
+00:01:49.075 --> 00:01:52.155
+Accuracy is reported as a metric. The manual
+
+36
+00:01:52.155 --> 00:01:54.735
+prints the model's summary, then fits for 20
+
+37
+00:01:54.735 --> 00:01:57.815
+epics with progress output hidden. With only 8
+
+38
+00:01:57.815 --> 00:02:01.215
+examples, this is a demonstration, not a robust
+
+39
+00:02:01.215 --> 00:02:03.050
+trained classifier.
+
+40
+00:02:03.330 --> 00:02:05.690
+For inference, three new sentences go through the
+
+41
+00:02:05.690 --> 00:02:09.070
+same tokenizer learned from the training set. The
+
+42
+00:02:09.070 --> 00:02:12.530
+same six-token post-padding rule converts them to model
+
+43
+00:02:12.530 --> 00:02:16.730
+input. Reusing the training vocabulary is essential. A
+
+44
+00:02:16.730 --> 00:02:19.550
+new tokenizer would assign different IDs.
+
+45
+00:02:19.810 --> 00:02:22.270
+The model predicts one probability for each test
+
+46
+00:02:22.270 --> 00:02:25.430
+sentence. The print loop compares each probability with
+
+47
+00:02:25.430 --> 00:02:29.730
+0.5. Values above the threshold display positive, the
+
+48
+00:02:29.730 --> 00:02:33.450
+rest display negative. The formatted output also prints
+
+49
+00:02:33.450 --> 00:02:37.290
+the probability to two decimal places. Exact predictions
+
+50
+00:02:37.290 --> 00:02:39.570
+can vary because the manual does not set
+
+51
+00:02:39.570 --> 00:02:41.025
+a random seed.
