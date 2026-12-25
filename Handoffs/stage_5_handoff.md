@@ -7,22 +7,28 @@
 
 ## Current state
 
-The current Big Data example has completed the end-to-end path: a 30-page PDF
-was understood by the AI Lesson Director, planned by the AI Visual Director,
-turned into Kokoro narration and animated 2D scenes, assembled with subtitles,
-passed recorded QA, approved, and published. The Student Portal account can
-open the lesson and stream the MP4.
+The Big Data example completed upload, source extraction, AI lesson planning,
+Kokoro narration, scene rendering, media assembly, QA, review and publishing.
+The current visual refresh reused the saved lesson content and built fuller
+source-grounded diagrams from it. The text provider rate-limited visual
+planning calls during this refresh, so it did not claim a new AI Visual
+Director response.
 
-The latest lesson has 10 scenes, 30 visual beats, 30 distinct page references,
-and a duration of 208,145 ms (3:28.145). Its video is 1280×720. QA recorded 10
-passing generation checks, 80 passing audio QA items, and a passing final video
-check with audio, video, duration, and 56 subtitle cues.
+The refreshed lesson has 10 scenes, 30 visual beats, 30 distinct page
+references, and a duration of 207,925 ms (3:27.925). It is 1280x720. QA recorded
+10 passing generation checks, 80 passing audio QA items, and a passing final
+video check with 56 subtitle cues. Video stream duration is 207,875 ms; audio
+stream duration is 207,925 ms, a 50 ms difference.
 
-This verifies one subject and one module. It does not yet prove factual quality
-or suitable layouts for every subject or every file type. Full first-run
-generation speed has not been re-benchmarked. The latest visual-only rebuild
-reused cached speech and took roughly 70 seconds including assembly; that is
-not a full upload benchmark.
+The v20 renderer spreads concept nodes across the frame, uses one connector
+pass for radial diagrams, and switches long flowchart labels to rounded boxes.
+Beat and scene changes are clean cuts with no black fade or crossfade. Camera
+drift continues across each scene, so the screen stays visible and words do not
+blend across states.
+
+This verifies one subject and one module. It does not prove accuracy or layout
+quality for every subject or file type. The API was offline during this visual
+refresh, so student playback was not rechecked.
 
 ## Latest published example
 
@@ -35,7 +41,7 @@ not a full upload benchmark.
 | Lesson ID | `4a2fa4f8-2e61-4ddf-886d-9fbf802addfa` |
 | Lesson scenes | 10 |
 | Source page references | All 30 source pages are represented |
-| Lesson duration | 208,145 ms |
+| Lesson duration | 207,925 ms |
 | Published media keys | `video/assembled/module2_bigdata_concepts/lesson.mp4`, `audio/assembled/module2_bigdata_concepts/lesson.mp3`, and `subtitles/assembled/module2_bigdata_concepts/lesson.vtt` |
 
 The current course is published and has a student enrollment. The lesson API
@@ -64,9 +70,9 @@ photorealistic text-to-video diffusion model.
 |---|---|---|
 | **5A — Speech and alignment** | Implemented and used | Kokoro narration, aligned scene timings, combined MP3, VTT, and audio QA. The published lesson has 80 audio QA items with zero failures. |
 | **5B — AI Lesson Director** | Implemented and used in the current job | Persisted job metadata says `used_ai=true`, `used_fallback=false`. All 30 page references are represented in the saved scenes. |
-| **5C — Visual Director and 2D renderer** | Implemented and used | AI storyboard for 10 scenes / 30 beats, subject palettes, concept layouts, fixed animation slots, explanatory labels, Pillow frame rendering, and FFmpeg encoding. |
-| **5D — Audio/video/subtitle assembly** | Implemented and used | Lesson audio, video, subtitles, scene timings, and scene-to-scene fades were assembled. Final video QA passed. |
-| **5E — Quality, review, and publishing** | Verified for this course | 10 generation checks passed; course is published; Student Portal lesson and ranged media delivery returned successfully. |
+| **5C: Visual Director and 2D renderer** | Implemented; current example refreshed from saved lesson plan | 10 scenes / 30 beats, three to five concise concept nodes per beat, five visual styles, varied palettes and connected diagram layouts. The latest provider call was rate-limited, so this refresh used source-grounded planning data. |
+| **5D: Audio/video/subtitle assembly** | Implemented and used | Scene boundaries, audio and subtitles assembled on WAV timing; stream-level sync check and all 56 subtitle cues passed. |
+| **5E: Quality, review, and publishing** | Previously verified for this course | Course is published; playback was verified before this refresh. Portal delivery was not rechecked because the local API was offline. |
 | **5F — Speed and production hardening** | Partial | Cache reuse, retries, QA, telemetry, and storage boundaries exist. CPU-first full-module throughput, provider limits, and operation across varied subjects still need broader measurement. |
 
 The older six-lesson, 58-scene fallback job `981d39bc-a117-483a-9ee4-5100df516788`
@@ -88,7 +94,7 @@ PDF / DOCX / PPTX upload
         -> Student Portal playback
 ```
 
-## Stage 5A — Speech, timing, and subtitles
+## Stage 5A - Speech, timing, and subtitles
 
 - `backend/app/services/audio_provider.py` defines provider selection and
   result/error contracts. The active voice provider is Kokoro.
@@ -106,7 +112,7 @@ PDF / DOCX / PPTX upload
 Earlier manual audio checks are documented in the repository, but they were
 not rerun as part of the latest layout update.
 
-## Stage 5B — AI Lesson and Visual Directors
+## Stage 5B - AI Lesson and Visual Directors
 
 The current published generation job metadata reports:
 
@@ -134,7 +140,7 @@ Do not treat this one successful saved job as a benchmark of all provider
 requests. The earlier fallback run and historical provider errors remain
 useful diagnostics, but they do not describe the current job.
 
-## Stage 5C — Visual layout and animation
+## Stage 5C - Visual layout and animation
 
 `backend/app/services/visual_engine.py` uses Pillow and FFmpeg to turn validated
 visual specs into H.264 2D clips. The renderer has no external video-model
@@ -142,55 +148,47 @@ dependency and does not need a separate video API key.
 
 The latest renderer changes include:
 
-- Stable layout slots: nodes keep their final positions while content reveals,
-  so cards no longer jump or spread out when more labels appear.
-- Concept text and short explanations are placed inside the same shape, with
-  wrapping and centering for single items and multi-item diagrams.
-- Larger content areas and cards fill more of the 16:9 frame while reserving
-  room for the heading, progress marker, and footer.
-- Timeline, flowchart, radial, comparison, and bullet-list views receive
-  different geometry. Lists use aligned rows; sequential flows use connected
-  steps; radial views draw their relationships.
-- Meaningful details reveal after the main labels. Beat transitions use a wipe
-  or slide to keep text legible; the lesson assembly adds a 450 ms scene fade.
-- Text cleanup handles underscores, slashes, CamelCase labels, and Unicode
-  dashes. Common Big Data and Hadoop labels include short role explanations.
-- Per-scene style and palette metadata is retained. The example uses five
-  styles across ten scenes and varies its palette.
+- Stable layout slots keep nodes in place while explanation reveals change.
+- All concept nodes appear before their supporting details.
+- The current storyboard uses short scene-specific labels for three to five nodes per beat, with
+  connected timelines, component maps, comparisons and recovery flows.
+- Radial, timeline, stacked, split and left-to-right layouts use different
+  geometry. Five styles and palettes vary across this example.
+- Camera drift runs continuously through each scene. Beat and scene changes
+  are clean cuts, with no blank fade and no overlaid text.
 
 The renderer cache fingerprint is versioned as
-`storyboard-2d-v12-fixed-slots-content`; changing composition or text rules
-invalidates old visual cache entries.
+`storyboard-2d-v20-continuous-no-blink`; composition changes invalidate
+older cached scenes. Radial node centers keep enough horizontal and vertical
+spacing to separate the center concept from surrounding items.
 
-## Stage 5D — Assembly and synchronization
+## Stage 5D - Assembly and synchronization
 
 - `backend/app/services/assembly.py` assembles scene visuals with narration,
-  creates combined lesson MP3 and cumulative VTT/SRT outputs, and runs media
-  timing checks through FFmpeg/ffprobe.
-- Narration remains the timing authority; the assembly policy extends a short
-  visual rather than truncating narration.
-- The current example is 1280×720, 208,145 ms, with an audio stream and 56
-  subtitle cues. All final video QA checks passed.
-- `backend/app/services/generation_pipeline.py` persists lesson/scene media
-  keys, director metadata, QA records, and telemetry.
+  creates combined lesson MP3 and cumulative VTT/SRT outputs, and checks
+  stream-level timing through FFmpeg/ffprobe.
+- Kokoro WAV durations are the shared clock for scene boundaries and subtitle
+  offsets. The MP4 video stream is 207,875 ms and its audio stream is 207,925
+  ms; both are within 250 ms of the 207,925 ms target.
+- All 56 subtitle cues fit inside the video. QA checks video-stream and
+  audio-stream durations separately, not only container time.
 
-## Stage 5E — Review, publish, and portals
+## Stage 5E - Review, publish, and portals
 
-The current course has status `published`. Developer Ops and Student API
-records reference the refreshed lesson assets. The API and Student Vite
-processes were responding after the final render; authenticated lesson access
-returned HTTP 200 and MP4 range access returned HTTP 206.
+The course remains published, and refreshed files use the same assembled media
+keys. The API had no listener on port 8000 during this update, so lesson HTTP
+200 and MP4 range HTTP 206 were not rechecked after the new render. The Student
+Vite page remains on port 5173.
 
-These checks prove playback delivery for this one published lesson. They do
-not prove every portal state, every student account, or every teacher workflow.
-No changes were made to student enrollment logic for the visual refresh.
+Earlier authenticated playback checks for this course returned HTTP 200 for
+the lesson and HTTP 206 for a media byte range. Those checks predate the v20
+visual refresh; the new media passes local stream and subtitle QA.
 
-## Stage 5F — Speed and remaining validation
+## Stage 5F - Speed and remaining validation
 
 The latest visual-only rebuild reused existing speech assets and refreshed all
-10 scenes plus lesson assembly in roughly 70 seconds on this local Windows
-machine. This is not the time for a first-time upload, AI lesson planning,
-speech synthesis, or a different hardware profile. A previous full 58-scene
+10 scenes plus assembly in about 2 minutes on this local Windows machine. This
+is not a first-time upload benchmark or a different hardware profile. A previous full 58-scene
 fallback job recorded about 13 minutes 46 seconds of active pipeline build
 time, plus a separate queue-wait problem. Use those figures as separate runs,
 not as a direct performance comparison.

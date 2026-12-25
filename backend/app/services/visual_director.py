@@ -30,7 +30,7 @@ class VisualBeat(BaseModel):
     focus: str = Field(min_length=1, max_length=240)
     visual_type: VisualType
     layout: str = Field(min_length=1, max_length=40)
-    elements: list[str] = Field(min_length=1, max_length=5)
+    elements: list[str] = Field(min_length=3, max_length=5)
     action: str = Field(min_length=1, max_length=24)
     transition: str = Field(default="crossfade", min_length=1, max_length=24)
 
@@ -153,10 +153,10 @@ def _style_for_lesson(title: str, subject: str | None = None) -> str:
 
 def _split_narration(text: str, count: int = 3) -> list[str]:
     parts = [" ".join(part.split()) for part in re.split(r"(?<=[.!?])\s+", text.strip()) if part.strip()]
-    if len(parts) < 2:
+    if len(parts) < count:
         words = text.split()
         if len(words) < 2:
-            return [text.strip(), text.strip()]
+            return [text.strip() for _ in range(count)]
         count = min(count, len(words))
         parts = []
         for index in range(count):
@@ -173,6 +173,36 @@ def _split_narration(text: str, count: int = 3) -> list[str]:
     return parts
 
 
+def _complete_visual_elements(elements: list[Any], narration_span: str) -> list[str]:
+    """Add source-faithful visual details when a model returns too few objects."""
+    output = [str(value).strip()[:180] for value in elements[:5] if str(value).strip()]
+    fragments = [
+        fragment.strip(" ,.;:-")
+        for fragment in re.split(
+            r"(?<=[.!?;])\s+|,\s+|\s+(?:and|but|because|while|which|so|then)\s+",
+            narration_span,
+            flags=re.IGNORECASE,
+        )
+        if len(fragment.split()) >= 3
+    ]
+    if len(fragments) < 3:
+        words = narration_span.split()
+        fragments = [
+            " ".join(words[round(index * len(words) / 3):round((index + 1) * len(words) / 3)])
+            for index in range(3)
+        ]
+    for fragment in fragments:
+        if len(output) >= 3:
+            break
+        label = " ".join(fragment.split()[:4]).strip(" ,.;:-")
+        candidate = f"{label}|{fragment}"[:180]
+        if candidate.casefold() not in {value.casefold() for value in output}:
+            output.append(candidate)
+    while len(output) < 3:
+        output.append(f"Key idea {len(output) + 1}|{narration_span[:120]}"[:180])
+    return output[:5]
+
+
 def _fallback_scene(sequence_index: int, narration: str) -> dict[str, Any]:
     chunks = _split_narration(narration, count=3)
     types = ("callout", "diagram", "comparison")
@@ -181,16 +211,41 @@ def _fallback_scene(sequence_index: int, narration: str) -> dict[str, Any]:
     beats = []
     for index, chunk in enumerate(chunks, start=1):
         words = chunk.split()
-        title = " ".join(words[:7]).rstrip(".,:;") or "Key idea"
-        detail = " ".join(words[7:18]).rstrip(".,:;") or chunk[:120]
+        title = " ".join(words[:4]).rstrip(".,:;") or "Key idea"
+        detail = " ".join(words[4:11]).rstrip(".,:;") or chunk[:90]
+        fragments = [
+            fragment.strip(" ,.;:-")
+            for fragment in re.split(
+                r"(?<=[.!?;])\s+|,\s+|\s+(?:and|but|because|while|which|so|then)\s+",
+                chunk,
+                flags=re.IGNORECASE,
+            )
+            if len(fragment.split()) >= 3
+        ]
+        if len(fragments) < 3:
+            words = chunk.split()
+            fragments = [
+                " ".join(words[round(i * len(words) / 3):round((i + 1) * len(words) / 3)])
+                for i in range(3)
+            ]
+        fragments = [fragment for fragment in fragments if fragment][:3]
+        elements = [
+            (
+                f"{' '.join(fragment.split()[:3])}|"
+                f"{' '.join(fragment.split()[3:10]) or 'Key part of the idea'}"
+            )[:180]
+            for fragment in fragments
+        ]
+        while len(elements) < 3:
+            elements.append(f"Key idea {len(elements) + 1}|{detail}"[:180])
         beats.append({
             "sequence_index": index,
             "narration_span": chunk[:240],
             "title": title[:120],
-            "focus": chunk[:240],
+            "focus": detail[:120],
             "visual_type": types[(index - 1) % len(types)],
             "layout": layouts[(index - 1) % len(layouts)],
-            "elements": [f"{title}|{detail}"[:180]],
+            "elements": elements,
             "action": actions[(index - 1) % len(actions)],
             "transition": "crossfade",
         })
@@ -226,7 +281,10 @@ def _prompt(payload: dict[str, Any], subject: str | None = None) -> str:
         "a system map for components, a comparison for contrasts, a spatial "
         "diagram for relationships, or an editorial composition for a definition. "
         "Give each scene 3 visual beats with distinct compositions or meaningful "
-        "object-state changes. "
+        "object-state changes. Every beat must contain 3 to 5 visual elements so "
+        "the frame is not sparse. Use connected parts, steps, comparisons, "
+        "examples, and outcomes from the narration; do not satisfy this by "
+        "repeating the same label. "
         "Every element must be a student-facing label with a brief accurate "
         "explanation using the format Label|why it matters (for example "
         "'NameNode|tracks where file blocks live'). Use plain words, not "
@@ -259,10 +317,29 @@ def _validate_lesson_output(raw: str, lesson: Any, index: int) -> LessonStoryboa
     data = json.loads(raw)
     if isinstance(data, dict):
         data.pop("palette", None)
-        for scene in data.get("scenes", []):
+        source_scenes = list(lesson.scenes)
+        for scene_index, scene in enumerate(data.get("scenes", [])):
             if not isinstance(scene, dict):
                 continue
-            for beat in scene.get("beats", []):
+            beats = scene.get("beats", [])
+            if (
+                scene_index < len(source_scenes)
+                and isinstance(beats, list)
+                and beats
+                and any(
+                    isinstance(beat, dict)
+                    and len(str(beat.get("narration_span") or "")) > 240
+                    for beat in beats
+                )
+            ):
+                spans = _split_narration(
+                    source_scenes[scene_index].narration_text,
+                    count=len(beats),
+                )
+                for beat, span in zip(beats, spans):
+                    if isinstance(beat, dict):
+                        beat["narration_span"] = span[:240]
+            for beat in beats:
                 if not isinstance(beat, dict):
                     continue
                 aliases = {
@@ -276,7 +353,10 @@ def _validate_lesson_output(raw: str, lesson: Any, index: int) -> LessonStoryboa
                         beat[field_name] = choices[value]
                 elements = beat.get("elements")
                 if isinstance(elements, list):
-                    beat["elements"] = elements[:5]
+                    beat["elements"] = _complete_visual_elements(
+                        elements,
+                        str(beat.get("narration_span") or ""),
+                    )
     plan = LessonStoryboard.model_validate(data)
     if plan.lesson_index != index or len(plan.scenes) != len(lesson.scenes):
         raise ValueError("Visual Director returned a different lesson/scene count.")

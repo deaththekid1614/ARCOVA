@@ -94,7 +94,7 @@ def run_video_qa(
                 "-v",
                 "error",
                 "-show_entries",
-                "format=duration:stream=codec_type,width,height,codec_name",
+                "format=duration:stream=codec_type,width,height,codec_name,duration",
                 "-of",
                 "json",
                 str(video_path),
@@ -119,9 +119,34 @@ def run_video_qa(
     duration_ms = round(float((metadata.get("format") or {}).get("duration") or 0) * 1000)
     add("video_stream", bool(video_stream and width > 0 and height > 0), "Valid video stream found." if video_stream and width > 0 and height > 0 else "Video stream or dimensions are invalid.")
     add("audio_stream", audio_stream is not None, "Narration audio stream found." if audio_stream else "Narration audio stream is missing.")
-    tolerance = max(500, round(expected_duration_ms * 0.02))
+    # Audio-led assemblies should finish within a small codec/frame tolerance;
+    # a percentage allowance can hide several seconds of subtitle drift.
+    tolerance = 250
     duration_ok = duration_ms > 0 and abs(duration_ms - expected_duration_ms) <= tolerance
     add("video_duration", duration_ok, f"Output duration {duration_ms} ms; expected {expected_duration_ms} ms (tolerance {tolerance} ms).")
+
+    def stream_duration_ms(stream: dict[str, Any] | None) -> int | None:
+        try:
+            return round(float(stream.get("duration")) * 1000) if stream else None
+        except (TypeError, ValueError):
+            return None
+
+    video_ms = stream_duration_ms(video_stream)
+    audio_ms = stream_duration_ms(audio_stream)
+    streams_synced = (
+        video_ms is not None
+        and audio_ms is not None
+        and abs(video_ms - expected_duration_ms) <= tolerance
+        and abs(audio_ms - expected_duration_ms) <= tolerance
+        and abs(video_ms - audio_ms) <= tolerance
+    )
+    add(
+        "stream_duration_sync",
+        streams_synced,
+        f"Video stream {video_ms} ms; audio stream {audio_ms} ms; expected {expected_duration_ms} ms (tolerance {tolerance} ms)."
+        if streams_synced
+        else f"Video stream {video_ms} ms and audio stream {audio_ms} ms must both match {expected_duration_ms} ms within {tolerance} ms.",
+    )
 
     subtitle_ok, subtitle_message = _subtitle_check(subtitle_path, duration_ms)
     add("subtitle_track", subtitle_ok, subtitle_message)

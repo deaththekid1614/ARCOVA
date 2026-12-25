@@ -506,7 +506,7 @@ def _render_frame(
     card_width = (width - 2 * (margin + 40) - gap * (columns - 1)) // columns
     card_height = (
         min(292, max(252, bottom - top - 34)) if layout == "timeline"
-        else 142 if layout == "left_to_right"
+        else min(250, max(190, bottom - top - 34)) if layout == "left_to_right"
         else max(82, min(292, (bottom - top - gap * (rows - 1)) // rows))
     )
     if layout_count == 1 and layout not in {"radial", "timeline"}:
@@ -516,8 +516,10 @@ def _render_frame(
     boxes: list[tuple[int, int, int, int]] = []
     if layout == "radial" and layout_count:
         center_x, center_y = width // 2, (top + bottom) // 2
-        radial_x, radial_y = width * 0.27, (bottom - top) * 0.34
-        radial_width, radial_height = min(300, width // 4), 108
+        radial_width = min(250, width // 5)
+        radial_height = min(110, max(90, (bottom - top) // 3))
+        radial_x = max(0, width // 2 - margin - 40 - radial_width // 2)
+        radial_y = max(0, (bottom - top - radial_height) // 2 + 20)
         boxes.append((center_x - radial_width // 2, center_y - radial_height // 2,
                       center_x + radial_width // 2, center_y + radial_height // 2))
         for idx in range(1, layout_count):
@@ -559,7 +561,11 @@ def _render_frame(
         for target in visible_boxes[1:]:
             destination = ((target[0] + target[2]) // 2, (target[1] + target[3]) // 2)
             draw.line((*origin, *destination), fill=accent_a, width=4)
-    if spec.visual_type.value in {"diagram", "flowchart"} and layout != "timeline" and len(visible_boxes) > 1:
+    if (
+        spec.visual_type.value in {"diagram", "flowchart"}
+        and layout not in {"timeline", "radial"}
+        and len(visible_boxes) > 1
+    ):
         for first, second in itertools.pairwise(visible_boxes):
             x1, y1 = (first[0] + first[2]) / 2, (first[1] + first[3]) / 2
             x2, y2 = (second[0] + second[2]) / 2, (second[1] + second[3]) / 2
@@ -620,7 +626,14 @@ def _render_frame(
                 show_explanation=show_explanation,
             )
             continue
-        if spec.visual_type.value == "flowchart" and layout_count > 1:
+        flow_heading = content.split("|", 1)[0].strip()
+        flowchart_diamond = (
+            spec.visual_type.value == "flowchart"
+            and layout_count > 1
+            and len(flow_heading) <= 13
+            and len(content) <= 42
+        )
+        if flowchart_diamond:
             center_x = (box[0] + box[2]) // 2
             center_y = (box[1] + box[3]) // 2
             draw.polygon(
@@ -628,6 +641,8 @@ def _render_frame(
                 fill=card_fill,
                 outline=accent,
             )
+        elif spec.visual_type.value == "flowchart" and layout_count > 1:
+            draw.rounded_rectangle(box, radius=24, fill=card_fill, outline=accent, width=3)
         elif layout == "radial":
             draw.ellipse(box, fill=card_fill, outline=accent, width=3)
         elif spec.visual_type.value == "comparison":
@@ -833,7 +848,7 @@ def render_scene_visual(
                 "height": height,
                 "fps": fps,
                 "renderer": engine,
-                "renderer_version": "storyboard-2d-v12-fixed-slots-content",
+                "renderer_version": "storyboard-2d-v20-continuous-no-blink",
             },
             ensure_ascii=False,
             sort_keys=True,
@@ -865,7 +880,15 @@ def render_scene_visual(
     if not ffmpeg:
         raise VisualEngineError("ffmpeg is required to render scene visuals.")
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    frame_count = max(3, min(6, len(beats) * 2))
+    reveal_counts = [1 for _ in beats]
+    reveal_budget = max(0, 6 - len(beats))
+    for beat_index, (beat_spec, *_rest) in enumerate(beats):
+        if reveal_budget <= 0:
+            break
+        if len(beat_spec.elements) != 2:
+            reveal_counts[beat_index] = 2
+            reveal_budget -= 1
+    frame_count = max(3, min(6, sum(reveal_counts)))
     frame_paths = [
         output_path.with_name(f".{scene_id}.frame_{index:02d}.png")
         for index in range(frame_count)
@@ -878,19 +901,17 @@ def render_scene_visual(
         # Render two reveal states for each beat, giving each concept a
         # visible entrance and a held explanatory view.
         frame_specs: list[tuple[VisualSpecification, int, int, int, int, str]] = []
-        extra_reveals = max(0, frame_count - len(beats))
         for beat_index, ((beat_spec, _weight, _action, transition), _beat_ms) in enumerate(zip(beats, beat_durations)):
-            count = 2 if beat_index < extra_reveals else 1
+            count = reveal_counts[beat_index]
             for reveal_index in range(count):
                 frame_specs.append((
                     beat_spec,
-                    len(beat_spec.elements) if reveal_index == count - 1 else max(1, len(beat_spec.elements) // 2),
+                    len(beat_spec.elements),
                     beat_index,
                     len(beats),
                     reveal_index,
                     "crossfade" if reveal_index else transition,
                 ))
-        reveal_counts = [2 if index < extra_reveals else 1 for index in range(len(beats))]
         for index, (frame_path, frame_data) in enumerate(zip(frame_paths, frame_specs)):
             beat_spec, visible, beat_index, beat_total, _reveal_index, _transition = frame_data
             _render_frame(
@@ -918,41 +939,18 @@ def render_scene_visual(
                 "-i", str(frame_path),
             ])
         filters = [
-            f"[{index}:v]settb=AVTB,setpts=PTS-STARTPTS,fps={fps},"
-            f"format=yuv420p[frame{index}]"
+            f"[{index}:v]settb=AVTB,setpts=PTS-STARTPTS,fps={fps},format=yuv420p[frame{index}]"
             for index in range(len(frame_paths))
         ]
-        current_label = "frame0"
-        elapsed_seconds = frame_durations[0]
-        transition_names = {
-            # A wipe keeps labels crisp at the transition boundary; a true
-            # alpha dissolve doubles both sets of text for several frames.
-            "crossfade": "wipeleft",
-            "slide": "smoothleft",
-            "transform": "dissolve",
-        }
-        for index in range(1, len(frame_paths)):
-            transition = frame_specs[index][5]
-            output_label = f"joined{index}"
-            if transition == "cut":
-                filters.append(
-                    f"[{current_label}][frame{index}]concat=n=2:v=1:a=0[{output_label}]"
-                )
-            else:
-                fade_seconds = min(0.35, frame_durations[index - 1], frame_durations[index])
-                held_label = f"held{index}"
-                xfade_name = transition_names.get(transition, "fade")
-                filters.append(
-                    f"[{current_label}]tpad=stop_mode=clone:"
-                    f"stop_duration={fade_seconds:.6f}[{held_label}]"
-                )
-                filters.append(
-                    f"[{held_label}][frame{index}]xfade=transition={xfade_name}:"
-                    f"duration={fade_seconds:.6f}:offset={elapsed_seconds:.6f}[{output_label}]"
-                )
-            current_label = output_label
-            elapsed_seconds += frame_durations[index]
-        filter_graph = ";".join([*filters, f"[{current_label}]format=yuv420p[outv]"])
+        inputs = "".join(f"[frame{index}]" for index in range(len(frame_paths)))
+        filters.append(f"{inputs}concat=n={len(frame_paths)}:v=1:a=0[sequence]")
+        filters.append(
+            f"[sequence]zoompan=z='min(zoom+0.00012,1.018)':"
+            f"x='iw/2-(iw/zoom/2)+5*sin(on/45)':"
+            f"y='ih/2-(ih/zoom/2)+3*cos(on/60)':"
+            f"d=1:s={width}x{height}:fps={fps},format=yuv420p[outv]"
+        )
+        filter_graph = ";".join(filters)
         command.extend([
             "-filter_complex", filter_graph,
             "-map", "[outv]",
@@ -989,7 +987,7 @@ def render_scene_visual(
             width=probe["width"],
             height=probe["height"],
             duration_ms=probe["duration_ms"],
-            renderer="pillow-ffmpeg-storyboard-fluid-v2",
+                renderer="pillow-ffmpeg-storyboard-fluid-v2",
             checksum_sha256=checksum,
             cached=False,
         )

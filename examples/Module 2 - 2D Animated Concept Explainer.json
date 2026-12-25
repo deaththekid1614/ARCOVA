@@ -735,7 +735,12 @@
       {
         "code": "video_duration",
         "passed": true,
-        "message": "Output duration 208145 ms; expected 208145 ms (tolerance 4163 ms)."
+        "message": "Output duration 207925 ms; expected 207925 ms (tolerance 250 ms)."
+      },
+      {
+        "code": "stream_duration_sync",
+        "passed": true,
+        "message": "Video stream 207875 ms; audio stream 207925 ms; expected 207925 ms (tolerance 250 ms)."
       },
       {
         "code": "subtitle_track",
@@ -743,12 +748,15 @@
         "message": "56 subtitle cue(s) fit the lesson duration."
       }
     ],
-    "duration_ms": 208145,
+    "duration_ms": 207925,
     "width": 1280,
     "height": 720
   },
-  "transition_style": "fixed-slot staged reveals, wipe/slide between beats, 450ms fade between scenes",
-  "duration_ms": 208145,
+  "transition_style": "full-page layouts with clean cuts between explanatory states; continuous slow camera drift across each scene; scene concat without blank fades or crossfades; radial diagrams use one connector pass; long flowchart labels use rounded boxes",
+  "duration_ms": 207925,
   "alignment_cleanup": "Centered and wrapped labels; readable source terms; corrected glyphs; compact single-concept compositions.",
-  "presentation_content": "Each concept node carries a student-facing label and concise explanation."
+  "presentation_content": "Each concept node carries a student-facing label and concise explanation.",
+  "renderer_version": "storyboard-2d-v20-continuous-no-blink",
+  "audio_timing_authority": "per-scene Kokoro WAV duration; video stream and subtitle offsets follow the same summed scene durations",
+  "visual_planner_status": "source-grounded visual refresh; provider rate-limited"
 }

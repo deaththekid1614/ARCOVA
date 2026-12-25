@@ -29,197 +29,197 @@ and process structured, semi-structured, and unstructured data at
 scale.
 
 8
-00:00:24.582 --> 00:00:27.262
+00:00:24.560 --> 00:00:27.240
 Data processing has evolved from simple file systems
 
 9
-00:00:27.262 --> 00:00:32.342
+00:00:27.240 --> 00:00:32.320
 to modern AI-driven analytics platforms. Each stage, file
 
 10
-00:00:32.342 --> 00:00:37.382
+00:00:32.320 --> 00:00:37.360
 processing, DBMS, data warehouses, distributed computing, big data
 
 11
-00:00:37.382 --> 00:00:41.542
+00:00:37.360 --> 00:00:41.520
 platforms, and AI analytics, addressed growing data volume
 
 12
-00:00:41.542 --> 00:00:45.862
+00:00:41.520 --> 00:00:45.840
 and complexity, culminating in scalable, fault-tolerant systems like
 
 13
-00:00:45.862 --> 00:00:48.672
+00:00:45.840 --> 00:00:48.650
 Hadoop that support real-time insights.
 
 14
-00:00:48.994 --> 00:00:51.374
+00:00:48.950 --> 00:00:51.330
 Hadoop is an open source framework that provides
 
 15
-00:00:51.374 --> 00:00:55.554
+00:00:51.330 --> 00:00:55.510
 distributed storage via HDFS and parallel processing through
 
 16
-00:00:55.554 --> 00:00:59.974
+00:00:55.510 --> 00:00:59.930
 MapReduce, coordinated by YARN. Its architecture includes a
 
 17
-00:00:59.974 --> 00:01:02.614
+00:00:59.930 --> 00:01:02.570
 name node for metadata, data nodes for block
 
 18
-00:01:02.614 --> 00:01:05.794
+00:01:02.570 --> 00:01:05.750
 storage, and a resource manager that allocates containers
 
 19
-00:01:05.794 --> 00:01:09.769
+00:01:05.750 --> 00:01:09.725
 to jobs, ensuring scalability and reliability.
 
 20
-00:01:10.131 --> 00:01:13.571
+00:01:10.065 --> 00:01:13.505
 MapReduce processes data in three phases. The map
 
 21
-00:01:13.571 --> 00:01:16.771
+00:01:13.505 --> 00:01:16.705
 phase converts input records into key value pairs,
 
 22
-00:01:16.771 --> 00:01:20.051
+00:01:16.705 --> 00:01:19.985
 the shuffle and sort phase groups identical keys,
 
 23
-00:01:20.051 --> 00:01:22.951
+00:01:19.985 --> 00:01:22.885
 and the reduce phase aggregates values to produce
 
 24
-00:01:22.951 --> 00:01:26.651
+00:01:22.885 --> 00:01:26.585
 final results. A classic example is counting word
 
 25
-00:01:26.651 --> 00:01:29.316
+00:01:26.585 --> 00:01:29.250
 frequencies in a large text corpus.
 
 26
-00:01:29.678 --> 00:01:32.398
+00:01:29.590 --> 00:01:32.310
 Beyond Core Hadoop, tools like Hive and Pig
 
 27
-00:01:32.398 --> 00:01:36.338
+00:01:32.310 --> 00:01:36.250
 simplify data analysis. Hive offers a SQL like
 
 28
-00:01:36.338 --> 00:01:40.398
+00:01:36.250 --> 00:01:40.310
 HiveQL for analysts, translating queries into MapReduce jobs,
 
 29
-00:01:40.398 --> 00:01:43.418
+00:01:40.310 --> 00:01:43.330
 while Pig uses a procedural PigLatin script for
 
 30
-00:01:43.418 --> 00:01:48.138
+00:01:43.330 --> 00:01:48.050
 developers, reducing code complexity. Both sit atop HDFS
 
 31
-00:01:48.138 --> 00:01:50.713
+00:01:48.050 --> 00:01:50.625
 and share the same processing engine.
 
 32
-00:01:51.095 --> 00:01:55.175
+00:01:50.985 --> 00:01:55.065
 HBase provides a NoSQL, column-oriented database built on
 
 33
-00:01:55.175 --> 00:01:59.415
+00:01:55.065 --> 00:01:59.305
 HDFS for real-time read-write access. Data is organized
 
 34
-00:01:59.415 --> 00:02:04.075
+00:01:59.305 --> 00:02:03.965
 into tables, rows, column families, and timestamps, making
 
 35
-00:02:04.075 --> 00:02:06.915
+00:02:03.965 --> 00:02:06.805
 it ideal for sparse datasets, and use cases
 
 36
-00:02:06.915 --> 00:02:11.635
+00:02:06.805 --> 00:02:11.525
 such as recommendation engines that require low-latency operations.
 
 37
-00:02:11.957 --> 00:02:16.497
+00:02:11.825 --> 00:02:16.365
 In summary, the Hadoop ecosystem, comprising HDFS, Yarn,
 
 38
-00:02:16.497 --> 00:02:20.297
+00:02:16.365 --> 00:02:20.165
 MapReduce, Hive, Pig, and HBase, offers a comprehensive
 
 39
-00:02:20.297 --> 00:02:24.717
+00:02:20.165 --> 00:02:24.585
 platform for storing, processing, and analyzing massive datasets.
 
 40
-00:02:25.257 --> 00:02:29.577
+00:02:25.125 --> 00:02:29.445
 Understanding each component's role enables building scalable, fault-tolerant
 
 41
-00:02:29.577 --> 00:02:33.507
+00:02:29.445 --> 00:02:33.375
 pipelines that turn raw data into actionable insights.
 
 42
-00:02:33.829 --> 00:02:37.309
+00:02:33.675 --> 00:02:37.155
 Distributed computing lets many computers work together, splitting
 
 43
-00:02:37.309 --> 00:02:41.289
+00:02:37.155 --> 00:02:41.135
 tasks for faster processing. A master node coordinates
 
 44
-00:02:41.289 --> 00:02:45.589
+00:02:41.135 --> 00:02:45.435
 worker nodes, sharing resources and storage. This architecture
 
 45
-00:02:45.589 --> 00:02:49.249
+00:02:45.435 --> 00:02:49.095
 scales by adding machines, offers fault tolerance, and
 
 46
-00:02:49.249 --> 00:02:52.229
+00:02:49.095 --> 00:02:52.075
 reduces costs using commodity hardware.
 
 47
-00:02:52.511 --> 00:02:56.471
+00:02:52.335 --> 00:02:56.295
 The Hadoop ecosystem bundles tools like HDFS, Yarn,
 
 48
-00:02:56.471 --> 00:03:00.911
+00:02:56.295 --> 00:03:00.735
 MapReduce, Hive, Pig, and more. It provides open-source,
 
 49
-00:03:00.911 --> 00:03:05.871
+00:03:00.735 --> 00:03:05.695
 fault-tolerant processing of massive datasets, cost-effective storage, flexible
 
 50
-00:03:05.871 --> 00:03:08.871
+00:03:05.695 --> 00:03:08.695
 formats, and high scalability for diverse big data
 
 51
-00:03:08.871 --> 00:03:10.101
+00:03:08.695 --> 00:03:09.925
 workloads.
 
 52
-00:03:10.503 --> 00:03:13.603
+00:03:10.305 --> 00:03:13.405
 HDFS stores files as blocks spread across data
 
 53
-00:03:13.603 --> 00:03:17.443
+00:03:13.405 --> 00:03:17.245
 nodes, keeping multiple replicas of each block. This
 
 54
-00:03:17.443 --> 00:03:21.463
+00:03:17.245 --> 00:03:21.265
 replication ensures data remains available and recoverable even
 
 55
-00:03:21.463 --> 00:03:25.223
+00:03:21.265 --> 00:03:25.025
 if individual nodes fail, delivering high availability and
 
 56
-00:03:25.223 --> 00:03:28.123
+00:03:25.025 --> 00:03:27.925
 fault tolerance for continuous operation.
