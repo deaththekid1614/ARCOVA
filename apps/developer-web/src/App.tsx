@@ -11,6 +11,7 @@ import {
   DeveloperLessonItem,
   DeveloperQuestionItem,
   DeveloperSceneItem,
+  deleteGenerationJob,
   enrollStudent,
   fetchAuditLogs,
   fetchMe,
@@ -471,6 +472,31 @@ export default function App() {
       await refreshCourses(true);
     } catch (err) {
       showToast("error", err instanceof Error ? err.message : "Job action failed");
+    } finally {
+      setBusyKey(null);
+    }
+  }
+
+  async function handleDeleteJob() {
+    const job = selectedJob?.job;
+    if (!job) return;
+    const source = sources.find((item) => item.id === job.source_document_id);
+    const label = source?.module_title || source?.original_filename || `Job ${job.id.slice(0, 8)}`;
+    const confirmed = window.confirm(
+      `Delete the generation job for '${label}'? Its pipeline events and attempt history will be removed. The uploaded source and any course content will remain.`
+    );
+    if (!confirmed) return;
+
+    setBusyKey(`delete-job-${job.id}`);
+    try {
+      const result = await deleteGenerationJob(job.id);
+      setSelectedJob(null);
+      setSelectedJobId(null);
+      localStorage.removeItem(LS_JOB);
+      await Promise.all([refreshJobs(true), refreshSources(true), refreshCourses(true)]);
+      showToast("ok", result.message);
+    } catch (err) {
+      showToast("error", err instanceof Error ? err.message : "Job deletion failed");
     } finally {
       setBusyKey(null);
     }
@@ -1064,6 +1090,27 @@ export default function App() {
                           Open in Studio →
                         </button>
                       )}
+                      <button
+                        className="btn btn-danger btn-sm"
+                        disabled={
+                          busyKey === `delete-job-${selectedJob.job.id}` ||
+                          (ACTIVE_JOB_STATUSES.includes(selectedJob.job.status) &&
+                            !("received uploaded validating".split(" ").includes(selectedJob.job.status) &&
+                              selectedJob.job.attempt_count === 0 &&
+                              !selectedJob.job.started_at))
+                        }
+                        title={
+                          ACTIVE_JOB_STATUSES.includes(selectedJob.job.status) &&
+                          !("received uploaded validating".split(" ").includes(selectedJob.job.status) &&
+                            selectedJob.job.attempt_count === 0 &&
+                            !selectedJob.job.started_at)
+                            ? "Wait for active generation to finish before deleting."
+                            : "Delete this job and its pipeline history."
+                        }
+                        onClick={handleDeleteJob}
+                      >
+                        {busyKey === `delete-job-${selectedJob.job.id}` ? "Deleting..." : "Delete Job"}
+                      </button>
                     </div>
                   </div>
 

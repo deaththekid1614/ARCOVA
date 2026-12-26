@@ -19,6 +19,7 @@ from pydantic import ValidationError
 from app.config import settings
 from app.services.lesson_plan_schema import (
     VisualElement,
+    VisualPosition,
     VisualSpecification,
     VisualType,
 )
@@ -337,6 +338,85 @@ def _draw_code_panel(
         for part in wrapped[:2]:
             draw.text((code_x, line_y), part, font=code_font, fill=color)
             line_y += max(20, code_font.getbbox("Ag")[3] - code_font.getbbox("Ag")[1]) + 2
+
+
+_CODE_STATEMENT_START = re.compile(
+    r"(?<![A-Za-z0-9_])(?:"
+    r"from\s+[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*\s+import\s+|"
+    r"import\s+[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|"
+    r"(?:[A-Za-z_]\w*(?:\[[^\]]+\])?)(?:\s*,\s*[A-Za-z_]\w*)*\s*=\s*(?=[A-Za-z_(\[])|"
+    r"(?:def|class|return|for|if|while)\s+|"
+    r"(?:model|tokenizer|optimizer|dataset|history)\.[A-Za-z_]\w*\s*\("
+    r")"
+)
+_CODE_SIGNAL = re.compile(
+    r"\b(?:Input|Embedding|LSTM|Dense|Attention|Tokenizer|pad_sequences|"
+    r"Model|model\.fit|model\.compile|model\.predict|return_sequences)\b"
+)
+
+
+def _code_lines_from_visual(spec: VisualSpecification) -> list[str]:
+    """Recover compact source statements from a prose-shaped code scene."""
+    if spec.visual_type == VisualType.CODE_EXAMPLE:
+        return [element.content.strip() for element in spec.elements[:8] if element.content.strip()]
+
+    source = " ".join(
+        element.content.strip()
+        for element in spec.elements
+        if element.content.strip()
+    )
+    if not source:
+        source = " ".join(part.strip() for part in (spec.title or "", spec.description) if part.strip())
+    matches = list(_CODE_STATEMENT_START.finditer(source))
+    assignment_count = len(re.findall(
+        r"(?<![A-Za-z0-9_])[A-Za-z_]\w*(?:\[[^\]]+\])?\s*=\s*(?=[A-Za-z_(\[])",
+        source,
+    ))
+    signal_count = len(_CODE_SIGNAL.findall(source))
+    if not matches or not (signal_count >= 2 or assignment_count >= 2):
+        return []
+
+    starts: list[int] = []
+    depth = 0
+    cursor = 0
+    for match in matches:
+        for char in source[cursor:match.start()]:
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth = max(0, depth - 1)
+        if depth == 0 and (not starts or match.start() - starts[-1] > 12):
+            starts.append(match.start())
+        cursor = match.start()
+    lines: list[str] = []
+    for index, start in enumerate(starts[:8]):
+        end = starts[index + 1] if index + 1 < len(starts) else len(source)
+        line = source[start:end].strip(" \t,;.")
+        line = re.sub(r"\s+#\s*Step\s+\d+\s*:[^#]*$", "", line, flags=re.IGNORECASE)
+        line = re.sub(r"\s+#\s*Step\s+\d+\s*:[^#]*", "", line, flags=re.IGNORECASE)
+        line = " ".join(line.split())
+        if line and len(line) <= 300:
+            lines.append(line)
+    return lines
+
+
+def _code_scene_title(title: str | None, lines: list[str]) -> str:
+    value = (title or "").strip()
+    step_title = re.search(
+        r"#\s*Step\s*\d+\s*:\s*(.*?)(?=\s+[A-Za-z_]\w*(?:\[[^\]]+\])?\s*=|$)",
+        value,
+        flags=re.IGNORECASE,
+    )
+    if step_title and step_title.group(1).strip():
+        return textwrap.shorten(" ".join(step_title.group(1).split()), width=76, placeholder="…")
+    if value:
+        value = re.sub(r"^.*?#\s*Step\s*\d+\s*:\s*", "", value, flags=re.IGNORECASE)
+        for line in lines:
+            value = value.replace(line, " ")
+        value = " ".join(value.split()).strip(" +#:-")
+        if value:
+            return textwrap.shorten(value, width=76, placeholder="…")
+    return "Code walkthrough"
 
 
 def _resolve_palette(
@@ -835,6 +915,53 @@ def render_scene_visual(
     except (ValidationError, TypeError) as exc:
         raise VisualEngineError("Visual specification failed schema validation.") from exc
 
+    code_lines = _code_lines_from_visual(spec)
+    if code_lines:
+        if style_id in {None, "clean_educational"} and palette is None:
+            style_id = "technical_blue"
+        code_title = _code_scene_title(spec.title, code_lines)
+        spec = VisualSpecification(
+            visual_type=VisualType.CODE_EXAMPLE,
+            title=code_title,
+            description="Follow each statement to see how the model is built.",
+            elements=[
+                VisualElement(
+                    element_type=VisualType.TEXT,
+                    content=line,
+                    position=VisualPosition.CENTER,
+                    emphasis=index == len(code_lines) - 1,
+                )
+                for index, line in enumerate(code_lines)
+            ],
+            layout="code_walkthrough",
+        )
+        timeline: list[dict[str, Any]] = []
+        for end in range(2, len(code_lines) + 1, 2):
+            visible_lines = code_lines[:end]
+            timeline.append({
+                "narration_span": " ".join(visible_lines),
+                "title": code_title,
+                "focus": "The next statements extend the model.",
+                "visual_type": VisualType.CODE_EXAMPLE.value,
+                "layout": "code_walkthrough",
+                "elements": visible_lines,
+                "action": "reveal",
+                "transition": "crossfade",
+            })
+        if len(code_lines) % 2:
+            visible_lines = code_lines
+            timeline.append({
+                "narration_span": " ".join(visible_lines[-1:]),
+                "title": code_title,
+                "focus": "The final statement completes this step.",
+                "visual_type": VisualType.CODE_EXAMPLE.value,
+                "layout": "code_walkthrough",
+                "elements": visible_lines,
+                "action": "highlight",
+                "transition": "crossfade",
+            })
+        visual_timeline = timeline
+
     # The timeline is data only. Each beat is converted to the renderer's
     # existing allowlisted schema before it can affect a frame.
     _resolve_palette(style_id, palette)
@@ -928,7 +1055,7 @@ def render_scene_visual(
                 "height": height,
                 "fps": fps,
                 "renderer": engine,
-                "renderer_version": "storyboard-2d-v22-compact-code-panels",
+                "renderer_version": "storyboard-2d-v23-auto-code-walkthrough",
             },
             ensure_ascii=False,
             sort_keys=True,
@@ -968,7 +1095,10 @@ def render_scene_visual(
         if len(beat_spec.elements) != 2:
             reveal_counts[beat_index] = 2
             reveal_budget -= 1
-    frame_count = max(3, min(6, sum(reveal_counts)))
+    # Keep the input frame list and FFmpeg filter graph the same length. A
+    # one-beat code example may need only one frame; padding this to three
+    # created missing-input references and an FFmpeg graph error.
+    frame_count = max(1, min(6, sum(reveal_counts)))
     frame_paths = [
         output_path.with_name(f".{scene_id}.frame_{index:02d}.png")
         for index in range(frame_count)

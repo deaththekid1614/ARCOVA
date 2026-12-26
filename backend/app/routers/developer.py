@@ -16,7 +16,7 @@ from fastapi import (
     UploadFile,
     status,
 )
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
@@ -196,6 +196,51 @@ def _get_course_or_404(db: Session, course_id: uuid.UUID) -> Course:
             status_code=status.HTTP_404_NOT_FOUND, detail="Course not found"
         )
     return course
+
+
+def _queue_job_for_generation(
+    db: Session,
+    job: GenerationJob,
+    *,
+    actor_id: uuid.UUID,
+) -> bool:
+    """Persist a visible in-progress state before handing work to a worker."""
+    previous_status = job.status
+    now = utcnow()
+    result = db.execute(
+        update(GenerationJob)
+        .where(
+            GenerationJob.id == job.id,
+            GenerationJob.status.in_({"received", "uploaded"}),
+        )
+        .values(status="validating", current_stage="validating", updated_at=now)
+        .execution_options(synchronize_session=False)
+    )
+    if result.rowcount != 1:
+        db.refresh(job)
+        return False
+
+    db.add(
+        GenerationJobEvent(
+            job_id=job.id,
+            from_status=previous_status,
+            to_status="validating",
+            stage="validating",
+            actor_id=actor_id,
+            message="Generation queued; pipeline starting.",
+            created_at=now,
+        )
+    )
+    record_audit(
+        db,
+        action="generation_job_start",
+        entity_type="generation_job",
+        entity_id=job.id,
+        actor_id=actor_id,
+    )
+    db.commit()
+    db.refresh(job)
+    return True
 
 
 def _get_job_or_404(db: Session, job_id: uuid.UUID) -> GenerationJob:
@@ -565,6 +610,14 @@ async def upload_source_module(
     job_id_val: uuid.UUID | None = None
     if start_job:
         job = create_generation_job(db, source_document=source, actor_id=current_user.id)
+        transition_job_status(
+            db,
+            job,
+            "validating",
+            stage="validating",
+            actor_id=current_user.id,
+            message="Generation queued; pipeline starting.",
+        )
         job_id_val = job.id
 
     record_audit(
@@ -596,12 +649,16 @@ async def upload_source_module(
             source = db.get(SourceDocument, source_id)
             if job is not None:
                 db.refresh(job)
-                message = f"Source uploaded and processed. Job status: {job.status}."
+                message = (
+                    f"Generation finished with status: {job.status}."
+                    if job.status not in ACTIVE_JOB_STATUSES
+                    else "Generation is still running. This page will update automatically."
+                )
             if source is not None:
                 db.refresh(source)
         else:
             _dispatch_job(background_tasks, job_id_val, current_user.id)
-            message = "Source uploaded and generation job started."
+            message = "Generation started. This page will update as each stage finishes."
             db.refresh(source)
             db.refresh(job)
     else:
@@ -794,6 +851,64 @@ def get_generation_job(
     )
 
 
+@router.delete("/jobs/{job_id}", response_model=dict[str, str])
+def delete_generation_job(
+    job_id: uuid.UUID,
+    current_user: User = Depends(require_roles(*DEV_ROLES)),
+    db: Session = Depends(get_db),
+) -> dict[str, str]:
+    job = db.scalar(
+        select(GenerationJob)
+        .where(GenerationJob.id == job_id)
+        .with_for_update(skip_locked=True)
+    )
+    if job is None:
+        exists = db.scalar(
+            select(GenerationJob.id).where(GenerationJob.id == job_id)
+        )
+        if exists is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Generation job not found.",
+            )
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="This job is currently being processed. Wait for it to finish before deleting it.",
+        )
+
+    unclaimed = (
+        job.status in {"received", "uploaded", "validating"}
+        and job.attempt_count == 0
+        and job.started_at is None
+    )
+    if job.status in ACTIVE_JOB_STATUSES and not unclaimed:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="This job is currently generating. Wait for it to finish before deleting it.",
+        )
+
+    deleted_status = job.status
+    record_audit(
+        db,
+        action="generation_job_deleted",
+        entity_type="generation_job",
+        entity_id=job.id,
+        actor_id=current_user.id,
+        metadata={
+            "status": deleted_status,
+            "course_id": str(job.course_id) if job.course_id else None,
+            "source_document_id": str(job.source_document_id),
+        },
+    )
+    db.delete(job)
+    db.commit()
+    return {
+        "message": (
+            "Job and its pipeline history were deleted. The uploaded source and any course content remain."
+        )
+    }
+
+
 @router.post("/jobs/{job_id}/start", response_model=StartJobResponse)
 async def start_generation_job(
     job_id: uuid.UUID,
@@ -805,24 +920,29 @@ async def start_generation_job(
     if job.status in {"failed", "needs_regeneration", "rejected"}:
         retry_generation_job(db, job, actor_id=current_user.id)
         db.refresh(job)
+    elif job.status == "awaiting_review" and job.course_id:
+        return StartJobResponse(job=_job_summary(job), message="Job is already awaiting review.")
     elif job.status not in {"received", "uploaded"}:
-        if job.status == "awaiting_review" and job.course_id:
+        if job.status in ACTIVE_JOB_STATUSES:
             return StartJobResponse(
-                job=_job_summary(job), message="Job is already awaiting review."
+                job=_job_summary(job),
+                message="Generation is already in progress. This page will update automatically.",
             )
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail=f"Job cannot be started from status '{job.status}'",
         )
 
-    record_audit(
-        db,
-        action="generation_job_start",
-        entity_type="generation_job",
-        entity_id=job.id,
-        actor_id=current_user.id,
-    )
-    db.commit()
+    if not _queue_job_for_generation(db, job, actor_id=current_user.id):
+        if job.status in ACTIVE_JOB_STATUSES:
+            return StartJobResponse(
+                job=_job_summary(job),
+                message="Generation is already in progress. This page will update automatically.",
+            )
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Job cannot be started from status '{job.status}'",
+        )
 
     if settings.USE_CELERY_WORKER:
         _dispatch_job(background_tasks, job.id, current_user.id)
@@ -836,11 +956,18 @@ async def start_generation_job(
             db.refresh(job)
             return StartJobResponse(
                 job=_job_summary(job),
-                message=f"Job finished with status: {job.status}.",
+                message=(
+                    f"Generation finished with status: {job.status}."
+                    if job.status not in ACTIVE_JOB_STATUSES
+                    else "Generation is still running. This page will update automatically."
+                ),
             )
 
     _dispatch_job(background_tasks, job.id, current_user.id)
-    return StartJobResponse(job=_job_summary(job), message="Generation job dispatched.")
+    return StartJobResponse(
+        job=_job_summary(job),
+        message="Generation started. This page will update as each stage finishes.",
+    )
 
 
 @router.post("/jobs/{job_id}/retry", response_model=StartJobResponse)
@@ -858,6 +985,12 @@ async def retry_job_endpoint(
             status_code=status.HTTP_409_CONFLICT, detail=str(exc)
         ) from exc
 
+    if not _queue_job_for_generation(db, job, actor_id=current_user.id):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Job cannot be retried from status '{job.status}'",
+        )
+
     if settings.USE_CELERY_WORKER:
         _dispatch_job(background_tasks, job.id, current_user.id)
         return StartJobResponse(job=_job_summary(job), message="Retry queued via Celery.")
@@ -870,11 +1003,18 @@ async def retry_job_endpoint(
             db.refresh(job)
             return StartJobResponse(
                 job=_job_summary(job),
-                message=f"Retry finished with status: {job.status}.",
+                message=(
+                    f"Retry finished with status: {job.status}."
+                    if job.status not in ACTIVE_JOB_STATUSES
+                    else "Retry is still running. This page will update automatically."
+                ),
             )
 
     _dispatch_job(background_tasks, job.id, current_user.id)
-    return StartJobResponse(job=_job_summary(job), message="Retry dispatched.")
+    return StartJobResponse(
+        job=_job_summary(job),
+        message="Retry started. This page will update as each stage finishes.",
+    )
 
 
 # ---------------------------------------------------------------------------

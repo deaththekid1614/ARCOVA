@@ -444,6 +444,10 @@ export async function getJobDetail(jobId: string): Promise<GenerationJobDetail> 
   return request<GenerationJobDetail>(`/developer/jobs/${jobId}`);
 }
 
+export async function deleteGenerationJob(jobId: string): Promise<{ message: string }> {
+  return request<{ message: string }>(`/developer/jobs/${jobId}`, { method: "DELETE" });
+}
+
 export async function startJob(jobId: string): Promise<StartJobResponse> {
   return request<StartJobResponse>(`/developer/jobs/${jobId}/start`, { method: "POST" });
 }

@@ -80,7 +80,9 @@ class Settings(BaseSettings):
     ASSEMBLY_SYNC_POLICY: str = "extend_visual_never_truncate_narration"
 
     # Stage 4/5 persistence & reliability
-    SYNC_GENERATION: bool = True
+    # Return the operator response promptly and continue generation in the
+    # configured background path so the portal can keep polling job state.
+    SYNC_GENERATION: bool = False
     MAIN_INSTITUTION_CODE: str = "ARCOVA-MAIN"
     MAIN_INSTITUTION_NAME: str = "ARCOVA Academy"
 
