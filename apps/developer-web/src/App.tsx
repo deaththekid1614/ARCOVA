@@ -53,16 +53,26 @@ const LS_COURSE = "arcova_dev_course_v2";
 const LS_JOB = "arcova_dev_job_v2";
 
 const PIPELINE_STEPS = [
-  "uploaded",
-  "validating",
-  "extracting",
-  "planning",
-  "generating_voice_and_visuals",
-  "assembling",
-  "quality_check",
-  "awaiting_review",
-  "published",
+  { key: "uploaded", label: "Upload" },
+  { key: "validating", label: "Validate" },
+  { key: "extracting", label: "Extract" },
+  { key: "planning", label: "Plan lessons" },
+  { key: "generating_voice_and_visuals", label: "Build media" },
+  { key: "assembling", label: "Assemble" },
+  { key: "quality_check", label: "Quality check" },
+  { key: "awaiting_review", label: "Review" },
+  { key: "published", label: "Published" },
 ];
+
+const ACTIVE_JOB_STATUSES = [
+  "received", "uploaded", "validating", "extracting", "planning",
+  "awaiting_generation", "generating_voice_and_visuals", "assembling", "quality_check",
+];
+
+function readableStatus(status: string | null | undefined): string {
+  if (!status) return "Not started";
+  return status.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
 
 function statusPill(status: string): string {
   const s = (status || "").toLowerCase();
@@ -119,6 +129,7 @@ export default function App() {
 
   // Upload & sources
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [selectedFileName, setSelectedFileName] = useState("");
   const [moduleTitle, setModuleTitle] = useState("");
   const [subject, setSubject] = useState("");
   const [language, setLanguage] = useState("en");
@@ -427,6 +438,7 @@ export default function App() {
       showToast("ok", `${res.message}${res.job_id ? ` (job ${res.job_id.slice(0, 8)})` : ""}`);
       setModuleTitle("");
       setSubject("");
+      setSelectedFileName("");
       if (fileInputRef.current) fileInputRef.current.value = "";
       await Promise.all([refreshSources(true), refreshJobs(true), refreshCourses(true)]);
       if (res.job_id) {
@@ -687,15 +699,44 @@ export default function App() {
     );
   }, [auditLogs, auditSearch]);
 
-  const stuckCount = useMemo(
+  const activeJobCount = useMemo(
     () =>
-      jobs.filter((j) =>
-        ["received", "uploaded", "validating", "extracting", "planning", "awaiting_generation", "generating_voice_and_visuals", "assembling", "quality_check"].includes(
-          j.status
-        )
-      ).length,
+      jobs.filter((j) => ACTIVE_JOB_STATUSES.includes(j.status)).length,
     [jobs]
   );
+
+  const reviewQueueCount = useMemo(
+    () => jobs.filter((job) => job.status === "awaiting_review").length,
+    [jobs]
+  );
+  const attentionCount = useMemo(
+    () => jobs.filter((job) => ["failed", "needs_regeneration", "rejected"].includes(job.status)).length,
+    [jobs]
+  );
+
+  const pageCopy: Record<TabKey, { eyebrow: string; title: string; description: string }> = {
+    upload: {
+      eyebrow: "CONTENT WORKSPACE · INTAKE",
+      title: "Create a course from a module",
+      description: "Upload your teaching material. ARCOVA will extract it, build lessons and media, then leave the course ready for your review.",
+    },
+    jobs: {
+      eyebrow: "CONTENT WORKSPACE · GENERATION",
+      title: "Follow each generation job",
+      description: "See what is running, where it is in the pipeline, and whether anything needs attention.",
+    },
+    studio: {
+      eyebrow: "CONTENT WORKSPACE · COURSE STUDIO",
+      title: "Review and prepare courses",
+      description: "Edit lesson content, preview media, manage access and publish approved courses.",
+    },
+    audit: {
+      eyebrow: "CONTENT WORKSPACE · ACTIVITY",
+      title: "Review operator activity",
+      description: "Search the recorded changes made to source documents, jobs and courses.",
+    },
+  };
+  const currentPage = pageCopy[tab];
 
   if (checkingAuth) {
     return (
@@ -713,7 +754,7 @@ export default function App() {
         <div className="main-container">
           <div className="login-wrap">
             <h1>ARCOVA Internal Ops</h1>
-            <p className="login-sub">Operator sign-in with email, password, and 6-digit authenticator code.</p>
+            <p className="login-sub">Sign in with your operator account. Enter an authenticator code if MFA is enabled.</p>
             {loginError && <div className="error-box">{loginError}</div>}
             <form onSubmit={handleLogin}>
               <div className="field">
@@ -772,7 +813,7 @@ export default function App() {
       <header className="topbar">
         <div className="brand">
           <span className="brand-badge">ARCOVA</span>
-          <span>Internal Content Ops</span>
+          <span className="brand-name">Content Studio</span>
         </div>
         <div className="topbar-right">
           <a className="btn btn-ghost btn-sm" href="http://localhost:5173" target="_blank" rel="noreferrer">Student ↗</a>
@@ -784,41 +825,80 @@ export default function App() {
       </header>
 
       <main className="main-container">
-        <nav className="nav-bar">
-          <button className={`nav-item ${tab === "upload" ? "nav-item-active" : ""}`} onClick={() => selectTab("upload")}>
-            Upload & Intake
+        <section className="page-intro">
+          <div>
+            <div className="eyebrow">{currentPage.eyebrow}</div>
+            <h1>{currentPage.title}</h1>
+            <p>{currentPage.description}</p>
+          </div>
+          <div className="workspace-live"><span className="live-dot" /> Workspace connected</div>
+        </section>
+
+        <section className="overview-grid" aria-label="Workspace overview">
+          <button className="overview-card" onClick={() => selectTab("jobs")}>
+            <span className="overview-icon overview-blue">↻</span>
+            <span className="overview-copy"><span className="overview-label">Active jobs</span><strong>{activeJobCount}</strong><small>Running or queued</small></span>
           </button>
-          <button className={`nav-item ${tab === "jobs" ? "nav-item-active" : ""}`} onClick={() => selectTab("jobs")}>
-            Jobs & Pipeline {stuckCount > 0 ? `(${stuckCount})` : ""}
+          <button className="overview-card" onClick={() => selectTab("jobs")}>
+            <span className="overview-icon overview-green">✓</span>
+            <span className="overview-copy"><span className="overview-label">Ready for review</span><strong>{reviewQueueCount}</strong><small>Waiting on your decision</small></span>
           </button>
-          <button className={`nav-item ${tab === "studio" ? "nav-item-active" : ""}`} onClick={() => selectTab("studio")}>
-            Courses & Studio
+          <button className="overview-card" onClick={() => selectTab("jobs")}>
+            <span className="overview-icon overview-orange">!</span>
+            <span className="overview-copy"><span className="overview-label">Needs attention</span><strong>{attentionCount}</strong><small>Failed or needs changes</small></span>
           </button>
-          <button className={`nav-item ${tab === "audit" ? "nav-item-active" : ""}`} onClick={() => selectTab("audit")}>
-            Audit Logs
+          <button className="overview-card" onClick={() => { setCourseFilter("published"); selectTab("studio"); }}>
+            <span className="overview-icon overview-purple">▣</span>
+            <span className="overview-copy"><span className="overview-label">Published courses</span><strong>{courses.filter((course) => course.status === "published").length}</strong><small>Available to assigned learners</small></span>
+          </button>
+        </section>
+
+        <nav className="nav-bar workspace-nav" aria-label="Content workspace">
+          <button className={`nav-item ${tab === "upload" ? "nav-item-active" : ""}`} aria-current={tab === "upload" ? "page" : undefined} onClick={() => selectTab("upload")}>
+            <span className="nav-step">01</span> New module
+          </button>
+          <button className={`nav-item ${tab === "jobs" ? "nav-item-active" : ""}`} aria-current={tab === "jobs" ? "page" : undefined} onClick={() => selectTab("jobs")}>
+            <span className="nav-step">02</span> Generation {activeJobCount > 0 && <span className="nav-count">{activeJobCount}</span>}
+          </button>
+          <button className={`nav-item ${tab === "studio" ? "nav-item-active" : ""}`} aria-current={tab === "studio" ? "page" : undefined} onClick={() => selectTab("studio")}>
+            <span className="nav-step">03</span> Course studio
+          </button>
+          <button className={`nav-item ${tab === "audit" ? "nav-item-active" : ""}`} aria-current={tab === "audit" ? "page" : undefined} onClick={() => selectTab("audit")}>
+            <span className="nav-step">04</span> Activity log
           </button>
         </nav>
 
         {/* UPLOAD & INTAKE */}
         {tab === "upload" && (
-          <div className="split-layout">
-            <div className="panel">
+          <div className="upload-layout">
+            <div className="panel upload-form-panel">
               <div className="panel-header">
-                <h2 className="panel-title">Upload Module</h2>
+                <div>
+                  <span className="section-kicker">STEP 1 · SOURCE</span>
+                  <h2 className="panel-title">Add your teaching material</h2>
+                </div>
+                <span className="required-note">Required fields marked *</span>
               </div>
+              <p className="panel-description">Upload the material you want ARCOVA to explain. You can check the generated lessons before publishing.</p>
               <form onSubmit={handleUpload}>
                 <div className="field">
-                  <label>Source file (PDF / DOCX / PPTX)</label>
-                  <input ref={fileInputRef} type="file" accept=".pdf,.docx,.pptx" required className="file-drop" />
+                  <label>Module file *</label>
+                  <div className="file-picker">
+                    <span className="file-picker-icon">↑</span>
+                    <div className="file-picker-copy"><strong>{selectedFileName || "Choose a file from your computer"}</strong><span>{selectedFileName ? "Selected and ready to upload" : "PDF, DOCX or PPTX · up to 20 MB"}</span></div>
+                    <input ref={fileInputRef} type="file" accept=".pdf,.docx,.pptx" required aria-label="Choose module file" onChange={(event) => setSelectedFileName(event.target.files?.[0]?.name ?? "")} />
+                  </div>
                 </div>
                 <div className="field">
-                  <label>Module title</label>
+                  <label>Module title *</label>
                   <input value={moduleTitle} onChange={(e) => setModuleTitle(e.target.value)} placeholder="e.g. Python Basics Module" required />
                 </div>
-                <div className="upload-grid">
+                <details className="advanced-fields">
+                  <summary>More course details <span>Optional · subject, language, level and teacher</span></summary>
+                  <div className="upload-grid">
                   <div className="field">
                     <label>Subject</label>
-                    <input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Python" />
+                    <input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="e.g. Computer Science" />
                   </div>
                   <div className="field">
                     <label>Language</label>
@@ -832,31 +912,45 @@ export default function App() {
                     <label>Teacher email</label>
                     <input type="email" value={teacherEmail} onChange={(e) => setTeacherEmail(e.target.value)} />
                   </div>
+                  </div>
+                </details>
+                <div className="upload-confirmations">
+                  <label className="checkbox-row">
+                    <input type="checkbox" checked={copyrightConfirmed} onChange={(e) => setCopyrightConfirmed(e.target.checked)} />
+                    <span><strong>I have permission to use this material.</strong><small>Confirm copyright and usage clearance before processing.</small></span>
+                  </label>
+                  <label className="checkbox-row">
+                    <input type="checkbox" checked={startJobImmediately} onChange={(e) => setStartJobImmediately(e.target.checked)} />
+                    <span><strong>Start generation after upload</strong><small>Turn this off to upload now and start from Generation later.</small></span>
+                  </label>
                 </div>
-                <label className="checkbox-row">
-                  <input type="checkbox" checked={copyrightConfirmed} onChange={(e) => setCopyrightConfirmed(e.target.checked)} />
-                  Copyright / permission clearance confirmed
-                </label>
-                <label className="checkbox-row">
-                  <input type="checkbox" checked={startJobImmediately} onChange={(e) => setStartJobImmediately(e.target.checked)} />
-                  Run generation pipeline immediately
-                </label>
-                <button className="btn btn-primary" type="submit" style={{ width: "100%" }} disabled={busyKey === "upload"}>
-                  {busyKey === "upload" ? <><span className="spinner" /> Uploading & processing...</> : "Upload & Generate"}
-                </button>
+                <div className="upload-submit-row">
+                  <span className="muted">Nothing is published automatically.</span>
+                  <button className="btn btn-primary upload-submit" type="submit" disabled={busyKey === "upload"}>
+                    {busyKey === "upload" ? <><span className="spinner" /> Uploading module...</> : startJobImmediately ? "Upload and generate →" : "Upload module →"}
+                  </button>
+                </div>
               </form>
             </div>
 
-            <div className="panel">
+            <aside className="upload-aside">
+              <div className="panel next-steps-panel">
+                <span className="section-kicker">WHAT HAPPENS NEXT</span>
+                <div className="next-step"><span>1</span><div><strong>Read the module</strong><small>Text and page or slide references are extracted.</small></div></div>
+                <div className="next-step"><span>2</span><div><strong>Build lessons and media</strong><small>Concepts become narrated scenes and visuals.</small></div></div>
+                <div className="next-step"><span>3</span><div><strong>Review before publishing</strong><small>Generated content stays a draft until approved.</small></div></div>
+              </div>
+            <div className="panel source-panel">
               <div className="panel-header">
-                <h2 className="panel-title">Uploaded Sources ({filteredSources.length})</h2>
+                <div><span className="section-kicker">LIBRARY</span><h2 className="panel-title">Uploaded sources <span className="count-badge">{filteredSources.length}</span></h2></div>
                 <button className="btn btn-ghost btn-sm" onClick={() => refreshSources()}>Refresh</button>
               </div>
-              <div className="field" style={{ marginBottom: 10 }}>
+              <div className="field source-search">
                 <input
                   value={sourceSearch}
                   onChange={(e) => setSourceSearch(e.target.value)}
-                  placeholder="Filter by filename, title, status..."
+                  placeholder="Search files or module titles..."
+                  aria-label="Search uploaded sources"
                 />
               </div>
               {sourcesLoading ? (
@@ -866,19 +960,20 @@ export default function App() {
               ) : (
                 <div className="list-scroll">
                   {filteredSources.map((s) => (
-                    <div key={s.id} className="list-item" onClick={() => handleInspectSource(s.id)}>
+                    <button type="button" key={s.id} className="list-item source-list-item" onClick={() => handleInspectSource(s.id)}>
                       <div className="list-title">{s.original_filename}</div>
                       <div className="list-meta">
-                        <span className={statusPill(s.status)}>{s.status}</span>
+                        <span className={statusPill(s.status)}>{readableStatus(s.status)}</span>
                         <span>{s.module_title}</span>
                         <span>{s.file_type.toUpperCase()} · {Math.round(s.file_size_bytes / 1024)} KB</span>
-                        <span>{new Date(s.created_at).toLocaleString()}</span>
                       </div>
-                    </div>
+                      <div className="source-date">Added {new Date(s.created_at).toLocaleDateString()}</div>
+                    </button>
                   ))}
                 </div>
               )}
             </div>
+            </aside>
           </div>
         )}
 
@@ -889,9 +984,9 @@ export default function App() {
               <div className="panel-header">
                 <h2 className="panel-title">Jobs ({jobs.length})</h2>
                 <div className="inline-row">
-                  {stuckCount > 0 && (
-                    <button className="btn btn-warn btn-sm" disabled={busyKey === "process-stuck"} onClick={handleProcessStuckJobs}>
-                      {busyKey === "process-stuck" ? "Running..." : `Process stuck (${stuckCount})`}
+                  {activeJobCount > 0 && (
+                    <button className="btn btn-secondary btn-sm" disabled={busyKey === "process-stuck"} onClick={handleProcessStuckJobs} title="Ask the backend to pick up active jobs that may need recovery.">
+                      {busyKey === "process-stuck" ? "Checking jobs..." : `Check active jobs (${activeJobCount})`}
                     </button>
                   )}
                   <button className="btn btn-ghost btn-sm" onClick={() => refreshJobs()}>Refresh</button>
@@ -904,19 +999,23 @@ export default function App() {
               ) : (
                 <div className="list-scroll">
                   {jobs.map((j) => (
-                    <div
+                    <button
+                      type="button"
                       key={j.id}
-                      className={`list-item ${selectedJobId === j.id ? "list-item-active" : ""}`}
+                      className={`list-item job-list-item ${selectedJobId === j.id ? "list-item-active" : ""}`}
                       onClick={() => openJob(j.id)}
                     >
-                      <div className="list-title">Job {j.id.slice(0, 8)}</div>
+                      {(() => {
+                        const source = sources.find((item) => item.id === j.source_document_id);
+                        return <div className="list-title">{source?.module_title || source?.original_filename || `Generation ${j.id.slice(0, 8)}`}</div>;
+                      })()}
                       <div className="list-meta">
-                        <span className={statusPill(j.status)}>{j.status}</span>
-                        <span>stage: {j.current_stage ?? "—"}</span>
-                        <span>try: {j.attempt_count}</span>
-                        <span>{new Date(j.created_at).toLocaleString()}</span>
+                        <span className={statusPill(j.status)}>{readableStatus(j.status)}</span>
+                        <span>{readableStatus(j.current_stage)}</span>
+                        <span>{j.attempt_count} {j.attempt_count === 1 ? "attempt" : "attempts"}</span>
                       </div>
-                    </div>
+                      <div className="source-date">Started {new Date(j.created_at).toLocaleString()}</div>
+                    </button>
                   ))}
                 </div>
               )}
@@ -931,8 +1030,8 @@ export default function App() {
                     <div>
                       <h2 className="panel-title">Job {selectedJob.job.id.slice(0, 8)}</h2>
                       <div className="muted" style={{ fontSize: 12 }}>
-                        Status: <span className={statusPill(selectedJob.job.status)}>{selectedJob.job.status}</span>{" "}
-                        · Stage: {selectedJob.job.current_stage ?? "—"} · Attempts: {selectedJob.job.attempt_count}
+                        Status: <span className={statusPill(selectedJob.job.status)}>{readableStatus(selectedJob.job.status)}</span>{" "}
+                        · Stage: {readableStatus(selectedJob.job.current_stage)} · Attempts: {selectedJob.job.attempt_count}
                       </div>
                     </div>
                     <div className="inline-row">
@@ -972,18 +1071,18 @@ export default function App() {
 
                   {/* Visual timeline */}
                   <div className="timeline">
-                    {PIPELINE_STEPS.map((step) => {
-                      const isFail = ["failed", "rejected", "needs_regeneration"].includes(selectedJob.job.status) && selectedJob.job.current_stage === step;
-                      const isCurrent = selectedJob.job.current_stage === step || selectedJob.job.status === step;
-                      const idx = PIPELINE_STEPS.indexOf(step);
-                      const currentIdx = PIPELINE_STEPS.indexOf(selectedJob.job.status);
-                      const isDone = currentIdx > idx || selectedJob.job.status === "awaiting_review" && idx < PIPELINE_STEPS.length - 1 || selectedJob.job.status === "published";
+                    {PIPELINE_STEPS.map((step, idx) => {
+                      const isFail = ["failed", "rejected", "needs_regeneration"].includes(selectedJob.job.status) && selectedJob.job.current_stage === step.key;
+                      const currentKey = selectedJob.job.current_stage || (selectedJob.job.status === "awaiting_generation" ? "generating_voice_and_visuals" : selectedJob.job.status);
+                      const isCurrent = currentKey === step.key;
+                      const currentIdx = PIPELINE_STEPS.findIndex((item) => item.key === currentKey);
+                      const isDone = selectedJob.job.status === "published" || currentIdx > idx || (selectedJob.job.status === "awaiting_review" && idx < PIPELINE_STEPS.length - 1);
                       return (
                         <div
-                          key={step}
+                          key={step.key}
                           className={`timeline-step ${isFail ? "timeline-step-fail" : isCurrent ? "timeline-step-current" : isDone ? "timeline-step-done" : ""}`}
                         >
-                          <span style={{ fontWeight: 700 }}>{step.replace(/_/g, " ")}</span>
+                          <span className="timeline-step-label">{step.label}</span>
                           <span>{isFail ? "failed" : isCurrent ? "active" : isDone ? "done" : "pending"}</span>
                         </div>
                       );
@@ -1146,19 +1245,20 @@ export default function App() {
               ) : (
                 <div className="list-scroll">
                   {filteredCourses.map((c) => (
-                    <div
+                    <button
+                      type="button"
                       key={c.id}
-                      className={`list-item ${selectedCourseId === c.id ? "list-item-active" : ""}`}
+                      className={`list-item course-list-item ${selectedCourseId === c.id ? "list-item-active" : ""}`}
                       onClick={() => openCourse(c.id)}
                     >
                       <div className="list-title">{c.title}</div>
                       <div className="list-meta">
-                        <span className={statusPill(c.status)}>{c.status}</span>
-                        {c.latest_review_decision && <span className={statusPill(c.latest_review_decision)}>{c.latest_review_decision}</span>}
+                        <span className={statusPill(c.status)}>{readableStatus(c.status)}</span>
+                        {c.latest_review_decision && <span className={statusPill(c.latest_review_decision)}>{readableStatus(c.latest_review_decision)}</span>}
                         <span>{c.lesson_count} lessons</span>
                         <span>{c.assigned_teachers_count} T · {c.enrolled_students_count} S</span>
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               )}
@@ -1173,9 +1273,9 @@ export default function App() {
                     <div>
                       <h2 className="panel-title">{selectedCourse.title}</h2>
                       <div className="muted" style={{ fontSize: 12 }}>
-                        Status: <span className={statusPill(selectedCourse.status)}>{selectedCourse.status}</span>{" "}
-                        · Review: {selectedCourse.latest_review_decision ?? "none"}
-                        {selectedCourse.latest_job_status ? ` · Job: ${selectedCourse.latest_job_status}` : ""}
+                        Status: <span className={statusPill(selectedCourse.status)}>{readableStatus(selectedCourse.status)}</span>{" "}
+                        · Review: {readableStatus(selectedCourse.latest_review_decision)}
+                        {selectedCourse.latest_job_status ? ` · Job: ${readableStatus(selectedCourse.latest_job_status)}` : ""}
                       </div>
                     </div>
                     <button className="btn btn-ghost btn-sm" onClick={() => { setSelectedCourse(null); setSelectedCourseId(null); localStorage.removeItem(LS_COURSE); }}>
@@ -1188,39 +1288,6 @@ export default function App() {
                       Not published — students/teachers will not see this course until approved and published.
                     </div>
                   )}
-                  {selectedCourse.latest_review_notes && (
-                    <div className="ok-box">Last review note: "{selectedCourse.latest_review_notes}"</div>
-                  )}
-
-                  <div className="action-bar">
-                    <div className="action-bar-group">
-                      <button className="btn btn-ok btn-sm" disabled={Boolean(busyKey)} onClick={() => handleReview("approved")}>
-                        {busyKey === "review-approved" ? <><span className="spinner" /> Approving...</> : "Approve"}
-                      </button>
-                      <button className="btn btn-primary btn-sm" disabled={Boolean(busyKey) || selectedCourse.status === "published" || Boolean(publishBlockReason)} onClick={() => handlePublishAction("publish")}>
-                        {busyKey === "pub-publish" ? <><span className="spinner" /> Publishing...</> : "Publish"}
-                      </button>
-                      <button className="btn btn-warn btn-sm" disabled={Boolean(busyKey)} onClick={() => handleReview("needs_regeneration")}>
-                        Needs Changes
-                      </button>
-                      <button className="btn btn-danger btn-sm" disabled={Boolean(busyKey)} onClick={() => handleReview("rejected")}>
-                        Reject / Unpublish
-                      </button>
-                    </div>
-                    <div className="action-bar-spacer" />
-                    <div className="action-bar-group">
-                      {selectedCourse.status === "published" && (
-                        <button className="btn btn-sm" disabled={Boolean(busyKey)} onClick={() => handlePublishAction("unpublish")}>
-                          Unpublish
-                        </button>
-                      )}
-                      <button className="btn btn-ghost btn-sm" disabled={Boolean(busyKey)} onClick={() => handlePublishAction("archive")}>
-                        Archive
-                      </button>
-                    </div>
-                  </div>
-                  {publishBlockReason && <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>{publishBlockReason}</div>}
-
                   <div className="tabs">
                     <button className={`tab ${studioTab === "content" ? "tab-active" : ""}`} onClick={() => setStudioTab("content")}>
                       Content & Audio
@@ -1464,16 +1531,46 @@ export default function App() {
 
                   {studioTab === "access" && (
                     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                      <div className="panel" style={{ background: "var(--surface-2)" }}>
-                        <div className="muted" style={{ fontSize: 12, fontWeight: 600, marginBottom: 6 }}>Review Notes</div>
+                      <section className="review-panel">
+                        <div className="review-panel-heading">
+                          <div><span className="section-kicker">REVIEW AND PUBLISH</span><h3>Decide what happens next</h3></div>
+                          <span className={statusPill(selectedCourse.status)}>{readableStatus(selectedCourse.status)}</span>
+                        </div>
+                        <p className="panel-description">Approve the course, request changes, or reject it. Publishing makes the approved course available to assigned learners.</p>
+                        <label className="review-notes-label" htmlFor="review-notes">Review note <span>Optional</span></label>
                         <textarea
+                          id="review-notes"
                           rows={2}
-                          placeholder="Optional notes for approval/rejection..."
+                          placeholder="Add a note for the course record..."
                           value={reviewNotes}
                           onChange={(e) => setReviewNotes(e.target.value)}
-                          style={{ width: "100%", background: "var(--bg)", color: "var(--text)", border: "1px solid var(--border)", borderRadius: 8, padding: 9 }}
+                          className="review-notes-input"
                         />
-                      </div>
+                        {selectedCourse.latest_review_notes && <div className="last-review-note"><strong>Previous note</strong><span>{selectedCourse.latest_review_notes}</span></div>}
+                        {publishBlockReason && <div className="review-block-reason">{publishBlockReason}</div>}
+                        <div className="review-actions">
+                          <div className="review-action-group"><span>Review decision</span>
+                            <div className="inline-row">
+                              <button className="btn btn-ok btn-sm" disabled={Boolean(busyKey)} onClick={() => handleReview("approved")}>
+                                {busyKey === "review-approved" ? <><span className="spinner" /> Approving...</> : "Approve"}
+                              </button>
+                              <button className="btn btn-warn btn-sm" disabled={Boolean(busyKey)} onClick={() => handleReview("needs_regeneration")}>Request changes</button>
+                              <button className="btn btn-danger btn-sm" disabled={Boolean(busyKey)} onClick={() => handleReview("rejected")}>
+                                {busyKey === "review-rejected" ? "Rejecting..." : "Reject"}
+                              </button>
+                            </div>
+                          </div>
+                          <div className="review-action-group"><span>Publication</span>
+                            <div className="inline-row">
+                              <button className="btn btn-primary btn-sm" disabled={Boolean(busyKey) || selectedCourse.status === "published" || Boolean(publishBlockReason)} onClick={() => handlePublishAction("publish")}>
+                                {busyKey === "pub-publish" ? <><span className="spinner" /> Publishing...</> : "Publish course"}
+                              </button>
+                              {selectedCourse.status === "published" && <button className="btn btn-sm" disabled={Boolean(busyKey)} onClick={() => handlePublishAction("unpublish")}>Unpublish</button>}
+                              <button className="btn btn-ghost btn-sm" disabled={Boolean(busyKey)} onClick={() => handlePublishAction("archive")}>Archive</button>
+                            </div>
+                          </div>
+                        </div>
+                      </section>
 
                       <div className="upload-grid">
                         <div className="panel" style={{ background: "var(--surface-2)" }}>
