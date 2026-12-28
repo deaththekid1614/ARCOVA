@@ -1276,6 +1276,7 @@ def regenerate_scene_visual_endpoint(
                 else None
             ),
             duration_ms=duration_ms,
+            narration_text=scene.narration_text,
         )
     except VisualEngineError as exc:
         raise HTTPException(

@@ -1,5 +1,6 @@
 ﻿from __future__ import annotations
 
+import ast
 import hashlib
 import itertools
 import json
@@ -99,6 +100,21 @@ def _clean_visual_text(text: str) -> str:
 
 
 _PRESENTATION_LABELS: dict[str, tuple[str, str]] = {
+    "input 6": ("Input sequence", "Six token positions, padded to one fixed length"),
+    "embedding 6 16": ("Embedding vectors", "Each of six tokens becomes a 16-value vector"),
+    "lstm 6 32": ("LSTM sequence", "Keeps a 32-feature state at every token"),
+    "attention 6 32": ("Attention weights", "Highlights the token features that matter"),
+    "pool 32": ("Pooled context", "Compresses the sequence into 32 values"),
+    "sentiment analysis task": ("Sentiment classification", "Read a review and predict its polarity"),
+    "positive label 1": ("Positive review", "Encoded as class 1 in the training labels"),
+    "negative label 0": ("Negative review", "Encoded as class 0 in the training labels"),
+    "text input": ("Review text", "The sentence the model will classify"),
+    "positive class": ("Positive", "A probability above the chosen threshold"),
+    "negative class": ("Negative", "A probability at or below the threshold"),
+    "tokenizer": ("Tokenizer", "Builds a word-to-integer vocabulary"),
+    "padding": ("Padding", "Makes each token sequence the same length"),
+    "sigmoid": ("Sigmoid score", "Turns the model output into a value from 0 to 1"),
+    "dense": ("Dense layer", "Combines features before the final prediction"),
     "volume": ("Volume", "how much data"),
     "velocity": ("Velocity", "how fast it arrives"),
     "variety": ("Variety", "different data types"),
@@ -253,12 +269,17 @@ def _draw_card_label(
                 y += line_height + 4
         return
     left, top, right, bottom = box
-    heading_font = _font(max(23, getattr(font, "size", 19)), bold=True)
-    detail_font = _font(max(17, min(22, getattr(font, "size", 19))))
+    heading_size = max(17, min(23, getattr(font, "size", 19) + 1))
+    heading_font = _font(heading_size, bold=True)
+    while heading_size > 17 and max(heading_font.getlength(line) for line in heading.split()) > right - left:
+        heading_size -= 1
+        heading_font = _font(heading_size, bold=True)
+    detail_font = _font(max(16, min(19, getattr(font, "size", 19) - 1)))
     heading_lines = _wrapped_lines(heading, right - left, heading_font)[:2]
-    detail_lines = _wrapped_lines(detail, right - left, detail_font)[:max(1, max_lines - len(heading_lines))]
     hline = heading_font.getbbox("Ag")[3] - heading_font.getbbox("Ag")[1]
     dline = detail_font.getbbox("Ag")[3] - detail_font.getbbox("Ag")[1]
+    available_detail_lines = max(1, min(4, (bottom - top - 10 - len(heading_lines) * (hline + 3)) // (dline + 5)))
+    detail_lines = _wrapped_lines(detail, right - left, detail_font)[:available_detail_lines]
     total_h = len(heading_lines) * hline + 10 + len(detail_lines) * dline + max(0, len(detail_lines) - 1) * 5
     y = top + max(0, (bottom - top - total_h) // 2)
     for line in heading_lines:
@@ -284,18 +305,94 @@ def _draw_code_panel(
     accent_a: str,
     accent_b: str,
     ink: str,
+    panel_fill: str,
+    explanation: str | None = None,
 ) -> None:
-    """Render exact source lines in a roomy, line-numbered code window."""
+    """Render source code beside a short explanation of the active statement."""
     left = margin + 40
-    right = width - margin - 40
+    canvas_right = width - margin - 40
+    right = left + round((canvas_right - left) * 0.64) if explanation else canvas_right
     lines = [str(element.content).replace("\t", "    ") for element in elements[:8]]
-    available_top, available_bottom = 248, height - 72
+    available_top, available_bottom = 246, height - 54
     panel_height = min(
         available_bottom - available_top,
-        max(190, 100 + len(lines) * 49),
+        max(300, 150 + len(lines) * 60),
     )
-    top = (available_top + available_bottom - panel_height) // 2
+    top = available_top
     bottom = top + panel_height
+
+    # When the visible code creates a literal Python list, show its actual
+    # index/value mapping above the code. Selected indexes light up as the
+    # walkthrough reveals those statements. This stays data-driven: other
+    # code examples keep the regular code-and-explanation layout.
+    list_name: str | None = None
+    list_values: list[Any] | None = None
+    selected_indices: set[int] = set()
+    parsed_lines: list[ast.stmt] = []
+    for code in lines:
+        try:
+            parsed_lines.extend(ast.parse(code).body)
+        except (SyntaxError, ValueError):
+            continue
+    for statement in parsed_lines:
+        if isinstance(statement, ast.Assign) and isinstance(statement.value, ast.List):
+            try:
+                candidate_values = ast.literal_eval(statement.value)
+            except (ValueError, TypeError):
+                continue
+            if (
+                isinstance(candidate_values, list)
+                and candidate_values
+                and len(candidate_values) <= 8
+                and all(isinstance(item, (int, float, str, bool)) for item in candidate_values)
+                and statement.targets
+                and isinstance(statement.targets[0], ast.Name)
+            ):
+                list_name = statement.targets[0].id
+                list_values = candidate_values
+                break
+    if list_name and list_values is not None:
+        for statement in parsed_lines:
+            for node in ast.walk(statement):
+                if (
+                    isinstance(node, ast.Subscript)
+                    and isinstance(node.value, ast.Name)
+                    and node.value.id == list_name
+                ):
+                    try:
+                        index = ast.literal_eval(node.slice)
+                    except (ValueError, TypeError):
+                        continue
+                    if isinstance(index, int) and 0 <= index < len(list_values):
+                        selected_indices.add(index)
+        strip_left = left
+        strip_right = canvas_right
+        strip_top = 224
+        gap = 10
+        chip_width = (strip_right - strip_left - gap * (len(list_values) - 1)) // len(list_values)
+        index_font = _font(13, bold=True)
+        value_font = _font(22, bold=True)
+        for index, item in enumerate(list_values):
+            chip_left = strip_left + index * (chip_width + gap)
+            chip_right = chip_left + chip_width
+            active = index in selected_indices
+            edge = accent_b if active else "#53657a"
+            fill = "#17334a" if active else "#142236"
+            draw.rounded_rectangle(
+                (chip_left, strip_top, chip_right, strip_top + 78),
+                radius=13,
+                fill=fill,
+                outline=edge,
+                width=3 if active else 1,
+            )
+            index_text = f"INDEX {index}"
+            index_box = draw.textbbox((0, 0), index_text, font=index_font)
+            index_x = chip_left + (chip_width - (index_box[2] - index_box[0])) // 2
+            draw.text((index_x, strip_top + 8), index_text, font=index_font, fill="#b6c4d6")
+            value_text = str(item)
+            value_box = draw.textbbox((0, 0), value_text, font=value_font)
+            value_x = chip_left + (chip_width - (value_box[2] - value_box[0])) // 2
+            draw.text((value_x, strip_top + 34), value_text, font=value_font, fill=ink)
     draw.rounded_rectangle(
         (left, top, right, bottom), radius=18,
         fill="#111827", outline=accent_a, width=3,
@@ -308,12 +405,12 @@ def _draw_code_panel(
 
     code_font_path = "C:/Windows/Fonts/consola.ttf"
     try:
-        code_font = ImageFont.truetype(code_font_path, size=20)
+        code_font = ImageFont.truetype(code_font_path, size=18 if explanation else 20)
     except OSError:
         code_font = _font(18)
     number_font = _font(16)
     inner_top = top + 54
-    row_height = min(50, max(37, (bottom - inner_top - 12) // max(1, len(lines))))
+    row_height = min(68, max(52, (bottom - inner_top - 12) // max(1, len(lines))))
     number_x = left + 24
     code_x = left + 76
     max_code_width = right - code_x - 24
@@ -339,6 +436,101 @@ def _draw_code_panel(
             draw.text((code_x, line_y), part, font=code_font, fill=color)
             line_y += max(20, code_font.getbbox("Ag")[3] - code_font.getbbox("Ag")[1]) + 2
 
+    if explanation:
+        note_left = right + 22
+        note_top = top
+        note_right = canvas_right
+        note_bottom = bottom
+        draw.rounded_rectangle(
+            (note_left, note_top, note_right, note_bottom),
+            radius=18, fill=panel_fill, outline=accent_b, width=3,
+        )
+        label_font = _font(15, bold=True)
+        note_font = _font(18)
+        draw.text((note_left + 22, note_top + 18), "WHAT THIS STEP DOES", font=label_font, fill=accent_a)
+        average_char_width = max(1, note_font.getlength("abcdefghijklmnopqrstuvwxyz") / 26)
+        wrap_width = max(18, round((note_right - note_left - 44) / average_char_width))
+        note_lines = textwrap.wrap(explanation, width=wrap_width)[:4]
+        line_height = note_font.getbbox("Ag")[3] - note_font.getbbox("Ag")[1] + 6
+        note_y = note_top + 52
+        for part in note_lines:
+            draw.text((note_left + 22, note_y), part, font=note_font, fill=ink)
+            note_y += line_height
+
+
+def _explain_code_line(line: str) -> str:
+    value = line.strip()
+    if re.match(r"(?:from\s+\w|import\s+\w)", value):
+        return "Loads the library so the program can use its array tools."
+    assignment = re.match(r"([A-Za-z_]\w*)\s*=\s*(.*)", value)
+    if assignment:
+        name, expression = assignment.groups()
+        if expression.lstrip().startswith("["):
+            try:
+                statement = ast.parse(value).body[0]
+                list_value = ast.literal_eval(statement.value)  # type: ignore[attr-defined]
+                if isinstance(list_value, list):
+                    count = len(list_value)
+                    noun = "value" if count == 1 else "values"
+                    return f"Creates {name} as an ordered list with {count} {noun}. Positions start at index zero."
+            except (SyntaxError, ValueError, TypeError, AttributeError):
+                pass
+            return f"Creates the list and stores it in {name}. Each value gets an index, starting at zero."
+        try:
+            statement = ast.parse(value).body[0]
+            expression_node = statement.value  # type: ignore[attr-defined]
+            if isinstance(expression_node, ast.Subscript):
+                source = ast.unparse(expression_node.value)
+                index = ast.literal_eval(expression_node.slice)
+                if isinstance(index, int) and index >= 0:
+                    ordinal = ("first" if index == 0 else "second" if index == 1 else "third" if index == 2 else f"item {index + 1}")
+                    return f"Reads index {index} from {source}: the {ordinal} item. Python starts counting at zero."
+                return f"Reads the selected position from {source}; Python list positions start at zero."
+        except (SyntaxError, ValueError, TypeError, AttributeError):
+            pass
+        if "array(" in expression or ".array(" in expression:
+            return f"Builds an array from the values and saves it as {name}."
+        if re.match(r"[A-Za-z_]\w*\s*[+-/*]", expression):
+            return f"Combines the values on the right and saves the result in {name}."
+        return f"Runs the expression on the right, then stores its result in {name}."
+    if re.match(r"print\s*\(", value):
+        if re.search(r"\[-?\d+\]", value):
+            return "Reads the selected position from the array and displays that value."
+        return "Displays the array or value so you can inspect the result."
+    if re.match(r"(?:for|while)\s+", value):
+        return "Repeats the indented work for each item or until the condition changes."
+    if value.startswith("return "):
+        return "Sends this value back to the code that called the function."
+    if value.startswith("#"):
+        return "A comment for the reader; Python does not execute this line."
+    return "This statement is part of the current operation. Follow its highlighted values through the next step."
+
+
+def _valid_python_lines(values: list[Any]) -> list[str]:
+    """Keep only complete Python statements from AI/OCR code examples."""
+    output: list[str] = []
+    for raw in values:
+        candidate = str(raw).split("|", 1)[0].strip()
+        candidate = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", candidate)
+        if not candidate or len(candidate) > 300:
+            continue
+        try:
+            tree = ast.parse(candidate)
+        except (SyntaxError, ValueError):
+            if not re.match(r"^(?:for|if|while|def|class)\b.+:\s*$", candidate):
+                continue
+            try:
+                tree = ast.parse(candidate + "\n    pass")
+            except (SyntaxError, ValueError):
+                continue
+        if len(tree.body) != 1:
+            continue
+        if candidate not in output:
+            output.append(candidate)
+        if len(output) >= 8:
+            break
+    return output
+
 
 _CODE_STATEMENT_START = re.compile(
     r"(?<![A-Za-z0-9_])(?:"
@@ -346,7 +538,8 @@ _CODE_STATEMENT_START = re.compile(
     r"import\s+[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|"
     r"(?:[A-Za-z_]\w*(?:\[[^\]]+\])?)(?:\s*,\s*[A-Za-z_]\w*)*\s*=\s*(?=[A-Za-z_(\[])|"
     r"(?:def|class|return|for|if|while)\s+|"
-    r"(?:model|tokenizer|optimizer|dataset|history)\.[A-Za-z_]\w*\s*\("
+    r"(?:print|len|range|enumerate|sum|min|max)\s*\(|"
+    r"(?:model|tokenizer|optimizer|dataset|history|np|numpy|array)\.[A-Za-z_]\w*\s*\("
     r")"
 )
 _CODE_SIGNAL = re.compile(
@@ -355,53 +548,69 @@ _CODE_SIGNAL = re.compile(
 )
 
 
-def _code_lines_from_visual(spec: VisualSpecification) -> list[str]:
+def _code_lines_from_visual(spec: VisualSpecification, extra_text: str | None = None) -> list[str]:
     """Recover compact source statements from a prose-shaped code scene."""
     if spec.visual_type == VisualType.CODE_EXAMPLE:
-        return [element.content.strip() for element in spec.elements[:8] if element.content.strip()]
+        exact_lines = _valid_python_lines([element.content for element in spec.elements[:12]])
+        if exact_lines:
+            return exact_lines
 
-    source = " ".join(
+    element_source = " ".join(
         element.content.strip()
         for element in spec.elements
         if element.content.strip()
     )
-    if not source:
-        source = " ".join(part.strip() for part in (spec.title or "", spec.description) if part.strip())
-    matches = list(_CODE_STATEMENT_START.finditer(source))
-    assignment_count = len(re.findall(
-        r"(?<![A-Za-z0-9_])[A-Za-z_]\w*(?:\[[^\]]+\])?\s*=\s*(?=[A-Za-z_(\[])",
-        source,
-    ))
-    signal_count = len(_CODE_SIGNAL.findall(source))
-    if not matches or not (signal_count >= 2 or assignment_count >= 2):
-        return []
+    candidates = [element_source, extra_text or ""]
+    if not element_source.strip() and not (extra_text or "").strip():
+        candidates.append(" ".join(part.strip() for part in (spec.title or "", spec.description) if part.strip()))
 
-    starts: list[int] = []
-    depth = 0
-    cursor = 0
-    for match in matches:
-        for char in source[cursor:match.start()]:
-            if char == "(":
-                depth += 1
-            elif char == ")":
-                depth = max(0, depth - 1)
-        if depth == 0 and (not starts or match.start() - starts[-1] > 12):
-            starts.append(match.start())
-        cursor = match.start()
-    lines: list[str] = []
-    for index, start in enumerate(starts[:8]):
-        end = starts[index + 1] if index + 1 < len(starts) else len(source)
-        line = source[start:end].strip(" \t,;.")
-        line = re.sub(r"\s+#\s*Step\s+\d+\s*:[^#]*$", "", line, flags=re.IGNORECASE)
-        line = re.sub(r"\s+#\s*Step\s+\d+\s*:[^#]*", "", line, flags=re.IGNORECASE)
-        line = " ".join(line.split())
-        if line and len(line) <= 300:
-            lines.append(line)
-    return lines
+    def extract(source: str) -> list[str]:
+        source = source.replace("\ufffd", "\n").replace("\u2022", "\n")
+        matches = list(_CODE_STATEMENT_START.finditer(source))
+        assignment_count = len(re.findall(
+            r"(?<![A-Za-z0-9_])[A-Za-z_]\w*(?:\[[^\]]+\])?\s*=\s*(?=[A-Za-z_(\[])", source,
+        ))
+        signal_count = len(_CODE_SIGNAL.findall(source))
+        call_count = len(re.findall(r"\b(?:print|len|range|enumerate|sum|min|max)\s*\(", source))
+        if not matches or not (signal_count >= 2 or assignment_count >= 2 or (assignment_count >= 1 and call_count >= 1)):
+            return []
+
+        starts: list[int] = []
+        depth = 0
+        cursor = 0
+        for match in matches:
+            for char in source[cursor:match.start()]:
+                if char in "([":
+                    depth += 1
+                elif char in ")]":
+                    depth = max(0, depth - 1)
+            if depth == 0 and (not starts or match.start() - starts[-1] > 12):
+                starts.append(match.start())
+            cursor = match.start()
+        lines: list[str] = []
+        for index, start in enumerate(starts[:8]):
+            end = starts[index + 1] if index + 1 < len(starts) else len(source)
+            line = source[start:end].strip(" \t,;.")
+            line = re.split(r"\s+(?:Output|Output\s*[:：])\s*", line, maxsplit=1, flags=re.IGNORECASE)[0]
+            line = re.sub(r"(?<=\))\s+Out\w*\b.*$", "", line, flags=re.IGNORECASE)
+            line = re.sub(r"\s+#\s*Step\s+\d+\s*:[^#]*", "", line, flags=re.IGNORECASE)
+            line = " ".join(line.split())
+            if line and len(line) <= 300:
+                lines.append(line)
+        return lines
+
+    extracted = [(candidate, extract(candidate)) for candidate in candidates if candidate.strip()]
+    if not extracted:
+        return []
+    # Prefer the cleanest complete code sample. Narration often repeats code
+    # and then appends printed output, so a longer OCR element sequence can be
+    # more faithful than the narration string.
+    _, best = max(extracted, key=lambda item: (len(item[1]), sum(len(line) for line in item[1])))
+    return best
 
 
 def _code_scene_title(title: str | None, lines: list[str]) -> str:
-    value = (title or "").strip()
+    value = (title or "").replace("\ufffd", " ").replace("\u2022", " ").strip()
     step_title = re.search(
         r"#\s*Step\s*\d+\s*:\s*(.*?)(?=\s+[A-Za-z_]\w*(?:\[[^\]]+\])?\s*=|$)",
         value,
@@ -413,9 +622,15 @@ def _code_scene_title(title: str | None, lines: list[str]) -> str:
         value = re.sub(r"^.*?#\s*Step\s*\d+\s*:\s*", "", value, flags=re.IGNORECASE)
         for line in lines:
             value = value.replace(line, " ")
+        value = re.sub(r"\b(?:import|print|return|def|class)\b.*", " ", value, flags=re.IGNORECASE)
         value = " ".join(value.split()).strip(" +#:-")
         if value:
             return textwrap.shorten(value, width=76, placeholder="…")
+    joined = " ".join(lines).lower()
+    if "matrix" in joined or "np.array" in joined:
+        return "Build and inspect a NumPy array"
+    if "array" in joined or "numbers = [" in joined:
+        return "Create and inspect a Python array"
     return "Code walkthrough"
 
 
@@ -462,6 +677,87 @@ def _resolve_palette(
     return tuple(colors[key] for key in required)  # type: ignore[return-value]
 
 
+def _scene_palette(style_id: str | None, scene_key: str) -> dict[str, str]:
+    """Pick a legible, subject-friendly palette per scene instead of a fixed deck theme."""
+    palettes = (
+        ("#101b31", "#1a2a46", "#f2f6ff", "#53c8dc", "#f5b45f"),
+        ("#24172e", "#382441", "#fff3ea", "#ff8291", "#6fddc4"),
+        ("#092a31", "#12434a", "#edfff8", "#ffae69", "#72c9ff"),
+        ("#20243c", "#303653", "#f5f4ff", "#a58cff", "#54d6b3"),
+        ("#2d1d1b", "#49302b", "#fff2e4", "#e5a451", "#82c9aa"),
+        ("#142c27", "#21443b", "#f4fff6", "#f3ca65", "#79c9f0"),
+        ("#271b3c", "#3a2a55", "#f8f2ff", "#e28bc4", "#82d9ea"),
+        ("#122631", "#1d3a46", "#f1fbff", "#6ad1b1", "#f39b76"),
+    )
+    digest = hashlib.sha256(f"{style_id or 'lesson'}:{scene_key}".encode()).digest()
+    bg, panel, ink, accent_a, accent_b = palettes[digest[0] % len(palettes)]
+    return {
+        "background": bg,
+        "panel": panel,
+        "ink": ink,
+        "accent_a": accent_a,
+        "accent_b": accent_b,
+    }
+
+
+def _mix_hex(first: str, second: str, amount: float) -> str:
+    a = [int(first[index:index + 2], 16) for index in (1, 3, 5)]
+    b = [int(second[index:index + 2], 16) for index in (1, 3, 5)]
+    return "#" + "".join(
+        f"{round(x * (1 - amount) + y * amount):02x}" for x, y in zip(a, b)
+    )
+
+
+def _paint_liquid_backdrop(
+    image: Image.Image,
+    *,
+    background: str,
+    accent_a: str,
+    accent_b: str,
+    scene_seed: str,
+) -> None:
+    """Paint a restrained, layered color field that moves with the camera drift."""
+    width, height = image.size
+    digest = hashlib.sha256(scene_seed.encode()).digest()
+    phase_a = digest[1] / 255 * math.tau
+    phase_b = digest[2] / 255 * math.tau
+    overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay, "RGBA")
+
+    def rgb(color: str) -> tuple[int, int, int]:
+        return tuple(int(color[index:index + 2], 16) for index in (1, 3, 5))  # type: ignore[return-value]
+
+    # Large overlapping, low-contrast forms create depth without competing with text.
+    for idx, (cx, cy, radius, color, alpha) in enumerate((
+        (width * (0.12 + 0.05 * math.sin(phase_a)), height * 0.16, width * 0.42, accent_a, 38),
+        (width * (0.86 + 0.04 * math.cos(phase_b)), height * 0.80, width * 0.48, accent_b, 32),
+        (width * 0.53, height * (0.50 + 0.04 * math.sin(phase_b)), width * 0.30, accent_a, 14),
+    )):
+        color_rgb = rgb(color)
+        x_shift = (idx - 1) * width * 0.08
+        draw.ellipse(
+            (cx - radius + x_shift, cy - radius * 0.68,
+             cx + radius + x_shift, cy + radius * 0.68),
+            fill=(*color_rgb, alpha),
+        )
+
+    # Fine, flowing contour strokes suggest movement and give each scene a different visual signature.
+    for strand in range(7):
+        base_y = height * (0.20 + strand * 0.115)
+        points = []
+        for x in range(-20, width + 40, 28):
+            nx = x / max(1, width)
+            wave = math.sin(nx * math.tau * 1.15 + phase_a + strand * 0.48) * 25
+            wave += math.sin(nx * math.tau * 0.55 + phase_b - strand * 0.31) * 16
+            points.append((x, round(base_y + wave)))
+        tint = accent_a if strand % 2 == 0 else accent_b
+        draw.line(points, fill=(*rgb(tint), 24 if strand % 2 == 0 else 17), width=2)
+
+    image.alpha_composite(overlay) if image.mode == "RGBA" else image.paste(
+        Image.alpha_composite(image.convert("RGBA"), overlay).convert("RGB")
+    )
+
+
 def _render_frame(
     spec: VisualSpecification,
     output: Path,
@@ -475,49 +771,40 @@ def _render_frame(
     step_count: int = 1,
     style_id: str | None = None,
     palette: dict[str, str] | None = None,
+    scene_seed: str = "",
 ) -> None:
     background, panel_fill, ink, accent_a, accent_b = _resolve_palette(style_id, palette)
     image = Image.new("RGB", (width, height), background)
+    _paint_liquid_backdrop(
+        image,
+        background=background,
+        accent_a=accent_a,
+        accent_b=accent_b,
+        scene_seed=scene_seed or (style_id or "lesson"),
+    )
     draw = ImageDraw.Draw(image)
     title_font = _font(max(28, width // 31), bold=True)
     body_font = _font(max(19, width // 54))
     small_font = _font(max(15, width // 72))
     margin = max(42, width // 18)
 
-    # Each visual style changes the canvas treatment as well as its palette.
-    # Keep the decorative marks quiet so they support the lesson content.
+    # Each subject style gets its own marks on top of a changing liquid color field.
     if style_id == "technical_blue":
-        for x in range(margin, width - margin, 44):
-            draw.line((x, 28, x, height - 30), fill=panel_fill, width=1)
-        for yy in range(28, height - 30, 44):
-            draw.line((margin, yy, width - margin, yy), fill=panel_fill, width=1)
-        draw.line((margin, 42, margin, height - 42), fill=accent_a, width=4)
+        draw.line((margin, 48, width - margin, 48), fill=accent_a, width=3)
     elif style_id == "illustrated_warm":
-        draw.ellipse((width - 245, -95, width - 25, 125), fill=panel_fill)
-        draw.ellipse((margin - 85, height - 215, margin + 95, height - 35), fill=panel_fill)
-        for idx in range(7):
-            x = margin + 20 + idx * 28
-            draw.ellipse((x, 48, x + 5, 53), fill=accent_b)
+        draw.arc((width - 330, -110, width + 95, 225), 25, 205, fill=accent_b, width=3)
+        draw.arc((-190, height - 240, 260, height + 170), 195, 345, fill=accent_a, width=3)
     elif style_id == "historical_paper":
-        draw.rectangle((margin, 28, width - margin, height - 28), outline=accent_b, width=2)
-        draw.line((margin + 10, 45, width - margin - 10, 45), fill=accent_a, width=3)
-        for idx in range(18):
-            x = margin + 18 + (idx * 73) % max(1, width - 2 * margin - 36)
-            yy = 65 + (idx * 47) % max(1, height - 130)
-            draw.ellipse((x, yy, x + 2, yy + 2), fill=accent_b)
+        draw.line((margin, 48, width - margin, 48), fill=accent_b, width=2)
+        for idx in range(8):
+            x = margin + 18 + (idx * 137) % max(1, width - 2 * margin - 36)
+            draw.ellipse((x, 57, x + 3, 60), fill=accent_a)
     elif style_id == "map_ink":
-        for radius in range(90, max(width, height), 72):
-            draw.arc((width - radius, -radius // 2, width + radius, radius * 2), 35, 230, fill=panel_fill, width=2)
-        draw.line((margin, height - 55, width - margin, height - 55), fill=accent_b, width=2)
+        for radius in range(130, 500, 78):
+            draw.arc((width - radius, -radius // 3, width + radius, radius * 2), 35, 230, fill=accent_b, width=1)
     else:
-        draw.rounded_rectangle(
-            (margin, 30, width - margin, height - 30),
-            radius=24,
-            fill=panel_fill,
-            outline=accent_b,
-            width=2,
-        )
-        draw.rounded_rectangle((margin, 30, width - margin, 44), radius=7, fill=accent_a)
+        draw.line((margin, 48, margin + 96, 48), fill=accent_a, width=4)
+        draw.line((margin + 106, 48, margin + 136, 48), fill=accent_b, width=2)
 
     title = (spec.title or "Lesson concept").strip()
     y = _draw_text_block(
@@ -554,6 +841,8 @@ def _render_frame(
             accent_a=accent_a,
             accent_b=accent_b,
             ink=ink,
+            panel_fill=panel_fill,
+            explanation=(spec.description or _explain_code_line(elements[-1].content)) if elements else None,
         )
         image.save(output, format="PNG", optimize=True)
         return
@@ -649,8 +938,8 @@ def _render_frame(
         fill=accent_a,
     )
 
-    top = max(258, y + 20)
-    bottom = height - 130
+    top = max(230, y + 18)
+    bottom = height - 116
     gap = 18
     layout = (spec.layout or "centered").lower()
     layout_count = max(len(elements), min(8, layout_element_count or len(elements)))
@@ -691,9 +980,16 @@ def _render_frame(
     else:
         for idx in range(layout_count):
             row, col = divmod(idx, columns)
+            center_last_comparison = (
+                spec.visual_type.value == "comparison"
+                and layout == "split"
+                and layout_count % 2 == 1
+                and row == rows - 1
+                and col == 0
+            )
             left = (
                 (width - card_width) // 2
-                if layout_count == 1
+                if layout_count == 1 or center_last_comparison
                 else margin + 40 + col * (card_width + gap)
             )
             card_top = top + row * (card_height + gap)
@@ -900,6 +1196,7 @@ def render_scene_visual(
     palette: dict[str, str] | None = None,
     duration_ms: int,
     asset_key: str | None = None,
+    narration_text: str | None = None,
 ) -> VisualRenderResult:
     """Render a validated visual specification using a trusted Pillow/FFmpeg renderer."""
     if not lesson_key or not scene_id or any(part in {".", ".."} for part in (lesson_key, scene_id)):
@@ -915,10 +1212,9 @@ def render_scene_visual(
     except (ValidationError, TypeError) as exc:
         raise VisualEngineError("Visual specification failed schema validation.") from exc
 
-    code_lines = _code_lines_from_visual(spec)
+    code_lines = _code_lines_from_visual(spec, narration_text)
     if code_lines:
-        if style_id in {None, "clean_educational"} and palette is None:
-            style_id = "technical_blue"
+        style_id = style_id or "technical_blue"
         code_title = _code_scene_title(spec.title, code_lines)
         spec = VisualSpecification(
             visual_type=VisualType.CODE_EXAMPLE,
@@ -935,32 +1231,33 @@ def render_scene_visual(
             ],
             layout="code_walkthrough",
         )
-        timeline: list[dict[str, Any]] = []
-        for end in range(2, len(code_lines) + 1, 2):
-            visible_lines = code_lines[:end]
-            timeline.append({
-                "narration_span": " ".join(visible_lines),
-                "title": code_title,
-                "focus": "The next statements extend the model.",
-                "visual_type": VisualType.CODE_EXAMPLE.value,
-                "layout": "code_walkthrough",
-                "elements": visible_lines,
-                "action": "reveal",
-                "transition": "crossfade",
-            })
-        if len(code_lines) % 2:
-            visible_lines = code_lines
-            timeline.append({
-                "narration_span": " ".join(visible_lines[-1:]),
-                "title": code_title,
-                "focus": "The final statement completes this step.",
-                "visual_type": VisualType.CODE_EXAMPLE.value,
-                "layout": "code_walkthrough",
-                "elements": visible_lines,
-                "action": "highlight",
-                "transition": "crossfade",
-            })
-        visual_timeline = timeline
+        if visual_timeline is None:
+            timeline: list[dict[str, Any]] = []
+            for end in range(2, len(code_lines) + 1, 2):
+                visible_lines = code_lines[:end]
+                timeline.append({
+                    "narration_span": " ".join(visible_lines),
+                    "title": code_title,
+                    "focus": _explain_code_line(visible_lines[-1]),
+                    "visual_type": VisualType.CODE_EXAMPLE.value,
+                    "layout": "code_walkthrough",
+                    "elements": visible_lines,
+                    "action": "reveal",
+                    "transition": "crossfade",
+                })
+            if len(code_lines) % 2:
+                visible_lines = code_lines
+                timeline.append({
+                    "narration_span": " ".join(visible_lines[-1:]),
+                    "title": code_title,
+                    "focus": _explain_code_line(visible_lines[-1]),
+                    "visual_type": VisualType.CODE_EXAMPLE.value,
+                    "layout": "code_walkthrough",
+                    "elements": visible_lines,
+                    "action": "highlight",
+                    "transition": "crossfade",
+                })
+            visual_timeline = timeline
 
     # The timeline is data only. Each beat is converted to the renderer's
     # existing allowlisted schema before it can affect a frame.
@@ -972,22 +1269,52 @@ def render_scene_visual(
         try:
             visual_type = VisualType(item.get("visual_type", "diagram"))
             layout = str(item.get("layout", "left_to_right"))
-            elements = [
-                VisualElement(
-                    element_type="text",
-                    content=str(content)[:180],
-                    position="center" if index == 0 else "bottom",
-                    emphasis=index == 0,
-                )
-                for index, content in enumerate(item.get("elements", [])[:5])
-                if str(content).strip()
-            ]
+            raw_elements = item.get("elements", [])
+            if visual_type == VisualType.CODE_EXAMPLE:
+                statements = _valid_python_lines(raw_elements[:8]) if isinstance(raw_elements, list) else []
+                if not statements:
+                    statements = code_lines[:5]
+                if not statements:
+                    continue
+                elements = [
+                    VisualElement(
+                        element_type=VisualType.TEXT,
+                        content=statement,
+                        position=VisualPosition.CENTER,
+                        emphasis=index == len(statements) - 1,
+                    )
+                    for index, statement in enumerate(statements)
+                ]
+            else:
+                elements = [
+                    VisualElement(
+                        element_type="text",
+                        content=str(content)[:180],
+                        position="center" if index == 0 else "bottom",
+                        emphasis=index == 0,
+                    )
+                    for index, content in enumerate(raw_elements[:5])
+                    if str(content).strip()
+                ] if isinstance(raw_elements, list) else []
             if not elements:
                 elements = spec.elements[:5]
+            focus = (
+                str(item.get("focus") or _explain_code_line(elements[-1].content))
+                if visual_type == VisualType.CODE_EXAMPLE
+                else (
+                    str(item.get("focus") or "")
+                    if "focus" in item
+                    else spec.description
+                )
+            )
             beat_spec = VisualSpecification(
                 visual_type=visual_type,
-                title=str(item.get("title") or spec.title)[:120],
-                description=str(item.get("focus") or spec.description)[:240],
+                title=(
+                    _code_scene_title(str(item.get("title") or spec.title), [e.content for e in elements])
+                    if visual_type == VisualType.CODE_EXAMPLE
+                    else str(item.get("title") or spec.title)
+                )[:120],
+                description=focus[:240],
                 elements=elements,
                 layout=layout,
             )
@@ -1019,6 +1346,14 @@ def render_scene_visual(
                 layout=layouts[index],
             ), max(1, len(" ".join(e.content for e in selected).split())),
                 ("reveal", "draw_path", "highlight")[index], "crossfade"))
+
+    if any(beat.visual_type == VisualType.CODE_EXAMPLE for beat, *_ in beats):
+        style_id = style_id or "technical_blue"
+
+    # A director may provide an explicit palette. Otherwise derive a stable
+    # scene palette so a lesson does not inherit one repeated white template.
+    if palette is None:
+        palette = _scene_palette(style_id, f"{lesson_key}/{scene_id}")
 
     width = int(getattr(settings, "VISUAL_RENDER_WIDTH", 1280))
     height = int(getattr(settings, "VISUAL_RENDER_HEIGHT", 720))
@@ -1055,7 +1390,8 @@ def render_scene_visual(
                 "height": height,
                 "fps": fps,
                 "renderer": engine,
-                "renderer_version": "storyboard-2d-v23-auto-code-walkthrough",
+                "renderer_version": "storyboard-2d-v32-stable-drift-fuller-code-canvas",
+                "narration_text": narration_text,
             },
             ensure_ascii=False,
             sort_keys=True,
@@ -1142,13 +1478,20 @@ def render_scene_visual(
                 step_count=beat_total,
                 style_id=style_id,
                 palette=palette,
+                scene_seed=f"{lesson_key}/{scene_id}/{beat_index}/{_reveal_index}",
             )
         frame_durations = [
             beat_durations[frame_data[2]] / reveal_counts[frame_data[2]] / 1000
             for frame_data in frame_specs
         ]
+        transition_seconds = 0.28 if len(frame_paths) > 1 else 0.0
+        input_durations = list(frame_durations)
+        if transition_seconds:
+            # Xfades overlap adjacent states. Extend the final hold by the
+            # overlap total so the rendered visual still matches the narration.
+            input_durations[-1] += transition_seconds * (len(frame_paths) - 1)
         command = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y"]
-        for frame_path, frame_seconds in zip(frame_paths, frame_durations):
+        for frame_path, frame_seconds in zip(frame_paths, input_durations):
             command.extend([
                 "-loop", "1", "-framerate", str(fps),
                 "-t", f"{frame_seconds:.6f}",
@@ -1158,12 +1501,25 @@ def render_scene_visual(
             f"[{index}:v]settb=AVTB,setpts=PTS-STARTPTS,fps={fps},format=yuv420p[frame{index}]"
             for index in range(len(frame_paths))
         ]
-        inputs = "".join(f"[frame{index}]" for index in range(len(frame_paths)))
-        filters.append(f"{inputs}concat=n={len(frame_paths)}:v=1:a=0[sequence]")
+        if len(frame_paths) == 1:
+            filters.append("[frame0]null[sequence]")
+        else:
+            previous = "frame0"
+            elapsed_seconds = input_durations[0]
+            for index in range(1, len(frame_paths)):
+                output_label = f"xfade{index}"
+                offset_seconds = elapsed_seconds - transition_seconds
+                filters.append(
+                    f"[{previous}][frame{index}]xfade=transition=fade:"
+                    f"duration={transition_seconds:.3f}:offset={offset_seconds:.6f}[{output_label}]"
+                )
+                previous = output_label
+                elapsed_seconds += input_durations[index] - transition_seconds
+            filters.append(f"[{previous}]null[sequence]")
         filters.append(
-            f"[sequence]zoompan=z='min(zoom+0.00012,1.018)':"
-            f"x='iw/2-(iw/zoom/2)+5*sin(on/45)':"
-            f"y='ih/2-(ih/zoom/2)+3*cos(on/60)':"
+            f"[sequence]zoompan=z='1+0.003*on/{max(1, round(duration_ms * fps / 1000))}':"
+            f"x='iw/2-(iw/zoom/2)':"
+            f"y='ih/2-(ih/zoom/2)':"
             f"d=1:s={width}x{height}:fps={fps},format=yuv420p[outv]"
         )
         filter_graph = ";".join(filters)

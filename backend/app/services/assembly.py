@@ -530,11 +530,36 @@ def assemble_lesson_media(
             f"format=yuv420p[scene{index}]"
             for index, result in enumerate(scene_results)
         ]
-        video_inputs = "".join(f"[scene{index}]" for index in range(len(scene_results)))
         audio_input_index = len(scene_results)
-        filters.append(
-            f"{video_inputs}concat=n={len(scene_results)}:v=1:a=0[outv]"
-        )
+        if len(scene_results) == 1:
+            filters.append("[scene0]null[outv]")
+        else:
+            # Crossfade scene visuals while keeping the narration stream
+            # continuous. Pad only the final visual so overlaps do not shorten
+            # the assembled lesson or move captions out of sync.
+            transition_seconds = 0.38
+            last_index = len(scene_results) - 1
+            total_padding = transition_seconds * last_index
+            filters.append(
+                f"[scene{last_index}]tpad=stop_mode=clone:"
+                f"stop_duration={total_padding:.3f}[scene{last_index}pad]"
+            )
+            previous = "scene0"
+            elapsed_seconds = durations[scene_results[0].scene_id] / 1000
+            for index in range(1, len(scene_results)):
+                source = f"scene{index}pad" if index == last_index else f"scene{index}"
+                output = f"scene_xfade{index}"
+                offset_seconds = max(0.0, elapsed_seconds - transition_seconds)
+                filters.append(
+                    f"[{previous}][{source}]xfade=transition=fade:"
+                    f"duration={transition_seconds:.3f}:offset={offset_seconds:.6f}[{output}]"
+                )
+                previous = output
+                elapsed_seconds += durations[scene_results[index].scene_id] / 1000 - transition_seconds
+            filters.append(
+                f"[{previous}]trim=duration={total_duration_ms / 1000:.3f},"
+                "setpts=PTS-STARTPTS[outv]"
+            )
         filter_graph = ";".join(filters)
         command = [
             _ffmpeg(), "-hide_banner", "-loglevel", "error", "-y",

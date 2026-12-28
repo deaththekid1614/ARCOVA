@@ -49,6 +49,8 @@ class _VideoPlanningState(TypedDict, total=False):
     extraction: Any
     context: Any
     provider: TextProvider | None
+    lesson_provider: TextProvider | None
+    visual_provider: TextProvider | None
     max_lessons: int
     voice_profile: str
     xp_reward: int
@@ -171,6 +173,8 @@ def plan_video_generation(
     *,
     context: LessonDirectorContext | dict[str, Any] | None = None,
     provider: TextProvider | None = None,
+    lesson_provider: TextProvider | None = None,
+    visual_provider: TextProvider | None = None,
     max_lessons: int = 6,
     voice_profile: str = "alby_default",
     xp_reward: int = 10,
@@ -186,7 +190,7 @@ def plan_video_generation(
         outcome = plan_lessons(
             state["extraction"],
             context=state.get("context"),
-            provider=state.get("provider"),
+            provider=state.get("lesson_provider") or state.get("provider"),
             max_lessons=state.get("max_lessons", 6),
             voice_profile=state.get("voice_profile", "alby_default"),
             xp_reward=state.get("xp_reward", 10),
@@ -204,7 +208,7 @@ def plan_video_generation(
             subject = None
         visual_result = create_visual_storyboards(
             outcome.legacy_plan,
-            provider=state.get("provider"),
+            provider=state.get("visual_provider") or state.get("provider"),
             subject=subject,
         )
         outcome.visual_storyboards = visual_result.storyboards
@@ -224,6 +228,8 @@ def plan_video_generation(
         "extraction": extraction,
         "context": context,
         "provider": provider,
+        "lesson_provider": lesson_provider,
+        "visual_provider": visual_provider,
         "max_lessons": max_lessons,
         "voice_profile": voice_profile,
         "xp_reward": xp_reward,

@@ -564,3 +564,48 @@ class OpenAICompatibleTextProvider:
         raise TextProviderError(
             "The AI provider request failed after the configured retries."
         ) from last_error
+
+
+def create_configured_text_provider(
+    role: str,
+    *,
+    max_output_tokens: int | None = None,
+) -> OpenAICompatibleTextProvider | None:
+    """Build the configured provider for one director role.
+
+    Role-specific values take precedence. The old shared AI_TEXT_* settings
+    remain a fallback for existing deployments. A partially configured role
+    does not silently borrow another role's credentials.
+    """
+    prefixes = {
+        "lesson_director": "AI_LESSON_DIRECTOR_TEXT",
+        "visual_director": "AI_VISUAL_DIRECTOR_TEXT",
+    }
+    prefix = prefixes.get(role)
+    if prefix is None:
+        raise ValueError(f"Unknown AI text director role: {role!r}.")
+
+    role_values = {
+        "provider": getattr(settings, f"{prefix}_PROVIDER", None),
+        "api_key": getattr(settings, f"{prefix}_API_KEY", None),
+        "model": getattr(settings, f"{prefix}_MODEL", None),
+        "base_url": getattr(settings, f"{prefix}_API_BASE_URL", None),
+    }
+    role_configured = any(value and str(value).strip() for value in role_values.values())
+    if role_configured:
+        values = role_values
+    else:
+        values = {
+            "provider": getattr(settings, "AI_TEXT_PROVIDER", None),
+            "api_key": getattr(settings, "AI_TEXT_API_KEY", None),
+            "model": getattr(settings, "AI_TEXT_MODEL", None),
+            "base_url": getattr(settings, "AI_TEXT_API_BASE_URL", None),
+        }
+
+    if not all(value and str(value).strip() for value in values.values()):
+        return None
+
+    return OpenAICompatibleTextProvider(
+        **values,
+        max_output_tokens=max_output_tokens,
+    )

@@ -893,6 +893,7 @@ def _build_draft_course(
                     palette=scene_palette,
                     duration_ms=voice_res.duration_ms,
                     asset_key=visual_key,
+                    narration_text=planned_scene.narration_text,
                 )
             except VisualEngineError as exc:
                 raise GenerationPipelineError(
@@ -1744,6 +1745,7 @@ def regenerate_scene_audio_in_session(
                 visual_spec=fallback_visual_spec(scene.narration_text),
                 duration_ms=voice_res.duration_ms,
                 asset_key=visual_key,
+                narration_text=scene.narration_text,
             )
         except VisualEngineError as exc:
             raise GenerationPipelineError(

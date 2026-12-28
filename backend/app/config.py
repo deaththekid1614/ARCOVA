@@ -18,6 +18,15 @@ class Settings(BaseSettings):
     OBJECT_STORAGE_KEY_PREFIX: str = ""
 
     # AI text generation — Stage 5B
+    AI_LESSON_DIRECTOR_TEXT_PROVIDER: str | None = None
+    AI_LESSON_DIRECTOR_TEXT_API_KEY: str | None = None
+    AI_LESSON_DIRECTOR_TEXT_MODEL: str | None = None
+    AI_LESSON_DIRECTOR_TEXT_API_BASE_URL: str | None = None
+    AI_VISUAL_DIRECTOR_TEXT_PROVIDER: str | None = None
+    AI_VISUAL_DIRECTOR_TEXT_API_KEY: str | None = None
+    AI_VISUAL_DIRECTOR_TEXT_MODEL: str | None = None
+    AI_VISUAL_DIRECTOR_TEXT_API_BASE_URL: str | None = None
+    # Legacy shared text-provider fields remain supported for older .env files.
     AI_TEXT_PROVIDER: str | None = None
     AI_TEXT_API_KEY: str | None = None
     AI_TEXT_MODEL: str | None = None

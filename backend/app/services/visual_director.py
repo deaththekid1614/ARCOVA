@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
@@ -13,9 +13,9 @@ from app.config import settings
 from app.services.lesson_plan_schema import VisualType
 from app.services.lesson_planning import LessonPlanResult
 from app.services.text_provider import (
-    OpenAICompatibleTextProvider,
     TextProvider,
     TextProviderError,
+    create_configured_text_provider,
 )
 
 
@@ -142,13 +142,81 @@ def _style_for_lesson(title: str, subject: str | None = None) -> str:
         return "historical_paper"
     if any(word in value for word in ("econom", "geography", "map", "trade")):
         return "map_ink"
-    if any(word in value for word in ("computer", "network", "hadoop", "software", "data")):
+    if any(word in value for word in (
+        "computer", "network", "hadoop", "software", "data", "python",
+        "program", "algorithm", "array", "matrix", "structure",
+    )):
         return "technical_blue"
     if any(word in value for word in ("biology", "cell", "organ", "life science")):
         return "illustrated_warm"
     if any(word in value for word in ("physics", "math", "equation", "science", "pca")):
         return "scientific_light"
     return "clean_educational"
+
+
+_FALLBACK_STYLE_CYCLE = (
+    "technical_blue",
+    "scientific_light",
+    "illustrated_warm",
+    "map_ink",
+    "clean_educational",
+    "historical_paper",
+)
+
+
+def _style_for_fallback_scene(
+    *,
+    lesson_style: str,
+    lesson_index: int,
+    scene_index: int,
+    narration: str,
+) -> str:
+    """Vary local art direction by scene, while keeping code legible."""
+    code_signal = bool(
+        re.search(
+            r"\b(?:import|print|return|def|class|model\.fit|model\.predict|"
+            r"np\.array|numpy\.array|array\.array|Input|Embedding|LSTM)\b",
+            narration,
+            flags=re.IGNORECASE,
+        )
+        and re.search(r"(?:=\s*|\bprint\s*\(|\bimport\s+)", narration)
+    )
+    if code_signal:
+        return "technical_blue"
+    base = _FALLBACK_STYLE_CYCLE.index(lesson_style) if lesson_style in _FALLBACK_STYLE_CYCLE else 0
+    offset = (base + lesson_index + scene_index - 2) % len(_FALLBACK_STYLE_CYCLE)
+    return _FALLBACK_STYLE_CYCLE[offset]
+
+
+def _vary_scene_styles(
+    storyboard: dict[str, Any],
+    lesson: Any,
+    *,
+    lesson_index: int,
+    lesson_style: str,
+) -> dict[str, Any]:
+    scenes = storyboard.get("scenes")
+    if not isinstance(scenes, list) or len(scenes) < 2:
+        return storyboard
+    current = [
+        scene.get("style_id") if isinstance(scene, dict) and scene.get("style_id") else lesson_style
+        for scene in scenes
+    ]
+    if len(set(current)) > 1:
+        return storyboard
+    for index, scene_plan in enumerate(scenes, start=1):
+        if not isinstance(scene_plan, dict):
+            continue
+        narration = ""
+        if index <= len(lesson.scenes):
+            narration = lesson.scenes[index - 1].narration_text
+        scene_plan["style_id"] = _style_for_fallback_scene(
+            lesson_style=lesson_style,
+            lesson_index=lesson_index,
+            scene_index=index,
+            narration=narration,
+        )
+    return storyboard
 
 
 def _split_narration(text: str, count: int = 3) -> list[str]:
@@ -204,49 +272,53 @@ def _complete_visual_elements(elements: list[Any], narration_span: str) -> list[
 
 
 def _fallback_scene(sequence_index: int, narration: str) -> dict[str, Any]:
-    chunks = _split_narration(narration, count=3)
-    types = ("callout", "diagram", "comparison")
-    layouts = ("centered", "left_to_right", "split")
-    actions = ("reveal", "draw_path", "transform")
+    source = narration.replace("\ufffd", "\n").replace("\u2022", "\n")
+    chunks = [
+        " ".join(part.split()).strip(" \t-:")
+        for block in source.splitlines()
+        for part in re.split(r"(?<=[.!?])\s+", block)
+        if len(part.split()) >= 2
+    ]
+    if not chunks:
+        chunks = [" ".join(narration.split()) or "Key idea"]
+    if len(chunks) > 3:
+        grouped: list[str] = []
+        for index in range(3):
+            start = round(index * len(chunks) / 3)
+            end = round((index + 1) * len(chunks) / 3)
+            grouped.append(" ".join(chunks[start:end]))
+        chunks = grouped
     beats = []
     for index, chunk in enumerate(chunks, start=1):
         words = chunk.split()
-        title = " ".join(words[:4]).rstrip(".,:;") or "Key idea"
-        detail = " ".join(words[4:11]).rstrip(".,:;") or chunk[:90]
-        fragments = [
-            fragment.strip(" ,.;:-")
-            for fragment in re.split(
-                r"(?<=[.!?;])\s+|,\s+|\s+(?:and|but|because|while|which|so|then)\s+",
-                chunk,
-                flags=re.IGNORECASE,
-            )
-            if len(fragment.split()) >= 3
-        ]
-        if len(fragments) < 3:
-            words = chunk.split()
-            fragments = [
-                " ".join(words[round(i * len(words) / 3):round((i + 1) * len(words) / 3)])
-                for i in range(3)
-            ]
-        fragments = [fragment for fragment in fragments if fragment][:3]
-        elements = [
-            (
-                f"{' '.join(fragment.split()[:3])}|"
-                f"{' '.join(fragment.split()[3:10]) or 'Key part of the idea'}"
-            )[:180]
-            for fragment in fragments
-        ]
-        while len(elements) < 3:
-            elements.append(f"Key idea {len(elements) + 1}|{detail}"[:180])
+        title = " ".join(words[:5]).rstrip(".,:;") or "Key idea"
+        title = re.sub(r"^[A-Z]\.?\s+", "", title)
+        if len(title.split()) < 2:
+            title = " ".join(words[:7]).rstrip(".,:;") or "Key idea"
+        if re.search(r"\b(?:versus|compared with|unlike|whereas)\b", chunk, re.IGNORECASE):
+            visual_type, layout, action = "comparison", "split", "transform"
+        elif re.search(r"\b(?:first|next|then|finally|step|sequence)\b", chunk, re.IGNORECASE):
+            visual_type, layout, action = "diagram", "timeline", "reveal"
+        elif re.search(r"\b(?:connects?|contains?|consists? of|flows? into|depends on)\b", chunk, re.IGNORECASE):
+            visual_type, layout, action = "diagram", "left_to_right", "draw_path"
+        else:
+            visual_type, layout, action = "callout", "centered", "reveal"
+        focus = {
+            "comparison": "Compare the two cases",
+            "diagram": "See how the parts connect",
+            "callout": "The central idea",
+        }[visual_type]
+        if layout == "timeline":
+            focus = "Follow the steps in order"
         beats.append({
             "sequence_index": index,
             "narration_span": chunk[:240],
             "title": title[:120],
-            "focus": detail[:120],
-            "visual_type": types[(index - 1) % len(types)],
-            "layout": layouts[(index - 1) % len(layouts)],
-            "elements": elements,
-            "action": actions[(index - 1) % len(actions)],
+            "focus": focus,
+            "visual_type": visual_type,
+            "layout": layout,
+            "elements": [chunk[:180]],
+            "action": action,
             "transition": "crossfade",
         })
     return {"sequence_index": sequence_index, "beats": beats}
@@ -330,11 +402,6 @@ def _validate_lesson_output(raw: str, lesson: Any, index: int) -> LessonStoryboa
                 scene_index < len(source_scenes)
                 and isinstance(beats, list)
                 and beats
-                and any(
-                    isinstance(beat, dict)
-                    and len(str(beat.get("narration_span") or "")) > 240
-                    for beat in beats
-                )
             ):
                 spans = _split_narration(
                     source_scenes[scene_index].narration_text,
@@ -364,15 +431,17 @@ def _validate_lesson_output(raw: str, lesson: Any, index: int) -> LessonStoryboa
     plan = LessonStoryboard.model_validate(data)
     if plan.lesson_index != index or len(plan.scenes) != len(lesson.scenes):
         raise ValueError("Visual Director returned a different lesson/scene count.")
+    normalized_scenes = []
     for expected, scene_plan, scene in zip(lesson.scenes, plan.scenes, lesson.scenes):
         if scene_plan.sequence_index != expected.sequence_index:
             raise ValueError("Visual Director scene sequence does not match lesson plan.")
-        narration = " ".join(scene.narration_text.split()).casefold()
-        for beat in scene_plan.beats:
-            span = " ".join(beat.narration_span.split()).casefold()
-            if span not in narration:
-                raise ValueError("Visual beat narration span is not present in its scene.")
-    return plan
+        spans = _split_narration(scene.narration_text, count=len(scene_plan.beats))
+        beats = [
+            beat.model_copy(update={"narration_span": span[:240]})
+            for beat, span in zip(scene_plan.beats, spans)
+        ]
+        normalized_scenes.append(scene_plan.model_copy(update={"beats": beats}))
+    return plan.model_copy(update={"scenes": normalized_scenes})
 
 
 def create_visual_storyboards(
@@ -386,53 +455,92 @@ def create_visual_storyboards(
     model_provider = provider
     if model_provider is None:
         try:
-            model_provider = OpenAICompatibleTextProvider(
-                max_output_tokens=min(4096, int(settings.AI_TEXT_MAX_OUTPUT_TOKENS))
+            model_provider = create_configured_text_provider(
+                "visual_director",
+                max_output_tokens=min(3072, int(settings.AI_TEXT_MAX_OUTPUT_TOKENS))
             )
         except TextProviderError as exc:
             result.warnings.append(f"Visual Director unavailable: {type(exc).__name__}.")
     owned = provider is None and model_provider is not None
-    provider_unavailable = False
-
+    if model_provider is None:
+        result.warnings.append(
+            "Visual Director provider is not configured; using local storyboards."
+        )
     for lesson_index, lesson in enumerate(plan.lessons, start=1):
         style_id = _style_for_lesson(lesson.title, subject)
-        storyboard: LessonStoryboard | None = None
-        if model_provider is not None and not provider_unavailable:
+        storyboard_scenes: list[dict[str, Any]] = []
+        lesson_used_ai = False
+        lesson_used_fallback = False
+        provider_unavailable = model_provider is None
+
+        def fallback_scene(scene: Any) -> dict[str, Any]:
+            fallback = _fallback_scene(scene.sequence_index, scene.narration_text)
+            fallback["style_id"] = _style_for_fallback_scene(
+                lesson_style=style_id,
+                lesson_index=lesson_index,
+                scene_index=scene.sequence_index,
+                narration=scene.narration_text,
+            )
+            return fallback
+
+        # A whole lesson storyboard can exceed provider completion budgets.
+        # Two scenes per request keeps each structured response small and
+        # preserves the complete lesson even when one batch needs fallback.
+        batches = [lesson.scenes[index:index + 3] for index in range(0, len(lesson.scenes), 3)]
+        for batch_index, batch in enumerate(batches, start=1):
+            if provider_unavailable or model_provider is None:
+                storyboard_scenes.extend(fallback_scene(scene) for scene in batch)
+                lesson_used_fallback = True
+                continue
+            normalized_batch = [
+                replace(scene, sequence_index=local_index)
+                for local_index, scene in enumerate(batch, start=1)
+            ]
+            batch_lesson = replace(lesson, scenes=normalized_batch)
             try:
                 response = model_provider.generate_text(
                     "You create concise structured visual storyboards for educational narration.",
-                    _prompt(_lesson_payload(lesson, lesson_index), subject),
+                    _prompt(_lesson_payload(batch_lesson, lesson_index), subject),
                     response_format_json=True,
                 )
-                storyboard = _validate_lesson_output(response.content, lesson, lesson_index)
-                result.used_ai = True
-                style_id = storyboard.style_id
+                storyboard = _validate_lesson_output(response.content, batch_lesson, lesson_index)
+                if batch_index == 1:
+                    style_id = storyboard.style_id
+                for original, scene_plan in zip(batch, storyboard.scenes):
+                    scene_data = scene_plan.model_dump(mode="json")
+                    scene_data["sequence_index"] = original.sequence_index
+                    storyboard_scenes.append(scene_data)
+                lesson_used_ai = True
             except TextProviderError as exc:
                 provider_unavailable = True
+                lesson_used_fallback = True
                 result.warnings.append(
-                    f"Visual Director provider unavailable after lesson {lesson_index}: {type(exc).__name__}; using local storyboard fallback for remaining lessons."
+                    f"Visual Director provider unavailable in lesson {lesson_index}, scene batch {batch_index}: {type(exc).__name__}; using local storyboard fallback for remaining scenes."
                 )
+                storyboard_scenes.extend(fallback_scene(scene) for scene in batch)
             except (ValidationError, ValueError, TypeError, json.JSONDecodeError) as exc:
+                lesson_used_fallback = True
                 result.warnings.append(
-                    f"Visual Director fallback for lesson {lesson_index}: {type(exc).__name__}."
+                    f"Visual Director fallback in lesson {lesson_index}, scene batch {batch_index}: {type(exc).__name__}."
                 )
-        if storyboard is None:
-            result.used_fallback = True
-            scenes = [
-                _fallback_scene(scene.sequence_index, scene.narration_text)
-                for scene in lesson.scenes
-            ]
-            result.storyboards.append({
-                "lesson_index": lesson_index,
-                "style_id": style_id,
-                "scenes": scenes,
-                "used_ai": False,
-            })
-        else:
-            result.storyboards.append({
-                **storyboard.model_dump(mode="json"),
-                "used_ai": True,
-            })
+                storyboard_scenes.extend(fallback_scene(scene) for scene in batch)
+
+        result.used_ai = result.used_ai or lesson_used_ai
+        result.used_fallback = result.used_fallback or lesson_used_fallback
+        storyboard_data = {
+            "lesson_index": lesson_index,
+            "style_id": style_id,
+            "scenes": storyboard_scenes,
+            "used_ai": lesson_used_ai,
+        }
+        if lesson_used_fallback:
+            storyboard_data = _vary_scene_styles(
+                storyboard_data,
+                lesson,
+                lesson_index=lesson_index,
+                lesson_style=style_id,
+            )
+        result.storyboards.append(storyboard_data)
 
     if owned and hasattr(model_provider, "close"):
         model_provider.close()

@@ -28,9 +28,9 @@ from app.services.lesson_planning import (
     plan_lessons_from_extraction,
 )
 from app.services.text_provider import (
-    OpenAICompatibleTextProvider,
     TextProvider,
     TextProviderError,
+    create_configured_text_provider,
 )
 
 
@@ -795,11 +795,12 @@ class AILessonDirector:
             )
 
         try:
-            provider = self.provider or OpenAICompatibleTextProvider(
+            provider = self.provider or create_configured_text_provider(
+                "lesson_director",
                 max_output_tokens=min(
                     4096,
                     int(settings.AI_TEXT_MAX_OUTPUT_TOKENS),
-                )
+                ),
             )
         except TextProviderError as exc:
             warnings.append(
@@ -814,14 +815,32 @@ class AILessonDirector:
                 warnings=warnings,
             )
 
-        return self._generate_grouped_plan(
-            request,
-            provider,
-            max_lessons=max_lessons,
-            voice_profile=voice_profile,
-            xp_reward=xp_reward,
-            extraction=extraction,
-        )
+        if provider is None:
+            warnings.append(
+                "Lesson Director provider is not configured; using the local planner."
+            )
+            return _build_fallback(
+                extraction,
+                max_lessons=max_lessons,
+                voice_profile=voice_profile,
+                xp_reward=xp_reward,
+                warnings=warnings,
+            )
+
+        try:
+            return self._generate_grouped_plan(
+                request,
+                provider,
+                max_lessons=max_lessons,
+                voice_profile=voice_profile,
+                xp_reward=xp_reward,
+                extraction=extraction,
+            )
+        finally:
+            if self.provider is None:
+                close = getattr(provider, "close", None)
+                if callable(close):
+                    close()
 
 
 # ---------------------------------------------------------------------------

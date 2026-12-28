@@ -136,12 +136,22 @@ def _sections_from_extraction(extraction: DocumentExtraction) -> list[dict[str, 
     structure = extraction.structure_json or {}
     raw_sections = structure.get("sections")
     if isinstance(raw_sections, list) and raw_sections:
-        sections = [dict(s) for s in raw_sections if isinstance(s, dict)]
+        sections = []
+        for raw_section in raw_sections:
+            if not isinstance(raw_section, dict):
+                continue
+            section = dict(raw_section)
+            raw_text = str(section.get("text") or "")
+            learning_text = clean_section_content(raw_text)
+            # PDF/OCR extraction can leave only replacement glyphs and bullets
+            # on an otherwise blank page. Do not turn those pages into lessons.
+            if not re.search(r"[A-Za-z0-9]", learning_text):
+                continue
+            section["_learning_text"] = learning_text
+            sections.append(section)
         if sections:
             for section in sections:
-                section["_learning_text"] = clean_section_content(
-                    str(section.get("text") or "")
-                )
+                section["_learning_text"] = clean_section_content(str(section.get("text") or ""))
             if sections and _is_cover_only_section(sections[0]):
                 sections[0]["_context_only"] = True
             return sections
